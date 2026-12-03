@@ -132,6 +132,24 @@ body {
     -webkit-backdrop-filter: blur(36px) saturate(200%);
     box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.10), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
   }
+
+  /* Reduce GPU backdrop blur & disable SVG turbulence noise filter on mobile for fast paint & INP */
+  @media (max-width: 767px) {
+    .apple-glass-header,
+    .luma-glass-header,
+    .apple-glass-header-scrolled,
+    .luma-glass-header-scrolled,
+    .luma-glass-pill,
+    .apple-dynamic-island,
+    .liquid-orb-glow,
+    .liquid-glass-drawer {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .luma-glass-texture {
+      background-image: none;
+    }
+  }
 }
 
 /* Utility to hide scrollbar while preserving smooth scroll functionality */
@@ -150,6 +168,11 @@ html, body {
   -webkit-touch-callout: none;
   scroll-behavior: smooth;
   overscroll-behavior-y: contain;
+}
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 500px;
 }
 
 /* Enable text selection across all elements by default */

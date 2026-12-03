@@ -26,7 +26,7 @@ const FEATURED_GUIDES = [
     desc: 'Live webcam capture rules, exact 20KB–50KB photo formatting with DOP date stamps, and signature specifications.',
     category: 'Govt Exams',
     readTime: '7 min read',
-    image: '/blog/ssc-gd-constable-photo-guide.jpg',
+    image: '/blog/ssc-gd-constable-photo-guide.webp',
     badge: 'Exam Portal Standards',
     updatedDate: 'Updated Oct 2026',
   },
@@ -36,7 +36,7 @@ const FEATURED_GUIDES = [
     desc: 'Complete walkthrough to shrink PDFs below 200KB for government job portals, scholarship forms, and admissions.',
     category: 'PDF Mastery',
     readTime: '6 min read',
-    image: '/blog/pdf-to-200kb.jpg',
+    image: '/blog/pdf-to-200kb.webp',
     badge: 'Document Optimization',
     updatedDate: 'Updated Sep 2026',
   },
@@ -199,6 +199,9 @@ export function HomepageKnowledgeHub() {
                   <img
                     src={post.image}
                     alt={post.title}
+                    width={600}
+                    height={338}
+                    loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                   />
                   <div className="absolute top-2.5 left-2.5">

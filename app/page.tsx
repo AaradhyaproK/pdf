@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import { PrivacyBadge } from '@/components/PrivacyBadge';
 import { AdSlot } from '@/components/AdSlot';
 import { LandingToolGrid } from '@/components/LandingToolGrid';
@@ -127,8 +126,11 @@ export default function HomePage() {
           <img
             src="/bging.webp"
             alt="FileZenith In-Browser File Studio"
+            width={1200}
+            height={675}
             loading="eager"
             fetchPriority="high"
+            decoding="sync"
             className="w-full h-full object-cover object-center scale-[1.02] transform-gpu"
           />
           {/* Precision Center-Vignette: Keeps center text razor-sharp while showcasing colorful 3D file icons on flanks */}
@@ -178,6 +180,9 @@ export default function HomePage() {
                 style={{ width: '250px', height: '54px' }}
                 width={250}
                 height={54}
+                loading="lazy"
+                decoding="async"
+                fetchPriority="low"
                 className="w-[230px] sm:w-[250px] h-[50px] sm:h-[54px] rounded-xl shadow-xs"
               />
             </a>
@@ -196,16 +201,24 @@ export default function HomePage() {
       </section>
 
       {/* CSC & Cyber Cafe Fast Daily Toolkit Spotlight Banner (Positioned right above Trust Section) */}
-      <HomepageCSCBanner />
+      <div className="cv-auto">
+        <HomepageCSCBanner />
+      </div>
 
       {/* Mobile App-Centric High-Trust Features Grid Section */}
-      <HomepageTrustSection />
+      <div className="cv-auto">
+        <HomepageTrustSection />
+      </div>
 
       {/* Comprehensive Editorial Knowledge Base & Guides Hub (All 41 Guides Indexed) */}
-      <HomepageKnowledgeHub />
+      <div className="cv-auto">
+        <HomepageKnowledgeHub />
+      </div>
 
       {/* Interactive Mobile-Optimized FAQ Accordion Section */}
-      <HomepageFAQAccordion faqs={HOMEPAGE_FAQS} />
+      <div className="cv-auto">
+        <HomepageFAQAccordion faqs={HOMEPAGE_FAQS} />
+      </div>
     </main>
   );
 }

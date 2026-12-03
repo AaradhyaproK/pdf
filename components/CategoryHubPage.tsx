@@ -4,7 +4,7 @@ import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { CategoryConfig, CategoryToolItem } from '@/lib/categories-data';
-import { TOOL_DEEP_DIVES } from '@/lib/tool-deep-dives';
+import type { ToolDeepDive } from '@/lib/tool-deep-dives';
 import { AdSlot } from '@/components/AdSlot';
 import {
   ChevronRight,
@@ -246,10 +246,13 @@ function FaqAccordion({
 }
 
 // In-Depth Authoritative Guide & Technical Manual (800+ Words for Superior SEO & E-E-A-T)
-function CategoryDeepDiveGuide({ category }: { category: CategoryConfig }) {
-  const categorySlug = category.slug.startsWith('/') ? category.slug : `/${category.slug}`;
-  const deepDive = TOOL_DEEP_DIVES[categorySlug];
-
+function CategoryDeepDiveGuide({
+  category,
+  deepDive,
+}: {
+  category: CategoryConfig;
+  deepDive?: ToolDeepDive | null;
+}) {
   if (deepDive) {
     return (
       <section className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-10 shadow-2xs space-y-8 text-slate-700">
@@ -432,7 +435,13 @@ function CategoryDeepDiveGuide({ category }: { category: CategoryConfig }) {
   );
 }
 
-export function CategoryHubPage({ category }: { category: CategoryConfig }) {
+export function CategoryHubPage({
+  category,
+  deepDive = null,
+}: {
+  category: CategoryConfig;
+  deepDive?: ToolDeepDive | null;
+}) {
   const router = useRouter();
   const siteUrl = 'https://www.filezenith.com';
   const url = `${siteUrl}/${category.slug}`;
@@ -1146,12 +1155,10 @@ export function CategoryHubPage({ category }: { category: CategoryConfig }) {
         </div>
 
         {/* Comprehensive In-Depth Editorial Guide (800+ Words for Superior SEO & E-E-A-T) */}
-        <CategoryDeepDiveGuide category={category} />
+        <CategoryDeepDiveGuide category={category} deepDive={deepDive} />
 
         {/* Collapsible FAQ Section with FAQPage Schema — JS Accordion for instant response */}
         {(() => {
-          const categorySlug = category.slug.startsWith('/') ? category.slug : `/${category.slug}`;
-          const deepDive = TOOL_DEEP_DIVES[categorySlug];
           const activeFaqs = deepDive?.faqs || category.faqs;
           if (activeFaqs && activeFaqs.length > 0) {
             return <FaqAccordion faqs={activeFaqs} keywords={category.keywords} />;

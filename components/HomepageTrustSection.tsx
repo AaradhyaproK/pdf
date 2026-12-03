@@ -79,6 +79,8 @@ export function HomepageTrustSection() {
                 style={{ width: '250px', height: '54px' }}
                 width={250}
                 height={54}
+                loading="lazy"
+                decoding="async"
                 className="w-[190px] sm:w-[210px] h-auto rounded-lg shadow-2xs"
               />
             </a>

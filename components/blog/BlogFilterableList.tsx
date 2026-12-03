@@ -2,18 +2,19 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { BlogPost } from '@/lib/blog';
+import { BlogPostSummary } from '@/lib/blog';
 import { Calendar, Clock, ArrowRight, BookOpen, FileText, Calculator, Layers, Sparkles } from 'lucide-react';
 import { AdSlot } from '@/components/AdSlot';
 
 interface BlogFilterableListProps {
-  initialPosts: BlogPost[];
+  initialPosts: BlogPostSummary[];
 }
 
 type CategoryType = 'all' | 'guides' | 'pdf' | 'calculators';
 
 export function BlogFilterableList({ initialPosts }: BlogFilterableListProps) {
   const [selectedCategory, setSelectedCategory] = useState<CategoryType>('all');
+  const [visibleCount, setVisibleCount] = useState(11);
 
   // Categorize counts
   const counts = useMemo(() => {
@@ -57,13 +58,18 @@ export function BlogFilterableList({ initialPosts }: BlogFilterableListProps) {
 
   const featuredPost = filteredPosts[0];
   const remainingPosts = filteredPosts.slice(1);
+  const visibleRemainingPosts = remainingPosts.slice(0, visibleCount);
+  const hasMorePosts = visibleCount < remainingPosts.length;
 
   return (
     <div className="space-y-8">
       {/* Category Navigation Pills */}
       <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
         <button
-          onClick={() => setSelectedCategory('all')}
+          onClick={() => {
+            setSelectedCategory('all');
+            setVisibleCount(11);
+          }}
           className={`px-4 py-2.5 rounded-2xl text-xs font-black transition-all flex items-center gap-2 shrink-0 border cursor-pointer ${
             selectedCategory === 'all'
               ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
@@ -80,7 +86,10 @@ export function BlogFilterableList({ initialPosts }: BlogFilterableListProps) {
         </button>
 
         <button
-          onClick={() => setSelectedCategory('guides')}
+          onClick={() => {
+            setSelectedCategory('guides');
+            setVisibleCount(11);
+          }}
           className={`px-4 py-2.5 rounded-2xl text-xs font-black transition-all flex items-center gap-2 shrink-0 border cursor-pointer ${
             selectedCategory === 'guides'
               ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
@@ -97,7 +106,10 @@ export function BlogFilterableList({ initialPosts }: BlogFilterableListProps) {
         </button>
 
         <button
-          onClick={() => setSelectedCategory('pdf')}
+          onClick={() => {
+            setSelectedCategory('pdf');
+            setVisibleCount(11);
+          }}
           className={`px-4 py-2.5 rounded-2xl text-xs font-black transition-all flex items-center gap-2 shrink-0 border cursor-pointer ${
             selectedCategory === 'pdf'
               ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
@@ -114,7 +126,10 @@ export function BlogFilterableList({ initialPosts }: BlogFilterableListProps) {
         </button>
 
         <button
-          onClick={() => setSelectedCategory('calculators')}
+          onClick={() => {
+            setSelectedCategory('calculators');
+            setVisibleCount(11);
+          }}
           className={`px-4 py-2.5 rounded-2xl text-xs font-black transition-all flex items-center gap-2 shrink-0 border cursor-pointer ${
             selectedCategory === 'calculators'
               ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
@@ -138,8 +153,11 @@ export function BlogFilterableList({ initialPosts }: BlogFilterableListProps) {
             {/* Cover Image */}
             <div className="lg:col-span-6 relative min-h-[240px] sm:min-h-[320px] bg-slate-100">
               <img
-                src={featuredPost.image || '/blog/exam-guide.jpg'}
+                src={featuredPost.image || '/blog/exam-guide.webp'}
                 alt={featuredPost.title}
+                width={1200}
+                height={675}
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
               />
             </div>
@@ -194,7 +212,7 @@ export function BlogFilterableList({ initialPosts }: BlogFilterableListProps) {
 
       {/* Grid of Remaining Posts */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {remainingPosts.map((post) => (
+        {visibleRemainingPosts.map((post) => (
           <article
             key={post.slug}
             className="bg-white border border-slate-200/90 rounded-3xl overflow-hidden flex flex-col justify-between shadow-2xs hover:shadow-md hover:border-indigo-500 transition-all group"
@@ -202,8 +220,12 @@ export function BlogFilterableList({ initialPosts }: BlogFilterableListProps) {
             {/* Card Cover Image */}
             <div className="relative h-44 w-full bg-slate-100 overflow-hidden">
               <img
-                src={post.image || '/blog/exam-guide.jpg'}
+                src={post.image || '/blog/exam-guide.webp'}
                 alt={post.title}
+                width={1200}
+                height={675}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
               />
             </div>
@@ -251,6 +273,18 @@ export function BlogFilterableList({ initialPosts }: BlogFilterableListProps) {
           </article>
         ))}
       </div>
+
+      {hasMorePosts && (
+        <div className="flex justify-center pt-2">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((prev) => prev + 12)}
+            className="px-6 py-3 rounded-2xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 hover:border-indigo-400 font-extrabold text-xs sm:text-sm shadow-xs transition-all cursor-pointer active:scale-95"
+          >
+            Load More Articles ({remainingPosts.length - visibleCount} remaining)
+          </button>
+        </div>
+      )}
 
       {/* In-Feed Banner Ad Slot (Strictly >= 25px clear margin to prevent accidental clicks) */}
       <div className="pt-6">

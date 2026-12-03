@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getAllPosts, BlogPost } from '@/lib/blog';
+import Image from 'next/image';
+import { getAllPostSummaries } from '@/lib/blog';
 import { AdSlot } from '@/components/AdSlot';
 import { BlogFilterableList } from '@/components/blog/BlogFilterableList';
 import { BookOpen, ShieldCheck, ArrowRight, Sparkles, Wrench, CheckCircle2, Lock, Zap } from 'lucide-react';
@@ -59,7 +60,7 @@ export const metadata: Metadata = {
 export const dynamic = 'force-static';
 
 export default function BlogIndexPage() {
-  const posts = getAllPosts();
+  const posts = getAllPostSummaries();
 
   // 1. Blog Collection Schema
   const blogSchema = {
@@ -125,10 +126,15 @@ export default function BlogIndexPage() {
       <section className="block relative overflow-hidden pt-10 sm:pt-16 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 border-b border-slate-200/80 bg-slate-50">
         {/* 3D Floating Ecosystem Background Artwork */}
         <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
-          <img
+          <Image
             src="/bg-blog.webp"
             alt="FileZenith Knowledge & Guides Hub"
-            className="w-full h-full object-cover object-center scale-[1.02] transform-gpu"
+            fill
+            preload
+            fetchPriority="high"
+            decoding="sync"
+            sizes="100vw"
+            className="object-cover object-center scale-[1.02] transform-gpu"
           />
           {/* Precision Center-Vignette: Keeps center text razor-sharp while showcasing colorful 3D books and document icons on flanks */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(255,255,255,0.75)_0%,_rgba(255,255,255,0.40)_50%,_rgba(255,255,255,0.15)_100%)]" />

@@ -2,7 +2,6 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
 import { matchTool, rankToolsForSearch, isPicsToPdfQuery } from '@/lib/tool-search';
 import {
   FileText,
@@ -1843,26 +1842,17 @@ export function LandingToolGrid() {
         </span>
       </div>
 
-      {/* Touch-Friendly 2-Column App Grid on Mobile with Framer Motion Entrance */}
-      <AnimatePresence mode="wait">
-        {filteredTools.length > 0 ? (
-          <motion.div
-            key={activeFilter + searchQuery}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6"
-          >
-            {filteredTools.map((tool) => {
-              const IconComp = tool.icon;
-              const isRecommended = isPicsToPdfQuery(searchQuery) && tool.id === 'pics-to-pdf';
-              return (
-                <motion.div
-                  key={tool.id}
-                  whileHover={{ y: -4, transition: { duration: 0.15 } }}
-                  whileTap={{ scale: 0.97 }}
-                >
+      {/* Touch-Friendly 2-Column App Grid on Mobile */}
+      {filteredTools.length > 0 ? (
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
+          {filteredTools.map((tool) => {
+            const IconComp = tool.icon;
+            const isRecommended = isPicsToPdfQuery(searchQuery) && tool.id === 'pics-to-pdf';
+            return (
+              <div
+                key={tool.id}
+                className="transition-transform duration-150 hover:-translate-y-1 active:scale-[0.97]"
+              >
                   <Link
                     href={tool.slug}
                     prefetch={false}
@@ -1916,37 +1906,32 @@ export function LandingToolGrid() {
                       </div>
                     </div>
                   </Link>
-                </motion.div>
-              );
-            })}
-          </motion.div>
-        ) : (
-          /* Empty State */
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="text-center py-12 px-4 bg-white rounded-2xl border border-slate-200 space-y-3"
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        /* Empty State */
+        <div className="text-center py-12 px-4 bg-white rounded-2xl border border-slate-200 space-y-3">
+          <div className="w-12 h-12 rounded-full bg-rose-50 text-rose-500 flex items-center justify-center mx-auto">
+            <Search className="w-6 h-6" />
+          </div>
+          <h3 className="text-base font-black text-slate-900">No tools found matching &quot;{searchQuery}&quot;</h3>
+          <p className="text-xs text-slate-500 max-w-md mx-auto font-medium">
+            Try searching for &quot;merge&quot;, &quot;compress&quot;, &quot;png&quot;, or click reset.
+          </p>
+          <button
+            onClick={() => {
+              setSearchQuery('');
+              setActiveFilter('all');
+            }}
+            className="inline-flex items-center gap-2 px-4 py-2 bg-rose-600 text-white rounded-xl text-xs font-bold hover:bg-rose-700 transition-colors shadow-md cursor-pointer"
           >
-            <div className="w-12 h-12 rounded-full bg-rose-50 text-rose-500 flex items-center justify-center mx-auto">
-              <Search className="w-6 h-6" />
-            </div>
-            <h3 className="text-base font-black text-slate-900">No tools found matching &quot;{searchQuery}&quot;</h3>
-            <p className="text-xs text-slate-500 max-w-md mx-auto font-medium">
-              Try searching for &quot;merge&quot;, &quot;compress&quot;, &quot;png&quot;, or click reset.
-            </p>
-            <button
-              onClick={() => {
-                setSearchQuery('');
-                setActiveFilter('all');
-              }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-rose-600 text-white rounded-xl text-xs font-bold hover:bg-rose-700 transition-colors shadow-md cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-              Reset All Filters
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <X className="w-4 h-4" />
+            Reset All Filters
+          </button>
+        </div>
+      )}
     </div>
   );
 }

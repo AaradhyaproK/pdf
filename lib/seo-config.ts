@@ -3240,7 +3240,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
 
 
 
-export const NOINDEX_SLUGS = new Set<string>([]);
+export { NOINDEX_SLUGS } from './noindex-slugs';
+import { NOINDEX_SLUGS } from './noindex-slugs';
 
 export function generateToolMetadata(slug: string): Metadata {
   const tool = SEO_REGISTRY[slug];

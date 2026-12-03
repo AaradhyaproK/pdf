@@ -52,6 +52,7 @@ export function AuthorBio({ post }: AuthorBioProps) {
           <span className="text-slate-500 font-medium">By</span>
           <Link
             href="/about"
+            prefetch={false}
             className="text-sm font-bold text-slate-900 hover:text-indigo-600 transition-colors"
           >
             Aaradhya Pathak

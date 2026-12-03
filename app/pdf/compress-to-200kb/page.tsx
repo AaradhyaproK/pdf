@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import { FileUploader, FileItem } from '@/components/FileUploader';
-import { compressPDF } from '@/lib/pdf-engine';
 import { toast } from 'sonner';
 import { Download, Sliders, Minimize2, CheckCircle2, Sparkles, Target, Info } from 'lucide-react';
 
@@ -33,6 +32,7 @@ export default function CompressPDFTo200KBPage() {
 
     try {
       const originalFile = files[0].file;
+      const { compressPDF } = await import('@/lib/pdf-engine');
       const bytes = await compressPDF(originalFile, 'target', targetKB);
       const blob = new Blob([new Uint8Array(bytes)], { type: 'application/pdf' });
 

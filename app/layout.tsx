@@ -3,8 +3,8 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
-import { CookieConsent } from '@/components/CookieConsent';
-import { Toaster } from 'sonner';
+import { DeferredGlobalOverlays } from '@/components/DeferredGlobalOverlays';
+import { DeferredThirdPartyScripts } from '@/components/DeferredThirdPartyScripts';
 import { ADSENSE_PUBLISHER_ID } from '@/lib/ads-config';
 import { CONSENT_DEFAULT_SNIPPET } from '@/lib/consent';
 
@@ -97,7 +97,6 @@ export const metadata: Metadata = {
 
 import { CloudflareAnalytics } from '@/components/CloudflareAnalytics';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
-import { PWAInstaller } from '@/components/PWAInstaller';
 import { AppSplashScreen } from '@/components/AppSplashScreen';
 import { NavigationProgressBar } from '@/components/NavigationProgressBar';
 
@@ -149,73 +148,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SNIPPET }}
         />
 
-        {/* 2. Resource hints for the Google origins we use. */}
-        <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
-        <link rel="preconnect" href="https://fundingchoicesmessages.google.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://fundingchoicesmessages.google.com" />
-        <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        {/* 2. Critical font origin hint only (ad/analytics preconnects removed to protect LCP). */}
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
 
-        {/*
-          3. Google AdSense loader. Present on every page so that AdSense Auto
-          Ads can place units anywhere, and so Google's certified CMP
-          (Funding Choices) can be served to EEA / UK / CH visitors.
-
-          It is injected via an inline loader rather than a plain
-          `<script async src>` so that React cannot hoist it above the consent
-          default above, and it is NOT rendered through `next/script` because
-          that adds the `data-nscript` attribute the AdSense loader rejects.
-        */}
-        <script
-          id="google-adsense-loader"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function () {
-                var s = document.createElement('script');
-                s.async = true;
-                s.crossOrigin = 'anonymous';
-                s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_PUBLISHER_ID}';
-                var n = document.getElementsByTagName('script')[0];
-                n.parentNode.insertBefore(s, n);
-              })();
-            `,
-          }}
-        />
-
-        {/* 4. Google Analytics 4 loader + config. */}
-        <script
-          id="ga4-loader"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function () {
-                var s = document.createElement('script');
-                s.async = true;
-                s.src = 'https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}';
-                var n = document.getElementsByTagName('script')[0];
-                n.parentNode.insertBefore(s, n);
-              })();
-            `,
-          }}
-        />
-        <script
-          id="google-analytics"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${GA4_MEASUREMENT_ID}', {
-                anonymize_ip: true,
-                allow_google_signals: false,
-                ads_data_redaction: true,
-                send_page_view: true,
-              });
-            `,
-          }}
-        />
-
-        {/* 5. Site-wide structured data. */}
+        {/* 3. Site-wide structured data. */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -229,10 +165,11 @@ export default function RootLayout({
         <div className="flex-1 pb-24 md:pb-0">{children}</div>
         <Footer />
         <MobileBottomNav />
-        <PWAInstaller />
         <AppSplashScreen />
-        <CookieConsent />
-        <Toaster position="top-right" richColors />
+        <DeferredGlobalOverlays />
+
+        {/* Deferred third-party AdSense & GA4 scripts loaded after idle/interaction so LCP is unblocked. */}
+        <DeferredThirdPartyScripts adsenseClient={ADSENSE_PUBLISHER_ID} ga4Id={GA4_MEASUREMENT_ID} />
       </body>
     </html>
   );

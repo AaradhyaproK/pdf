@@ -3,12 +3,11 @@
 import { ReactNode, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { motion } from 'framer-motion';
 import { AdSlot } from './AdSlot';
 import { RelatedToolsSection } from './RelatedToolsSection';
 import { SEOContent } from './SEOContent';
 import { trackVisitorHeartbeat } from '@/lib/usage-store';
-import { NOINDEX_SLUGS } from '@/lib/seo-config';
+import { NOINDEX_SLUGS } from '@/lib/noindex-slugs';
 import {
   ShieldCheck,
   Zap,
@@ -210,12 +209,7 @@ export function ToolLayout({
 
   return (
     <main className="min-h-screen w-full bg-slate-50/70 pt-3 sm:pt-6 pb-32 sm:pb-16 px-2 sm:px-6 lg:px-8 transition-colors">
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-        className="max-w-7xl mx-auto space-y-3 sm:space-y-6"
-      >
+      <div className="max-w-7xl mx-auto space-y-3 sm:space-y-6">
         {/*
           No-index handling for thin/utility tools is done through the
           Metadata API (see generateToolMetadata + NOINDEX_SLUGS in
@@ -249,14 +243,9 @@ export function ToolLayout({
             {noCardWrapper ? (
               children
             ) : (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.995 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.3, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-                className="bg-white p-3 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-md"
-              >
+              <div className="bg-white p-3 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-md">
                 {children}
-              </motion.div>
+              </div>
             )}
 
             {/*
@@ -565,7 +554,7 @@ export function ToolLayout({
           </div>
           )}
         </div>
-      </motion.div>
+      </div>
     </main>
   );
 }

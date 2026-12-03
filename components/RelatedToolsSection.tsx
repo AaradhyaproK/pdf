@@ -1,8 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import { ALL_TOOLS, ToolItem } from './LandingToolGrid';
-import { ArrowRight } from 'lucide-react';
+import { TOOLS_NAV_LIST, type NavToolItem } from '@/lib/tools-nav-list';
+import { ArrowRight, FileText, Image as ImageIcon, Share2, Wrench } from 'lucide-react';
+
+function getCategoryIcon(category: NavToolItem['category']) {
+  if (category === 'pdf') return FileText;
+  if (category === 'image') return ImageIcon;
+  if (category === 'social') return Share2;
+  return Wrench;
+}
 
 interface RelatedToolsSectionProps {
   currentSlug: string;
@@ -10,15 +17,15 @@ interface RelatedToolsSectionProps {
 
 export function RelatedToolsSection({ currentSlug }: RelatedToolsSectionProps) {
   // Find current tool to know its category
-  const currentTool = ALL_TOOLS.find((t) => t.slug === currentSlug);
+  const currentTool = TOOLS_NAV_LIST.find((t) => t.slug === currentSlug);
   const category = currentTool?.category || 'pdf';
 
   // Get related tools matching category, excluding current slug
-  const categoryTools = ALL_TOOLS.filter((t) => t.slug !== currentSlug && t.category === category);
-  const otherTools = ALL_TOOLS.filter((t) => t.slug !== currentSlug && t.category !== category);
+  const categoryTools = TOOLS_NAV_LIST.filter((t) => t.slug !== currentSlug && t.category === category);
+  const otherTools = TOOLS_NAV_LIST.filter((t) => t.slug !== currentSlug && t.category !== category);
 
   // Exactly 3 recommended tools
-  const relatedTools: ToolItem[] = [...categoryTools, ...otherTools].slice(0, 3);
+  const relatedTools: NavToolItem[] = [...categoryTools, ...otherTools].slice(0, 3);
 
   return (
     <div className="w-full my-6 space-y-4">
@@ -42,7 +49,7 @@ export function RelatedToolsSection({ currentSlug }: RelatedToolsSectionProps) {
       {/* 3 Recommended Tools - Single Row Grid on Desktop, Smooth Horizontal Snap Scroll on Mobile */}
       <div className="flex sm:grid sm:grid-cols-3 gap-3 overflow-x-auto sm:overflow-visible snap-x snap-mandatory scrollbar-none pb-1 -mx-2 px-2 sm:mx-0 sm:px-0">
         {relatedTools.map((tool) => {
-          const Icon = tool.icon;
+          const Icon = getCategoryIcon(tool.category);
           return (
             <Link prefetch={false} key={tool.id}
               href={tool.slug}

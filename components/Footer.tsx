@@ -1,8 +1,6 @@
-'use client';
-
-import { useState } from 'react';
 import Link from 'next/link';
-import { openConsentSettings } from '@/lib/consent';
+import Image from 'next/image';
+import { CookieSettingsButton } from './CookieSettingsButton';
 import {
   ShieldCheck,
   Smartphone,
@@ -17,11 +15,6 @@ import {
 } from 'lucide-react';
 
 export function Footer() {
-  const [openSection, setOpenSection] = useState<'pdf' | 'image' | 'csc' | 'company' | null>('pdf');
-
-  const toggleSection = (section: 'pdf' | 'image' | 'csc' | 'company') => {
-    setOpenSection(openSection === section ? null : section);
-  };
 
   return (
     <footer id="main-footer" className="w-full bg-white text-slate-600 border-t border-slate-200/80 pt-10 sm:pt-16 pb-16 sm:pb-12 mt-12 sm:mt-20 text-sm">
@@ -30,7 +23,7 @@ export function Footer() {
         <div className="sm:hidden p-5 rounded-3xl bg-slate-900 text-white space-y-3.5 border border-slate-800 shadow-md">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <img src="/filezenith-logo.png" alt="FileZenith Logo" className="w-8 h-8 object-contain" />
+              <Image src="/filezenith-logo.png" alt="FileZenith Logo" width={32} height={32} className="w-8 h-8 object-contain" />
               <span className="font-black text-lg text-white tracking-tight">FileZenith</span>
             </div>
             <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
@@ -67,11 +60,8 @@ export function Footer() {
         {/* Mobile Accordion Nav Links (< sm) */}
         <div className="sm:hidden space-y-3">
           {/* PDF Studio Accordion */}
-          <div className="border border-slate-200/90 rounded-2xl bg-white overflow-hidden shadow-2xs">
-            <button
-              onClick={() => toggleSection('pdf')}
-              className="w-full p-4 flex items-center justify-between text-left font-black text-slate-900 bg-slate-50/50 hover:bg-slate-100/60 transition-colors"
-            >
+          <details open className="group border border-slate-200/90 rounded-2xl bg-white overflow-hidden shadow-2xs">
+            <summary className="list-none [&::-webkit-details-marker]:hidden w-full p-4 flex items-center justify-between text-left font-black text-slate-900 bg-slate-50/50 hover:bg-slate-100/60 transition-colors cursor-pointer">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-100">
                   <FileText className="w-4 h-4" />
@@ -79,10 +69,9 @@ export function Footer() {
                 <span className="text-xs font-black uppercase tracking-wider text-slate-900">PDF Studio</span>
                 <span className="text-[10px] bg-rose-100 text-rose-700 font-extrabold px-2 py-0.5 rounded-full">12 Tools</span>
               </div>
-              <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${openSection === 'pdf' ? 'rotate-180 text-rose-600' : ''}`} />
-            </button>
-            {openSection === 'pdf' && (
-              <div className="p-4 bg-white border-t border-slate-100 grid grid-cols-1 gap-2 animate-in fade-in duration-150">
+              <ChevronDown className="w-4 h-4 text-slate-400 transition-transform duration-200 group-open:rotate-180 group-open:text-rose-600" />
+            </summary>
+            <div className="p-4 bg-white border-t border-slate-100 grid grid-cols-1 gap-2">
                 <Link prefetch={false} href="/pdf/edit" className="p-2 rounded-xl text-xs font-medium text-slate-700 hover:text-indigo-600 hover:bg-slate-50 transition-colors">Edit PDF Online</Link>
                 <Link prefetch={false} href="/pdf/pdf-to-azw3" className="p-2 rounded-xl text-xs font-medium text-slate-700 hover:text-indigo-600 hover:bg-slate-50 transition-colors">PDF to AZW3 (Kindle eBook)</Link>
                 <Link prefetch={false} href="/pdf/pdf-to-word" className="p-2 rounded-xl text-xs font-medium text-slate-700 hover:text-indigo-600 hover:bg-slate-50 transition-colors">PDF to Word (DOCX)</Link>
@@ -96,16 +85,12 @@ export function Footer() {
                 <Link prefetch={false} href="/pdf/ocr" className="p-2 rounded-xl text-xs font-medium text-slate-700 hover:text-indigo-600 hover:bg-slate-50 transition-colors">PDF OCR (Text Extractor)</Link>
                 <Link prefetch={false} href="/pdf/protect" className="p-2 rounded-xl text-xs font-medium text-slate-700 hover:text-indigo-600 hover:bg-slate-50 transition-colors">Password Protect PDF</Link>
                 <Link prefetch={false} href="/pdf/remove-password" className="p-2 rounded-xl text-xs font-medium text-slate-700 hover:text-indigo-600 hover:bg-slate-50 transition-colors">Unlock / Remove Password</Link>
-              </div>
-            )}
-          </div>
+            </div>
+          </details>
 
           {/* Image Studio Accordion */}
-          <div className="border border-slate-200/90 rounded-2xl bg-white overflow-hidden shadow-2xs">
-            <button
-              onClick={() => toggleSection('image')}
-              className="w-full p-4 flex items-center justify-between text-left font-black text-slate-900 bg-slate-50/50 hover:bg-slate-100/60 transition-colors"
-            >
+          <details className="group border border-slate-200/90 rounded-2xl bg-white overflow-hidden shadow-2xs">
+            <summary className="list-none [&::-webkit-details-marker]:hidden w-full p-4 flex items-center justify-between text-left font-black text-slate-900 bg-slate-50/50 hover:bg-slate-100/60 transition-colors cursor-pointer">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-xl bg-sky-50 text-sky-600 border border-sky-100">
                   <ImageIcon className="w-4 h-4" />
@@ -113,10 +98,9 @@ export function Footer() {
                 <span className="text-xs font-black uppercase tracking-wider text-slate-900">Image Studio</span>
                 <span className="text-[10px] bg-sky-100 text-sky-700 font-extrabold px-2 py-0.5 rounded-full">12 Tools</span>
               </div>
-              <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${openSection === 'image' ? 'rotate-180 text-sky-600' : ''}`} />
-            </button>
-            {openSection === 'image' && (
-              <div className="p-4 bg-white border-t border-slate-100 grid grid-cols-1 gap-2 animate-in fade-in duration-150">
+              <ChevronDown className="w-4 h-4 text-slate-400 transition-transform duration-200 group-open:rotate-180 group-open:text-sky-600" />
+            </summary>
+            <div className="p-4 bg-white border-t border-slate-100 grid grid-cols-1 gap-2">
                 <Link prefetch={false} href="/image/greeting-card-maker" className="p-2 rounded-xl text-xs font-medium text-slate-700 hover:text-indigo-600 hover:bg-slate-50 transition-colors">Printable Greeting &amp; Love Card Maker</Link>
                 <Link prefetch={false} href="/image/polaroid-maker" className="p-2 rounded-xl text-xs font-medium text-slate-700 hover:text-indigo-600 hover:bg-slate-50 transition-colors">Polaroid &amp; Memory Card Maker</Link>
                 <Link prefetch={false} href="/image/pics-to-pdf" className="p-2 rounded-xl text-xs font-medium text-slate-700 hover:text-indigo-600 hover:bg-slate-50 transition-colors">Pics to PDF (Photos to PDF)</Link>
@@ -131,16 +115,12 @@ export function Footer() {
                 <Link prefetch={false} href="/image/passport-maker" className="p-2 rounded-xl text-xs font-medium text-slate-700 hover:text-indigo-600 hover:bg-slate-50 transition-colors">Passport Photo Maker</Link>
                 <Link prefetch={false} href="/image/remove-background" className="p-2 rounded-xl text-xs font-medium text-slate-700 hover:text-indigo-600 hover:bg-slate-50 transition-colors">AI Background Remover</Link>
                 <Link prefetch={false} href="/image/convert-heic" className="p-2 rounded-xl text-xs font-medium text-slate-700 hover:text-indigo-600 hover:bg-slate-50 transition-colors">Apple HEIC to JPG</Link>
-              </div>
-            )}
-          </div>
+            </div>
+          </details>
 
           {/* CSC & Govt Tools Accordion */}
-          <div className="border border-slate-200/90 rounded-2xl bg-white overflow-hidden shadow-2xs">
-            <button
-              onClick={() => toggleSection('csc')}
-              className="w-full p-4 flex items-center justify-between text-left font-black text-slate-900 bg-amber-50/40 hover:bg-amber-50/70 transition-colors"
-            >
+          <details className="group border border-slate-200/90 rounded-2xl bg-white overflow-hidden shadow-2xs">
+            <summary className="list-none [&::-webkit-details-marker]:hidden w-full p-4 flex items-center justify-between text-left font-black text-slate-900 bg-amber-50/40 hover:bg-amber-50/70 transition-colors cursor-pointer">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-xl bg-amber-50 text-amber-700 border border-amber-200">
                   <Printer className="w-4 h-4" />
@@ -148,10 +128,9 @@ export function Footer() {
                 <span className="text-xs font-black uppercase tracking-wider text-slate-900">CSC &amp; Govt Portals</span>
                 <span className="text-[10px] bg-amber-100 text-amber-800 font-extrabold px-2 py-0.5 rounded-full">Toolkit</span>
               </div>
-              <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${openSection === 'csc' ? 'rotate-180 text-amber-700' : ''}`} />
-            </button>
-            {openSection === 'csc' && (
-              <div className="p-4 bg-white border-t border-slate-100 grid grid-cols-1 gap-2 animate-in fade-in duration-150">
+              <ChevronDown className="w-4 h-4 text-slate-400 transition-transform duration-200 group-open:rotate-180 group-open:text-amber-700" />
+            </summary>
+            <div className="p-4 bg-white border-t border-slate-100 grid grid-cols-1 gap-2">
                 <Link prefetch={false} href="/csc-cyber-cafe-tools" className="p-2 rounded-xl text-xs font-bold text-amber-800 hover:bg-amber-50 transition-colors">CSC &amp; Cyber Cafe Hub →</Link>
                 <Link prefetch={false} href="/govt-job-tools" className="p-2 rounded-xl text-xs font-medium text-slate-700 hover:text-indigo-600 hover:bg-slate-50 transition-colors">Govt Job Exam Tools Hub</Link>
                 <Link prefetch={false} href="/tools/aadhaar-card-print" className="p-2 rounded-xl text-xs font-medium text-slate-700 hover:text-indigo-600 hover:bg-slate-50 transition-colors">Aadhaar Card Print (A4 &amp; PVC)</Link>
@@ -162,26 +141,21 @@ export function Footer() {
                 <Link prefetch={false} href="/tools/ssc-photo-resizer" className="p-2 rounded-xl text-xs font-medium text-slate-700 hover:text-indigo-600 hover:bg-slate-50 transition-colors">SSC Photo Resizer (20-50KB)</Link>
                 <Link prefetch={false} href="/pdf/compress-to-200kb" className="p-2 rounded-xl text-xs font-medium text-slate-700 hover:text-indigo-600 hover:bg-slate-50 transition-colors">Compress PDF to 200KB</Link>
                 <Link prefetch={false} href="/pdf/mask-aadhaar" className="p-2 rounded-xl text-xs font-medium text-slate-700 hover:text-indigo-600 hover:bg-slate-50 transition-colors">Mask Aadhaar Card (Offline)</Link>
-              </div>
-            )}
-          </div>
+            </div>
+          </details>
 
           {/* Company & Legal Accordion */}
-          <div className="border border-slate-200/90 rounded-2xl bg-white overflow-hidden shadow-2xs">
-            <button
-              onClick={() => toggleSection('company')}
-              className="w-full p-4 flex items-center justify-between text-left font-black text-slate-900 bg-slate-50/50 hover:bg-slate-100/60 transition-colors"
-            >
+          <details className="group border border-slate-200/90 rounded-2xl bg-white overflow-hidden shadow-2xs">
+            <summary className="list-none [&::-webkit-details-marker]:hidden w-full p-4 flex items-center justify-between text-left font-black text-slate-900 bg-slate-50/50 hover:bg-slate-100/60 transition-colors cursor-pointer">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100">
                   <Wrench className="w-4 h-4" />
                 </div>
                 <span className="text-xs font-black uppercase tracking-wider text-slate-900">Company &amp; Legal</span>
               </div>
-              <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${openSection === 'company' ? 'rotate-180 text-indigo-600' : ''}`} />
-            </button>
-            {openSection === 'company' && (
-              <div className="p-4 bg-white border-t border-slate-100 grid grid-cols-1 gap-2 animate-in fade-in duration-150">
+              <ChevronDown className="w-4 h-4 text-slate-400 transition-transform duration-200 group-open:rotate-180 group-open:text-indigo-600" />
+            </summary>
+            <div className="p-4 bg-white border-t border-slate-100 grid grid-cols-1 gap-2">
                 <Link prefetch={false} href="/about" className="p-2 rounded-xl text-xs font-medium text-slate-700 hover:text-indigo-600 hover:bg-slate-50 transition-colors">About Us (Founder &amp; Team)</Link>
                 <Link prefetch={false} href="/contact" className="p-2 rounded-xl text-xs font-medium text-slate-700 hover:text-indigo-600 hover:bg-slate-50 transition-colors">Contact Support</Link>
                 <Link prefetch={false} href="/security" className="p-2 rounded-xl text-xs font-medium text-slate-700 hover:text-indigo-600 hover:bg-slate-50 transition-colors">Security &amp; Zero-Server Architecture</Link>
@@ -193,9 +167,8 @@ export function Footer() {
                   <Mail className="w-3.5 h-3.5" />
                   <span>contact@filezenith.com</span>
                 </a>
-              </div>
-            )}
-          </div>
+            </div>
+          </details>
         </div>
 
         {/* Desktop 5-Column Footer Navigation (Unified & Standardized) */}
@@ -203,7 +176,7 @@ export function Footer() {
           {/* Brand Column */}
           <div className="space-y-4 sm:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-2">
-              <img src="/filezenith-logo.png" alt="FileZenith Logo" className="w-8 h-8 object-contain" />
+              <Image src="/filezenith-logo.png" alt="FileZenith Logo" width={32} height={32} className="w-8 h-8 object-contain" />
               <span className="font-extrabold text-xl text-slate-900 tracking-tight">
                 FileZenith
               </span>
@@ -267,6 +240,8 @@ export function Footer() {
                   style={{ width: '250px', height: '54px' }}
                   width={250}
                   height={54}
+                  loading="lazy"
+                  decoding="async"
                   className="w-[220px] sm:w-[250px] h-auto rounded-lg shadow-xs border border-slate-700/60"
                 />
               </a>
@@ -450,14 +425,7 @@ export function Footer() {
             <span>&bull;</span>
             <Link prefetch={false} href="/security" className="hover:text-indigo-600 transition-colors">Security</Link>
             <span>&bull;</span>
-            <button
-              type="button"
-              onClick={openConsentSettings}
-              className="hover:text-indigo-600 transition-colors cursor-pointer"
-              title="Manage cookie and advertising preferences"
-            >
-              Cookie Settings
-            </button>
+            <CookieSettingsButton />
           </div>
         </div>
       </div>

@@ -2,12 +2,14 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { SEO_REGISTRY, generateToolSchemas, getCompleteToolFaqs, ToolSEO } from '@/lib/seo-config';
-import { TOOL_DEEP_DIVES } from '@/lib/tool-deep-dives';
+import type { ToolSEO } from '@/lib/seo-config';
+import type { ToolDeepDive } from '@/lib/tool-deep-dives';
+import { useToolSeoPayload, type ToolSeoPayload } from './ToolSeoContext';
 import { ChevronDown, CheckCircle2, ArrowRight, Sparkles, FileText, Image as ImageIcon, Wrench, BookOpen, Clock, ShieldCheck } from 'lucide-react';
 
 export interface SEOContentProps {
   slug: string;
+  payload?: ToolSeoPayload | null;
 }
 
 interface ArticleRecommendation {
@@ -501,8 +503,7 @@ function getRelatedGuidesAndArticles(slug: string, category: string): ArticleRec
 }
 
 // In-Depth Authoritative Guide & Technical Reference (800+ Words for Superior SEO & E-E-A-T)
-function ToolDeepDiveEditorial({ tool, fileTerm }: { tool: ToolSEO; fileTerm: string }) {
-  const deepDive = TOOL_DEEP_DIVES[tool.slug];
+function ToolDeepDiveEditorial({ deepDive }: { deepDive: ToolDeepDive | null }) {
 
   if (deepDive) {
     return (
@@ -579,14 +580,17 @@ function ToolDeepDiveEditorial({ tool, fileTerm }: { tool: ToolSEO; fileTerm: st
   return null;
 }
 
-export function SEOContent({ slug }: SEOContentProps) {
-  const tool = SEO_REGISTRY[slug];
+export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) {
+  const contextPayload = useToolSeoPayload();
+  const payload = explicitPayload || contextPayload;
   const [openFaqs, setOpenFaqs] = useState<Set<number>>(new Set([0, 1]));
 
-  if (!tool) return null;
+  if (!payload?.tool) return null;
 
-  const schemas = generateToolSchemas(slug);
-  const completeFaqs = getCompleteToolFaqs(tool);
+  const tool: ToolSEO = payload.tool;
+  const schemas = payload.schemas;
+  const completeFaqs = payload.completeFaqs;
+  const deepDive = payload.deepDive;
 
   const toggleFaq = (index: number) => {
     setOpenFaqs((prev) => {
@@ -689,8 +693,6 @@ export function SEOContent({ slug }: SEOContentProps) {
       '/utility/percentage-calculator',
       '/utility/number-to-words',
     ].includes(slug);
-
-  const deepDive = TOOL_DEEP_DIVES[slug];
 
   return (
     <div className="w-full space-y-6 sm:space-y-10 mt-6 sm:mt-12 pt-6 sm:pt-10 border-t border-slate-200/80 text-slate-700">
@@ -812,7 +814,7 @@ export function SEOContent({ slug }: SEOContentProps) {
       )}
 
       {/* Comprehensive In-Depth Editorial Guide (800+ Words for Superior SEO & E-E-A-T) */}
-      <ToolDeepDiveEditorial tool={tool} fileTerm={fileTerm} />
+      <ToolDeepDiveEditorial deepDive={deepDive} />
 
       {/* Frequently Asked Questions (People Also Ask Targeted) — Compulsory 8+ FAQs */}
       <section className="space-y-4 sm:space-y-6">
@@ -888,6 +890,7 @@ export function SEOContent({ slug }: SEOContentProps) {
             </div>
             <Link
               href="/blog"
+              prefetch={false}
               className="text-xs font-black text-rose-600 hover:text-rose-800 flex items-center gap-1"
             >
               <span>All Guides</span>
@@ -936,7 +939,7 @@ export function SEOContent({ slug }: SEOContentProps) {
           <h2 className="text-base sm:text-2xl font-black text-slate-900">
             Explore Related FileZenith Tools
           </h2>
-          <Link href="/" className="text-xs font-black text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+          <Link href="/" prefetch={false} className="text-xs font-black text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
             <span>View All</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>

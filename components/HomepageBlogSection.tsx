@@ -1,9 +1,9 @@
 import Link from 'next/link';
-import { getAllPosts } from '@/lib/blog';
-import { BookOpen, ArrowRight, Calendar, Clock, Sparkles } from 'lucide-react';
+import { getAllPostSummaries } from '@/lib/blog';
+import { BookOpen, ArrowRight, Calendar, Clock } from 'lucide-react';
 
 export function HomepageBlogSection() {
-  const posts = getAllPosts().slice(0, 3); // Get latest 3 blog posts for homepage showcase
+  const posts = getAllPostSummaries().slice(0, 3); // Get latest 3 blog posts for homepage showcase
 
   if (posts.length === 0) return null;
 
@@ -44,8 +44,11 @@ export function HomepageBlogSection() {
               {/* Cover Image */}
               <div className="relative h-44 w-full bg-slate-900 overflow-hidden">
                 <img
-                  src={post.image || '/blog/pdf-compression.jpg'}
+                  src={post.image || '/blog/pdf-compression.webp'}
                   alt={post.title}
+                  width={600}
+                  height={338}
+                  loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                 />
               </div>

@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import { generateToolMetadata } from '@/lib/seo-config';
 
+import { getToolSeoPayload } from '@/lib/seo-tool-payload';
+import { ToolSeoProvider } from '@/components/ToolSeoContext';
 export function generateMetadata(): Metadata {
   return generateToolMetadata('/pdf/pdf-to-azw3');
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return <ToolSeoProvider payload={getToolSeoPayload('/pdf/pdf-to-azw3')}>{children}</ToolSeoProvider>;
 }
 

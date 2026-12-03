@@ -1,14 +1,21 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
+import nextDynamic from 'next/dynamic';
 import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 import { getAllPosts, getPostBySlug } from '@/lib/blog';
 import { metadataTitle, normalizeTitle } from '@/lib/seo-title';
-import { AdSlot } from '@/components/AdSlot';
-import { RelatedToolsSection } from '@/components/RelatedToolsSection';
+import { ADSENSE_SLOT_IDS, ADSENSE_SLOT_RESERVED_HEIGHT } from '@/lib/ads-config';
 import { AuthorBio } from '@/components/blog/AuthorBio';
+
+const AdSlot = nextDynamic(() => import('@/components/AdSlot').then((mod) => mod.AdSlot));
+const RelatedToolsSection = nextDynamic(
+  () => import('@/components/RelatedToolsSection').then((mod) => mod.RelatedToolsSection),
+  {
+    loading: () => <div className="w-full my-6 min-h-[210px]" aria-hidden="true" />,
+  }
+);
 import {
   ArrowLeft,
   Clock,
@@ -120,6 +127,18 @@ const mdxCustomComponents = {
       {children}
     </td>
   ),
+  img: ({ src, alt = '', ...props }: React.ComponentPropsWithoutRef<'img'>) => (
+    <img
+      src={src}
+      alt={alt}
+      width={1200}
+      height={675}
+      loading="lazy"
+      decoding="async"
+      className="w-full h-auto rounded-3xl my-6"
+      {...props}
+    />
+  ),
 };
 
 export async function generateStaticParams() {
@@ -141,7 +160,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.filezenith.com';
   const postUrl = `${siteUrl}/blog/${post.slug}`;
-  const imageUrl = `${siteUrl}${post.image || '/blog/pdf-compression.jpg'}`;
+  const imageUrl = `${siteUrl}${post.image || '/blog/pdf-compression.webp'}`;
 
   return {
     title: metadataTitle(post.title),
@@ -203,7 +222,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.filezenith.com';
   const postUrl = `${siteUrl}/blog/${post.slug}`;
-  const imageUrl = `${siteUrl}${post.image || '/blog/pdf-compression.jpg'}`;
+  const imageUrl = `${siteUrl}${post.image || '/blog/pdf-compression.webp'}`;
 
   // Article / BlogPosting JSON-LD Schema
   const articleJsonLd = {
@@ -315,14 +334,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       )}
 
       <div className="max-w-7xl mx-auto space-y-6">
-        {/* Top Header Leaderboard Ad Slot */}
-        <AdSlot slotType="header-leaderboard" />
-
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center gap-2 text-xs font-bold text-slate-600 overflow-x-auto py-1">
-          <Link href="/" className="hover:text-indigo-600 transition-colors">Home</Link>
+          <Link prefetch={false} href="/" className="hover:text-indigo-600 transition-colors">Home</Link>
           <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-          <Link href="/blog" className="hover:text-indigo-600 transition-colors">Blog</Link>
+          <Link prefetch={false} href="/blog" className="hover:text-indigo-600 transition-colors">Blog</Link>
           <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
           <span className="text-slate-900 font-extrabold truncate max-w-xs">{post.title}</span>
         </nav>
@@ -331,8 +347,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Main Article Content Column (8 cols) */}
           <div className="lg:col-span-8 space-y-6 min-w-0">
-            {/* Header Title & Metadata Box */}
-            <header className="bg-white p-6 sm:p-10 rounded-3xl border border-slate-200/90 shadow-2xs space-y-5">
+            {/* Primary Above-the-Fold Header (H1 First) */}
+            <header className="bg-white p-5 sm:p-8 rounded-3xl border border-slate-200/90 shadow-2xs space-y-3.5">
               <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-slate-600">
                 <div className="flex items-center gap-2">
                   <span className="flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-slate-100 text-slate-800">
@@ -349,7 +365,26 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-snug sm:leading-tight">
                 {post.title}
               </h1>
+            </header>
 
+            {/* Optimized Hero Banner Cover Image (First Element After H1 for Instant LCP) */}
+            {post.image && (
+              <div className="relative w-full h-56 sm:h-96 rounded-3xl overflow-hidden shadow-sm border border-slate-200/80 bg-slate-900">
+                <img
+                  src={post.image}
+                  alt={post.title}
+                  width={1200}
+                  height={675}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="sync"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            )}
+
+            {/* Intro Summary, Author Byline & Tags (Moved Below Hero) */}
+            <div className="bg-white p-5 sm:p-8 rounded-3xl border border-slate-200/90 shadow-2xs space-y-5">
               <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-semibold">
                 {post.description}
               </p>
@@ -370,7 +405,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   ))}
                 </div>
               )}
-            </header>
+            </div>
 
             {/* Author Attribution & Research Context */}
             <div className="p-4 sm:p-5 rounded-3xl bg-slate-50 border border-slate-200/90 shadow-2xs space-y-2.5">
@@ -388,17 +423,16 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </p>
             </div>
 
-            {/* HD Banner Cover Image */}
-            {post.image && (
-              <div className="relative w-full h-64 sm:h-96 rounded-3xl overflow-hidden shadow-sm border border-slate-200/80 bg-slate-900">
-                <img
-                  src={post.image}
-                  alt={post.title}
-                  loading="eager"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            )}
+            {/* Deferred Below-Hero Leaderboard Ad Slot (Fixed Reserved Height When Active) */}
+            <div
+              style={{
+                minHeight: ADSENSE_SLOT_IDS['header-leaderboard']
+                  ? ADSENSE_SLOT_RESERVED_HEIGHT['header-leaderboard'] + 24
+                  : undefined,
+              }}
+            >
+              <AdSlot slotType="header-leaderboard" />
+            </div>
 
             {/* Contextual Interactive Tool Callout CTA Card */}
             {post.tool && (
@@ -464,8 +498,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </div>
             </div>
 
-            {/* In-Feed Banner Ad Slot (Strictly >= 25px clear margin to prevent accidental clicks) */}
-            <div className="pt-6">
+            {/* In-Feed Banner Ad Slot (Strictly >= 25px clear margin + reserved height) */}
+            <div
+              className="pt-6"
+              style={{
+                minHeight: ADSENSE_SLOT_IDS['post-download']
+                  ? ADSENSE_SLOT_RESERVED_HEIGHT['post-download'] + 48
+                  : undefined,
+              }}
+            >
               <AdSlot slotType="post-download" />
             </div>
 
@@ -505,25 +546,25 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </div>
               <ul className="space-y-2.5 text-xs font-bold text-slate-700">
                 <li>
-                  <Link href="/pdf/compress" className="p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-between border border-slate-200/80 transition-colors group">
+                  <Link prefetch={false} href="/pdf/compress" className="p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-between border border-slate-200/80 transition-colors group">
                     <span>Compress PDF Online</span>
                     <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
                   </Link>
                 </li>
                 <li>
-                  <Link href="/pdf/merge" className="p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-between border border-slate-200/80 transition-colors group">
+                  <Link prefetch={false} href="/pdf/merge" className="p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-between border border-slate-200/80 transition-colors group">
                     <span>Merge PDF Files</span>
                     <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
                   </Link>
                 </li>
                 <li>
-                  <Link href="/image/pics-to-pdf" className="p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-between border border-slate-200/80 transition-colors group">
+                  <Link prefetch={false} href="/image/pics-to-pdf" className="p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-between border border-slate-200/80 transition-colors group">
                     <span>Pics to PDF Converter</span>
                     <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
                   </Link>
                 </li>
                 <li>
-                  <Link href="/image/png-to-jpg" className="p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-between border border-slate-200/80 transition-colors group">
+                  <Link prefetch={false} href="/image/png-to-jpg" className="p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-between border border-slate-200/80 transition-colors group">
                     <span>PNG to JPG Converter</span>
                     <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
                   </Link>
@@ -532,7 +573,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </div>
 
             {/* Sidebar Banner Ad Unit */}
-            <div className="w-full">
+            <div
+              className="w-full"
+              style={{
+                minHeight: ADSENSE_SLOT_IDS['sticky-sidebar']
+                  ? ADSENSE_SLOT_RESERVED_HEIGHT['sticky-sidebar'] + 24
+                  : undefined,
+              }}
+            >
               <AdSlot slotType="sticky-sidebar" />
             </div>
           </div>

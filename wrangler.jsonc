@@ -7,6 +7,9 @@
     "nodejs_compat"
   ],
   "workers_dev": false,
+  "images": {
+    "binding": "IMAGES"
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS",
