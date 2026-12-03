@@ -156,37 +156,22 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/tools/ssc-cgl-photo-signature-resizer',
-        destination: '/tools/ssc-photo-resizer#cgl',
+        destination: '/tools/ssc-photo-resizer',
         permanent: true,
       },
       {
         source: '/tools/upsc-otr-photo-resizer',
-        destination: '/tools/upsc-photo-resizer#otr',
+        destination: '/tools/upsc-photo-resizer',
         permanent: true,
       },
       {
         source: '/tools/jee-photo-resizer',
-        destination: '/tools/jee-cuet-photo-resizer#jee',
+        destination: '/tools/jee-cuet-photo-resizer',
         permanent: true,
       },
       {
         source: '/tools/cuet-photo-resizer',
-        destination: '/tools/jee-cuet-photo-resizer#cuet',
-        permanent: true,
-      },
-      {
-        source: '/tools/signature-resizer-10-to-20kb',
-        destination: '/tools/online-signature-maker#resize',
-        permanent: true,
-      },
-      {
-        source: '/tools/gate-signature-resizer',
-        destination: '/tools/online-signature-maker#gate',
-        permanent: true,
-      },
-      {
-        source: '/tools/clean-black-white-signature',
-        destination: '/tools/online-signature-maker#clean',
+        destination: '/tools/jee-cuet-photo-resizer',
         permanent: true,
       },
 
@@ -242,7 +227,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/image/resize-signature',
-        destination: '/tools/online-signature-maker#resize',
+        destination: '/tools/signature-resizer-10-to-20kb',
         permanent: true,
       },
       {
@@ -262,12 +247,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/presets/ssc-pdf-200kb',
-        destination: '/pdf/compress#200kb',
+        destination: '/pdf/compress-to-200kb',
         permanent: true,
       },
       {
         source: '/presets/upsc-pdf-300kb',
-        destination: '/pdf/compress#300kb',
+        destination: '/pdf/compress-to-300kb',
         permanent: true,
       },
       {
@@ -277,7 +262,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/tools/compress-image-to-20kb',
-        destination: '/image/compress#20kb',
+        destination: '/image/compress-to-20kb',
         permanent: true,
       },
       {
@@ -287,12 +272,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/tools/compress-image-to-50kb',
-        destination: '/image/compress#50kb',
+        destination: '/image/compress-to-50kb',
         permanent: true,
       },
       {
         source: '/tools/compress-image-to-100kb',
-        destination: '/image/compress#100kb',
+        destination: '/image/compress-to-100kb',
         permanent: true,
       },
       {
@@ -348,6 +333,38 @@ const nextConfig: NextConfig = {
       {
         source: '/about-us',
         destination: '/about',
+        permanent: true,
+      },
+
+      // 7. Retired Social Video Downloaders -> Social Tools Hub (1 hop, no chain)
+      {
+        source: '/social/youtube-downloader',
+        destination: '/social-tools',
+        permanent: true,
+      },
+      {
+        source: '/social/youtube-shorts-downloader',
+        destination: '/social-tools',
+        permanent: true,
+      },
+      {
+        source: '/social/twitter-downloader',
+        destination: '/social-tools',
+        permanent: true,
+      },
+      {
+        source: '/social/linkedin-downloader',
+        destination: '/social-tools',
+        permanent: true,
+      },
+      {
+        source: '/social/instagram-downloader',
+        destination: '/social-tools',
+        permanent: true,
+      },
+      {
+        source: '/social/instagram-reels-downloader',
+        destination: '/social-tools',
         permanent: true,
       },
     ];

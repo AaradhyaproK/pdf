@@ -50,11 +50,11 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
         description: 'Reduce PDF file size for email attachments, university submissions, and sarkari portal uploads.',
         tools: [
           { name: 'Compress PDF', slug: '/pdf/compress', description: 'Universal PDF compressor to shrink file size up to 80% without losing text sharpness or quality.', isPopular: true, badge: 'Popular', iconName: 'Minimize2' },
-          { name: 'Compress PDF to 100KB', slug: '/pdf/compress#100kb', description: 'Target 100KB PDF compressor for sarkari exam, UPSC, SSC, and state recruitment portals.', isPopular: true, badge: 'Target 100KB', iconName: 'Minimize2' },
-          { name: 'Compress PDF to 200KB', slug: '/pdf/compress#200kb', description: 'Target 200KB compressor for college admissions, job applications & visa portals.', isPopular: true, badge: 'Target 200KB', iconName: 'Minimize2' },
-          { name: 'Compress PDF to 300KB', slug: '/pdf/compress#300kb', description: 'Target 300KB compressor for UPSC OTR, State PSC forms & judicial e-filing.', isPopular: true, badge: 'UPSC 300KB', iconName: 'Minimize2' },
-          { name: 'Compress PDF to 500KB', slug: '/pdf/compress#500kb', description: 'Target 500KB compressor for Passport Sewa, High Courts & university submissions.', isPopular: true, badge: 'Target 500KB', iconName: 'Minimize2' },
-          { name: 'Compress PDF to 1MB', slug: '/pdf/compress#1mb', description: 'Compress multi-page PDFs under 1MB for email attachments & corporate portal uploads.', isPopular: true, badge: 'Target 1MB', iconName: 'Minimize2' }
+          { name: 'Compress PDF to 100KB', slug: '/pdf/compress-to-100kb', description: 'Target 100KB PDF compressor for sarkari exam, UPSC, SSC, and state recruitment portals.', isPopular: true, badge: 'Target 100KB', iconName: 'Minimize2' },
+          { name: 'Compress PDF to 200KB', slug: '/pdf/compress-to-200kb', description: 'Target 200KB compressor for college admissions, job applications & visa portals.', isPopular: true, badge: 'Target 200KB', iconName: 'Minimize2' },
+          { name: 'Compress PDF to 300KB', slug: '/pdf/compress-to-300kb', description: 'Target 300KB compressor for UPSC OTR, State PSC forms & judicial e-filing.', isPopular: true, badge: 'UPSC 300KB', iconName: 'Minimize2' },
+          { name: 'Compress PDF to 500KB', slug: '/pdf/compress-to-500kb', description: 'Target 500KB compressor for Passport Sewa, High Courts & university submissions.', isPopular: true, badge: 'Target 500KB', iconName: 'Minimize2' },
+          { name: 'Compress PDF to 1MB', slug: '/pdf/compress-to-1mb', description: 'Compress multi-page PDFs under 1MB for email attachments & corporate portal uploads.', isPopular: true, badge: 'Target 1MB', iconName: 'Minimize2' }
         ]
       },
       {
@@ -106,7 +106,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
       { name: 'PDF to Excel Converter', slug: '/pdf/pdf-to-excel', description: 'Extract tables from PDF to editable Excel XLSX & CSV with highest accuracy.' },
       { name: 'PDF to Word Converter', slug: '/pdf/pdf-to-word', description: 'Convert PDF to editable Word DOCX 100% privately without cloud uploads.' },
       { name: 'Merge PDF Files', slug: '/pdf/merge', description: 'Combine multiple PDF documents into one master file effortlessly.' },
-      { name: 'Compress PDF to 200KB', slug: '/pdf/compress#200kb', description: 'Target 200KB PDF compressor for email, university, and job forms.' },
+      { name: 'Compress PDF to 200KB', slug: '/pdf/compress-to-200kb', description: 'Target 200KB PDF compressor for email, university, and job forms.' },
       { name: 'Edit PDF Online', slug: '/pdf/edit', description: 'Annotate, sign, whiteout, and add text to PDF documents in your browser.' },
       { name: 'Word to PDF Converter', slug: '/pdf/word-to-pdf', description: 'Convert Word documents to high-quality PDF files with perfect styling.' },
       { name: 'Pics to PDF (JPG to PDF)', slug: '/image/pics-to-pdf', description: 'Convert camera photos, scans, and images into a single organized PDF.' }
@@ -198,9 +198,9 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
         description: 'Reduce image file size in KB while preserving sharp visual quality.',
         tools: [
           { name: 'Compress Image', slug: '/image/compress', description: 'Universal JPEG/PNG image compressor with interactive quality slider.', isPopular: true, badge: 'Popular', iconName: 'Minimize2' },
-          { name: 'Compress Image to 20KB', slug: '/image/compress#20kb', description: 'Compress signature & photo under 20KB for online forms.', isPopular: true, badge: 'Target 20KB', iconName: 'Minimize2' },
-          { name: 'Compress Image to 50KB', slug: '/image/compress#50kb', description: 'Target 50KB passport photo compressor for recruitment portals.', isPopular: true, badge: 'Target 50KB', iconName: 'Minimize2' },
-          { name: 'Compress Image to 100KB', slug: '/image/compress#100kb', description: 'Compress document scans and certificates under 100KB.', iconName: 'Minimize2' }
+          { name: 'Compress Image to 20KB', slug: '/image/compress-to-20kb', description: 'Compress signature & photo under 20KB for online forms.', isPopular: true, badge: 'Target 20KB', iconName: 'Minimize2' },
+          { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', description: 'Target 50KB passport photo compressor for recruitment portals.', isPopular: true, badge: 'Target 50KB', iconName: 'Minimize2' },
+          { name: 'Compress Image to 100KB', slug: '/image/compress-to-100kb', description: 'Compress document scans and certificates under 100KB.', iconName: 'Minimize2' }
         ]
       },
       {
@@ -236,12 +236,12 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
           { name: 'Aadhaar Card Print Tool (A4 & PVC)', slug: '/tools/aadhaar-card-print', description: 'Crop and print e-Aadhaar on A4 sheet & PVC card (85.6x54 mm).', isPopular: true, badge: 'A4 & PVC', iconName: 'Printer' },
           { name: 'PAN Card Photo Resizer (213x213)', slug: '/tools/pan-card-photo-resizer', description: 'NSDL & UTIITSL standard 213x213 pixels, 300 DPI, under 50KB JPEG photo crop.', isPopular: true, badge: 'NSDL & UTI', iconName: 'UserCheck' },
           { name: 'SSC Photo Resizer (20-50KB)', slug: '/tools/ssc-photo-resizer', description: 'Format SSC CGL, CHSL, MTS photo with Name & Date stamp.', isPopular: true, badge: 'SSC 20-50KB', iconName: 'UserCheck' },
-          { name: 'Signature Resizer 10 to 20KB', slug: '/tools/online-signature-maker#resize', description: 'Resize signature to 10-20KB with Magic B&W cleanup.', isPopular: true, badge: '10-20KB', iconName: 'Stamp' },
+          { name: 'Signature Resizer 10 to 20KB', slug: '/tools/signature-resizer-10-to-20kb', description: 'Resize signature to 10-20KB with Magic B&W cleanup.', isPopular: true, badge: '10-20KB', iconName: 'Stamp' },
           { name: 'Railway RRB Photo Resizer', slug: '/tools/rrb-railway-photo-resizer', description: 'RRB NTPC, ALP, Group D 20-50KB photo resizer.', isPopular: true, badge: 'RRB 20-50KB', iconName: 'UserCheck' },
           { name: 'IBPS Photo Resizer', slug: '/tools/ibps-sbi-photo-resizer', description: 'IBPS PO, Clerk, RRB 200x230 px photo resizer.', isPopular: true, badge: 'IBPS 20-50KB', iconName: 'UserCheck' },
           { name: 'SBI PO Photo Resizer', slug: '/tools/ibps-sbi-photo-resizer', description: 'SBI PO & Clerk photo & signature resizer.', badge: 'SBI PO', iconName: 'UserCheck' },
-          { name: 'JEE Main Photo Resizer', slug: '/tools/jee-cuet-photo-resizer#jee', description: 'JEE Main & Advanced 10-200KB photo resizer with DOP.', isPopular: true, badge: 'JEE 10-200KB', iconName: 'UserCheck' },
-          { name: 'CUET Photo Resizer', slug: '/tools/jee-cuet-photo-resizer#cuet', description: 'CUET UG/PG 10-200KB photo & signature resizer.', badge: 'CUET NTA', iconName: 'UserCheck' },
+          { name: 'JEE Main Photo Resizer', slug: '/tools/jee-cuet-photo-resizer', description: 'JEE Main & Advanced 10-200KB photo resizer with DOP.', isPopular: true, badge: 'JEE 10-200KB', iconName: 'UserCheck' },
+          { name: 'CUET Photo Resizer', slug: '/tools/jee-cuet-photo-resizer', description: 'CUET UG/PG 10-200KB photo & signature resizer.', badge: 'CUET NTA', iconName: 'UserCheck' },
           { name: 'UPSC Photo Resizer', slug: '/tools/upsc-photo-resizer', description: '350x350 px OTR square photo format with Name & Date.', badge: 'UPSC OTR', iconName: 'UserCheck' },
           { name: 'NEET Photo Resizer', slug: '/tools/neet-photo-resizer', description: 'NEET passport & postcard 4"x6" photo with DOP stamp.', badge: 'NEET UG', iconName: 'UserCheck' },
           { name: 'Photo Name & Date Generator', slug: '/tools/photo-name-date-generator', description: 'Overlay candidate full name and date on passport photos.', badge: 'Name & Date', iconName: 'Calendar' }
@@ -257,11 +257,11 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
       }
     ],
     popularTools: [
-      { name: 'Compress Image to 50KB', slug: '/image/compress#50kb', description: 'Target 50KB for SSC, IBPS, and Railway application forms.' },
+      { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', description: 'Target 50KB for SSC, IBPS, and Railway application forms.' },
       { name: 'Apple HEIC to JPG Converter', slug: '/image/convert-heic', description: 'Convert Apple iPhone HEIC photos to JPG format instantly.' },
       { name: 'Passport Photo Maker', slug: '/image/passport-maker', description: 'Format passport size photos for job forms with official specs.' },
       { name: 'Aadhaar Card Print Tool', slug: '/tools/aadhaar-card-print', description: 'Crop & print e-Aadhaar on A4 sheet or PVC card.' },
-      { name: 'Signature Resizer 10 to 20KB', slug: '/tools/online-signature-maker#resize', description: 'Clean signature with Magic B&W cleanup for portals.' },
+      { name: 'Signature Resizer 10 to 20KB', slug: '/tools/signature-resizer-10-to-20kb', description: 'Clean signature with Magic B&W cleanup for portals.' },
       { name: 'AI Background Remover', slug: '/image/remove-background', description: 'Remove backgrounds 100% in-browser with zero uploads.' }
     ],
     faqs: [
@@ -1063,16 +1063,16 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
         description: 'Exact dimensions, byte limits (KB), and formats for SSC, UPSC, IBPS, and State PSC recruitment portals.',
         tools: [
           { name: 'Online Signature Maker (Draw & Type)', slug: '/tools/online-signature-maker', description: 'Draw or type digital signature with transparent PNG & 10-20KB govt exam JPEG.', isPopular: true, badge: 'Draw & Type', iconName: 'PenTool' },
-          { name: 'SSC CGL Photo & Signature Resizer', slug: '/tools/ssc-photo-resizer#cgl', description: 'Official 20-50KB photo with Name & DOP stamp and 10-20KB signature.', isPopular: true, badge: 'CGL 2026', iconName: 'UserCheck' },
-          { name: 'UPSC OTR Photo Resizer (350x350)', slug: '/tools/upsc-photo-resizer#otr', description: 'Square 350x350 px photo (20-300KB) with candidate name and date.', isPopular: true, badge: 'OTR Square', iconName: 'UserCheck' },
+          { name: 'SSC CGL Photo & Signature Resizer', slug: '/tools/ssc-photo-resizer', description: 'Official 20-50KB photo with Name & DOP stamp and 10-20KB signature.', isPopular: true, badge: 'CGL 2026', iconName: 'UserCheck' },
+          { name: 'UPSC OTR Photo Resizer (350x350)', slug: '/tools/upsc-photo-resizer', description: 'Square 350x350 px photo (20-300KB) with candidate name and date.', isPopular: true, badge: 'OTR Square', iconName: 'UserCheck' },
           { name: 'CTET Photo & Signature Resizer', slug: '/tools/ctet-photo-signature-resizer', description: 'CBSE CTET 10-100KB photo and 3-30KB signature resizer.', badge: 'CTET 2026', iconName: 'UserCheck' },
           { name: 'SSC Photo Resizer (20-50KB)', slug: '/tools/ssc-photo-resizer', description: 'Format SSC CGL, CHSL, MTS 3.5x4.5cm photo with Name & Date stamp.', isPopular: true, badge: 'SSC 20-50KB', iconName: 'UserCheck' },
-          { name: 'Signature Resizer 10 to 20KB', slug: '/tools/online-signature-maker#resize', description: 'Resize signature to 10-20KB with Magic B&W cleanup.', isPopular: true, badge: '10-20KB', iconName: 'Stamp' },
+          { name: 'Signature Resizer 10 to 20KB', slug: '/tools/signature-resizer-10-to-20kb', description: 'Resize signature to 10-20KB with Magic B&W cleanup.', isPopular: true, badge: '10-20KB', iconName: 'Stamp' },
           { name: 'UPSC Photo Resizer', slug: '/tools/upsc-photo-resizer', description: '350x350 px OTR square photo format with Name & Date.', isPopular: true, badge: 'UPSC OTR', iconName: 'UserCheck' },
           { name: 'NEET Photo Resizer', slug: '/tools/neet-photo-resizer', description: 'NEET passport & postcard 4"x6" photo with DOP stamp.', badge: 'NEET UG', iconName: 'UserCheck' },
           { name: 'Photo Name & Date Generator', slug: '/tools/photo-name-date-generator', description: 'Overlay candidate full name and date on passport photos.', badge: 'Name & Date', iconName: 'Calendar' },
-          { name: 'Compress Image to 50KB', slug: '/image/compress#50kb', description: 'General passport photo compressor under 50KB.', badge: 'Target 50KB', iconName: 'Minimize2' },
-          { name: 'Compress Image to 20KB', slug: '/image/compress#20kb', description: 'Compress signature & photo under 20KB.', badge: 'Target 20KB', iconName: 'Minimize2' },
+          { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', description: 'General passport photo compressor under 50KB.', badge: 'Target 50KB', iconName: 'Minimize2' },
+          { name: 'Compress Image to 20KB', slug: '/image/compress-to-20kb', description: 'Compress signature & photo under 20KB.', badge: 'Target 20KB', iconName: 'Minimize2' },
           { name: 'Passport Photo Maker', slug: '/image/passport-maker', description: 'Crop to standard 3.5x4.5cm official passport photo.', badge: '3.5x4.5cm', iconName: 'UserCheck' }
         ]
       },
@@ -1081,7 +1081,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
         description: 'Tools for cyber cafes, CSC centers, and citizens to prepare ID cards and forms.',
         tools: [
           { name: 'Aadhaar Card Print Tool (A4 & PVC)', slug: '/tools/aadhaar-card-print', description: 'Crop and print e-Aadhaar on A4 sheet & PVC card (85.6x54 mm).', isPopular: true, badge: 'A4 & PVC', iconName: 'Printer' },
-          { name: 'Compress PDF to 200KB', slug: '/pdf/compress#200kb', description: 'Reduce document size under 200KB for portal uploads.', isPopular: true, badge: 'Form Preset', iconName: 'Minimize2' },
+          { name: 'Compress PDF to 200KB', slug: '/pdf/compress-to-200kb', description: 'Reduce document size under 200KB for portal uploads.', isPopular: true, badge: 'Form Preset', iconName: 'Minimize2' },
           { name: 'Pics to PDF Converter', slug: '/image/pics-to-pdf', description: 'Combine marksheets and certificates into single PDF.', badge: 'Documents', iconName: 'Camera' },
           { name: 'Password Protect PDF', slug: '/pdf/protect', description: 'Encrypt documents before sharing.', badge: 'Secure', iconName: 'Lock' },
           { name: 'Remove PDF Password', slug: '/pdf/remove-password', description: 'Unlock encrypted PDF documents offline.', iconName: 'Unlock' }
@@ -1091,7 +1091,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
     popularTools: [
       { name: 'Aadhaar Card Print Tool', slug: '/tools/aadhaar-card-print', description: 'Print e-Aadhaar on A4 sheet or PVC card.' },
       { name: 'SSC Photo Resizer (20-50KB)', slug: '/tools/ssc-photo-resizer', description: '3.5x4.5cm photo with candidate name & date.' },
-      { name: 'Signature Resizer 10 to 20KB', slug: '/tools/online-signature-maker#resize', description: 'Clean signature with Magic B&W cleanup.' },
+      { name: 'Signature Resizer 10 to 20KB', slug: '/tools/signature-resizer-10-to-20kb', description: 'Clean signature with Magic B&W cleanup.' },
       { name: 'UPSC Photo Resizer', slug: '/tools/upsc-photo-resizer', description: 'Square 350x350 px photo for UPSC OTR.' }
     ],
     faqs: [
@@ -1221,12 +1221,12 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
         description: 'Meet strict sarkari recruitment portal KB requirements for SSC, UPSC, IBPS, and State PSCs.',
         tools: [
           { name: 'Online Signature Maker (Draw & Type)', slug: '/tools/online-signature-maker', description: 'Instant in-browser signature drawing canvas & cursive generator with transparent PNG & 10-20KB JPEG.', isPopular: true, badge: 'Draw & Type', iconName: 'PenTool' },
-          { name: 'Signature Resizer 10 to 20KB', slug: '/tools/online-signature-maker#resize', description: 'Resize signature strictly between 10KB and 20KB with Magic B&W cleanup for dirty phone photos.', isPopular: true, badge: '10-20KB Safe', iconName: 'Stamp' },
+          { name: 'Signature Resizer 10 to 20KB', slug: '/tools/signature-resizer-10-to-20kb', description: 'Resize signature strictly between 10KB and 20KB with Magic B&W cleanup for dirty phone photos.', isPopular: true, badge: '10-20KB Safe', iconName: 'Stamp' },
           { name: 'Photo & Signature Joiner', slug: '/tools/photo-signature-joiner', description: 'Merge customer photo (top) and signature (bottom) into one single file under 50KB for single-upload forms.', isPopular: true, badge: 'Single File', iconName: 'Combine' },
           { name: 'Photo Name & Date Stamp Generator', slug: '/tools/photo-name-date-generator', description: 'Add candidate full name and Date of Photo (DOP) on white bottom strip without Photoshop.', isPopular: true, badge: 'SSC & Police', iconName: 'Calendar' },
           { name: 'SSC Photo Resizer (20-50KB)', slug: '/tools/ssc-photo-resizer', description: '3.5x4.5cm photo (20-50KB) with mandatory name & date stamp for SSC CGL, CHSL, MTS & GD.', isPopular: true, badge: 'SSC 20-50KB', iconName: 'UserCheck' },
-          { name: 'Clean Black & White Signature', slug: '/tools/online-signature-maker#clean', description: 'Turn phone camera shadow signatures on yellow paper into crisp pure white background black ink.', isPopular: false, badge: 'Magic B&W', iconName: 'Stamp' },
-          { name: 'UPSC OTR Photo Resizer (350x350)', slug: '/tools/upsc-photo-resizer#otr', description: 'Official square 350x350 pixel format (20-300KB) for UPSC One Time Registration.', isPopular: false, badge: 'OTR Square', iconName: 'UserCheck' }
+          { name: 'Clean Black & White Signature', slug: '/tools/clean-black-white-signature', description: 'Turn phone camera shadow signatures on yellow paper into crisp pure white background black ink.', isPopular: false, badge: 'Magic B&W', iconName: 'Stamp' },
+          { name: 'UPSC OTR Photo Resizer (350x350)', slug: '/tools/upsc-photo-resizer', description: 'Official square 350x350 pixel format (20-300KB) for UPSC One Time Registration.', isPopular: false, badge: 'OTR Square', iconName: 'UserCheck' }
         ]
       },
       {
@@ -1234,10 +1234,10 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
         description: 'Merge and shrink multi-page documents to pass portal upload checks on the first attempt.',
         tools: [
           { name: 'Combine Marksheets into PDF (<500KB)', slug: '/pdf/combine-marksheets', description: 'Merge 10th, 12th & Degree certificates into 1 uniform A4 PDF strictly under 500KB.', isPopular: true, badge: 'College Ready', iconName: 'GraduationCap' },
-          { name: 'Compress PDF to 200KB', slug: '/pdf/compress#200kb', description: 'Shrink admission & caste certificate PDFs strictly under 200KB while keeping text crisp.', isPopular: true, badge: 'Govt Form Preset', iconName: 'Minimize2' },
-          { name: 'Compress PDF to 300KB', slug: '/pdf/compress#300kb', description: 'Compress documents under 300KB for UPSC OTR and State PSC recruitment portals.', isPopular: true, badge: 'UPSC 300KB', iconName: 'Minimize2' },
-          { name: 'Compress PDF to 500KB', slug: '/pdf/compress#500kb', description: 'Compress certificates under 500KB for Passport Sewa and high court submissions.', isPopular: true, badge: 'Target 500KB', iconName: 'Minimize2' },
-          { name: 'Compress PDF to 100KB', slug: '/pdf/compress#100kb', description: 'Aggressive compression under 100KB for strict state scholarship and teacher recruitment forms.', isPopular: true, badge: 'Target 100KB', iconName: 'Minimize2' },
+          { name: 'Compress PDF to 200KB', slug: '/pdf/compress-to-200kb', description: 'Shrink admission & caste certificate PDFs strictly under 200KB while keeping text crisp.', isPopular: true, badge: 'Govt Form Preset', iconName: 'Minimize2' },
+          { name: 'Compress PDF to 300KB', slug: '/pdf/compress-to-300kb', description: 'Compress documents under 300KB for UPSC OTR and State PSC recruitment portals.', isPopular: true, badge: 'UPSC 300KB', iconName: 'Minimize2' },
+          { name: 'Compress PDF to 500KB', slug: '/pdf/compress-to-500kb', description: 'Compress certificates under 500KB for Passport Sewa and high court submissions.', isPopular: true, badge: 'Target 500KB', iconName: 'Minimize2' },
+          { name: 'Compress PDF to 100KB', slug: '/pdf/compress-to-100kb', description: 'Aggressive compression under 100KB for strict state scholarship and teacher recruitment forms.', isPopular: true, badge: 'Target 100KB', iconName: 'Minimize2' },
           { name: 'Pics to PDF Converter', slug: '/image/pics-to-pdf', description: 'Convert customer smartphone photos or flatbed scanner JPGs into a clean multi-page A4 PDF.', isPopular: true, badge: 'Multi-Scan', iconName: 'Camera' }
         ]
       },
@@ -1259,7 +1259,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
       { name: 'Aadhaar Card Print Tool (A4 & PVC)', slug: '/tools/aadhaar-card-print', description: 'Print e-Aadhaar on PVC card (85.6x54mm) or 5-up sheet on A4 paper.' },
       { name: 'PAN Card Photo Resizer (213x213)', slug: '/tools/pan-card-photo-resizer', description: 'NSDL & UTIITSL standard 213x213 px photo under 50KB.' },
       { name: 'Combine Marksheets (<500KB)', slug: '/pdf/combine-marksheets', description: 'Merge 10th & 12th certificates in 1 A4 PDF under 500KB.' },
-      { name: 'Signature Resizer 10 to 20KB', slug: '/tools/online-signature-maker#resize', description: 'Clean and format signature for sarkari recruitment forms.' }
+      { name: 'Signature Resizer 10 to 20KB', slug: '/tools/signature-resizer-10-to-20kb', description: 'Clean and format signature for sarkari recruitment forms.' }
     ],
     faqs: [
       {

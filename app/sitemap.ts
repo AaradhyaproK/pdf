@@ -7,7 +7,7 @@ import { getAllPosts } from '@/lib/blog';
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.filezenith.com';
   const defaultOgImage = `${baseUrl}/filezenith-og.png`;
-  const siteBuildDate = new Date('2026-11-08T00:00:00.000Z');
+  const siteBuildDate = new Date('2026-12-03T00:00:00.000Z');
 
   const categoryRoutes = Object.keys(CATEGORY_REGISTRY).map((slug) => ({
     url: `${baseUrl}/${slug}`,
@@ -97,13 +97,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/tools/jee-photo-resizer',
     '/tools/cuet-photo-resizer',
 
-    // Signature Suite Consolidations
-    '/tools/signature-resizer-10-to-20kb',
-    '/tools/gate-signature-resizer',
-    '/tools/clean-black-white-signature',
-
     // Novelty Duplicates
     '/utility/roll-the-dice',
+
+    // Retired Social Downloaders (301 -> /social-tools)
+    '/social/youtube-downloader',
+    '/social/youtube-shorts-downloader',
+    '/social/twitter-downloader',
+    '/social/linkedin-downloader',
+    '/social/instagram-downloader',
+    '/social/instagram-reels-downloader',
 
     // Legacy Redirects - these have better alternatives
     '/image/to-pdf',

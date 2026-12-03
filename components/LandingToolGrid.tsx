@@ -144,7 +144,7 @@ export const ALL_TOOLS: ToolItem[] = [
   {
     id: 'compress-pdf-to-300kb',
     name: 'Compress PDF to 300KB',
-    slug: '/pdf/compress#300kb',
+    slug: '/pdf/compress-to-300kb',
     desc: 'Target 300KB compressor for UPSC OTR, State PSC forms & judicial e-filing.',
     category: 'pdf',
     tags: ['compress', 'exam'],
@@ -159,7 +159,7 @@ export const ALL_TOOLS: ToolItem[] = [
   {
     id: 'compress-pdf-to-500kb',
     name: 'Compress PDF to 500KB',
-    slug: '/pdf/compress#500kb',
+    slug: '/pdf/compress-to-500kb',
     desc: 'Target 500KB compressor for Passport Sewa, High Courts & university portal submissions.',
     category: 'pdf',
     tags: ['compress', 'exam'],
@@ -189,7 +189,7 @@ export const ALL_TOOLS: ToolItem[] = [
   {
     id: 'cuet-photo-resizer',
     name: 'CUET NTA Photo & Sign Resizer',
-    slug: '/tools/jee-cuet-photo-resizer#cuet',
+    slug: '/tools/jee-cuet-photo-resizer',
     desc: 'CUET UG/PG 10-200KB photo & signature resizer with date of photograph stamp.',
     category: 'image',
     tags: ['image', 'exam'],
@@ -204,7 +204,7 @@ export const ALL_TOOLS: ToolItem[] = [
   {
     id: 'clean-black-white-signature',
     name: 'Clean B&W Signature Paper Cleaner',
-    slug: '/tools/online-signature-maker#clean',
+    slug: '/tools/clean-black-white-signature',
     desc: 'Wipe away mobile shadows, paper tint & desk yellowing into crisp black ink on pure white.',
     category: 'image',
     tags: ['image', 'exam'],
@@ -219,7 +219,7 @@ export const ALL_TOOLS: ToolItem[] = [
   {
     id: 'gate-signature-resizer',
     name: 'IIT GATE Signature Resizer',
-    slug: '/tools/online-signature-maker#gate',
+    slug: '/tools/gate-signature-resizer',
     desc: 'IIT GATE GOAPS 560x160 px signature format under 80KB with aspect ratio 3.5:1.',
     category: 'image',
     tags: ['image', 'exam'],
@@ -294,7 +294,7 @@ export const ALL_TOOLS: ToolItem[] = [
   {
     id: 'ssc-cgl-photo-signature-resizer',
     name: 'SSC CGL Photo & Sign Resizer',
-    slug: '/tools/ssc-photo-resizer#cgl',
+    slug: '/tools/ssc-photo-resizer',
     desc: 'SSC CGL, CHSL, MTS & GD Constable 20-50KB photo and 10-20KB signature resizer.',
     category: 'image',
     tags: ['image', 'exam'],
@@ -309,7 +309,7 @@ export const ALL_TOOLS: ToolItem[] = [
   {
     id: 'upsc-otr-photo-resizer',
     name: 'UPSC OTR Photo & Sign Resizer',
-    slug: '/tools/upsc-photo-resizer#otr',
+    slug: '/tools/upsc-photo-resizer',
     desc: 'UPSC One Time Registration (OTR) 350x350 px photo (20-300KB) and signature.',
     category: 'image',
     tags: ['image', 'exam'],
@@ -573,7 +573,7 @@ export const ALL_TOOLS: ToolItem[] = [
   {
     id: 'signature-resizer-10-to-20kb',
     name: 'Signature Resizer 10 to 20KB',
-    slug: '/tools/online-signature-maker#resize',
+    slug: '/tools/signature-resizer-10-to-20kb',
     desc: 'Resize signature to 10KB-20KB for govt job portals with Magic B&W cleanup.',
     category: 'image',
     tags: ['image', 'compress', 'exam'],
@@ -629,7 +629,7 @@ export const ALL_TOOLS: ToolItem[] = [
   {
     id: 'jee-photo-resizer',
     name: 'JEE / CUET Photo Resizer (10 to 200KB)',
-    slug: '/tools/jee-cuet-photo-resizer#jee',
+    slug: '/tools/jee-cuet-photo-resizer',
     desc: 'Format passport photo (3.5x4.5cm, 10-200KB, 80% face) with DOP stamp for NTA JEE & CUET.',
     category: 'image',
     tags: ['image', 'compress', 'exam'],
@@ -671,7 +671,7 @@ export const ALL_TOOLS: ToolItem[] = [
   {
     id: 'compress-pdf-to-100kb',
     name: 'Compress PDF to 100KB',
-    slug: '/pdf/compress#100kb',
+    slug: '/pdf/compress-to-100kb',
     desc: 'Reduce PDF document file size under 100KB for government and sarkari exam portals.',
     category: 'pdf',
     tags: ['compress', 'exam'],
@@ -685,7 +685,7 @@ export const ALL_TOOLS: ToolItem[] = [
   {
     id: 'compress-pdf-to-1mb',
     name: 'Compress PDF to 1MB',
-    slug: '/pdf/compress#1mb',
+    slug: '/pdf/compress-to-1mb',
     desc: 'Compress large multi-page PDF documents under 1MB for email attachments and uploads.',
     category: 'pdf',
     tags: ['compress'],
@@ -1270,7 +1270,7 @@ export const ALL_TOOLS: ToolItem[] = [
   {
     id: 'compress-to-200kb',
     name: 'Compress to 200KB',
-    slug: '/pdf/compress#200kb',
+    slug: '/pdf/compress-to-200kb',
     desc: 'Shrink PDFs under 200KB for official form uploads.',
     category: 'pdf',
     tags: ['compress'],
@@ -1500,7 +1500,7 @@ export const ALL_TOOLS: ToolItem[] = [
   {
     id: 'compress-image-20kb',
     name: 'Compress Image to 20KB',
-    slug: '/image/compress#20kb',
+    slug: '/image/compress-to-20kb',
     desc: 'Shrink signature and photo under 20KB for govt portals.',
     category: 'image',
     tags: ['compress', 'image', 'exam'],
@@ -1515,7 +1515,7 @@ export const ALL_TOOLS: ToolItem[] = [
   {
     id: 'compress-image-50kb',
     name: 'Compress Image to 50KB',
-    slug: '/image/compress#50kb',
+    slug: '/image/compress-to-50kb',
     desc: 'Shrink photo size under 50KB for online forms.',
     category: 'image',
     tags: ['compress', 'image'],
@@ -1527,7 +1527,7 @@ export const ALL_TOOLS: ToolItem[] = [
   {
     id: 'compress-image-100kb',
     name: 'Compress Image to 100KB',
-    slug: '/image/compress#100kb',
+    slug: '/image/compress-to-100kb',
     desc: 'Shrink photos under 100KB for identity verification.',
     category: 'image',
     tags: ['compress', 'image'],

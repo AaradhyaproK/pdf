@@ -2,11 +2,18 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 export function proxy(request: NextRequest) {
-  const host = request.headers.get('host') || request.nextUrl.host;
+  const rawHost = (request.headers.get('host') || request.nextUrl.host || '')
+    .split(':')[0]
+    .toLowerCase();
 
-  // Perform 301 Permanent Redirect from non-www domain filezenith.com to www.filezenith.com preserving path and query string
-  if (host.toLowerCase() === 'filezenith.com') {
+  // Perform 301 Permanent Redirect from non-www filezenith.com and *.workers.dev preview/service origins
+  // to https://www.filezenith.com preserving path and query string.
+  const isNonWww = rawHost === 'filezenith.com';
+  const isWorkersDev = rawHost.endsWith('.workers.dev');
+
+  if (isNonWww || isWorkersDev) {
     const url = request.nextUrl.clone();
+    url.protocol = 'https:';
     url.host = 'www.filezenith.com';
     url.port = '';
 
@@ -14,7 +21,7 @@ export function proxy(request: NextRequest) {
     // redirect so that Google's ads.txt crawler always resolves the record.
     // Serving the identical content on both hosts is the recommended setup.
     const isAdsTxt =
-      url.pathname === '/ads.txt' || url.pathname === '/app-ads.txt';
+      isNonWww && (url.pathname === '/ads.txt' || url.pathname === '/app-ads.txt');
 
     if (!isAdsTxt) {
       return NextResponse.redirect(url, 301);

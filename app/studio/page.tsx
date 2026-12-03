@@ -35,7 +35,7 @@ import { imagesToPDF } from '@/lib/image-engine';
 export const MASTER_TOOLS = [
   { id: 'edit-pdf', name: 'Edit PDF Online', slug: '/pdf/edit', desc: 'Add text, whiteout content, draw & sign', icon: Edit3, category: 'pdf', badge: 'Interactive' },
   { id: 'compress-pdf', name: 'Compress PDF', slug: '/pdf/compress', desc: 'Shrink PDF size up to 80%', icon: Minimize2, category: 'pdf', badge: 'Popular' },
-  { id: 'compress-200kb', name: 'Compress PDF to 200KB', slug: '/pdf/compress#200kb', desc: 'Target size for form uploads', icon: Minimize2, category: 'pdf' },
+  { id: 'compress-200kb', name: 'Compress PDF to 200KB', slug: '/pdf/compress-to-200kb', desc: 'Target size for form uploads', icon: Minimize2, category: 'pdf' },
   { id: 'merge-pdf', name: 'Merge PDF', slug: '/pdf/merge', desc: 'Combine multiple PDFs into one', icon: Combine, category: 'pdf' },
   { id: 'split-pdf', name: 'Split PDF', slug: '/pdf/split', desc: 'Extract pages & custom page ranges', icon: Split, category: 'pdf' },
   { id: 'organize-pdf', name: 'Organize PDF', slug: '/pdf/organize', desc: 'Rotate, reorder & delete pages', icon: Grid, category: 'pdf' },
@@ -47,7 +47,7 @@ export const MASTER_TOOLS = [
   { id: 'pdf-to-image', name: 'PDF to JPG / PNG', slug: '/pdf/to-image', desc: 'Convert PDF pages into high-res images', icon: ImageIcon, category: 'pdf' },
   { id: 'pics-to-pdf', name: 'Pics to PDF (JPG / PNG to PDF)', slug: '/image/pics-to-pdf', desc: 'Turn photos, scans, JPG & PNG into PDF', icon: Camera, category: 'image', badge: 'Popular', keywords: ['jpg to pdf', 'jpeg to pdf', 'png to pdf', 'image to pdf', 'photo to pdf', 'photos to pdf', 'pics to pdf', 'pic to pdf', 'convert photo to pdf', 'convert jpg to pdf', 'jpg2pdf'] },
   { id: 'png-to-jpg', name: 'PNG to JPG Converter', slug: '/image/png-to-jpg', desc: 'Bulk convert PNG to JPG with background color', icon: FileImage, category: 'image', badge: 'Bulk' },
-  { id: 'png-to-pdf', name: 'PNG to PDF Converter', slug: '/image/png-to-pdf', desc: 'Combine PNG images into a PDF document', icon: FileText, category: 'image', keywords: ['png to pdf', 'png2pdf', 'image to pdf'] },
+  { id: 'png-to-pdf', name: 'PNG to PDF Converter', slug: '/image/pics-to-pdf', desc: 'Combine PNG images into a PDF document', icon: FileText, category: 'image', keywords: ['png to pdf', 'png2pdf', 'image to pdf'] },
   { id: 'jpg-to-png', name: 'JPG to PNG Converter', slug: '/image/jpg-to-png', desc: 'Lossless quality JPG to PNG conversion', icon: FileImage, category: 'image' },
   { id: 'compress-img', name: 'Compress Image (Target KB)', slug: '/image/compress', desc: 'Compress to <20KB, <50KB, <100KB', icon: Minimize2, category: 'image', badge: 'Target KB' },
   { id: 'passport-maker', name: 'Passport Photo Maker', slug: '/image/passport-maker', desc: 'Crop to US, UK, Schengen & India specs', icon: UserCheck, category: 'image', badge: 'Presets' },

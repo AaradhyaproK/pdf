@@ -34,7 +34,6 @@ export const metadata: Metadata = {
   category: 'technology',
   manifest: '/manifest.json',
   alternates: {
-    canonical: '/',
     types: {
       'application/opensearchdescription+xml': [
         { url: '/opensearch.xml', title: 'FileZenith Tools' },

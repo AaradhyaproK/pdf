@@ -34,7 +34,7 @@ export function HomepageCSCBanner() {
     },
     {
       name: 'Signature Resizer 10-20KB',
-      slug: '/tools/online-signature-maker#resize',
+      slug: '/tools/signature-resizer-10-to-20kb',
       badge: '10-20KB',
       icon: Stamp,
     },

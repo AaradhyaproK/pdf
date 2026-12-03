@@ -2327,7 +2327,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   },
 
   '/tools/signature-resizer-10-to-20kb': {
-    slug: '/tools/online-signature-maker#resize',
+    slug: '/tools/signature-resizer-10-to-20kb',
     title: 'Signature Resizer 10 to 20KB Online Free (B&W Clean)',
     metaTitle: 'Signature Resizer 10 to 20KB Online Free — SSC, IBPS, UPSC',
     description: 'Resize signature to exact 10KB - 20KB online free for SSC, IBPS, SBI, and government forms. Auto B&W cleanup removes shadows & yellow paper tint instantly.',
@@ -3240,13 +3240,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
 
 
 
-export const NOINDEX_SLUGS = new Set<string>([
-  '/utility/coin-flip',
-  '/utility/roll-the-dice',
-  '/utility/spin-the-wheel',
-  '/utility/random-number-picker',
-  '/utility/glassmorphism-generator',
-]);
+export const NOINDEX_SLUGS = new Set<string>([]);
 
 export function generateToolMetadata(slug: string): Metadata {
   const tool = SEO_REGISTRY[slug];

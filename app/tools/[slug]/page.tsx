@@ -43,9 +43,6 @@ const CONSOLIDATED_PRESET_SLUGS = new Set([
   'upsc-otr-photo-resizer',
   'jee-photo-resizer',
   'cuet-photo-resizer',
-  'signature-resizer-10-to-20kb',
-  'gate-signature-resizer',
-  'clean-black-white-signature',
 ]);
 
 export async function generateStaticParams() {

@@ -66,6 +66,7 @@ import {
 import { ALL_TOOLS } from './LandingToolGrid';
 
 export const ALL_SEARCHABLE_TOOLS = ALL_TOOLS.map((tool) => ({
+  id: tool.id,
   name: tool.name,
   slug: tool.slug,
   desc: tool.desc,
@@ -456,7 +457,7 @@ export function Navbar() {
               filteredTools.map((tool) => {
                 const Icon = tool.icon;
                 return (
-                  <Link prefetch={false} key={tool.slug}
+                  <Link prefetch={false} key={tool.id}
                     href={tool.slug}
                     onClick={(e) => {
                       if (isDraggingRef.current) {
@@ -634,7 +635,7 @@ export function Navbar() {
             </div>
             <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-slate-200/50">
               {PDF_TOOLS.slice(0, 6).map((tool) => (
-                <Link prefetch={false} key={tool.slug}
+                <Link prefetch={false} key={tool.id}
                   href={tool.slug}
                   onClick={closeAllNavbars}
                   className="p-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200/70 text-[11px] font-bold text-slate-800 truncate block active:scale-98 transition-all"
@@ -671,7 +672,7 @@ export function Navbar() {
             </div>
             <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-slate-200/50">
               {IMAGE_TOOLS.slice(0, 6).map((tool) => (
-                <Link prefetch={false} key={tool.slug}
+                <Link prefetch={false} key={tool.id}
                   href={tool.slug}
                   onClick={closeAllNavbars}
                   className="p-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200/70 text-[11px] font-bold text-slate-800 truncate block active:scale-98 transition-all"
@@ -708,7 +709,7 @@ export function Navbar() {
             </div>
             <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-slate-200/50">
               {UTILITY_TOOLS.slice(0, 6).map((tool) => (
-                <Link prefetch={false} key={tool.slug}
+                <Link prefetch={false} key={tool.id}
                   href={tool.slug}
                   onClick={closeAllNavbars}
                   className="p-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200/70 text-[11px] font-bold text-slate-800 truncate block active:scale-98 transition-all"
@@ -745,7 +746,7 @@ export function Navbar() {
             </div>
             <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-slate-200/50">
               {SOCIAL_TOOLS.map((tool) => (
-                <Link prefetch={false} key={tool.slug}
+                <Link prefetch={false} key={tool.id}
                   href={tool.slug}
                   onClick={closeAllNavbars}
                   className="p-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200/70 text-[11px] font-bold text-slate-800 truncate block active:scale-98 transition-all"
@@ -799,7 +800,7 @@ export function Navbar() {
               >
                 Marksheets &lt;500KB
               </Link>
-              <Link prefetch={false} href="/tools/online-signature-maker#resize"
+              <Link prefetch={false} href="/tools/signature-resizer-10-to-20kb"
                 onClick={closeAllNavbars}
                 className="p-2 rounded-xl bg-white hover:bg-amber-50/60 border border-amber-100 text-[11px] font-bold text-slate-800 truncate block active:scale-98 transition-all"
               >
@@ -927,7 +928,7 @@ export function Navbar() {
                 {PDF_TOOLS.map((tool) => {
                   const Icon = tool.icon;
                   return (
-                    <Link prefetch={false} key={tool.slug}
+                    <Link prefetch={false} key={tool.id}
                       href={tool.slug}
                       onClick={closeAllNavbars}
                       className="p-2 rounded-xl hover:bg-slate-100/90 transition-all flex items-center gap-2.5 group/item border border-transparent hover:border-slate-200/80 cursor-pointer"
@@ -1003,7 +1004,7 @@ export function Navbar() {
                 {IMAGE_TOOLS.map((tool) => {
                   const Icon = tool.icon;
                   return (
-                    <Link prefetch={false} key={tool.slug}
+                    <Link prefetch={false} key={tool.id}
                       href={tool.slug}
                       onClick={closeAllNavbars}
                       className="p-2 rounded-xl hover:bg-slate-100/90 transition-all flex items-center gap-2.5 group/item border border-transparent hover:border-slate-200/80 cursor-pointer"
@@ -1079,7 +1080,7 @@ export function Navbar() {
                 {UTILITY_TOOLS.map((tool) => {
                   const Icon = tool.icon;
                   return (
-                    <Link prefetch={false} key={tool.slug}
+                    <Link prefetch={false} key={tool.id}
                       href={tool.slug}
                       onClick={closeAllNavbars}
                       className="p-2 rounded-xl hover:bg-slate-100/90 transition-all flex items-center gap-2.5 group/item border border-transparent hover:border-slate-200/80 cursor-pointer"
@@ -1153,7 +1154,7 @@ export function Navbar() {
                 {SOCIAL_TOOLS.map((tool) => {
                   const Icon = tool.icon;
                   return (
-                    <Link prefetch={false} key={tool.slug}
+                    <Link prefetch={false} key={tool.id}
                       href={tool.slug}
                       onClick={closeAllNavbars}
                       className="p-2 rounded-xl hover:bg-slate-100/90 transition-all flex items-center gap-2.5 group/item border border-transparent hover:border-slate-200/80 cursor-pointer"
@@ -1296,7 +1297,7 @@ export function Navbar() {
                     const isSelected = idx === selectedIndex;
 
                     return (
-                      <Link prefetch={false} key={tool.slug}
+                      <Link prefetch={false} key={tool.id}
                         href={tool.slug}
                         onClick={(e) => {
                           if (isDraggingRef.current) {

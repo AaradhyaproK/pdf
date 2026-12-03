@@ -13,12 +13,12 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: 'Googlebot',
-        allow: '/',
+        allow: ['/', '/api/og'],
         disallow: '/api/',
       },
       {
         userAgent: ['GPTBot', 'ClaudeBot', 'PerplexityBot'],
-        allow: ['/llms.txt', '/llms-full.txt', '/llm.txt'],
+        allow: ['/llms.txt', '/llms-full.txt', '/llm.txt', '/api/og'],
         disallow: '/api/',
       },
       {
@@ -27,7 +27,7 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: '*',
-        allow: '/',
+        allow: ['/', '/api/og'],
         disallow: '/api/',
       },
     ],

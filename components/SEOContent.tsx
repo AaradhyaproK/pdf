@@ -41,7 +41,7 @@ function getRelatedGuidesAndArticles(slug: string, category: string): ArticleRec
       {
         title: 'SSC CGL/CHSL PDF 200KB Preset',
         desc: 'Pre-configured compression target for Staff Selection Commission.',
-        url: '/pdf/compress#200kb',
+        url: '/pdf/compress-to-200kb',
         badge: 'Official Preset',
         readTime: 'Direct Tool',
         type: 'preset'
@@ -218,7 +218,7 @@ function getRelatedGuidesAndArticles(slug: string, category: string): ArticleRec
       {
         title: 'SSC Photo Size & Specification Guide',
         desc: 'Staff Selection Commission official photo dimensions and file limits.',
-        url: '/guides/ssc-photo-size-requirements',
+        url: '/blog/ssc-photo-size-requirements',
         badge: 'Exam Guide',
         readTime: '4 min read',
         type: 'guide'
@@ -226,7 +226,7 @@ function getRelatedGuidesAndArticles(slug: string, category: string): ArticleRec
       {
         title: 'UPSC Online Application Photo Specs',
         desc: 'Union Public Service Commission photo and signature requirements.',
-        url: '/guides/upsc-photo-size-requirements',
+        url: '/blog/upsc-photo-size-requirements',
         badge: 'Exam Guide',
         readTime: '4 min read',
         type: 'guide'
@@ -382,7 +382,7 @@ function getRelatedGuidesAndArticles(slug: string, category: string): ArticleRec
       {
         title: 'JPEG vs PNG for Online Applications: Which to Pick',
         desc: 'Understand compression and format compliance for government forms.',
-        url: '/guides/jpeg-vs-png-for-online-forms',
+        url: '/blog/jpeg-vs-png-for-online-forms',
         badge: 'Knowledge',
         readTime: '3 min read',
         type: 'guide'
@@ -419,7 +419,7 @@ function getRelatedGuidesAndArticles(slug: string, category: string): ArticleRec
       {
         title: 'Photo Dimensions vs File Size Explained',
         desc: 'Understand DPI, resolution, and JPEG quality quantization.',
-        url: '/guides/photo-size-and-file-size-explained',
+        url: '/blog/photo-size-and-file-size-explained',
         badge: 'Explainer',
         readTime: '3 min read',
         type: 'guide'
@@ -638,7 +638,7 @@ export function SEOContent({ slug }: SEOContentProps) {
     ? [
         { name: 'PDF to Excel Converter', slug: '/pdf/pdf-to-excel', desc: 'Extract PDF tables into formula-ready Excel XLSX & CSV.' },
         { name: 'PDF to Word Converter', slug: '/pdf/pdf-to-word', desc: 'Convert PDF to editable Word DOCX 100% privately.' },
-        { name: 'Compress PDF Online (Under 200KB)', slug: '/pdf/compress#200kb', desc: 'Reduce PDF file size for portal submissions.' },
+        { name: 'Compress PDF Online (Under 200KB)', slug: '/pdf/compress-to-200kb', desc: 'Reduce PDF file size for portal submissions.' },
         { name: 'Unlock / Remove PDF Password', slug: '/pdf/remove-password', desc: 'Unlock password-protected bank statements & salary slips.' },
         { name: 'Merge PDF Files Free', slug: '/pdf/merge', desc: 'Combine multiple PDF documents into one.' },
       ].filter((t) => t.slug !== slug)
@@ -646,7 +646,7 @@ export function SEOContent({ slug }: SEOContentProps) {
     ? [
         { name: 'Convert PNG to JPG Online', slug: '/image/png-to-jpg', desc: 'Bulk convert PNG images to JPG with custom quality.' },
         { name: 'Turn Pics to PDF Document', slug: '/image/pics-to-pdf', desc: 'Combine photos, scans, and receipts into PDF.' },
-        { name: 'PNG to PDF Converter', slug: '/image/png-to-pdf', desc: 'Save PNG pictures directly as structured PDF.' },
+        { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', desc: 'Shrink photo under 50KB for online forms.' },
         { name: 'AI Image Background Remover', slug: '/image/remove-background', desc: 'Isolate subjects and export transparent PNG cutouts.' },
       ]
     : [
