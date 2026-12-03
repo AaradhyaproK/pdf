@@ -17,6 +17,7 @@ export interface BlogPostSummary {
   readingTime: string;
   tool: string | null;
   image?: string;
+  mobileImage?: string;
 }
 
 export interface BlogPost extends BlogPostSummary {
@@ -87,6 +88,17 @@ function preferWebpImage(imagePath: string): string {
     }
   }
   return imagePath;
+}
+
+function getMobileHeroImage(imagePath: string): string | undefined {
+  if (!imagePath || !imagePath.startsWith('/') || !imagePath.endsWith('.webp') || imagePath.endsWith('-800w.webp')) {
+    return undefined;
+  }
+  const mobileCandidate = imagePath.replace(/\.webp$/, '-800w.webp');
+  if (fs.existsSync(path.join(process.cwd(), 'public', mobileCandidate))) {
+    return mobileCandidate;
+  }
+  return undefined;
 }
 
 function stripDuplicateHeroImage(content: string, heroImage: string): string {
@@ -169,6 +181,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
     const fileContents = fs.readFileSync(fullPath, 'utf8');
     const { data, content: rawContent } = matter(fileContents);
     const resolvedImage = preferWebpImage(data.image || DEFAULT_POST_IMAGES[slug] || '/blog/pdf-compression.webp');
+    const mobileImage = getMobileHeroImage(resolvedImage);
     const content = stripDuplicateHeroImage(rawContent, resolvedImage);
     const stats = readingTime(content);
     const faqs = extractFaqsFromContent(content);
@@ -183,6 +196,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
       content,
       tool: data.tool || null,
       image: resolvedImage,
+      mobileImage,
       faqs,
     };
   } catch (error) {

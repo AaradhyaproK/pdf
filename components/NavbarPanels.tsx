@@ -17,7 +17,6 @@ import {
   Printer,
   BookOpen,
 } from 'lucide-react';
-import Image from 'next/image';
 
 function getNavToolIcon(category: NavToolItem['category']) {
   if (category === 'pdf') return FileText;
@@ -207,7 +206,7 @@ export function NavbarMobileMenuPanel({
     <div className="md:hidden fixed inset-0 h-[100dvh] w-full z-[100] bg-white flex flex-col pt-[env(safe-area-inset-top,0px)] animate-in fade-in duration-150">
       <div className="p-3 border-b border-slate-200/80 flex items-center justify-between bg-white shadow-xs shrink-0 min-h-[52px]">
         <div className="flex items-center gap-2">
-          <Image src="/filezenith-logo.png" alt="FileZenith Logo" width={24} height={24} className="w-6 h-6 object-contain" />
+          <img src="/filezenith-logo.png" alt="FileZenith Logo" width={24} height={24} decoding="async" className="w-6 h-6 object-contain" />
           <div>
             <p className="text-xs font-black text-slate-900 uppercase tracking-wider leading-none">Navigation Menu</p>
             <p className="text-[10px] text-slate-500 font-medium mt-0.5">Browse 100+ tools across 4 studios</p>

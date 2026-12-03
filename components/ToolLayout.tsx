@@ -2,10 +2,15 @@
 
 import { ReactNode, useEffect } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
-import { AdSlot } from './AdSlot';
-import { RelatedToolsSection } from './RelatedToolsSection';
+import { LazyAdSlot } from './LazyAdSlot';
 import { SEOContent } from './SEOContent';
+
+const RelatedToolsSection = dynamic(
+  () => import('./RelatedToolsSection').then((mod) => mod.RelatedToolsSection),
+  { ssr: true }
+);
 import { trackVisitorHeartbeat } from '@/lib/usage-store';
 import { NOINDEX_SLUGS } from '@/lib/noindex-slugs';
 import {
@@ -218,7 +223,7 @@ export function ToolLayout({
         */}
 
         {/* Header Leaderboard Ad Slot (CLS = 0) - suppressed on noindex tools */}
-        {!isNoindexTool && <AdSlot slotType="header-leaderboard" />}
+        {!isNoindexTool && <LazyAdSlot slotType="header-leaderboard" />}
 
         {/* Main Grid: Workspace & Sticky Sidebar */}
         <div className={`grid grid-cols-1 ${hideSidebar ? 'w-full' : 'lg:grid-cols-12'} gap-3 sm:gap-6 items-start`}>
@@ -257,7 +262,7 @@ export function ToolLayout({
             */}
             {!isNoindexTool && (
               <div className="pt-12 sm:pt-14 border-t border-slate-200/60">
-                <AdSlot slotType="post-download" />
+                <LazyAdSlot slotType="post-download" />
               </div>
             )}
 
@@ -550,7 +555,7 @@ export function ToolLayout({
             </div>
 
             {/* 6. Sticky Sidebar Ad Unit */}
-            {!isNoindexTool && <AdSlot slotType="sticky-sidebar" />}
+            {!isNoindexTool && <LazyAdSlot slotType="sticky-sidebar" />}
           </div>
           )}
         </div>

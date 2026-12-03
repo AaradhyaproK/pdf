@@ -95,9 +95,7 @@ export const metadata: Metadata = {
   },
 };
 
-import { CloudflareAnalytics } from '@/components/CloudflareAnalytics';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
-import { AppSplashScreen } from '@/components/AppSplashScreen';
 import { NavigationProgressBar } from '@/components/NavigationProgressBar';
 
 export default function RootLayout({
@@ -160,15 +158,13 @@ export default function RootLayout({
 
       <body className={`${inter.className} min-h-full flex flex-col bg-slate-50/70 text-slate-900 antialiased`}>
         <NavigationProgressBar />
-        <CloudflareAnalytics />
         <Navbar />
         <div className="flex-1 pb-24 md:pb-0">{children}</div>
         <Footer />
         <MobileBottomNav />
-        <AppSplashScreen />
         <DeferredGlobalOverlays />
 
-        {/* Deferred third-party AdSense & GA4 scripts loaded after idle/interaction so LCP is unblocked. */}
+        {/* Deferred third-party AdSense, GA4 & Cloudflare Analytics scripts loaded after idle/interaction so LCP is unblocked. */}
         <DeferredThirdPartyScripts adsenseClient={ADSENSE_PUBLISHER_ID} ga4Id={GA4_MEASUREMENT_ID} />
       </body>
     </html>

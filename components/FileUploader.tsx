@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useRef, ChangeEvent, DragEvent } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { UploadCloud, FileText, Image as ImageIcon, Trash2, ArrowUp, ArrowDown, FolderPlus } from 'lucide-react';
 
 export interface FileItem {
@@ -95,14 +94,12 @@ export function FileUploader({
   return (
     <div className="w-full space-y-4">
       {/* Dropzone Container */}
-      <motion.div
-        whileHover={{ scale: 1.005 }}
-        whileTap={{ scale: 0.995 }}
+      <div
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         onClick={() => inputRef.current?.click()}
-        className={`relative w-full border-2 border-dashed rounded-2xl sm:rounded-3xl p-5 sm:p-10 text-center cursor-pointer transition-all duration-200 flex flex-col items-center justify-center ${
+        className={`relative w-full border-2 border-dashed rounded-2xl sm:rounded-3xl p-5 sm:p-10 text-center cursor-pointer transition-all duration-200 flex flex-col items-center justify-center hover:scale-[1.005] active:scale-[0.995] ${
           isDragOver
             ? 'border-indigo-500 bg-indigo-50/80 scale-[1.01] shadow-lg ring-4 ring-indigo-500/10'
             : 'border-slate-300/90 bg-slate-50/70 hover:border-indigo-400 hover:bg-slate-100/60 shadow-2xs'
@@ -132,34 +129,26 @@ export function FileUploader({
           <FolderPlus className="w-4 h-4" />
           <span>Browse Files from Device</span>
         </div>
-      </motion.div>
+      </div>
 
       {/* Processing Progress Bar */}
-      <AnimatePresence>
-        {isProcessing && (
-          <motion.div
-            initial={{ opacity: 0, height: 0, y: -10 }}
-            animate={{ opacity: 1, height: 'auto', y: 0 }}
-            exit={{ opacity: 0, height: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="w-full bg-indigo-50/90 rounded-2xl p-4 border border-indigo-200 space-y-2"
-          >
-            <div className="flex justify-between text-xs font-semibold">
-              <span className="text-indigo-800 font-bold truncate pr-2 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-indigo-600 animate-ping" />
-                <span>{progressStatus || 'Processing files locally...'}</span>
-              </span>
-              <span className="text-indigo-600 font-black shrink-0">{progressPercent}%</span>
-            </div>
-            <div className="w-full bg-indigo-200/80 h-2.5 rounded-full overflow-hidden shadow-inner">
-              <div
-                className="bg-gradient-to-r from-indigo-600 to-indigo-500 h-full transition-all duration-300 ease-out rounded-full"
-                style={{ width: `${progressPercent}%` }}
-              />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {isProcessing && (
+        <div className="w-full bg-indigo-50/90 rounded-2xl p-4 border border-indigo-200 space-y-2 transition-all duration-200">
+          <div className="flex justify-between text-xs font-semibold">
+            <span className="text-indigo-800 font-bold truncate pr-2 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-indigo-600 animate-ping" />
+              <span>{progressStatus || 'Processing files locally...'}</span>
+            </span>
+            <span className="text-indigo-600 font-black shrink-0">{progressPercent}%</span>
+          </div>
+          <div className="w-full bg-indigo-200/80 h-2.5 rounded-full overflow-hidden shadow-inner">
+            <div
+              className="bg-gradient-to-r from-indigo-600 to-indigo-500 h-full transition-all duration-300 ease-out rounded-full"
+              style={{ width: `${progressPercent}%` }}
+            />
+          </div>
+        </div>
+      )}
 
       {/* Selected File List / Previews */}
       {files.length > 0 && (
@@ -183,17 +172,11 @@ export function FileUploader({
           </div>
 
           <div className="grid grid-cols-1 gap-2.5 max-h-80 overflow-y-auto pr-0.5">
-            <AnimatePresence initial={false}>
-              {files.map((item, index) => (
-                <motion.div
-                  key={item.id}
-                  layout
-                  initial={{ opacity: 0, y: 10, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95, height: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="flex items-center justify-between p-3 bg-white border border-slate-200/90 rounded-2xl shadow-2xs hover:border-slate-300 transition-all gap-3"
-                >
+            {files.map((item, index) => (
+              <div
+                key={item.id}
+                className="flex items-center justify-between p-3 bg-white border border-slate-200/90 rounded-2xl shadow-2xs hover:border-slate-300 transition-all gap-3"
+              >
                   <div className="flex items-center gap-3 min-w-0 pr-1">
                     {/* Sequence Order Number Badge */}
                     <span className="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 text-[10px] font-black flex items-center justify-center shrink-0 border border-slate-200">
@@ -258,9 +241,8 @@ export function FileUploader({
                       </button>
                     )}
                   </div>
-                </motion.div>
+                </div>
               ))}
-            </AnimatePresence>
           </div>
         </div>
       )}

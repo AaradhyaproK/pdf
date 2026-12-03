@@ -105,11 +105,7 @@ export function HomepageCSCBanner() {
             {QUICK_TOOLS.map((tool) => {
               const Icon = tool.icon;
               return (
-                <Link
-                  key={tool.slug}
-                  href={tool.slug}
-                  className="group/item p-3 rounded-2xl bg-white hover:bg-amber-50/80 border border-amber-200/90 shadow-2xs hover:shadow-xs transition-all flex flex-col justify-between gap-2.5 cursor-pointer active:scale-95"
-                >
+                <a key={tool.slug} href={tool.slug} className="group/item fz-csc-tile cursor-pointer active:scale-95">
                   <div className="flex items-center justify-between">
                     <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center group-hover/item:bg-amber-600 group-hover/item:text-white transition-colors shrink-0">
                       <Icon className="w-4 h-4" />
@@ -118,12 +114,10 @@ export function HomepageCSCBanner() {
                       {tool.badge}
                     </span>
                   </div>
-                  <div>
-                    <h3 className="text-xs font-bold text-slate-900 group-hover/item:text-amber-800 transition-colors line-clamp-2 leading-tight">
-                      {tool.name}
-                    </h3>
-                  </div>
-                </Link>
+                  <h3 className="text-xs font-bold text-slate-900 group-hover/item:text-amber-800 transition-colors line-clamp-2 leading-tight">
+                    {tool.name}
+                  </h3>
+                </a>
               );
             })}
           </div>

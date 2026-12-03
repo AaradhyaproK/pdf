@@ -62,6 +62,84 @@ import {
   BookOpen,
 } from 'lucide-react';
 
+const TOOL_ICON_SYMBOLS: ReadonlyArray<readonly [any, string]> = [
+  [BookOpen, 'book-open'],
+  [Brain, 'brain'],
+  [Calculator, 'calculator'],
+  [Calendar, 'calendar'],
+  [Camera, 'camera'],
+  [Code2, 'code-xml'],
+  [Coins, 'coins'],
+  [Combine, 'combine'],
+  [CropIcon, 'crop'],
+  [DollarSign, 'dollar-sign'],
+  [Edit3, 'pen-line'],
+  [Eraser, 'eraser'],
+  [EyeOff, 'eye-off'],
+  [FileCheck, 'file-check'],
+  [FileCode, 'file-code'],
+  [FileImage, 'file-image'],
+  [FileSpreadsheet, 'file-spreadsheet'],
+  [FileText, 'file-text'],
+  [Globe, 'globe'],
+  [GraduationCap, 'graduation-cap'],
+  [Grid, 'grid3x3'],
+  [Hash, 'hash'],
+  [Heart, 'heart'],
+  [Hexagon, 'hexagon'],
+  [ImageIcon, 'image'],
+  [Layers, 'layers'],
+  [Lock, 'lock'],
+  [MessageSquare, 'message-square'],
+  [Minimize2, 'minimize2'],
+  [Palette, 'palette'],
+  [PenTool, 'pen-tool'],
+  [Percent, 'percent'],
+  [Presentation, 'presentation'],
+  [Printer, 'printer'],
+  [QrCode, 'qr-code'],
+  [Receipt, 'receipt'],
+  [Scissors, 'scissors'],
+  [Share2, 'share2'],
+  [ShieldCheck, 'shield-check'],
+  [Sliders, 'sliders-vertical'],
+  [Smartphone, 'smartphone'],
+  [Sparkles, 'sparkles'],
+  [Split, 'split'],
+  [Stamp, 'stamp'],
+  [Table, 'table'],
+  [Type, 'type'],
+  [Unlock, 'lock-open'],
+  [UserCheck, 'user-check'],
+  [Video, 'video'],
+  [Volume2, 'volume2'],
+  [Zap, 'zap'],
+];
+
+const ICON_SYMBOL_MAP = new Map<any, string>(TOOL_ICON_SYMBOLS);
+
+function getToolThemeClass(iconBgClass: string): string {
+  const m = iconBgClass.match(/bg-([a-z]+)-/);
+  const c = m?.[1];
+  if (c === 'blue') return 'tb';
+  if (c === 'indigo') return 'ti';
+  if (c === 'emerald') return 'te';
+  if (c === 'rose') return 'tr';
+  if (c === 'purple') return 'tp';
+  if (c === 'teal') return 'tt';
+  if (c === 'slate') return 'ts';
+  if (c === 'amber') return 'ta';
+  if (c === 'orange') return 'to';
+  if (c === 'cyan') return 'tc';
+  if (c === 'red') return 'td';
+  if (c === 'pink') return 'tk';
+  if (c === 'sky') return 'ty';
+  if (c === 'violet') return 'tv';
+  if (c === 'fuchsia') return 'tf';
+  if (c === 'green') return 'tg';
+  return 'ts';
+}
+
 export interface ToolItem {
   id: string;
   name: string;
@@ -1713,15 +1791,11 @@ export function LandingToolGrid() {
               <button
                 key={pill.id}
                 onClick={() => setActiveFilter(pill.id as CategoryFilter)}
-                className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold transition-all duration-200 flex items-center gap-1.5 shrink-0 border cursor-pointer ${
-                  isActive
-                    ? 'bg-rose-600 text-white border-rose-600 shadow-md scale-105'
-                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-                }`}
+                className={`fz-pill ${isActive ? 'active' : ''}`}
               >
                 <span>{pill.label}</span>
                 <span
-                  className={`px-1.5 py-0.2 sm:px-2 sm:py-0.5 rounded-full text-[9px] sm:text-[10px] font-black ${
+                  className={`px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-black ${
                     isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
                   }`}
                 >
@@ -1739,74 +1813,44 @@ export function LandingToolGrid() {
             Topical Category Hubs:
           </span>
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full no-scrollbar flex-wrap justify-center px-1">
-            <Link
-              href="/image-tools"
-              className="px-3 py-1.5 rounded-full bg-white text-slate-700 hover:bg-slate-900 hover:text-white border border-slate-200/90 shadow-2xs text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer group active:scale-95 shrink-0"
-            >
-              <ImageIcon className="w-3.5 h-3.5 text-sky-600 group-hover:text-white transition-colors" />
+            <Link href="/image-tools" prefetch={false} className="group fz-hub-pill">
+              <ImageIcon className="w-3.5 h-3.5 text-sky-600 group-hover:text-white" />
               <span>Image Tools</span>
             </Link>
-            <Link
-              href="/pdf-tools"
-              className="px-3 py-1.5 rounded-full bg-white text-slate-700 hover:bg-slate-900 hover:text-white border border-slate-200/90 shadow-2xs text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer group active:scale-95 shrink-0"
-            >
-              <FileText className="w-3.5 h-3.5 text-rose-600 group-hover:text-white transition-colors" />
+            <Link href="/pdf-tools" prefetch={false} className="group fz-hub-pill">
+              <FileText className="w-3.5 h-3.5 text-rose-600 group-hover:text-white" />
               <span>PDF Tools</span>
             </Link>
-            <Link
-              href="/utility-tools"
-              className="px-3 py-1.5 rounded-full bg-white text-slate-700 hover:bg-slate-900 hover:text-white border border-slate-200/90 shadow-2xs text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer group active:scale-95 shrink-0"
-            >
-              <Calculator className="w-3.5 h-3.5 text-emerald-600 group-hover:text-white transition-colors" />
+            <Link href="/utility-tools" prefetch={false} className="group fz-hub-pill">
+              <Calculator className="w-3.5 h-3.5 text-emerald-600 group-hover:text-white" />
               <span>Daily Utilities</span>
             </Link>
-            <Link
-              href="/social-tools"
-              className="px-3 py-1.5 rounded-full bg-white text-slate-700 hover:bg-slate-900 hover:text-white border border-slate-200/90 shadow-2xs text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer group active:scale-95 shrink-0"
-            >
-              <Share2 className="w-3.5 h-3.5 text-pink-600 group-hover:text-white transition-colors" />
+            <Link href="/social-tools" prefetch={false} className="group fz-hub-pill">
+              <Share2 className="w-3.5 h-3.5 text-pink-600 group-hover:text-white" />
               <span>Social Tools</span>
             </Link>
-            <Link
-              href="/calculators"
-              className="px-3 py-1.5 rounded-full bg-white text-slate-700 hover:bg-slate-900 hover:text-white border border-slate-200/90 shadow-2xs text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer group active:scale-95 shrink-0"
-            >
-              <Calculator className="w-3.5 h-3.5 text-emerald-600 group-hover:text-white transition-colors" />
+            <Link href="/calculators" prefetch={false} className="group fz-hub-pill">
+              <Calculator className="w-3.5 h-3.5 text-emerald-600 group-hover:text-white" />
               <span>Calculators</span>
             </Link>
-            <Link
-              href="/text-tools"
-              className="px-3 py-1.5 rounded-full bg-white text-slate-700 hover:bg-slate-900 hover:text-white border border-slate-200/90 shadow-2xs text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer group active:scale-95 shrink-0"
-            >
-              <Type className="w-3.5 h-3.5 text-indigo-600 group-hover:text-white transition-colors" />
+            <Link href="/text-tools" prefetch={false} className="group fz-hub-pill">
+              <Type className="w-3.5 h-3.5 text-indigo-600 group-hover:text-white" />
               <span>Text Tools</span>
             </Link>
-            <Link
-              href="/developer-tools"
-              className="px-3 py-1.5 rounded-full bg-white text-slate-700 hover:bg-slate-900 hover:text-white border border-slate-200/90 shadow-2xs text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer group active:scale-95 shrink-0"
-            >
-              <Code2 className="w-3.5 h-3.5 text-amber-600 group-hover:text-white transition-colors" />
+            <Link href="/developer-tools" prefetch={false} className="group fz-hub-pill">
+              <Code2 className="w-3.5 h-3.5 text-amber-600 group-hover:text-white" />
               <span>Developer Tools</span>
             </Link>
-            <Link
-              href="/ai-tools"
-              className="px-3 py-1.5 rounded-full bg-white text-slate-700 hover:bg-slate-900 hover:text-white border border-slate-200/90 shadow-2xs text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer group active:scale-95 shrink-0"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-purple-600 group-hover:text-white transition-colors" />
+            <Link href="/ai-tools" prefetch={false} className="group fz-hub-pill">
+              <Sparkles className="w-3.5 h-3.5 text-purple-600 group-hover:text-white" />
               <span>AI Tools</span>
             </Link>
-            <Link
-              href="/govt-job-tools"
-              className="px-3 py-1.5 rounded-full bg-white text-slate-700 hover:bg-slate-900 hover:text-white border border-slate-200/90 shadow-2xs text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer group active:scale-95 shrink-0"
-            >
-              <UserCheck className="w-3.5 h-3.5 text-rose-600 group-hover:text-white transition-colors" />
+            <Link href="/govt-job-tools" prefetch={false} className="group fz-hub-pill">
+              <UserCheck className="w-3.5 h-3.5 text-rose-600 group-hover:text-white" />
               <span>Govt Job & ID Tools</span>
             </Link>
-            <Link
-              href="/csc-cyber-cafe-tools"
-              className="px-3 py-1.5 rounded-full bg-amber-50 text-amber-900 hover:bg-amber-600 hover:text-white border border-amber-300/80 shadow-2xs text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer group active:scale-95 shrink-0"
-            >
-              <Printer className="w-3.5 h-3.5 text-amber-600 group-hover:text-white transition-colors" />
+            <Link href="/csc-cyber-cafe-tools" prefetch={false} className="group fz-hub-pill bg-amber-50 text-amber-900 hover:bg-amber-600 border-amber-300/80 font-extrabold">
+              <Printer className="w-3.5 h-3.5 text-amber-600 group-hover:text-white" />
               <span>CSC &amp; Cyber Cafe Tools</span>
             </Link>
           </div>
@@ -1842,71 +1886,106 @@ export function LandingToolGrid() {
         </span>
       </div>
 
+      {/* Shared SVG Sprite Definitions for Zero-Duplication Grid Icons */}
+      <svg aria-hidden="true" width={0} height={0} style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden' }}>
+        <defs>
+          <symbol id="fa" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+          <symbol id="fi-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></symbol>
+          <symbol id="fi-brain" viewBox="0 0 24 24"><path d="M12 18V5" /><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /><path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5" /><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77" /><path d="M18 18a4 4 0 0 0 2-7.464" /><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517" /><path d="M6 18a4 4 0 0 1-2-7.464" /><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77" /></symbol>
+          <symbol id="fi-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></symbol>
+          <symbol id="fi-calendar" viewBox="0 0 24 24"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></symbol>
+          <symbol id="fi-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /><circle cx="12" cy="13" r="3" /></symbol>
+          <symbol id="fi-code-xml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></symbol>
+          <symbol id="fi-coins" viewBox="0 0 24 24"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" /><path d="M15 6h1v4" /><path d="m6.134 14.768.866-.5 2 3.464" /><circle cx="16" cy="8" r="6" /></symbol>
+          <symbol id="fi-combine" viewBox="0 0 24 24"><path d="M14 3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1" /><path d="M19 3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1" /><path d="m7 15 3 3" /><path d="m7 21 3-3H5a2 2 0 0 1-2-2v-2" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="3" width="7" height="7" rx="1" /></symbol>
+          <symbol id="fi-crop" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14" /><path d="M18 22V8a2 2 0 0 0-2-2H2" /></symbol>
+          <symbol id="fi-dollar-sign" viewBox="0 0 24 24"><line x1="12" x2="12" y1="2" y2="22" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></symbol>
+          <symbol id="fi-pen-line" viewBox="0 0 24 24"><path d="M13 21h8" /><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></symbol>
+          <symbol id="fi-eraser" viewBox="0 0 24 24"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21" /><path d="m5.082 11.09 8.828 8.828" /></symbol>
+          <symbol id="fi-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /><path d="m2 2 20 20" /></symbol>
+          <symbol id="fi-file-check" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="m9 15 2 2 4-4" /></symbol>
+          <symbol id="fi-file-code" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 12.5 8 15l2 2.5" /><path d="m14 12.5 2 2.5-2 2.5" /></symbol>
+          <symbol id="fi-file-image" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><circle cx="10" cy="12" r="2" /><path d="m20 17-1.296-1.296a2.41 2.41 0 0 0-3.408 0L9 22" /></symbol>
+          <symbol id="fi-file-spreadsheet" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M8 13h2" /><path d="M14 13h2" /><path d="M8 17h2" /><path d="M14 17h2" /></symbol>
+          <symbol id="fi-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol>
+          <symbol id="fi-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></symbol>
+          <symbol id="fi-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
+          <symbol id="fi-grid3x3" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M3 15h18" /><path d="M9 3v18" /><path d="M15 3v18" /></symbol>
+          <symbol id="fi-hash" viewBox="0 0 24 24"><line x1="4" x2="20" y1="9" y2="9" /><line x1="4" x2="20" y1="15" y2="15" /><line x1="10" x2="8" y1="3" y2="21" /><line x1="16" x2="14" y1="3" y2="21" /></symbol>
+          <symbol id="fi-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></symbol>
+          <symbol id="fi-hexagon" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /></symbol>
+          <symbol id="fi-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol>
+          <symbol id="fi-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+          <symbol id="fi-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+          <symbol id="fi-message-square" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></symbol>
+          <symbol id="fi-minimize2" viewBox="0 0 24 24"><path d="m14 10 7-7" /><path d="M20 10h-6V4" /><path d="m3 21 7-7" /><path d="M4 14h6v6" /></symbol>
+          <symbol id="fi-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+          <symbol id="fi-pen-tool" viewBox="0 0 24 24"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z" /><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18" /><path d="m2.3 2.3 7.286 7.286" /><circle cx="11" cy="11" r="2" /></symbol>
+          <symbol id="fi-percent" viewBox="0 0 24 24"><line x1="19" x2="5" y1="5" y2="19" /><circle cx="6.5" cy="6.5" r="2.5" /><circle cx="17.5" cy="17.5" r="2.5" /></symbol>
+          <symbol id="fi-presentation" viewBox="0 0 24 24"><path d="M2 3h20" /><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /><path d="m7 21 5-5 5 5" /></symbol>
+          <symbol id="fi-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></symbol>
+          <symbol id="fi-qr-code" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1" /><rect width="5" height="5" x="16" y="3" rx="1" /><rect width="5" height="5" x="3" y="16" rx="1" /><path d="M21 16h-3a2 2 0 0 0-2 2v3" /><path d="M21 21v.01" /><path d="M12 7v3a2 2 0 0 1-2 2H7" /><path d="M3 12h.01" /><path d="M12 3h.01" /><path d="M12 16v.01" /><path d="M16 12h1" /><path d="M21 12v.01" /><path d="M12 21v-1" /></symbol>
+          <symbol id="fi-receipt" viewBox="0 0 24 24"><path d="M12 17V7" /><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" /><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></symbol>
+          <symbol id="fi-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3" /><path d="M8.12 8.12 12 12" /><path d="M20 4 8.12 15.88" /><circle cx="6" cy="18" r="3" /><path d="M14.8 14.8 20 20" /></symbol>
+          <symbol id="fi-share2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></symbol>
+          <symbol id="fi-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
+          <symbol id="fi-sliders-vertical" viewBox="0 0 24 24"><path d="M10 8h4" /><path d="M12 21v-9" /><path d="M12 8V3" /><path d="M17 16h4" /><path d="M19 12V3" /><path d="M19 21v-5" /><path d="M3 14h4" /><path d="M5 10V3" /><path d="M5 21v-7" /></symbol>
+          <symbol id="fi-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" /></symbol>
+          <symbol id="fi-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /><path d="M20 2v4" /><path d="M22 4h-4" /><circle cx="4" cy="20" r="2" /></symbol>
+          <symbol id="fi-split" viewBox="0 0 24 24"><path d="M16 3h5v5" /><path d="M8 3H3v5" /><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" /><path d="m15 9 6-6" /></symbol>
+          <symbol id="fi-stamp" viewBox="0 0 24 24"><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13" /><path d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z" /><path d="M5 22h14" /></symbol>
+          <symbol id="fi-table" viewBox="0 0 24 24"><path d="M12 3v18" /><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M3 15h18" /></symbol>
+          <symbol id="fi-type" viewBox="0 0 24 24"><path d="M12 4v16" /><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" /><path d="M9 20h6" /></symbol>
+          <symbol id="fi-lock-open" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 9.9-1" /></symbol>
+          <symbol id="fi-user-check" viewBox="0 0 24 24"><path d="m16 11 2 2 4-4" /><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></symbol>
+          <symbol id="fi-video" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /><rect x="2" y="6" width="14" height="12" rx="2" /></symbol>
+          <symbol id="fi-volume2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /><path d="M16 9a5 5 0 0 1 0 6" /><path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol>
+          <symbol id="fi-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" /></symbol>
+        </defs>
+      </svg>
+
       {/* Touch-Friendly 2-Column App Grid on Mobile */}
       {filteredTools.length > 0 ? (
         <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
           {filteredTools.map((tool) => {
             const IconComp = tool.icon;
+            const iconSym = ICON_SYMBOL_MAP.get(IconComp);
             const isRecommended = isPicsToPdfQuery(searchQuery) && tool.id === 'pics-to-pdf';
+            const themeClass = getToolThemeClass(tool.iconBgClass);
             return (
-              <div
+              <Link
                 key={tool.id}
-                className="transition-transform duration-150 hover:-translate-y-1 active:scale-[0.97]"
+                href={tool.slug}
+                prefetch={false}
+                className={`fz-card ${themeClass}${isRecommended ? ' fz-card-featured ring-2 ring-emerald-400/25' : ''}`}
               >
-                  <Link
-                    href={tool.slug}
-                    prefetch={false}
-                    className={`group relative bg-white border ${
-                      isRecommended
-                        ? 'border-emerald-300 ring-2 ring-emerald-400/25 shadow-lg'
-                        : 'border-slate-200/90 shadow-[0_2px_12px_rgba(0,0,0,0.04)]'
-                    } rounded-2xl sm:rounded-3xl p-4 sm:p-6 hover:shadow-xl hover:border-rose-300 transition-all duration-200 flex flex-col justify-between space-y-3 sm:space-y-4 h-full`}
-                  >
-                    <div className="space-y-3 sm:space-y-4">
-                      {/* Top Row: Icon Container & Badge */}
-                      <div className="flex items-center justify-between gap-2">
-                        <div
-                          className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl border ${tool.iconBgClass} flex items-center justify-center transition-all duration-200 shadow-2xs shrink-0`}
-                        >
-                          <IconComp className="w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover:scale-110" />
-                        </div>
+                <div>
+                  <span>
+                    {iconSym ? (
+                      <svg aria-hidden="true"><use href={`#fi-${iconSym}`} /></svg>
+                    ) : (
+                      <IconComp />
+                    )}
+                  </span>
 
-                        {(() => {
-                          if (isRecommended) {
-                            return (
-                              <span className="px-2 py-0.5 sm:px-2.5 sm:py-0.5 rounded-full text-[9px] sm:text-[10px] font-extrabold tracking-tight border shrink-0 bg-emerald-50 text-emerald-700 border-emerald-300 shadow-xs flex items-center gap-1 animate-pulse">
-                                <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-emerald-600" />
-                                Recommended
-                              </span>
-                            );
-                          }
-                          return tool.badge ? (
-                            <span
-                              className={`px-2 py-0.5 sm:px-2.5 sm:py-0.5 rounded-full text-[9px] sm:text-[10px] font-extrabold tracking-tight border shrink-0 ${
-                                tool.badgeStyle || 'bg-slate-100 text-slate-700 border-slate-200'
-                              }`}
-                            >
-                              {tool.badge}
-                            </span>
-                          ) : null;
-                        })()}
-                      </div>
+                  {isRecommended ? (
+                    <span className="bg-emerald-50 text-emerald-700 border-emerald-300 shadow-xs flex items-center gap-1 animate-pulse">
+                      <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-emerald-600" />
+                      Recommended
+                    </span>
+                  ) : tool.badge ? (
+                    <span>{tool.badge}</span>
+                  ) : null}
+                </div>
 
-                      {/* Title & Description */}
-                      <div>
-                        <h3
-                          className={`text-xs sm:text-base font-black text-slate-900 ${tool.hoverTitleClass} transition-colors flex items-center justify-between gap-1 leading-snug`}
-                        >
-                          <span className="truncate">{tool.name}</span>
-                          <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-300 group-hover:text-rose-600 group-hover:translate-x-1 transition-all shrink-0" />
-                        </h3>
-                        <p className="text-[10px] sm:text-xs text-slate-500 font-medium leading-relaxed mt-1 line-clamp-2">
-                          {tool.desc}
-                        </p>
-                      </div>
-                    </div>
-                  </Link>
-              </div>
+                <div>
+                  <h3>
+                    <span>{tool.name}</span>
+                    <svg aria-hidden="true"><use href="#fa" /></svg>
+                  </h3>
+                  <p>{tool.desc}</p>
+                </div>
+              </Link>
             );
           })}
         </div>

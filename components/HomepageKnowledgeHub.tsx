@@ -53,7 +53,7 @@ const FEATURED_GUIDES = [
   {
     slug: 'old-vs-new-tax-regime-calculator-guide',
     title: 'Old vs New Tax Regime: Complete Slabs & Calculator (FY 2026-27)',
-    desc: 'Compare ₹75,000 standard deduction, Section 87A rebate, tax slabs, and break-even deduction targets for AY 2027-28.',
+    desc: 'Compare ₹ 75,000 standard deduction, Section 87A rebate, tax slabs, and break-even deduction targets for AY 2027-28.',
     category: 'Tax & Finance',
     readTime: '8 min read',
     image: '/blog/income-tax-calculator.webp',
@@ -191,10 +191,7 @@ export function HomepageKnowledgeHub() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {FEATURED_GUIDES.map((post) => (
-              <article
-                key={post.slug}
-                className="bg-slate-50/70 border border-slate-200/80 rounded-2xl overflow-hidden flex flex-col justify-between hover:bg-white hover:border-indigo-500 hover:shadow-md transition-all group"
-              >
+              <article key={post.slug} className="fz-kh-card group">
                 <div className="relative h-40 w-full bg-slate-900 overflow-hidden">
                   <img
                     src={post.image}
@@ -202,10 +199,11 @@ export function HomepageKnowledgeHub() {
                     width={600}
                     height={338}
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                   />
                   <div className="absolute top-2.5 left-2.5">
-                    <span className="text-[10px] font-extrabold bg-slate-900/80 backdrop-blur-xs text-white px-2 py-0.5 rounded-md border border-white/20">
+                    <span className="text-[10px] font-extrabold bg-slate-900/80 text-white px-2 py-0.5 rounded-md border border-white/20">
                       {post.badge}
                     </span>
                   </div>
@@ -215,30 +213,30 @@ export function HomepageKnowledgeHub() {
                   <div className="space-y-2">
                     <div className="flex items-center justify-between text-[11px] font-bold text-slate-500">
                       <span className="text-indigo-600 font-extrabold">{post.category}</span>
-                      <span className="flex items-center gap-1 text-slate-400">
-                        <Clock className="w-3 h-3 text-slate-400" />
-                        {post.readTime}
-                      </span>
+                      <span className="text-slate-400">{post.readTime}</span>
                     </div>
 
                     <h4 className="text-sm font-black text-slate-900 group-hover:text-indigo-600 transition-colors leading-snug line-clamp-2">
-                      <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                      <a href={`/blog/${post.slug}`}>{post.title}</a>
                     </h4>
 
                     <p className="text-xs text-slate-600 font-medium leading-relaxed line-clamp-2">
-                      {post.desc}
+                      {typeof post.desc === 'string' && post.desc.includes('₹')
+                        ? post.desc.split('₹').map((part, idx, arr) =>
+                            idx < arr.length - 1 ? <span key={idx}>{part}<span className="inr-sym">₹</span></span> : part
+                          )
+                        : post.desc}
                     </p>
                   </div>
 
                   <div className="pt-3 border-t border-slate-200/60 flex items-center justify-between text-xs">
                     <span className="text-[11px] font-medium text-slate-400">{post.updatedDate}</span>
-                    <Link
+                    <a
                       href={`/blog/${post.slug}`}
-                      className="font-extrabold text-indigo-600 group-hover:text-indigo-700 flex items-center gap-1"
+                      className="font-extrabold text-indigo-600 group-hover:text-indigo-700"
                     >
-                      <span>Read</span>
-                      <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                    </Link>
+                      Read →
+                    </a>
                   </div>
                 </div>
               </article>
@@ -267,10 +265,7 @@ export function HomepageKnowledgeHub() {
             {KNOWLEDGE_CLUSTERS.map((cluster) => {
               const Icon = cluster.icon;
               return (
-                <div
-                  key={cluster.id}
-                  className="bg-slate-50/60 border border-slate-200/80 rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4 hover:border-slate-300 transition-colors"
-                >
+                <div key={cluster.id} className="fz-kh-cluster">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <div className={`p-2 rounded-xl ${cluster.iconBg}`}>
@@ -282,24 +277,14 @@ export function HomepageKnowledgeHub() {
                     </div>
 
                     <div>
-                      <h4 className="text-sm font-black text-slate-900 leading-snug">
-                        {cluster.title}
-                      </h4>
-                      <p className="text-[11px] text-slate-500 font-medium leading-relaxed mt-1">
-                        {cluster.description}
-                      </p>
+                      <h4 className="text-sm font-black text-slate-900 leading-snug">{cluster.title}</h4>
+                      <p className="text-[11px] text-slate-500 font-medium leading-relaxed mt-1">{cluster.description}</p>
                     </div>
 
                     <ul className="space-y-2 pt-2 border-t border-slate-200/60">
                       {cluster.guides.map((guide) => (
                         <li key={guide.slug}>
-                          <Link
-                            href={`/blog/${guide.slug}`}
-                            className="text-xs font-semibold text-slate-700 hover:text-indigo-600 flex items-start gap-1.5 group leading-snug transition-colors"
-                          >
-                            <span className="text-slate-400 group-hover:text-indigo-600 shrink-0 select-none">›</span>
-                            <span className="line-clamp-2">{guide.title}</span>
-                          </Link>
+                          <a href={`/blog/${guide.slug}`}>{guide.title}</a>
                         </li>
                       ))}
                     </ul>
@@ -307,11 +292,12 @@ export function HomepageKnowledgeHub() {
 
                   <div className="pt-2 border-t border-slate-200/60">
                     <Link
+                      prefetch={false}
                       href="/blog"
-                      className="text-xs font-bold text-indigo-600 hover:text-indigo-700 flex items-center justify-between group"
+                      className="text-xs font-bold text-indigo-600 hover:text-indigo-700 flex items-center justify-between"
                     >
                       <span>Explore this cluster</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                      <span>→</span>
                     </Link>
                   </div>
                 </div>

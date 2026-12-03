@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
 import { getAllPostSummaries } from '@/lib/blog';
-import { AdSlot } from '@/components/AdSlot';
+import { LazyAdSlot } from '@/components/LazyAdSlot';
 import { BlogFilterableList } from '@/components/blog/BlogFilterableList';
 import { BookOpen, ShieldCheck, ArrowRight, Sparkles, Wrench, CheckCircle2, Lock, Zap } from 'lucide-react';
 
@@ -126,15 +125,17 @@ export default function BlogIndexPage() {
       <section className="block relative overflow-hidden pt-10 sm:pt-16 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 border-b border-slate-200/80 bg-slate-50">
         {/* 3D Floating Ecosystem Background Artwork */}
         <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
-          <Image
+          <img
             src="/bg-blog.webp"
+            srcSet="/bg-blog-800w.webp 800w, /bg-blog.webp 1200w"
+            sizes="(max-width: 768px) 100vw, 1200px"
             alt="FileZenith Knowledge & Guides Hub"
-            fill
-            preload
+            width={1200}
+            height={675}
+            loading="eager"
             fetchPriority="high"
             decoding="sync"
-            sizes="100vw"
-            className="object-cover object-center scale-[1.02] transform-gpu"
+            className="w-full h-full object-cover object-center scale-[1.02] transform-gpu"
           />
           {/* Precision Center-Vignette: Keeps center text razor-sharp while showcasing colorful 3D books and document icons on flanks */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(255,255,255,0.75)_0%,_rgba(255,255,255,0.40)_50%,_rgba(255,255,255,0.15)_100%)]" />
@@ -187,7 +188,7 @@ export default function BlogIndexPage() {
       {/* Main Content Body */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* Top Header Leaderboard Ad Slot */}
-        <AdSlot slotType="header-leaderboard" />
+        <LazyAdSlot slotType="header-leaderboard" />
 
         {/* Main 2-Column Grid: Articles + Sidebar */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -280,7 +281,7 @@ export default function BlogIndexPage() {
 
             {/* Sidebar Banner Ad Slot */}
             <div className="w-full">
-              <AdSlot slotType="sticky-sidebar" />
+              <LazyAdSlot slotType="sticky-sidebar" />
             </div>
           </div>
         </div>

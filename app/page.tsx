@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PrivacyBadge } from '@/components/PrivacyBadge';
-import { AdSlot } from '@/components/AdSlot';
+import { LazyAdSlot } from '@/components/LazyAdSlot';
 import { LandingToolGrid } from '@/components/LandingToolGrid';
 import { HomepageCSCBanner } from '@/components/HomepageCSCBanner';
 import { HomepageTrustSection } from '@/components/HomepageTrustSection';
@@ -71,18 +71,6 @@ export const metadata: Metadata = {
 const JSON_LD_SCHEMAS = [
   {
     '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'FileZenith',
-    url: 'https://www.filezenith.com',
-    description: '100% Free Online iLovePDF Alternative. All PDF, Image & Utility Tools in One Place. Zero Server File Uploads.',
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: 'https://www.filezenith.com/studio?q={search_term_string}',
-      'query-input': 'required name=search_term_string',
-    },
-  },
-  {
-    '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'FileZenith Online PDF & Image Studio',
     operatingSystem: 'Any (Web Browser)',
@@ -125,6 +113,8 @@ export default function HomePage() {
         <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
           <img
             src="/bging.webp"
+            srcSet="/bging-800w.webp 800w, /bging.webp 1200w"
+            sizes="(max-width: 768px) 100vw, 1200px"
             alt="FileZenith In-Browser File Studio"
             width={1200}
             height={675}
@@ -192,7 +182,7 @@ export default function HomePage() {
 
       {/* Leaderboard Ad Slot */}
       <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2 sm:py-6">
-        <AdSlot slotType="header-leaderboard" />
+        <LazyAdSlot slotType="header-leaderboard" />
       </div>
 
       {/* All Tools Showcase Section with Search & Category Filters (Immediate Focus on Mobile) */}

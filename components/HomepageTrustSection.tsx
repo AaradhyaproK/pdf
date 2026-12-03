@@ -1,5 +1,3 @@
-'use client';
-
 import Link from 'next/link';
 import { ShieldCheck, Zap, Cpu, Globe, Star, Lock, Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
 
@@ -94,28 +92,24 @@ export function HomepageTrustSection() {
             return (
               <div
                 key={idx}
-                className={`snap-center shrink-0 w-[85vw] max-w-[290px] sm:w-auto p-5 rounded-2xl sm:rounded-3xl bg-slate-50/70 hover:bg-white border ${item.accentBorder} shadow-2xs hover:shadow-md transition-all flex flex-col justify-between space-y-4 group`}
+                className={`fz-tcard ${item.accentBorder} group`}
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <div className={`p-2.5 rounded-2xl border ${item.iconBg} group-hover:scale-105 transition-transform`}>
+                    <div className={`p-2.5 rounded-2xl border ${item.iconBg}`}>
                       <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
                     <span className={`text-[9px] font-black px-2 py-0.5 rounded-full border ${item.badgeColor}`}>
                       {item.badge}
                     </span>
                   </div>
-                  <h3 className="text-sm sm:text-base font-black text-slate-900 leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed font-medium">
-                    {item.desc}
-                  </p>
+                  <h3 className="text-sm sm:text-base font-black text-slate-900 leading-snug">{item.title}</h3>
+                  <p className="text-xs text-slate-600 leading-relaxed font-medium">{item.desc}</p>
                 </div>
 
                 <div className="pt-2 border-t border-slate-200/60 flex items-center text-[10px] font-bold text-slate-500 gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>100% Free & Unlimited</span>
+                  <span>100% Free &amp; Unlimited</span>
                 </div>
               </div>
             );
@@ -124,26 +118,26 @@ export function HomepageTrustSection() {
 
         {/* Live Trust Metrics Bar */}
         <div className="pt-4 border-t border-slate-100 grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
-          <div className="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-100/80">
+          <div className="fz-tmet bg-emerald-50/70 border-emerald-100/80">
             <span className="text-base sm:text-xl font-black text-emerald-800 block">100+ Tools</span>
             <span className="text-[10px] sm:text-xs text-emerald-700 font-semibold flex items-center justify-center gap-1">
-              <CheckCircle2 className="w-3 h-3 text-emerald-600" /> PDF, Image & Utility
+              <CheckCircle2 className="w-3 h-3 text-emerald-600" /> PDF, Image &amp; Utility
             </span>
           </div>
 
-          <div className="p-3 rounded-2xl bg-indigo-50/70 border border-indigo-100/80">
+          <div className="fz-tmet bg-indigo-50/70 border-indigo-100/80">
             <span className="text-base sm:text-xl font-black text-indigo-900 block">Private</span>
             <span className="text-[10px] sm:text-xs text-indigo-700 font-semibold flex items-center justify-center gap-1">
               <Lock className="w-3 h-3 text-indigo-600" /> In-Browser Compute
             </span>
           </div>
 
-          <div className="p-3 rounded-2xl bg-rose-50/70 border border-rose-100/80">
+          <div className="fz-tmet bg-rose-50/70 border-rose-100/80">
             <span className="text-base sm:text-xl font-black text-rose-900 block">100% Free</span>
             <span className="text-[10px] sm:text-xs text-rose-700 font-semibold">No Fees or Limits</span>
           </div>
 
-          <div className="p-3 rounded-2xl bg-amber-50/70 border border-amber-100/80">
+          <div className="fz-tmet bg-amber-50/70 border-amber-100/80">
             <span className="text-base sm:text-xl font-black text-amber-950 block">Offline Ready</span>
             <span className="text-[10px] sm:text-xs text-amber-800 font-semibold">Mobile PWA Support</span>
           </div>

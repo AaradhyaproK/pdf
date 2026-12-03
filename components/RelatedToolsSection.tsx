@@ -1,5 +1,3 @@
-'use client';
-
 import Link from 'next/link';
 import { TOOLS_NAV_LIST, type NavToolItem } from '@/lib/tools-nav-list';
 import { ArrowRight, FileText, Image as ImageIcon, Share2, Wrench } from 'lucide-react';

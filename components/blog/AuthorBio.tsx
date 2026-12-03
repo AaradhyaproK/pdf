@@ -1,6 +1,5 @@
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Clock, Calendar, CheckCircle2, UserCheck } from 'lucide-react';
 import type { BlogPost } from '@/lib/blog';
 
@@ -40,11 +39,13 @@ export function AuthorBio({ post }: AuthorBioProps) {
       {/* 1. Author line with avatar, link to /about, and credential badge */}
       <div className="flex items-center gap-3">
         <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-xl bg-gradient-to-br from-indigo-50 to-blue-50 border border-indigo-200/80 flex items-center justify-center p-1.5 shadow-2xs shrink-0">
-          <Image
+          <img
             src="/filezenith-logo.png"
             alt="Aaradhya Pathak - FileZenith"
             width={28}
             height={28}
+            loading="lazy"
+            decoding="async"
             className="h-6 w-6 sm:h-7 sm:w-7 object-contain"
           />
         </div>

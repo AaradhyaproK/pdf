@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import '../../blog/prose.css';
 import { ToolLayout } from '@/components/ToolLayout';
 import { FileUploader, FileItem } from '@/components/FileUploader';
 import {

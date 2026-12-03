@@ -1,21 +1,18 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import nextDynamic from 'next/dynamic';
 import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
+import '../prose.css';
 import { getAllPosts, getPostBySlug } from '@/lib/blog';
 import { metadataTitle, normalizeTitle } from '@/lib/seo-title';
 import { ADSENSE_SLOT_IDS, ADSENSE_SLOT_RESERVED_HEIGHT } from '@/lib/ads-config';
 import { AuthorBio } from '@/components/blog/AuthorBio';
+import { LazyAdSlot } from '@/components/LazyAdSlot';
+import { RelatedToolsSection } from '@/components/RelatedToolsSection';
+import { renderWithSystemRupee } from '@/lib/inr-font';
 
-const AdSlot = nextDynamic(() => import('@/components/AdSlot').then((mod) => mod.AdSlot));
-const RelatedToolsSection = nextDynamic(
-  () => import('@/components/RelatedToolsSection').then((mod) => mod.RelatedToolsSection),
-  {
-    loading: () => <div className="w-full my-6 min-h-[210px]" aria-hidden="true" />,
-  }
-);
+const AdSlot = LazyAdSlot;
 import {
   ArrowLeft,
   Clock,
@@ -117,14 +114,23 @@ const mdxCustomComponents = {
       {children}
     </tr>
   ),
+  p: ({ children, ...props }: React.ComponentPropsWithoutRef<'p'>) => (
+    <p {...props}>{renderWithSystemRupee(children)}</p>
+  ),
+  li: ({ children, ...props }: React.ComponentPropsWithoutRef<'li'>) => (
+    <li {...props}>{renderWithSystemRupee(children)}</li>
+  ),
+  strong: ({ children, ...props }: React.ComponentPropsWithoutRef<'strong'>) => (
+    <strong {...props}>{renderWithSystemRupee(children)}</strong>
+  ),
   th: ({ children, ...props }: React.ComponentPropsWithoutRef<'th'>) => (
     <th className="py-3.5 px-4 font-black text-slate-900 whitespace-nowrap" {...props}>
-      {children}
+      {renderWithSystemRupee(children)}
     </th>
   ),
   td: ({ children, ...props }: React.ComponentPropsWithoutRef<'td'>) => (
     <td className="py-3.5 px-4 leading-relaxed whitespace-normal align-top text-slate-700" {...props}>
-      {children}
+      {renderWithSystemRupee(children)}
     </td>
   ),
   img: ({ src, alt = '', ...props }: React.ComponentPropsWithoutRef<'img'>) => (
@@ -372,6 +378,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <div className="relative w-full h-56 sm:h-96 rounded-3xl overflow-hidden shadow-sm border border-slate-200/80 bg-slate-900">
                 <img
                   src={post.image}
+                  srcSet={post.mobileImage ? `${post.mobileImage} 800w, ${post.image} 1200w` : undefined}
+                  sizes="(max-width: 768px) 100vw, 1200px"
                   alt={post.title}
                   width={1200}
                   height={675}

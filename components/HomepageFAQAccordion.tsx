@@ -36,42 +36,23 @@ export function HomepageFAQAccordion({ faqs }: { faqs: FAQItem[] }) {
           {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
-              <div
-                key={idx}
-                className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
-                  isOpen
-                    ? 'border-rose-300 bg-rose-50/20 shadow-xs'
-                    : 'border-slate-200/80 bg-slate-50/60 hover:bg-slate-50'
-                }`}
-              >
-                <button
-                  onClick={() => toggleFaq(idx)}
-                  className="w-full p-4 sm:p-5 flex items-center justify-between text-left gap-3 cursor-pointer select-none"
-                >
+              <div key={idx} className={`fz-faq-item ${isOpen ? 'open' : ''}`}>
+                <button onClick={() => toggleFaq(idx)} className="fz-faq-btn">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span className={`text-xs sm:text-sm font-black shrink-0 ${isOpen ? 'text-rose-600' : 'text-slate-400'}`}>
                       Q{idx + 1}.
                     </span>
-                    <h3 className="text-xs sm:text-base font-extrabold text-slate-900 leading-snug">
-                      {faq.q}
-                    </h3>
+                    <h3 className="text-xs sm:text-base font-extrabold text-slate-900 leading-snug">{faq.q}</h3>
                   </div>
-                  <div className={`p-1.5 rounded-full shrink-0 transition-transform duration-200 ${
+                  <div className={`p-1.5 rounded-full shrink-0 transition-transform ${
                     isOpen ? 'rotate-180 bg-rose-100 text-rose-700' : 'bg-slate-200/70 text-slate-500'
                   }`}>
                     <ChevronDown className="w-4 h-4" />
                   </div>
                 </button>
 
-                <div
-                  className={`px-4 pb-4 sm:px-5 sm:pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed font-medium pt-1 border-t border-rose-100/60 ${
-                    isOpen ? 'block' : 'hidden'
-                  }`}
-                  aria-hidden={!isOpen}
-                >
-                  <div className="pl-6 sm:pl-7 border-l-2 border-rose-400/80">
-                    {faq.a}
-                  </div>
+                <div className={`fz-faq-body ${isOpen ? 'block' : 'hidden'}`} aria-hidden={!isOpen}>
+                  <div className="fz-faq-line">{faq.a}</div>
                 </div>
               </div>
             );

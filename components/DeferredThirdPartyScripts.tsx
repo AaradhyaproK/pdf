@@ -56,8 +56,18 @@ export function DeferredThirdPartyScripts({
 
   if (!mountScripts) return null;
 
+  const cfToken = process.env.NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN;
+
   return (
     <>
+      {cfToken && (
+        <Script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={`{"token": "${cfToken}"}`}
+          strategy="lazyOnload"
+        />
+      )}
       <Script id="google-adsense-loader" strategy="lazyOnload">
         {`
           (function () {

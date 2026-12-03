@@ -2,7 +2,6 @@
 
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import { usePathname, useRouter } from 'next/navigation';
 import {
@@ -221,17 +220,19 @@ export function Navbar() {
                 <ArrowLeft className="w-5 h-5 text-slate-900 stroke-[2.5]" />
               </button>
               <Link prefetch={false} href="/" className="flex items-center gap-1.5 min-w-0 shrink active:scale-95 transition-transform">
-                <Image src="/filezenith-logo.png" alt="FileZenith Logo" width={24} height={24} className="w-6 h-6 object-contain shrink-0" />
+                <img src="/filezenith-logo.png" alt="FileZenith Logo" width={24} height={24} fetchPriority="low" decoding="async" className="w-6 h-6 object-contain shrink-0" />
                 <span className="font-black text-xs sm:text-sm text-slate-900 truncate tracking-tight">FileZenith</span>
               </Link>
             </div>
           ) : (
             <Link prefetch={false} href="/" className="flex items-center gap-2 group shrink-0 active:scale-95 transition-transform duration-200">
-              <Image
+              <img
                 src="/filezenith-logo.png"
                 alt="FileZenith Logo"
                 width={28}
                 height={28}
+                fetchPriority="low"
+                decoding="async"
                 className={`object-contain transition-all duration-300 ${scrolled ? 'w-6 h-6' : 'w-7 h-7'}`}
               />
               <span className={`font-black tracking-tight text-slate-900 leading-none transition-all duration-300 ${scrolled ? 'text-xs sm:text-sm' : 'text-sm sm:text-base'}`}>
@@ -294,11 +295,13 @@ export function Navbar() {
 
       <div className="hidden md:flex max-w-7xl mx-auto px-4 lg:px-8 h-16 items-center justify-between gap-2 lg:gap-4">
         <Link prefetch={false} href="/" className="flex items-center gap-2.5 group shrink-0 active:scale-95 transition-transform duration-200">
-          <Image
+          <img
             src="/filezenith-logo.png"
             alt="FileZenith Logo"
             width={36}
             height={36}
+            fetchPriority="low"
+            decoding="async"
             className="w-9 h-9 object-contain group-hover:scale-105 transition-transform"
           />
           <div className="flex flex-col">
@@ -314,15 +317,11 @@ export function Navbar() {
               prefetch={false}
               href="/pdf-tools"
               onClick={closeAllNavbars}
-              className={`flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-xl whitespace-nowrap shrink-0 transition-all cursor-pointer ${
-                isActive('/pdf')
-                  ? 'bg-slate-900/10 text-slate-900 font-extrabold border border-slate-900/15 backdrop-blur-sm'
-                  : 'hover:bg-slate-100 hover:text-slate-900'
-              }`}
+              className={`fz-nav-item ${isActive('/pdf') ? 'fz-nav-active' : ''}`}
             >
               <FileText className="w-4 h-4 text-slate-700 shrink-0" />
               <span>PDF Studio</span>
-              <ChevronDown className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform duration-200 ${activeDropdown === 'pdf' ? 'rotate-180 text-slate-900' : ''}`} />
+              <ChevronDown className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform ${activeDropdown === 'pdf' ? 'rotate-180 text-slate-900' : ''}`} />
             </Link>
             {activeDropdown === 'pdf' && <NavbarDropdownPanel activeDropdown="pdf" closeAllNavbars={closeAllNavbars} />}
           </div>
@@ -333,15 +332,11 @@ export function Navbar() {
               prefetch={false}
               href="/image-tools"
               onClick={closeAllNavbars}
-              className={`flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-xl whitespace-nowrap shrink-0 transition-all cursor-pointer ${
-                isActive('/image')
-                  ? 'bg-slate-900/10 text-slate-900 font-extrabold border border-slate-900/15 backdrop-blur-sm'
-                  : 'hover:bg-slate-100 hover:text-slate-900'
-              }`}
+              className={`fz-nav-item ${isActive('/image') ? 'fz-nav-active' : ''}`}
             >
               <ImageIcon className="w-4 h-4 text-slate-700 shrink-0" />
               <span>Image Studio</span>
-              <ChevronDown className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform duration-200 ${activeDropdown === 'image' ? 'rotate-180 text-slate-900' : ''}`} />
+              <ChevronDown className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform ${activeDropdown === 'image' ? 'rotate-180 text-slate-900' : ''}`} />
             </Link>
             {activeDropdown === 'image' && <NavbarDropdownPanel activeDropdown="image" closeAllNavbars={closeAllNavbars} />}
           </div>
@@ -352,15 +347,11 @@ export function Navbar() {
               prefetch={false}
               href="/utility-tools"
               onClick={closeAllNavbars}
-              className={`flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-xl whitespace-nowrap shrink-0 transition-all cursor-pointer ${
-                isActive('/utility')
-                  ? 'bg-slate-900/10 text-slate-900 font-extrabold border border-slate-900/15 backdrop-blur-sm'
-                  : 'hover:bg-slate-100 hover:text-slate-900'
-              }`}
+              className={`fz-nav-item ${isActive('/utility') ? 'fz-nav-active' : ''}`}
             >
               <Wrench className="w-4 h-4 text-slate-700 shrink-0" />
               <span>Daily Utilities</span>
-              <ChevronDown className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform duration-200 ${activeDropdown === 'utility' ? 'rotate-180 text-slate-900' : ''}`} />
+              <ChevronDown className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform ${activeDropdown === 'utility' ? 'rotate-180 text-slate-900' : ''}`} />
             </Link>
             {activeDropdown === 'utility' && <NavbarDropdownPanel activeDropdown="utility" closeAllNavbars={closeAllNavbars} />}
           </div>
@@ -371,15 +362,11 @@ export function Navbar() {
               prefetch={false}
               href="/social-tools"
               onClick={closeAllNavbars}
-              className={`flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-xl whitespace-nowrap shrink-0 transition-all cursor-pointer ${
-                isActive('/social')
-                  ? 'bg-slate-900/10 text-slate-900 font-extrabold border border-slate-900/15 backdrop-blur-sm'
-                  : 'hover:bg-slate-100 hover:text-slate-900'
-              }`}
+              className={`fz-nav-item ${isActive('/social') ? 'fz-nav-active' : ''}`}
             >
               <Share2 className="w-4 h-4 text-slate-700 shrink-0" />
               <span>Social Tools</span>
-              <ChevronDown className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform duration-200 ${activeDropdown === 'social' ? 'rotate-180 text-slate-900' : ''}`} />
+              <ChevronDown className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform ${activeDropdown === 'social' ? 'rotate-180 text-slate-900' : ''}`} />
             </Link>
             {activeDropdown === 'social' && <NavbarDropdownPanel activeDropdown="social" closeAllNavbars={closeAllNavbars} />}
           </div>
@@ -390,11 +377,7 @@ export function Navbar() {
               prefetch={false}
               href="/blog"
               onClick={closeAllNavbars}
-              className={`flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-xl whitespace-nowrap shrink-0 transition-all cursor-pointer ${
-                isActive('/blog')
-                  ? 'bg-slate-900/10 text-slate-900 font-extrabold border border-slate-900/15 backdrop-blur-sm'
-                  : 'hover:bg-slate-100 hover:text-slate-900'
-              }`}
+              className={`fz-nav-item ${isActive('/blog') ? 'fz-nav-active' : ''}`}
             >
               <BookOpen className="w-4 h-4 text-slate-700 shrink-0" />
               <span>Guides &amp; Blog</span>
