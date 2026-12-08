@@ -4,71 +4,75 @@
 
 ---
 
-## 1. Property, Canonicals & Redirect Verification (Day 0 — Immediately After Deploy)
+## 1. Property Verification, Canonicals & Redirects (Day 0 — Immediately After Deploy)
 
-1. Confirm DNS/CDN and Worker deployment serve `https://www.filezenith.com/` with `200 OK` and that `https://filezenith.com/` (excluding `/ads.txt` and `/app-ads.txt`) returns a single `301` redirect to `https://www.filezenith.com/`.
-2. Confirm any `*.workers.dev` preview hostname returns `301` to `https://www.filezenith.com/` so preview deployments cannot enter Google's index.
-3. Spot-check representative legacy and consolidated `308` redirects in production (`curl -ILs -o /dev/null -w '%{http_code} %{redirect_url}\n'`):
+1. Verify both the **Domain property** (`filezenith.com`) and canonical **HTTPS `www` URL-prefix property** (`https://www.filezenith.com/`) in Google Search Console.
+2. Confirm DNS/CDN and Worker deployment serve `https://www.filezenith.com/` with `200 OK`, and that `https://filezenith.com/` (excluding `/ads.txt` and `/app-ads.txt`) returns a single `301` redirect to `https://www.filezenith.com/`.
+3. Confirm `*.workers.dev/*` preview hostnames return `301` to `https://www.filezenith.com/` so preview deployments cannot enter Google's index.
+4. Spot-check representative legacy and consolidated `308` redirects in production (`curl -ILs -o /dev/null -w '%{http_code} %{redirect_url}\n'`):
    - `/pdf/compress-to-50kb` → `/pdf/compress` (1 hop)
    - `/image/to-pdf` and `/image/png-to-pdf` → `/image/pics-to-pdf` (1 hop)
    - `/tools/ssc-cgl-photo-signature-resizer` → `/tools/ssc-photo-resizer` (1 hop)
    - `/tools/upsc-otr-photo-resizer` → `/tools/upsc-photo-resizer` (1 hop)
    - `/pdf` → `/pdf-tools`, `/image` → `/image-tools`, `/utility` → `/utility-tools`, `/social` → `/social-tools` (1 hop)
    - `/social/youtube-downloader` → `/social-tools` (1 hop)
-4. Verify `/does-not-exist-check` returns HTTP `404` with `<meta name="robots" content="noindex, follow">` (never soft-404 `200`).
-5. Verify `/ads.txt` works directly with `200 OK` on both `https://filezenith.com/ads.txt` and `https://www.filezenith.com/ads.txt`.
+5. Verify `/does-not-exist-check` returns HTTP `404` with `<meta name="robots" content="noindex, follow">` (never soft-404 `200`).
+6. Verify `/ads.txt` and `/app-ads.txt` return `200 OK` on both `https://filezenith.com/ads.txt` and `https://www.filezenith.com/ads.txt`.
 
 ---
 
-## 2. Sitemaps & Crawl Directives (Day 0)
+## 2. Submit Sitemaps & Verify Crawl Directives (Day 0)
 
 1. Verify `https://www.filezenith.com/robots.txt` (`200 OK`, `text/plain`) declares `User-agent: Googlebot`, `User-agent: Bingbot`, allows `/api/og`, disallows `/api/`, and references `Sitemap: https://www.filezenith.com/sitemap.xml`.
-2. Verify `https://www.filezenith.com/sitemap.xml` returns `200 OK`, contains all **182** canonical URLs (including `/govt-job-tools`, `/private-file-tools`, `/data-processing`, `/sitemap`, `/utility/text-repeater`, 52 blog articles, and 18 `/tools/*` routes), and contains zero `#` fragment URLs or `308` redirect sources.
+2. Verify `https://www.filezenith.com/sitemap.xml` returns `200 OK`, lists all **182** canonical URLs (including `/govt-job-tools`, `/private-file-tools`, `/data-processing`, `/sitemap`, `/utility/text-repeater`, 52 blog articles, and 18 `/tools/*` routes), and contains zero `#` fragments or `308` redirect sources.
 3. In Google Search Console → **Indexing → Sitemaps**:
    - Remove any stale non-`www` sitemap submissions if present.
-   - Submit `https://www.filezenith.com/sitemap.xml`.
-4. Submit the same sitemap in **Bing Webmaster Tools** (`https://www.filezenith.com/sitemap.xml`).
+   - Submit `https://www.filezenith.com/sitemap.xml` and verify `Success` status with ~182 discovered URLs.
+4. Submit `https://www.filezenith.com/sitemap.xml` in **Bing Webmaster Tools**.
 
 ---
 
-## 3. URL Inspection & Priority Re-Indexing (Days 0–3)
+## 3. URL Inspection & Request Indexing (Only After Validation Passes)
 
-Run **URL Inspection → Test Live URL → Request Indexing** on priority groups first:
+> **Important:** Do **not** click *Request Indexing* until **URL Inspection → Test Live URL** confirms HTTP `200`, the expected `https://www.filezenith.com/...` Google-selected/user-declared canonical, indexable status, rendered `<title>` / `<h1>`, and valid Rich Results on the deployed production origin.
 
-1. **Homepage & Navigation Hubs:**
-   - `/`
-   - `/sitemap`
-   - `/govt-job-tools`, `/pdf-tools`, `/image-tools`, `/utility-tools`, `/social-tools`, `/private-file-tools`, `/csc-cyber-cafe-tools`
-2. **Trust & Architecture Pages:**
-   - `/data-processing`, `/privacy`, `/security`, `/about`, `/editorial-policy`
-3. **Top Previously Affected / High-Intent Tool URLs:**
-   - `/pdf/compress`, `/pdf/compress-to-100kb`, `/pdf/compress-to-200kb`, `/pdf/compress-to-300kb`, `/pdf/compress-to-500kb`, `/pdf/compress-to-1mb`, `/pdf/merge`, `/pdf/mask-aadhaar`
-   - `/image/compress`, `/image/compress-to-20kb`, `/image/compress-to-50kb`, `/image/compress-to-100kb`, `/image/passport-maker`, `/image/pics-to-pdf`
-   - `/tools/ssc-photo-resizer`, `/tools/upsc-photo-resizer`, `/tools/pan-card-photo-resizer`, `/tools/signature-resizer-10-to-20kb`, `/tools/online-signature-maker`, `/tools/aadhaar-card-print`
-   - `/utility/text-repeater` (previously orphaned; now linked from footer/hub/HTML sitemap)
-4. **Top Blog Template Sample:**
-   - `/blog`, `/blog/aadhaar-card-print-size-guide`, `/blog/ssc-cgl-photo-signature-upload-rules-2026`
+Run **Test Live URL → Verify → Request Indexing** on priority groups first:
+
+1. **Homepage & Directory:** `/` and `/sitemap`
+2. **All Category Hubs:** `/govt-job-tools`, `/pdf-tools`, `/image-tools`, `/utility-tools`, `/social-tools`, `/private-file-tools`, `/csc-cyber-cafe-tools`, `/calculators`, `/developer-tools`, `/text-tools`, `/productivity-tools`, `/ai-tools`
+3. **Trust & Architecture Pages:** `/data-processing`, `/privacy`, `/security`, `/about`, `/editorial-policy`
+4. **Top Tool Routes:**
+   - `/pdf/compress`, `/pdf/compress-to-100kb`, `/pdf/compress-to-200kb`, `/pdf/compress-to-300kb`, `/pdf/compress-to-500kb`, `/pdf/compress-to-1mb`, `/pdf/merge`, `/pdf/split`, `/pdf/pdf-to-excel`, `/pdf/pdf-to-word`, `/pdf/ocr`, `/pdf/mask-aadhaar`
+   - `/image/compress`, `/image/compress-to-20kb`, `/image/compress-to-50kb`, `/image/compress-to-100kb`, `/image/passport-maker`, `/image/pics-to-pdf`, `/image/convert-heic`, `/image/webp-to-jpg`
+   - `/tools/ssc-photo-resizer`, `/tools/upsc-photo-resizer`, `/tools/ibps-sbi-photo-resizer`, `/tools/rrb-railway-photo-resizer`, `/tools/pan-card-photo-resizer`, `/tools/signature-resizer-10-to-20kb`, `/tools/online-signature-maker`, `/tools/aadhaar-card-print`
+   - `/utility/text-repeater` (previously orphaned; now linked from footer, `/text-tools`, and `/sitemap`)
+5. **Blog & Top Guide Template Sample:** `/blog`, `/blog/aadhaar-card-print-size-guide`, `/blog/ssc-cgl-photo-signature-upload-rules-2026`
 
 ---
 
-## 4. Rich Results, Schema & Indexing Issue Validation (Days 1–14)
+## 4. Review Search Console Indexing, HTTPS, Manual Actions & Security Reports
 
-1. In GSC → **Indexing → Pages**, click **Validate Fix** on legacy issue buckets once deployed:
-   - *Page with redirect* (confirm only intentional 308 sources appear; internal links now point directly to destinations)
-   - *Excluded by ‘noindex’* (confirm public tools/hubs index cleanly while only 404/error templates emit `noindex`)
-   - *Not found (404)* & *Crawled - currently not indexed*
-2. Spot-check live HTML via Google **Rich Results Test** on:
-   - `/` (`WebSite`, `Organization`, `SoftwareApplication`, `FAQPage`)
-   - `/govt-job-tools` (`CollectionPage`, `BreadcrumbList`, `WebApplication`, `FAQPage` — verify visible accordion parity)
-   - `/pdf/compress-to-100kb` (`BreadcrumbList`, `WebApplication`, `HowTo`, `FAQPage`)
-   - `/blog/aadhaar-card-print-size-guide` (`Article`/`BlogPosting`, `BreadcrumbList`, `FAQPage`)
-3. Confirm Search Console **Enhancements → FAQ / Breadcrumbs / Sitelinks Searchbox** report `0` parse or duplicate-field errors.
+1. **Review Page Indexing Report (`Indexing → Pages`):**
+   - Inspect and click **Validate Fix** on legacy issue buckets:
+     - *Page with redirect* (`27 URLs`) — confirm legacy `#hash` internal links are gone and remaining sources are clean 1-hop `308` redirects
+     - *Excluded by ‘noindex’* (`11 URLs`) — confirm `/utility/coin-flip`, `/utility/spin-the-wheel`, `/utility/random-number-picker`, `/utility/glassmorphism-generator`, and all public tools index properly while only 404/error routes remain `noindex`
+     - *Not found (404)* (`6 URLs`) & *Crawled - currently not indexed* (`6 URLs`) & *Discovered - currently not indexed* (`8 URLs`)
+2. **Review HTTPS Report (`Experience → HTTPS`):**
+   - Confirm `0` Non-HTTPS URLs, valid SSL/TLS certificate chain on Cloudflare edge, active HSTS (`max-age=63072000; includeSubDomains; preload`), and no mixed-content asset warnings.
+3. **Review Manual Actions (`Security & Manual Actions → Manual actions`):**
+   - Confirm **"No issues detected"** (critical given past programmatic SEO overlap and unverified guarantee/rating risk now remediated).
+4. **Review Security Issues (`Security & Manual Actions → Security issues`):**
+   - Confirm **"No issues detected"** (no deceptive downloads, malicious redirects, or social-engineering warnings).
+5. **Rich Results Validation (`Enhancements`):**
+   - Test `/` (`WebSite`, `Organization`, `SoftwareApplication`, `FAQPage`), `/govt-job-tools` (`CollectionPage`, `BreadcrumbList`, `WebApplication`, `FAQPage`), `/pdf/compress-to-100kb` (`BreadcrumbList`, `WebApplication`, `HowTo`, `FAQPage`), and `/blog/aadhaar-card-print-size-guide` (`Article`/`BlogPosting`, `BreadcrumbList`, `FAQPage`) via Rich Results Test to confirm `0` errors.
 
 ---
 
 ## 5. Core Web Vitals & Search Performance Monitoring (Weeks 1–4)
 
-1. Re-run **PageSpeed Insights** (Mobile & Desktop) on production URLs `/` and `/blog/aadhaar-card-print-size-guide` to verify real edge TTFB + simulated Mobile LCP (`< 2.5 s`, `< 2.0 s` local baseline), `CLS < 0.1`, and `TBT < 200 ms`.
-2. In GSC → **Experience → Core Web Vitals (Mobile)**, open the >2.5 s LCP issue group (`128 URLs`) and click **Validate Fix** after confirming live CrUX/PSI metrics on the blog template and homepage.
-3. Track **Search Results → Performance** weekly (by country = India vs Global, query clusters for `compress pdf 100kb`, `ssc photo resizer`, `signature resizer 10-20kb`, `aadhaar card print size`, and CTR recovery).
-4. Re-check Cloudflare Worker / Edge logs (anonymized HTTP status metrics only; zero PII/filenames logged in app routes) after deploy to ensure `/api/og` returns `200` with PNG images and no 5xx spikes occur.
+1. Run **PageSpeed Insights** (Mobile & Desktop) on live production `/` and `/blog/aadhaar-card-print-size-guide` to confirm edge TTFB and simulated Mobile LCP (`< 2.5 s`, local baseline `1.8–2.1 s`), `CLS < 0.1`, and `TBT < 200 ms`.
+2. In GSC → **Experience → Core Web Vitals (Mobile)**, open the >2.5 s LCP issue group (`128 URLs`) and click **Validate Fix** once production PSI passes.
+3. In **Performance → Search results**, monitor weekly trend lines (with India vs. Global country filters):
+   - Total impressions, clicks, average CTR (recovery from `0.6%`), and average position (recovery from `16`)
+   - Top query clusters (`compress pdf 100kb`, `compress pdf 200kb`, `signature resizer 10-20kb`, `ssc photo resizer`, `pan card photo resizer`, `aadhaar card print size`)
+4. Review Cloudflare Analytics / Worker error rates to verify `0` elevated 5xx responses on `/api/og`, `/api/fetch-url`, `/api/download-image`, and `/api/contact`.
