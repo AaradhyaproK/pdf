@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { FileText, ShieldAlert, CheckCircle, Scale } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service & Usage Rules | FileZenith',
+  title: 'Terms of Service & Fair Usage Guidelines',
   description:
     'Review the Terms of Service, acceptable use rules, browser-local processing boundaries, warranties, and contact info for FileZenith free online tools.',
   alternates: {

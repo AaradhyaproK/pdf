@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy & Data Handling | FileZenith',
+  title: 'Privacy Policy & Client-Side Data Handling',
   description:
     'Read FileZenith’s privacy policy: how local in-browser file tools work, exceptions for URL/CDN helpers, cookies, AdSense, analytics, and consent controls.',
   alternates: {

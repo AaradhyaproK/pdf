@@ -1802,7 +1802,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/social/youtube-thumbnail-downloader',
     title: 'YouTube Thumbnail Downloader & Photo Download (Full HD 1080p)',
     metaTitle: 'YouTube Thumbnail Downloader — HD 1080p Covers',
-    description: 'Download YouTube video cover thumbnails in MaxRes 1080p HD, 640p, and HQ quality for videos and Shorts via URL.',
+    description: 'Download YouTube video and Shorts cover thumbnails in MaxRes 1080p HD, 640p, and HQ quality directly from any video URL in seconds.',
     keywords: [
       'youtube thumbnail downloader',
       'youtube thumbnail download',

@@ -25,7 +25,7 @@ const CANONICAL = `${SITE_URL}/sitemap`;
 const OG_IMAGE = `${SITE_URL}/api/og?title=${encodeURIComponent('HTML Sitemap & Tool Directory')}&category=${encodeURIComponent('Directory')}&desc=${encodeURIComponent('Browse every PDF, Image, Government Exam, Utility, Trust Page, and Guide on FileZenith.')}&badge=${encodeURIComponent('Full Directory')}`;
 
 export const metadata: Metadata = {
-  title: 'HTML Sitemap & Tool Directory | FileZenith',
+  title: 'HTML Sitemap & All Browser Tool Directory',
   description:
     'Complete directory of FileZenith browser-based PDF, image, exam photo, utility tools, category hubs, trust policies, and guides.',
   alternates: { canonical: CANONICAL },

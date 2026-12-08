@@ -89,7 +89,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
           { name: 'Mask Aadhaar Card', slug: '/pdf/mask-aadhaar', description: 'Hide the first 8 digits of your Aadhaar card into XXXX-XXXX-1234 offline for KYC.', isPopular: true, badge: 'UIDAI Ready', iconName: 'ShieldCheck' },
           { name: 'Redact PDF Permanently', slug: '/pdf/redact', description: 'True zero-leak blackout tool that flattens vector layers to permanently destroy text underneath.', isPopular: true, badge: 'Zero-Leak', iconName: 'Eraser' },
           { name: 'PDF OCR Text Extractor', slug: '/pdf/ocr', description: 'Extract selectable text from scanned PDF pages and images using browser Tesseract OCR.', isPopular: true, badge: 'AI Wasm', iconName: 'FileCheck' },
-          { name: 'Password Protect PDF', slug: '/pdf/protect', description: 'Encrypt your PDF documents with military-grade passwords before emailing or sharing.', badge: 'Secure', iconName: 'Lock' },
+          { name: 'Password Protect PDF', slug: '/pdf/protect', description: 'Encrypt your PDF documents with 128-bit RC4 password protection locally in your browser before sharing.', badge: 'Secure', iconName: 'Lock' },
           { name: 'Remove PDF Password', slug: '/pdf/remove-password', description: 'Unlock and remove owner passwords from bank statements, payslips, and e-Aadhaar PDFs.', isPopular: true, badge: 'Unlock', iconName: 'Unlock' },
           { name: 'Watermark PDF', slug: '/pdf/watermark', description: 'Overlay custom confidential stamps, logos, or text watermarks across PDF pages.', iconName: 'Stamp' }
         ]

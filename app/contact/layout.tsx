@@ -4,7 +4,7 @@ const OG =
   'https://www.filezenith.com/api/og?title=Contact%20FileZenith%20Support&category=Support&badge=FileZenith';
 
 export const metadata: Metadata = {
-  title: 'Contact Support & Developer Team | FileZenith',
+  title: 'Contact Support & Developer Team',
   description:
     'Contact FileZenith support for bug reports, privacy questions, feature feedback, or portal preset corrections. Reach our developer team directly.',
   alternates: {

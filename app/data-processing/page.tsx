@@ -15,7 +15,7 @@ const CANONICAL = `${SITE_URL}/data-processing`;
 const OG_IMAGE = `${SITE_URL}/api/og?title=${encodeURIComponent('Data Processing Architecture & Privacy Transparency')}&category=${encodeURIComponent('Trust & Security')}&desc=${encodeURIComponent('Accurate per-tool breakdown of browser-local processing, on-demand CDN assets, network helpers, memory limits, and analytics telemetry.')}&badge=${encodeURIComponent('Transparency')}`;
 
 export const metadata: Metadata = {
-  title: 'Data Processing & Tool Architecture | FileZenith',
+  title: 'Data Processing & Tool Architecture Details',
   description:
     'Learn which FileZenith tools process files locally in your browser, which helpers fetch URLs or CDN AI/OCR assets, memory limits, and analytics disclosures.',
   alternates: {

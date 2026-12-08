@@ -20,8 +20,22 @@ export default function DownloadAppPage() {
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [isIOS, setIsIOS] = useState<boolean>(false);
   const [isInstalled, setIsInstalled] = useState<boolean>(false);
+  const [qrDataUrl, setQrDataUrl] = useState<string>('');
 
   useEffect(() => {
+    let active = true;
+    import('qrcode')
+      .then((QRCode) =>
+        QRCode.toDataURL('https://www.filezenith.com/download-app', {
+          width: 220,
+          margin: 1,
+          color: { dark: '#0f172a', light: '#ffffff' },
+        })
+      )
+      .then((url) => {
+        if (active) setQrDataUrl(url);
+      })
+      .catch(() => {});
     // Check if app is already running in standalone mode (service worker registration is handled by PWAInstaller)
     if (window.matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone) {
       setIsInstalled(true);
@@ -47,6 +61,7 @@ export default function DownloadAppPage() {
     });
 
     return () => {
+      active = false;
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
     };
   }, []);
@@ -200,23 +215,29 @@ export default function DownloadAppPage() {
           {/* Real Scannable QR Code Section for Scanning on Phone */}
           <div className="pt-2 flex flex-col sm:flex-row items-center gap-5 p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
             <div className="p-2.5 bg-white rounded-2xl border border-slate-200 shadow-sm shrink-0 flex items-center justify-center">
-              <img
-                src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https://www.filezenith.com/download-app&color=0f172a"
-                alt="Scan to open the FileZenith Web App install page"
-                width={220}
-                height={220}
-                className="w-28 h-28 sm:w-32 sm:h-32 object-contain rounded-xl"
-              />
+              {qrDataUrl ? (
+                <img
+                  src={qrDataUrl}
+                  alt="Scan to open the FileZenith Web App install page"
+                  width={220}
+                  height={220}
+                  className="w-28 h-28 sm:w-32 sm:h-32 object-contain rounded-xl"
+                />
+              ) : (
+                <div className="w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center rounded-xl bg-slate-100 text-slate-700" aria-label="Generating QR code">
+                  <QrCode className="w-12 h-12" aria-hidden="true" />
+                </div>
+              )}
             </div>
             <div className="space-y-1.5 text-center sm:text-left">
               <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 inline-block">
                 Mobile Handoff QR Code
               </span>
-              <h4 className="text-sm font-black text-slate-900 flex items-center justify-center sm:justify-start gap-1.5">
+              <h2 className="text-sm font-black text-slate-900 flex items-center justify-center sm:justify-start gap-1.5">
                 <span>Scan with Phone Camera to Install App</span>
-              </h4>
+              </h2>
               <p className="text-xs text-slate-600 font-medium leading-relaxed">
-                Point your iPhone Camera or Android camera at this QR code (rendered externally via goqr.me for this static URL only) to open this install page directly on your phone.
+                Point your iPhone Camera or Android camera at this QR code (generated locally in your browser) to open this install page directly on your phone.
               </p>
               <div className="pt-1">
                 <span className="text-[11px] font-mono font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-100 inline-block">

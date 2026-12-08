@@ -941,8 +941,8 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
                       {art.badge}
                     </span>
                     {art.readTime && (
-                      <span className="text-[10px] font-semibold text-slate-400 flex items-center gap-1">
-                        <Clock className="w-3 h-3" />
+                      <span className="text-[10px] font-semibold text-slate-600 flex items-center gap-1">
+                        <Clock className="w-3 h-3" aria-hidden="true" />
                         {art.readTime}
                       </span>
                     )}

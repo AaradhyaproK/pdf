@@ -12,6 +12,8 @@
     "deploy": "npm run build:cloudflare && wrangler deploy",
     "deploy:dry": "npm run build:cloudflare && wrangler deploy --dry-run",
     "typecheck": "tsc --noEmit",
+    "validate:seo": "node scripts/validate-seo.mjs",
+    "test": "node --test tests/*.test.mjs",
     "revenue:model": "node scripts/revenue-model.mjs"
   },
   "dependencies": {

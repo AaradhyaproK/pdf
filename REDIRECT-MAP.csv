@@ -1,0 +1,48 @@
+source_path_or_rule,destination_url,http_status,mechanism,reason,notes
+https://filezenith.com/* (except /ads.txt & /app-ads.txt),https://www.filezenith.com/*,301,proxy.ts,Non-www to www host canonicalization,Preserves pathname and query string; /ads.txt and /app-ads.txt served directly on apex host per Google Ads requirements
+https://*.workers.dev/*,https://www.filezenith.com/*,301,proxy.ts,Workers preview domain canonicalization,Prevents indexing of preview/workers.dev origins
+/pdf/compress-to-50kb,/pdf/compress,308,next.config.ts (permanent: true),Consolidated PDF compression preset,1-hop permanent redirect to universal /pdf/compress
+/tools/railway-rrb-photo-resizer,/tools/rrb-railway-photo-resizer,308,next.config.ts (permanent: true),Duplicate exam preset consolidation,Normalized to canonical preset slug
+/tools/ibps-photo-resizer,/tools/ibps-sbi-photo-resizer,308,next.config.ts (permanent: true),Duplicate exam preset consolidation,Normalized to canonical IBPS/SBI banking preset
+/tools/sbi-po-photo-resizer,/tools/ibps-sbi-photo-resizer,308,next.config.ts (permanent: true),Duplicate exam preset consolidation,Normalized to canonical IBPS/SBI banking preset
+/tools/ssc-cgl-photo-signature-resizer,/tools/ssc-photo-resizer,308,next.config.ts (permanent: true),Duplicate exam preset consolidation,Removed stale key from PRESET_REGISTRY and TOOL_DEEP_DIVES
+/tools/upsc-otr-photo-resizer,/tools/upsc-photo-resizer,308,next.config.ts (permanent: true),Duplicate exam preset consolidation,Removed stale key from PRESET_REGISTRY and TOOL_DEEP_DIVES
+/tools/jee-photo-resizer,/tools/jee-cuet-photo-resizer,308,next.config.ts (permanent: true),Duplicate exam preset consolidation,Normalized to canonical JEE/CUET preset
+/tools/cuet-photo-resizer,/tools/jee-cuet-photo-resizer,308,next.config.ts (permanent: true),Duplicate exam preset consolidation,Normalized to canonical JEE/CUET preset
+/utility/roll-the-dice,/utility/dice-roller,308,next.config.ts (permanent: true),Duplicate novelty utility consolidation,1-hop permanent redirect
+/pdf,/pdf-tools,308,next.config.ts (permanent: true),Short category alias to canonical hub,BreadcrumbList updated to emit /pdf-tools directly
+/image,/image-tools,308,next.config.ts (permanent: true),Short category alias to canonical hub,BreadcrumbList updated to emit /image-tools directly
+/utility,/utility-tools,308,next.config.ts (permanent: true),Short category alias to canonical hub,BreadcrumbList updated to emit /utility-tools directly
+/social,/social-tools,308,next.config.ts (permanent: true),Short category alias to canonical hub,BreadcrumbList updated to emit /social-tools directly
+/image/heic-to-jpg,/image/convert-heic,308,next.config.ts (permanent: true),Legacy image converter route consolidation,1-hop permanent redirect
+/image/to-pdf,/image/pics-to-pdf,308,next.config.ts (permanent: true),Legacy image-to-PDF route consolidation,Cleaned stale keys from SEO_REGISTRY and TOOL_DEEP_DIVES
+/image/png-to-pdf,/image/pics-to-pdf,308,next.config.ts (permanent: true),Legacy PNG-to-PDF route consolidation,Cleaned stale keys from SEO_REGISTRY, TOOL_DEEP_DIVES, and llm*.txt
+/image/passport-photo-maker,/image/passport-maker,308,next.config.ts (permanent: true),Legacy passport route alias,1-hop permanent redirect
+/image/resize-signature,/tools/signature-resizer-10-to-20kb,308,next.config.ts (permanent: true),Legacy signature resize route consolidation,Routes to canonical 10-20KB signature resizer
+/image/convert,/image/jpg-to-png,308,next.config.ts (permanent: true),Legacy generic converter consolidation,1-hop permanent redirect
+/guides/:slug,/blog/:slug,308,next.config.ts (permanent: true),Legacy /guides/ path migration,1-hop permanent redirect
+/guides,/blog,308,next.config.ts (permanent: true),Legacy /guides index migration,1-hop permanent redirect
+/presets/ssc-pdf-200kb,/pdf/compress-to-200kb,308,next.config.ts (permanent: true),Legacy preset URL migration,Placed above /presets/:slug wildcard to stay 1-hop
+/presets/upsc-pdf-300kb,/pdf/compress-to-300kb,308,next.config.ts (permanent: true),Legacy preset URL migration,Placed above /presets/:slug wildcard to stay 1-hop
+/blog/income-tax-slabs-fy-2025-26,/blog/old-vs-new-tax-regime-calculator-guide,308,next.config.ts (permanent: true),Outdated tax year guide consolidation,1-hop permanent redirect to current tax guide
+/tools/compress-image-to-20kb,/image/compress-to-20kb,308,next.config.ts (permanent: true),Legacy /tools/ image compressor consolidation,1-hop permanent redirect
+/tools/pdf-to-excel,/pdf/pdf-to-excel,308,next.config.ts (permanent: true),Legacy /tools/ PDF-to-Excel consolidation,1-hop permanent redirect
+/tools/compress-image-to-50kb,/image/compress-to-50kb,308,next.config.ts (permanent: true),Legacy /tools/ image compressor consolidation,1-hop permanent redirect
+/tools/compress-image-to-100kb,/image/compress-to-100kb,308,next.config.ts (permanent: true),Legacy /tools/ image compressor consolidation,1-hop permanent redirect
+/tools/exam-age-calculator,/utility/age-calculator,308,next.config.ts (permanent: true),Legacy /tools/ age calculator consolidation,1-hop permanent redirect
+/tools/cgpa-to-percentage,/utility/cgpa-to-percentage,308,next.config.ts (permanent: true),Legacy /tools/ CGPA route consolidation,1-hop permanent redirect
+/calculators/age-calculator,/utility/age-calculator,308,next.config.ts (permanent: true),Legacy /calculators/ route consolidation,1-hop permanent redirect
+/calculators/cgpa-to-percentage,/utility/cgpa-to-percentage,308,next.config.ts (permanent: true),Legacy /calculators/ route consolidation,1-hop permanent redirect
+/utility/love-calculator,/image/greeting-card-maker,308,next.config.ts (permanent: true),Retired novelty utility consolidation,1-hop permanent redirect
+/presets/:slug,/tools/:slug,308,next.config.ts (permanent: true),Legacy /presets/ wildcard migration,1-hop permanent redirect after exact preset exceptions
+/privacy-policy,/privacy,308,next.config.ts (permanent: true),Legal URL alias,1-hop permanent redirect
+/terms-of-service,/terms,308,next.config.ts (permanent: true),Legal URL alias,1-hop permanent redirect
+/terms-and-conditions,/terms,308,next.config.ts (permanent: true),Legal URL alias,1-hop permanent redirect
+/contact-us,/contact,308,next.config.ts (permanent: true),Trust URL alias,1-hop permanent redirect
+/about-us,/about,308,next.config.ts (permanent: true),Trust URL alias,1-hop permanent redirect
+/social/youtube-downloader,/social-tools,308,next.config.ts (permanent: true),Retired video downloader route,1-hop permanent redirect directly to /social-tools hub
+/social/youtube-shorts-downloader,/social-tools,308,next.config.ts (permanent: true),Retired video downloader route,1-hop permanent redirect directly to /social-tools hub
+/social/twitter-downloader,/social-tools,308,next.config.ts (permanent: true),Retired video downloader route,1-hop permanent redirect directly to /social-tools hub
+/social/linkedin-downloader,/social-tools,308,next.config.ts (permanent: true),Retired video downloader route,1-hop permanent redirect directly to /social-tools hub
+/social/instagram-downloader,/social-tools,308,next.config.ts (permanent: true),Retired video downloader route,1-hop permanent redirect directly to /social-tools hub
+/social/instagram-reels-downloader,/social-tools,308,next.config.ts (permanent: true),Retired video downloader route,1-hop permanent redirect directly to /social-tools hub

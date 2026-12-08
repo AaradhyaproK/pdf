@@ -1182,8 +1182,8 @@ export function CategoryHubPage({
                       <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700">
                         {art.tag}
                       </span>
-                      <span className="text-[10px] font-medium text-slate-400 flex items-center gap-1">
-                        <Clock className="w-3 h-3" />
+                      <span className="text-[10px] font-medium text-slate-600 flex items-center gap-1">
+                        <Clock className="w-3 h-3" aria-hidden="true" />
                         {art.readTime}
                       </span>
                     </div>

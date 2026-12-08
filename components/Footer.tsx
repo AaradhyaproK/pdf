@@ -146,10 +146,10 @@ export function Footer() {
               <span>Local Processing Disclosure</span>
             </Link>
 
-            <div className="space-y-1.5 pt-1 text-xs font-semibold text-slate-700">
+            <div className="space-y-1 pt-1 text-xs font-semibold text-slate-700">
               <a
                 href="mailto:contact@filezenith.com"
-                className="flex items-center gap-2 hover:text-indigo-600 transition-colors"
+                className="flex items-center gap-2 py-1.5 min-h-[28px] hover:text-indigo-600 transition-colors"
               >
                 <Mail className="w-3.5 h-3.5 text-slate-600" aria-hidden="true" />
                 <span>contact@filezenith.com</span>
@@ -158,7 +158,7 @@ export function Footer() {
                 href="https://www.instagram.com/file_zenith/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-rose-600 transition-colors"
+                className="flex items-center gap-2 py-1.5 min-h-[28px] hover:text-rose-600 transition-colors"
               >
                 <ExternalLink className="w-3.5 h-3.5 text-slate-600" aria-hidden="true" />
                 <span>Follow on Instagram @file_zenith</span>

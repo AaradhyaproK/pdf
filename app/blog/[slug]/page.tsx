@@ -450,7 +450,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Instant Online Engine</span>
                   </div>
-                  <h3 className="text-xl font-black text-white">Use Tool Directly in Browser</h3>
+                  <h2 className="text-xl font-black text-white">Use Tool Directly in Browser</h2>
                   <p className="text-xs text-slate-300 font-medium">
                     Your files never leave your browser. 100% free, zero login required.
                   </p>
