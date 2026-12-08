@@ -2989,110 +2989,6 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> =
       }
     ]
   },
-  "/image/to-pdf": {
-    "slug": "/image/to-pdf",
-    "badge": "ISO 32000 Image Container Compiler",
-    "heading": "In-Depth Technical Guide: Converting JPG & PNG Images into Standardized PDF Documents",
-    "subheading": "Comprehensive engineering manual detailing raster XObject embedding, page aspect ratio fitting (A4 vs Letter), margin padding, and multi-photo PDF compilation.",
-    "sections": [
-      {
-        "title": "1. Mathematical Mechanics: Wrapping Raster XObjects in PDF Containers",
-        "paragraphs": [
-          "Converting image files (JPEG, PNG, WebP) into a Portable Document Format (PDF) file does not require transcribing visual pixels into text or executing lossy re-encoding. Under the ISO 32000 standard, a PDF acts as a sophisticated binary container. Images are embedded as discrete raster indirect objects designated as /XObject with a /Subtype /Image dictionary.",
-          "FileZenith's client-side compiler takes raw image byte streams, wraps them in ISO-compliant PDF dictionary wrappers, and injects precise Do (Draw Object) operators into the page content stream. For JPEG files, the original DCTDecode compressed bitstream is embedded directly without re-compression, guaranteeing zero generation loss and instantaneous sub-second execution speeds in local device RAM."
-        ],
-        "bullets": [
-          "Zero Re-Compression Loss: Directly embeds original JPEG DCT bitstreams into PDF image streams without re-encoding.",
-          "ISO 32000-1 Compliance: Creates clean, universally readable PDF files compatible with all desktop and mobile viewers.",
-          "Color Space Preservation: Retains native DeviceRGB or sRGB color dictionaries, preventing washed-out tones."
-        ]
-      },
-      {
-        "title": "2. Page Geometry, Margins & Aspect Ratio Fitting (A4 vs Letter)",
-        "paragraphs": [
-          "A significant challenge when compiling images into PDF pages is handling conflicting aspect ratios. Photos captured on digital cameras typically possess 4:3 or 3:2 ratios, whereas standard office paper sizes\u2014such as ISO A4 (595 \u00d7 842 pt) and US Letter (612 \u00d7 792 pt)\u2014possess distinct geometric proportions. Naively stretching images to fill page boundaries distorts faces and objects unacceptably.",
-          "FileZenith provides versatile page layout modalities: 'Fit to Page' (automatically scales the image proportionally within page margins with letterbox buffers), 'Fill Page' (crops slightly to fill every millimeter of the page), and 'Original Size' (creates custom PDF page dimensions matching the exact pixel dimensions of the image at 72, 150, or 300 DPI). You can also configure page margins (No Margin, Small Margin, or Wide Margin) and page orientation (Portrait or Landscape)."
-        ],
-        "bullets": [
-          "Proportional Scaling: Preserves natural photographic aspect ratios with clean, professional margin buffers.",
-          "Standard Page Sizes: Pre-configured presets for international A4, US Letter, Legal, and custom canvas dimensions.",
-          "Orientation Auto-Detection: Automatically assigns portrait or landscape orientation to match each image's geometry."
-        ]
-      },
-      {
-        "title": "3. Step-by-Step Practical Conversion Workflow",
-        "paragraphs": [
-          "To compile receipts, scanned documents, or photo collections into a clean, unified PDF document, follow this streamlined workflow. First, drag and drop all your images into FileZenith's visual conversion workspace. The client engine loads the images into local memory and displays interactive thumbnail cards.",
-          "Second, drag thumbnails to rearrange the page sequence into your desired reading order. Third, configure layout settings: select page size (A4 or Letter), set orientation (Portrait, Landscape, or Auto), and choose margin padding. Finally, click Convert to PDF. The WebAssembly engine compiles the PDF in local RAM in seconds, ready for immediate download without watermarks."
-        ],
-        "bullets": [
-          "Step 1: Multi-Image Ingestion - Drag dozens of photos into local browser memory with zero network latency.",
-          "Step 2: Visual Drag-and-Drop - Arrange page order intuitively using interactive drag-and-drop thumbnail cards.",
-          "Step 3: Layout Calibration - Choose page size (A4/Letter), orientation, and margin buffers with live preview.",
-          "Step 4: Rapid Local Compilation - The engine compiles multi-page PDF documents locally in seconds.",
-          "Step 5: Instant Export - Download the finalized, organized PDF immediately with complete privacy."
-        ]
-      },
-      {
-        "title": "4. Enterprise & Academic Use Cases: Receipts, Portfolios & Forms",
-        "paragraphs": [
-          "Converting images to PDF is an indispensable utility across business administration, academic admissions, and accounting. Business travelers and corporate employees frequently photograph expense receipts and restaurant bills; converting them into a single structured PDF dossier simplifies expense report filing and reimbursement audits.",
-          "In academic and university admissions, students photograph handwritten homework assignments, lab experiment notebooks, and degree certificates. Converting these multi-image collections into a unified PDF document ensures clean submission through university learning management systems (like Canvas and Blackboard) without upload format errors."
-        ],
-        "bullets": [
-          "Expense Reporting: Consolidates photographic receipts into clean, sequential PDF expense vouchers.",
-          "Academic Assignments: Combines smartphone photos of handwritten homework into a single submission file.",
-          "Official Portal Compliance: Prepares multi-image document dockets for government job and visa gateways."
-        ]
-      },
-      {
-        "title": "5. Common Pitfalls & Client-Side Privacy Guarantees",
-        "paragraphs": [
-          "A common pitfall when converting smartphone photos to PDF is uncorrected page rotation. Photos taken on mobile cameras occasionally have incorrect orientation tags, causing pages to appear sideways in the compiled PDF. FileZenith automatically parses EXIF orientation metadata to display every page right-side up, and provides one-click manual rotation controls on individual thumbnails.",
-          "Crucially, compiling photos of personal tax receipts, medical bills, or academic marksheets on cloud websites introduces severe data confidentiality liabilities. FileZenith executes 100% locally in your web browser. Zero bytes of your photographs are ever transmitted over the network or saved in cloud databases, guaranteeing total data sovereignty and privacy."
-        ],
-        "bullets": [
-          "EXIF Orientation Parsing: Automatically orients smartphone photos right-side up without manual rotation.",
-          "File Size Efficiency: Compact container compilation produces streamlined PDFs without bloated overhead.",
-          "Absolute Data Privacy: Client-side WebAssembly execution ensures private personal documents remain 100% on your machine."
-        ]
-      }
-    ],
-    "faqs": [
-      {
-        "question": "How do I convert multiple JPG or PNG images into a single PDF file?",
-        "answer": "Upload your photos to FileZenith's Image to PDF converter, drag the thumbnails into your desired page order, select your preferred page size (like A4 or Letter), and click Convert to PDF to download your combined document instantly."
-      },
-      {
-        "question": "Will converting images to PDF reduce their sharpness or quality?",
-        "answer": "No. FileZenith wraps your original image files directly into standard PDF container objects without re-compressing them, preserving 100% of their original photographic resolution and sharpness."
-      },
-      {
-        "question": "Can I arrange the order of images before generating the PDF?",
-        "answer": "Yes! FileZenith provides an intuitive visual drag-and-drop thumbnail grid where you can easily reorder, rotate, or delete individual pictures before compiling."
-      },
-      {
-        "question": "Can I set page margins or choose between A4 and US Letter sizes?",
-        "answer": "Yes! You can choose standard A4 or US Letter paper sizes, set page orientation to Portrait or Landscape, and adjust margins from No Margin to Small or Wide margins."
-      },
-      {
-        "question": "What image formats can I convert to PDF?",
-        "answer": "FileZenith supports all common digital image formats, including JPEG, JPG, PNG, WebP, BMP, and Apple HEIC."
-      },
-      {
-        "question": "Are my personal photos or scanned receipts uploaded to any cloud server?",
-        "answer": "Never. FileZenith compiles your PDF entirely within your web browser via WebAssembly. Your images never leave your local device and are never uploaded to any remote server."
-      },
-      {
-        "question": "Are watermarks or FileZenith branding added to compiled image PDFs?",
-        "answer": "No. The compiled PDF document contains solely your selected images placed cleanly on vector page canvases without any FileZenith branding, headers, or watermarks."
-      },
-      {
-        "question": "Can I convert images to PDF on my iPhone, iPad, or Android phone?",
-        "answer": "Yes. You can select camera roll pictures or mobile photo library shots in mobile Safari or Android Chrome and compile them directly into an organized PDF right on your handheld device."
-      }
-    ]
-  },
   "/image/png-to-jpg": {
     "slug": "/image/png-to-jpg",
     "badge": "Lossless to Lossy Quantization Engine",
@@ -3194,110 +3090,6 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> =
       {
         "question": "Can I convert PNG to JPG on my iPhone, iPad, or Android phone?",
         "answer": "Yes. The client-side canvas conversion runs seamlessly in mobile Safari and Chrome, allowing you to convert transparent PNG graphics into lightweight JPGs on your phone without installing an app."
-      }
-    ]
-  },
-  "/image/png-to-pdf": {
-    "slug": "/image/png-to-pdf",
-    "badge": "Lossless PNG Container Compiler",
-    "heading": "In-Depth Technical Guide: Combining & Converting PNG Images to Structured PDF",
-    "subheading": "Comprehensive engineering manual detailing lossless FlateDecode PNG stream wrapping, alpha channel matte handling, page layout geometry, and multi-file PDF compilation.",
-    "sections": [
-      {
-        "title": "1. Lossless Stream Wrapping: Preserving PNG Deflate Streams in PDF",
-        "paragraphs": [
-          "PNG images utilize the zlib Deflate compression algorithm, which is natively supported within the ISO 32000 PDF standard under the /Filter /FlateDecode specification. Unlike crude converters that decompress PNG images into raw pixels and re-compress them as lossy JPEGs, an advanced PDF compiler can extract the PNG IDAT binary stream and wrap it directly into an unadulterated PDF /XObject stream dictionary.",
-          "FileZenith's client-side engine performs direct stream wrapping. This ensures that technical blueprints, UI screenshots, vector diagrams, and financial tables preserved in PNG format retain 100% of their lossless pixel fidelity when compiled into PDF. Zero lossy compression artifacts are introduced, ensuring that fine lines and text stay pin-sharp when printed or zoomed."
-        ],
-        "bullets": [
-          "Lossless Stream Ingestion: Maps PNG FlateDecode streams directly into PDF XObjects with zero pixel degradation.",
-          "Zero Re-Encoding Artifacts: Eliminates JPEG ringing halos and color bleeding across sharp text and diagram edges.",
-          "Color Depth Integrity: Preserves 24-bit TrueColor and 8-bit indexed palette color structures losslessly."
-        ]
-      },
-      {
-        "title": "2. Alpha Transparency Handling & Matte Background Blending",
-        "paragraphs": [
-          "A distinctive feature of PNG images is the 8-bit alpha transparency channel. When incorporating transparent PNG graphics into a PDF document, the compiler must determine how transparent pixels interact with the PDF page canvas. Under ISO 32000, transparency can be preserved using an independent /SMask (Soft Mask) dictionary, or flattened against a solid page color.",
-          "FileZenith provides versatile transparency handling: preserve full alpha channel transparency using PDF soft masks (ideal for graphic design assets and overlays), or cleanly matte transparent pixels against pure white (#FFFFFF) for standard document printing. The engine calculates pre-multiplied alpha values accurately, preventing dark boundary halos around graphic elements."
-        ],
-        "bullets": [
-          "/SMask Soft Mask Support: Preserves authentic transparency channels within the compiled PDF structure.",
-          "Clean Matte Flattening: Blends transparent graphics onto pure white paper canvases without dark halo borders.",
-          "Vector Graphic Clarity: Guarantees that logos, signatures, and schematics render with crisp, publication-ready contrast."
-        ]
-      },
-      {
-        "title": "3. Step-by-Step Practical Conversion Workflow",
-        "paragraphs": [
-          "To compile multiple PNG screenshots, design proofs, or scanned forms into a structured, shareable PDF, follow this streamlined workflow. First, drag and drop all your PNG files into FileZenith's visual conversion workspace. The client engine loads the files into local browser memory and displays interactive thumbnail cards.",
-          "Second, drag thumbnails to arrange your desired sequential page order. Third, select your page formatting: choose standard A4 or US Letter sizes, set orientation to Portrait or Landscape, and adjust margin buffers (No Margin, Small, or Standard). Finally, click Convert to PDF to generate and download your unified, print-ready document in seconds with complete privacy."
-        ],
-        "bullets": [
-          "Step 1: Multi-PNG Ingestion - Drag dozens of PNG screenshots or graphics into local browser memory at once.",
-          "Step 2: Visual Drag-and-Drop - Arrange page sequence intuitively using interactive thumbnail cards.",
-          "Step 3: Geometry Calibration - Configure page dimensions (A4/Letter), margins, and orientation with live preview.",
-          "Step 4: Rapid Local Compilation - The engine compiles multi-page PDF documents locally in seconds.",
-          "Step 5: Instant Export - Download the finalized, organized PDF immediately with zero watermarks or server delays."
-        ]
-      },
-      {
-        "title": "4. Enterprise & Creative Use Cases: UI Wireframes, Receipts & Schematics",
-        "paragraphs": [
-          "Converting PNG images to PDF is a daily necessity across UI/UX design, software engineering, and corporate administration. Product designers and software developers capture dozens of PNG interface mockups and wireframes; compiling them into a structured, sequential PDF document simplifies client design presentations and executive approvals.",
-          "In technical engineering and architecture, CAD schematics, circuit diagrams, and patent drawings saved as high-resolution PNGs must often be submitted as formal PDF documentation. FileZenith ensures that every diagram maintains pin-sharp line clarity without the fuzziness caused by lossy JPEG converters."
-        ],
-        "bullets": [
-          "UI/UX Design Portfolios: Combines application wireframes and mockups into professional client presentation dockets.",
-          "Technical Engineering Schematics: Converts high-res circuit diagrams and CAD drawings into clean vector-sharp PDFs.",
-          "Corporate Invoicing: Consolidates digital invoice screenshots into unified, audit-compliant financial PDF records."
-        ]
-      },
-      {
-        "title": "5. Common Pitfalls & Client-Side Zero-Cloud Privacy",
-        "paragraphs": [
-          "A common pitfall when converting PNG images to PDF is dealing with inconsistent image dimensions. When combining PNG files with widely varying pixel widths (e.g., a 1920 \u00d7 1080 screenshot and an 800 \u00d7 600 diagram), selecting 'Fit to A4' ensures that all pages standardize on consistent paper dimensions with elegant margin framing, creating a polished, uniform presentation.",
-          "Crucially, compiling proprietary application designs, confidential patent drawings, or personal financial receipts on cloud conversion websites introduces serious confidentiality risks. FileZenith executes 100% locally in your web browser. Zero bytes of your PNG images are ever transmitted over the network or saved in external databases, guaranteeing total data sovereignty and privacy."
-        ],
-        "bullets": [
-          "Dimensional Harmonization: Scales diverse PNG resolutions onto uniform A4 or Letter pages without distortion.",
-          "Zero Server Upload: Proprietary corporate designs and personal documents remain strictly on your local computer.",
-          "High-Speed Execution: Multi-threaded WebAssembly compiles large multi-image sets in seconds without network bottlenecks."
-        ]
-      }
-    ],
-    "faqs": [
-      {
-        "question": "How do I combine multiple PNG images into a single PDF document?",
-        "answer": "Upload your PNG images to FileZenith's PNG to PDF converter, drag the thumbnails into your desired sequential page order, choose your preferred paper size (such as A4 or Letter), and click Convert to PDF to download your combined document instantly."
-      },
-      {
-        "question": "Will converting PNG to PDF reduce the sharpness of text or diagrams?",
-        "answer": "No. FileZenith uses lossless stream wrapping, embedding your PNG images into the PDF structure with 100% pixel-for-pixel mathematical fidelity, ensuring sharp lines and crisp text."
-      },
-      {
-        "question": "How does FileZenith handle transparent PNG backgrounds when creating a PDF?",
-        "answer": "FileZenith cleanly blends transparent PNG areas onto a pure white page background (or preserves alpha soft masks), preventing unsightly black backgrounds or dark fringing around graphic elements."
-      },
-      {
-        "question": "Can I arrange the order of pages before saving the PDF?",
-        "answer": "Yes! FileZenith provides an intuitive visual drag-and-drop thumbnail grid where you can easily reorder, rotate, or delete individual pages before generating the PDF."
-      },
-      {
-        "question": "Can I set page margins or choose between A4 and Letter paper?",
-        "answer": "Yes. You can select standard international A4 or US Letter paper sizes, set orientation to Portrait or Landscape, and configure margins from No Margin to Small or Wide margins."
-      },
-      {
-        "question": "Are my confidential design mockups uploaded to any remote server?",
-        "answer": "Never. FileZenith compiles your PDF entirely within your web browser via WebAssembly. Your images never leave your local device and are never uploaded to any cloud server or database."
-      },
-      {
-        "question": "Does the exported PNG-to-PDF portfolio contain any commercial watermarks or page stamps?",
-        "answer": "No. The resulting PDF document is completely clean of watermarks, headers, or promotional text, making it suitable for professional design portfolios and print distribution."
-      },
-      {
-        "question": "Can I convert PNG to PDF on an iPhone, iPad, or Android phone?",
-        "answer": "Yes. Touchscreen drag-and-drop and mobile file picker integration allow you to sequence PNG illustrations and screenshots into a single multi-page PDF directly on your tablet or smartphone."
       }
     ]
   },
@@ -10237,7 +10029,143 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> =
       },
       {
         "question": "Are there any watermarks or hidden subscription fees?",
-        "answer": "Zero watermarks and zero hidden fees. Unlike commercial greeting card sites that charge per download or lock high-resolution PDFs behind paywalls, FileZenith is 100% free forever."
+        "answer": "Zero watermarks and zero hidden fees. FileZenith is free to use without subscriptions or commercial branding overlays."
+      }
+    ]
+  },
+  "/tools/ibps-sbi-photo-resizer": {
+    "slug": "/tools/ibps-sbi-photo-resizer",
+    "badge": "IBPS & SBI Format Guide",
+    "heading": "Formatting Guide: IBPS PO, Clerk & SBI Bank Application Photos (200x230 px)",
+    "subheading": "Practical checklist for 20-50 KB bank exam photographs, 10-20 KB signatures, left thumb impressions, and handwritten declarations.",
+    "sections": [
+      {
+        "title": "1. Dimension & KB Boundaries Across Banking Recruitment Portals",
+        "paragraphs": [
+          "Banking recruitment portals operated by IBPS (PO, Clerk, SO, RRB) and the State Bank of India routinely ask for 4 separate uploads: a recent passport photograph (20 KB to 50 KB, preferred 200 x 230 pixels), signature (10 KB to 20 KB, 140 x 60 pixels), left thumb impression, and a handwritten declaration.",
+          "File requirements can change between notification cycles, so confirm the exact notification annexure on the official IBPS or SBI portal before final upload."
+        ],
+        "bullets": [
+          "Photograph: JPEG/JPG format, 200 x 230 px aspect ratio, typically 20 KB to 50 KB.",
+          "Signature: Black ink on white paper, 10 KB to 20 KB (capital letters disallowed).",
+          "Local Processing: Photos and identity scans are cropped and compressed in your browser memory."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is the exact photo size and pixel requirement for IBPS PO and SBI exams?",
+        "answer": "Most IBPS and SBI notices specify a recent passport photograph of 200 x 230 pixels (roughly 4.5 cm x 3.5 cm) in JPEG/JPG format sized between 20 KB and 50 KB. Always verify the current cycle brochure."
+      },
+      {
+        "question": "What are the signature and thumb impression limits for bank applications?",
+        "answer": "Signatures typically require 140 x 60 pixels between 10 KB and 20 KB (black ink on white paper, not in all-caps), while left thumb impressions often specify 240 x 240 pixels between 20 KB and 50 KB."
+      },
+      {
+        "question": "Why does the IBPS portal reject photos slightly over 50 KB or under 20 KB?",
+        "answer": "Banking portals run strict client and server file checks on byte size. FileZenith targets ~45 KB with high clarity so your JPEG lands safely inside the allowed window."
+      }
+    ]
+  },
+  "/tools/rrb-railway-photo-resizer": {
+    "slug": "/tools/rrb-railway-photo-resizer",
+    "badge": "Railway RRB Upload Guide",
+    "heading": "Formatting Guide: RRB NTPC, Group D & ALP Application Photos (30-50 KB)",
+    "subheading": "Practical guide for preparing light-background JPEG portraits and clear black-ink signatures for rrbapply.gov.in uploads.",
+    "sections": [
+      {
+        "title": "1. Meeting RRB Minimum KB Floors Without Image Blurring",
+        "paragraphs": [
+          "Unlike many portals that set a 20 KB floor, Railway Recruitment Board (RRB) applications often reject photographs that fall below 30 KB or exceed 50-70 KB, and enforce a plain white background without dark glasses or hats.",
+          "Always confirm the active Centralised Employment Notice (CEN) brochure on rrbapply.gov.in because dimensional rules and file ceilings can change per recruitment cycle."
+        ],
+        "bullets": [
+          "File Weight Sweet Spot: Target roughly 40 KB to 48 KB so the image clears strict min/max checks cleanly.",
+          "No Eyewear Restrictions: Remove spectacles cleanly if prohibited in the current CEN notice.",
+          "Local Privacy: Resizing executes inside your browser without uploading portrait images."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why does RRB reject photos below 30 KB?",
+        "answer": "Railway recruitment portals enforce both a minimum floor (typically 30 KB) and an upper limit (50 KB to 70 KB depending on the CEN notice) to prevent overly blurry, over-compressed thumbnails."
+      },
+      {
+        "question": "Can I wear spectacles in an RRB Railway application photo?",
+        "answer": "RRB guidelines routinely advise against dark glasses, caps, or glare-producing spectacles. Removing glasses before taking a well-lit white-background portrait helps prevent manual scrutiny issues."
+      },
+      {
+        "question": "Are my Railway application photos uploaded to a server?",
+        "answer": "No. All resizing and JPEG compression execute directly inside your browser memory on your phone or computer."
+      }
+    ]
+  },
+  "/tools/gate-signature-resizer": {
+    "slug": "/tools/gate-signature-resizer",
+    "badge": "GOAPS Aspect Ratio Guide",
+    "heading": "Technical Guide: IIT GATE GOAPS 3.5:1 Signature Box Resizing",
+    "subheading": "How to crop rectangular pen signatures to 560x160 pixels (5-80 KB) and strip phone camera paper shadows cleanly.",
+    "sections": [
+      {
+        "title": "1. Why Rectangular Signatures Fail Aspect-Ratio Checks",
+        "paragraphs": [
+          "The GATE Online Application Processing System (GOAPS) checks signature image dimensions strictly against an elongated rectangular bounding box (3.5:1 ratio, between 280 x 80 px and 560 x 160 px). Tight square crops or oversized camera captures fail validation or squish strokes.",
+          "Signing cleanly in dark blue or black ballpoint ink inside a 2 x 7 cm rectangle on blank A4 paper makes cropping accurate. File requirements can change each organizing year, so review the latest GATE brochure before submitting."
+        ],
+        "bullets": [
+          "Strict 3.5:1 Ratio: Target 560 x 160 px horizontally centered inside a pure white box.",
+          "Shadow Removal: Apply Magic B&W luminance cleanup so ambient yellow paper tint turns crisp white.",
+          "Browser-Local Execution: Your handwritten signature stays inside your device browser memory."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why does GOAPS show an aspect ratio error for my GATE signature?",
+        "answer": "GATE portals expect a horizontal rectangle close to a 3.5:1 width-to-height ratio (up to 560 x 160 pixels). Tight smartphone crops often fall closer to 2:1 or 4:3 unless padded onto a calibrated 560 x 160 white canvas."
+      },
+      {
+        "question": "Which pen color should I use for GATE GOAPS signature scans?",
+        "answer": "Sign inside a clean blank rectangle on unruled white paper using black or dark blue ballpoint ink, and avoid capital-letter block signatures."
+      },
+      {
+        "question": "How do I fix grey paper shadows from a phone photo?",
+        "answer": "Enable the Magic B&W toggle in FileZenith to whiten off-white paper shading while sharpening ink strokes."
+      }
+    ]
+  },
+  "/tools/clean-black-white-signature": {
+    "slug": "/tools/clean-black-white-signature",
+    "badge": "Luminance Threshold Guide",
+    "heading": "How Magic B&W Thresholding Cleans Paper Signature Photos",
+    "subheading": "Technical overview of luminance separation for removing gray shadows and warm lighting casts from smartphone camera signature scans.",
+    "sections": [
+      {
+        "title": "1. Turning Phone Camera Paper Scans Into Clean White-Background JPEGs",
+        "paragraphs": [
+          "Most recruitment portals automatically flag grey or cream-tinted smartphone photos taken under indoor room lights because automated contrast checks look for a clean white background (#FFFFFF) and solid dark ink strokes.",
+          "FileZenith samples per-pixel ITU luminance locally on an HTML5 Canvas so paper grain maps to pure white while dark pen strokes preserve sharp anti-aliased edges—and pairs cleanly with 10-20 KB portal upload presets."
+        ],
+        "bullets": [
+          "Removes Yellow & Grey Cast: Converts indoor lighting gradients to pure #FFFFFF background.",
+          "Preserves Fine Strokes: Adaptive thresholding avoids breaking thin loops and accents.",
+          "Zero Server Upload: All pixel processing runs locally inside your browser."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How does Magic B&W remove yellow paper tint from my signature?",
+        "answer": "It calculates pixel luminance locally in HTML5 Canvas and snaps lighter paper pixels cleanly to #FFFFFF pure white while keeping dark ink strokes crisp and legible."
+      },
+      {
+        "question": "Does this work on signatures photographed with blue ink?",
+        "answer": "Yes. Dark blue and black ballpoint or gel ink contrast strongly enough against white paper to separate cleanly from ambient paper shadows."
+      },
+      {
+        "question": "Is my handwritten signature uploaded anywhere?",
+        "answer": "No. Canvas thresholding runs completely inside your browser memory without sending images to any server."
       }
     ]
   }

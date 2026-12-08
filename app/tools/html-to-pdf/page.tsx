@@ -32,7 +32,7 @@ import {
 export const metadata: Metadata = {
   title: 'HTML & URL to PDF Converter — Free, No Watermark',
   description:
-    'Convert any webpage URL link, raw HTML code, or .html file into crisp A4/Letter vector PDF documents. 1-click web link fetcher, live split-screen paper preview, custom margins, CSS backgrounds, and starter templates. 100% free, private in-browser, no watermarks.',
+    'Convert raw HTML code, local .html files, or fetched public URLs into printable PDFs in your browser with custom margins and zero watermarks.',
   keywords: [
     'url to pdf converter',
     'convert url to pdf online free',

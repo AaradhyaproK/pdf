@@ -32,9 +32,9 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Online Signature Maker — Free Transparent PNG',
+  title: 'Online Signature Maker — Draw & Export Free PNG',
   description:
-    'Create, draw, or type digital signatures online for free. Download transparent PNG for Word/PDFs, vector SVG, or 10-20KB govt exam JPEG. Smooth pen flow, 8+ cursive handwriting fonts, paper shadow stripper, zero watermarks, 100% private in-browser.',
+    'Draw or type a handwritten signature from scratch and export transparent PNG, SVG, or 10–20KB JPEG in your browser with no watermark or signup.',
   keywords: [
     'online signature maker',
     'draw signature online',
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Online Signature Maker — Free Transparent PNG',
     description:
-      'Create and draw authentic digital signatures online. Download transparent PNG for Word/PDF or 10-20KB JPEG for government portals. 100% private in-browser, zero watermark, zero signup.',
+      'Draw or type handwritten signatures locally in your browser. Export transparent PNG for PDFs/Word, SVG, or 10–20KB form JPEG free.',
     url: 'https://www.filezenith.com/tools/online-signature-maker',
     siteName: 'FileZenith',
     type: 'website',

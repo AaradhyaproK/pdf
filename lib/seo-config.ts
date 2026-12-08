@@ -47,8 +47,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/pdf/compress': {
     slug: '/pdf/compress',
     title: 'Compress PDF to 200KB, 100KB, 500KB Online Free — Fast & Lossless',
-    metaTitle: 'Compress PDF to 200KB, 100KB, 500KB Online Free | FileZenith',
-    description: 'Compress PDF to 200KB, 100KB, 50KB or 500KB online for free without losing quality. Instant private in-browser compression for job portals and email attachments.',
+    metaTitle: 'Compress PDF Online Free (50KB–500KB) | FileZenith',
+    description: 'Compress PDFs to 50KB, 100KB, 200KB, or 500KB free in your browser without server uploads while keeping text legible for portals and email.',
     keywords: [
       'compress pdf to 200kb',
       'compress pdf to 100kb',
@@ -91,8 +91,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/pdf/compress-to-200kb': {
     slug: '/pdf/compress-to-200kb',
     title: 'Compress PDF to 200KB Free Online — Form & Job Application Reducer',
-    metaTitle: 'Compress PDF to 200KB Free Online — Exact Size for Forms | FileZenith',
-    description: 'Compress PDF under 200KB online free for SSC, UPSC, Maharashtra 7/12 land records, and government job portals. Keep text crisp with 100% private in-browser compression. Zero upload.',
+    metaTitle: 'Compress PDF to 200KB Online Free | FileZenith',
+    description: 'Compress PDF under 200KB locally in your browser for UPSC, SSC, land records, and form portals while keeping text clear. Confirm latest limits.',
     keywords: [
       'compress pdf to 200kb',
       'reduce pdf size to 200kb online free',
@@ -416,8 +416,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/image/compress-to-20kb': {
     slug: '/image/compress-to-20kb',
     title: 'Compress Image to 20KB Online Free — Signature & Photo Reducer for Forms',
-    metaTitle: 'Compress Image to 20KB Free Online — Signature & Photo Reducer | FileZenith',
-    description: 'Compress image or signature under 20KB online free for SSC, UPSC, IBPS, and state recruitment portal uploads. 100% private in-browser compression.',
+    metaTitle: 'Compress Image to 20KB Free Online | FileZenith',
+    description: 'Compress image or signature under 20KB locally in your browser for SSC, UPSC, and IBPS forms. Confirm latest size rules on the portal.',
     keywords: [
       'compress image to 20kb',
       'compress signature to 20kb online free',
@@ -447,8 +447,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/image/compress-to-50kb': {
     slug: '/image/compress-to-50kb',
     title: 'Compress Image to 50KB Free Online — Exact Photo Reducer for Forms',
-    metaTitle: 'Compress Image to 50KB Free Online — Exact Size for Forms',
-    description: 'Compress image under 50KB online free for SSC, UPSC, and government portal uploads. Keep facial details and signature crisp with 100% private in-browser compression.',
+    metaTitle: 'Compress Image to 50KB Free Online | FileZenith',
+    description: 'Compress passport photos under 50KB locally in your browser for SSC, UPSC, and job portals while keeping faces clear. Verify portal rules.',
     keywords: [
       'compress image to 50kb',
       'reduce photo size to 50kb online free',
@@ -481,7 +481,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/image/compress-to-100kb': {
     slug: '/image/compress-to-100kb',
     title: 'Compress Image to 100KB Online Free — Fast Photo Reducer for ID & Forms',
-    metaTitle: 'Compress Image to 100KB Online Free — Fast Photo Reducer | FileZenith',
+    metaTitle: 'Compress Image to 100KB Online Free | FileZenith',
     description: 'Compress and resize photos under 100KB online for job applications, identity cards, and website uploads. 100% private, instant & lossless in-browser.',
     keywords: [
       'compress image to 100kb',
@@ -539,9 +539,9 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
 
   '/image/passport-maker': {
     slug: '/image/passport-maker',
-    title: 'Free Passport & Visa Photo Maker Online (India, US & Schengen)',
-    metaTitle: 'Passport Photo Maker Free Online — India, US & Visa Formats',
-    description: 'Passport photo maker free online in browser. Crop photos to official US (2x2), India (3.5x4.5cm), Schengen & UK passport size standards 100% privately.',
+    title: 'Passport Size Photo Maker Online (4x6 Printable Grid)',
+    metaTitle: 'Passport Size Photo Maker & 4x6 Print Grid | FileZenith',
+    description: 'Crop passport-size photos and printable 4x6 studio grids in your browser for India, US, UK & ID cards without uploading portraits to servers.',
     keywords: [
       'passport photo maker',
       'passport photo maker free online',
@@ -605,8 +605,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/image/convert-heic': {
     slug: '/image/convert-heic',
     title: 'Convert Apple iPhone HEIC Photos to JPG Online Free',
-    metaTitle: 'HEIC to JPG Converter Free Online — Batch Convert iPhone Photos',
-    description: 'Convert HEIC to JPG free online in seconds. Turn Apple iPhone .heic & .heif photos into universal JPG images 100% privately in browser. Zero server upload, batch convert.',
+    metaTitle: 'HEIC to JPG Converter Free Online — Batch Convert',
+    description: 'Convert Apple iPhone .heic and .heif photos into JPG files in batches locally inside your browser without uploading photos to remote servers.',
     keywords: [
       'how to convert heic to jpg',
       'heic to jpg',
@@ -631,41 +631,11 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ]
   },
 
-  '/image/to-pdf': {
-    slug: '/image/to-pdf',
-    title: 'Convert JPG to PDF (300 KB & Custom Size) Online Free',
-    metaTitle: 'JPG to PDF Converter Free Online (300 KB & Fast PDF) | FileZenith',
-    description: 'Convert JPG, PNG, and photos to PDF online free. Target specific file sizes like JPG to PDF 300 KB or 100 KB 100% privately in your browser with zero uploads.',
-    keywords: [
-      'jpg to pdf 300 kb',
-      'jpg to pdf',
-      'image to pdf',
-      'image to pdf converter free online',
-      'convert jpg png photos to pdf no upload',
-      'turn photos into pdf document online',
-      'combine images into pdf free without sign up',
-      'image to pdf high resolution converter'
-    ],
-    category: 'image',
-    howToSteps: [
-      { title: 'Upload JPG & PNG Images', text: 'Select or drag and drop your photos, scans, or graphic images into the upload box.' },
-      { title: 'Configure Page Layout & Margins', text: 'Select page size (A4, Letter, or Fit to Image), page orientation, and margin spacing.' },
-      { title: 'Convert & Download PDF', text: 'Click Generate PDF to combine your photos into a single downloadable PDF file.' }
-    ],
-    faqs: [
-      { question: 'How do I convert images to a PDF file for free online?', answer: 'Simply upload your photos or images to FileZenith’s Image to PDF converter, select page layout options (A4, Letter, or Auto), and click Generate PDF to download your combined document.' },
-      { question: 'Is my photo data private during Image to PDF conversion on FileZenith?', answer: 'Yes, 100%. FileZenith operates on a 100% zero-server architecture. Your images are compiled locally in your web browser memory and are never uploaded to any server.' },
-      { question: 'What image formats can I convert to PDF?', answer: 'FileZenith supports JPG, JPEG, PNG, WebP, GIF, and HEIC image formats for instant conversion to PDF.' },
-      { question: 'Can I adjust margin spacing and page orientation?', answer: 'Yes! You can choose No Margin, Small Margin, or Big Margin, and toggle between Portrait or Landscape page orientations.' },
-      { question: 'Does this Image to PDF converter work on mobile phones?', answer: 'Yes! FileZenith Image to PDF converter works seamlessly across Android smartphones, iPhones, iPads, MacBooks, and Windows laptops.' }
-    ]
-  },
-
   '/image/png-to-jpg': {
     slug: '/image/png-to-jpg',
     title: 'Convert PNG Images to High-Quality JPG Format Online',
-    metaTitle: 'PNG to JPG Converter Free Online — Batch Convert Transparent PNG',
-    description: 'Convert PNG to JPG free online in seconds. Turn PNG graphics & transparent images into compact JPG photos 100% privately with zero server upload. Batch convert free.',
+    metaTitle: 'PNG to JPG Converter Free Online — Batch Convert',
+    description: 'Convert PNG graphics and transparent images into compact JPG files in batches locally inside your browser without server uploads or signup.',
     keywords: [
       'png to jpg',
       'png to jpg converter free online',
@@ -689,39 +659,11 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ]
   },
 
-  '/image/png-to-pdf': {
-    slug: '/image/png-to-pdf',
-    title: 'Combine & Convert PNG Images to PDF Online Free',
-    metaTitle: 'PNG to PDF Converter Free Online — Combine PNG Images into PDF',
-    description: 'Convert PNG to PDF free online in seconds. Combine PNG screenshots, transparent graphics & images into one PDF 100% privately in browser with zero uploads.',
-    keywords: [
-      'png to pdf',
-      'png to pdf converter free online',
-      'convert png to pdf document no upload',
-      'combine png images into one pdf online',
-      'save png graphics as pdf free without sign up',
-      'png to pdf high resolution converter'
-    ],
-    category: 'image',
-    howToSteps: [
-      { title: 'Upload PNG Files', text: 'Select or drag and drop one or more PNG images into the upload workspace.' },
-      { title: 'Arrange Page Sequence & Layout', text: 'Reorder images using visual handles and select page size (A4, Letter, or Auto Fit).' },
-      { title: 'Convert & Download PDF', text: 'Click Convert PNG to PDF to generate and download your clean PDF file instantly.' }
-    ],
-    faqs: [
-      { question: 'How do I convert PNG images to a single PDF for free online?', answer: 'Simply upload your PNG graphics or screenshots to FileZenith’s PNG to PDF converter, drag to reorder pages, select page layout options, and click Convert PNG to PDF to download.' },
-      { question: 'Is my PNG image data private during PDF creation on FileZenith?', answer: 'Yes, 100%. FileZenith operates on a 100% zero-server architecture. Your PNG images are processed locally inside your web browser memory and are never uploaded to any server.' },
-      { question: 'Can I combine multiple transparent PNG graphics into one PDF?', answer: 'Yes! You can combine multiple PNG files into a single structured PDF document while preserving crisp graphics and image transparency.' },
-      { question: 'Will my PNG images lose resolution or quality in the PDF file?', answer: 'No! FileZenith preserves full original PNG pixel resolution and vector clarity inside the generated PDF document.' },
-      { question: 'Does this PNG to PDF converter work on mobile phones?', answer: 'Yes! FileZenith PNG to PDF converter works seamlessly across Android smartphones, iPhones, iPads, MacBooks, and Windows laptops.' }
-    ]
-  },
-
   '/image/pics-to-pdf': {
     slug: '/image/pics-to-pdf',
     title: 'Free Pics & Image to PDF Converter Online (JPG, PNG & Photos)',
-    metaTitle: 'Pics to PDF Converter Free Online — Convert Photos to PDF (Instant)',
-    description: 'Convert JPG, PNG, WebP & gallery photos to PDF free online. Combine multiple pictures & screenshots into a single PDF 100% privately in browser with zero uploads.',
+    metaTitle: 'Pics to PDF Converter Free — Photos to PDF Online',
+    description: 'Convert JPG, PNG, WebP, and HEIC photos into one clean PDF document locally inside your browser without uploading files to external servers.',
     keywords: [
       'pics to pdf',
       'jpg to pdf',
@@ -764,7 +706,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/image/jpg-to-png': {
     slug: '/image/jpg-to-png',
     title: 'JPG to PNG Converter Online (Lossless Image Conversion)',
-    metaTitle: 'Convert JPG to PNG Online Free - Lossless Quality Image Converter | FileZenith',
+    metaTitle: 'Convert JPG to PNG Online Free — Lossless Converter',
     description: 'Convert JPG/JPEG images to high-resolution PNG format online. 100% free, bulk image conversion, zero compression artifacts, client-side processing.',
     keywords: ['jpg to png', 'convert jpg to png', 'jpeg to png converter', 'jpg to png high quality'],
     category: 'image',
@@ -879,7 +821,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/studio',
     title: 'Flagship All-in-One PDF & Image Studio',
     metaTitle: 'All-in-One PDF & Image Studio Online Free | FileZenith',
-    description: 'The ultimate all-in-one PDF and image master workspace. Edit PDF, compress, merge, split, OCR, watermark, protect, convert PNG/JPG, passport maker, AI background remover & resize all on one screen 100% privately.',
+    description: 'All-in-one browser workspace to edit, compress, merge, split, or OCR PDFs and resize or convert images locally without uploading your files.',
     keywords: [
       'all in one pdf studio',
       'all in one image editor pdf converter',
@@ -928,8 +870,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/pdf/page-numbers': {
     slug: '/pdf/page-numbers',
     title: 'Add Page Numbers to PDF Online Free',
-    metaTitle: 'Add Page Numbers to PDF Free Online - Page X of Y | FileZenith',
-    description: 'Add page numbers to PDF documents online free. Number pages as "Page X of Y", custom footers, headers & positions 100% privately without server uploads.',
+    metaTitle: 'Add Page Numbers to PDF Free Online | FileZenith',
+    description: 'Add page numbers to PDFs locally in your browser with Page X of Y numbering, headers, footers, and custom margins without uploading files.',
     keywords: [
       'add page numbers to pdf',
       'add page numbers to pdf online free',
@@ -991,8 +933,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/pdf/pdf-to-azw3': {
     slug: '/pdf/pdf-to-azw3',
     title: 'PDF to AZW3 Converter — Convert PDF to Kindle eBook Online Free',
-    metaTitle: 'PDF to AZW3 Converter — 100% Free Kindle eBook Reflow Engine | FileZenith',
-    description: 'Convert PDF to AZW3 (KF8) and Kindle-optimized EPUB online free. Reflows fixed PDF pages into genuine Kindle eBooks with Bookerly fonts, adjustable text, and zero server uploads.',
+    metaTitle: 'PDF to AZW3 Converter — Free Kindle Reflow | FileZenith',
+    description: 'Convert PDFs into reflowable AZW3 and Kindle EPUB eBooks locally in your browser with adjustable typography and zero file uploads to servers.',
     keywords: [
       'pdf to azw3',
       'convert pdf to azw3',
@@ -1033,8 +975,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/pdf/pdf-to-excel': {
     slug: '/pdf/pdf-to-excel',
     title: 'PDF to Excel Converter — Convert PDF to XLSX Spreadsheet Online Free',
-    metaTitle: 'PDF to Excel Converter — 100% Free & High Accuracy (XLSX, CSV) | FileZenith',
-    description: 'Convert PDF to Excel (.xlsx, .csv) with the highest table extraction accuracy. 100% free, fast, private in-browser table extractor with zero limits, no signup, no file uploads.',
+    metaTitle: 'PDF to Excel Converter Free (XLSX & CSV) | FileZenith',
+    description: 'Extract tables from PDF statements and invoices into editable Excel (.xlsx) and CSV files inside your browser with no limits or signup.',
     keywords: [
       'pdf to excel',
       'convert pdf to excel',
@@ -1165,8 +1107,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/word-to-pages': {
     slug: '/utility/word-to-pages',
     title: 'Word to Pages Converter — Convert Word & DOCX to Pages Online Free',
-    metaTitle: 'Word to Pages Converter — Convert Word & DOCX to Pages Free | FileZenith',
-    description: 'Convert Word to Pages online free. Easily convert Word (.docx, .doc) documents into Apple Pages (.pages) packages. 100% private in-browser conversion on PC & Mac.',
+    metaTitle: 'Word to Pages Converter — Free DOCX to Pages',
+    description: 'Convert Microsoft Word (.docx, .doc) files into Apple Pages (.pages) packages directly inside your browser on Windows, Mac, or Linux.',
     keywords: [
       'word to pages',
       'word to pages converter',
@@ -1312,8 +1254,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/base64': {
     slug: '/utility/base64',
     title: 'Base64 File & Image Encoder / Decoder Online',
-    metaTitle: 'Base64 Encoder & Decoder Online Free - Image to Data URL | FileZenith',
-    description: 'Encode files and images to Base64 Data URLs, HTML img tags & CSS background strings online free. Decode Base64 data strings back to downloadable files 100% locally.',
+    metaTitle: 'Base64 Encoder & Decoder Free — Image to URI',
+    description: 'Encode text, files, and images into Base64 Data URLs or decode Base64 strings back into downloadable files directly inside your browser.',
     keywords: [
       'base64 encoder online',
       'base64 decoder online free',
@@ -1338,7 +1280,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/markdown-editor': {
     slug: '/utility/markdown-editor',
     title: 'Free Live Markdown Editor & PDF Exporter',
-    metaTitle: 'Markdown Live Editor Online - Free Real-Time Preview & PDF | FileZenith',
+    metaTitle: 'Markdown Live Editor Online — Preview & PDF',
     description: 'Free online Markdown editor with instant live side-by-side preview. Write READMEs, format text & export Markdown to PDF or HTML 100% privately in browser.',
     keywords: [
       'markdown editor online free',
@@ -1364,7 +1306,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/image/svg-converter',
     title: 'High-Res SVG to PNG & JPG Vector Converter',
     metaTitle: 'Convert SVG to PNG / JPG Free Online - 2x 4x HD Scale | FileZenith',
-    description: 'Convert SVG vector files to high-resolution PNG & JPG images online free. Render SVG to 2x, 4x, 8x HD resolution cutouts with transparent or colored backgrounds.',
+    description: 'Convert SVG vectors to crisp PNG and JPG images at 2x, 4x, or 8x resolution with transparent or colored backgrounds directly in your browser.',
     keywords: [
       'svg to png converter online',
       'convert svg to jpg free online',
@@ -1446,7 +1388,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/utility/cgpa-to-percentage',
     title: 'CGPA to Percentage Calculator — Free 10 Point CGPA to % Converter',
     metaTitle: 'CGPA to Percentage Calculator Online (Free CBSE & College Formula)',
-    description: 'Convert CGPA to percentage online free for CBSE, Mumbai University, VTU, Delhi University, and engineering colleges. Instant 10-point CGPA to percentage calculator.',
+    description: 'Convert CGPA to percentage online for CBSE, Mumbai University, VTU, and engineering grading formulas using our free 10-point browser calculator.',
     keywords: [
       'cgpa to percentage',
       'cgpa to percentage calculator',
@@ -1500,8 +1442,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/fancy-text-generator': {
     slug: '/utility/fancy-text-generator',
     title: 'Fancy Text Generator & Cool Font Converter (Instagram, TikTok & Gaming)',
-    metaTitle: 'Fancy Text Generator Online Free - 30+ Stylish Unicode Fonts | FileZenith',
-    description: 'Generate fancy text, cool fonts, gothic letters, cursive, bold, upside down, and gaming nickname styles online free for Instagram bio, TikTok, WhatsApp, Twitter/X, and Free Fire.',
+    metaTitle: 'Fancy Text Generator — 30+ Unicode Fonts | FileZenith',
+    description: 'Create stylish Unicode fancy fonts, cursive text, gothic letters, and nickname formatting locally for social bios, posts, and messages.',
     keywords: [
       'fancy text generator',
       'cool text generator online free',
@@ -1527,7 +1469,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/utility/password-generator',
     title: 'Secure Random Password Generator & Strength Meter',
     metaTitle: 'Strong Password Generator Free Online - 100% Offline | FileZenith',
-    description: 'Generate strong, cryptographically secure passwords and memorable passphrases online free. 100% offline client-side safety with real-time entropy strength meter.',
+    description: 'Generate strong random passwords and memorable passphrases locally using Web Crypto entropy and a real-time password strength estimator.',
     keywords: [
       'password generator online',
       'strong random password generator free',
@@ -1550,8 +1492,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/number-to-words': {
     slug: '/utility/number-to-words',
     title: 'Number to Words Converter (USD $, EUR €, GBP £, INR ₹ & Cheques)',
-    metaTitle: 'Number to Words Converter Free - USD, EUR, GBP, INR & Cheques | FileZenith',
-    description: 'Convert numbers into words online free for bank cheques, invoices, contracts, and financial receipts. Supports International system (Millions & Billions) and Indian system (Lakhs & Crores) with USD, EUR, GBP, INR.',
+    metaTitle: 'Number to Words Converter — INR, USD & Cheques',
+    description: 'Convert numbers into English words for cheques and invoices using both Indian (Lakhs/Crores) and International (Millions/Billions) formats.',
     keywords: [
       'number to words converter',
       'convert numbers to words online free',
@@ -1603,7 +1545,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/utility/bike-emi-calculator',
     title: 'Bike Loan EMI Calculator — Two-Wheeler Monthly Instalment',
     metaTitle: 'Bike Loan EMI Calculator — Two-Wheeler Instalment',
-    description: 'Calculate the exact monthly EMI on your bike or scooter loan from the on-road price, down payment, interest rate and tenure. Free two-wheeler EMI and interest calculator.',
+    description: 'Estimate monthly two-wheeler EMI and total interest from your bike price, down payment, interest rate, and tenure locally in your browser.',
     keywords: [
       'bike emi calculator',
       'two wheeler loan emi calculator',
@@ -1644,7 +1586,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/utility/step-up-sip-calculator',
     title: 'Step-Up SIP Calculator — Increase Your SIP Every Year',
     metaTitle: 'Step-Up SIP Calculator — Raise SIP Yearly',
-    description: 'Calculate how much a step-up SIP builds when you raise your monthly investment by a fixed percentage each year. See year-by-year SIP, invested amount, and estimated corpus value.',
+    description: 'Estimate how increasing your monthly SIP investment annually grows your mutual fund corpus over time using compound return projections.',
     keywords: [
       'step up sip calculator',
       'step up mutual fund calculator',
@@ -1685,7 +1627,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/utility/income-tax-calculator',
     title: 'Income Tax Calculator Online (Old vs New Regime FY 2026-27)',
     metaTitle: 'Income Tax Calculator FY 2026-27 — New vs Old Regime Tax Comparison',
-    description: 'Compare Income Tax under Old vs New Tax Regime for FY 2026-27 (AY 2027-28) free online. Calculate tax slab savings with Section 80C, 80D, HRA & standard deduction.',
+    description: 'Compare Old vs New Income Tax regimes for FY 2026-27 (AY 2027-28) using Section 80C, 80D, HRA, and standard deduction rules locally.',
     keywords: [
       'income tax calculator india',
       'income tax calculator old vs new regime',
@@ -1758,7 +1700,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/utility/gst-calculator',
     title: 'GST Calculator Online (Add or Remove GST 5%, 12%, 18%, 28%)',
     metaTitle: 'GST Calculator Online Free — Add or Remove GST (5%, 12%, 18%, 28%)',
-    description: 'Calculate GST online free for 5%, 12%, 18%, and 28% slab rates with CGST & SGST split. Verify E-Way bill ₹50,000 thresholds, inclusive/exclusive tax, and download PDF invoices.',
+    description: 'Calculate inclusive or exclusive GST for 5%, 12%, 18%, and 28% slabs with CGST/SGST breakdown and E-Way threshold checks in your browser.',
     keywords: [
       'gst calculator',
       'calculate gst online free',
@@ -1790,7 +1732,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/utility/bmi-calculator',
     title: 'BMI Calculator & Ideal Body Weight Range',
     metaTitle: 'BMI Calculator Free Online - Check Body Mass Index | FileZenith',
-    description: 'Calculate Body Mass Index (BMI) and ideal weight range free online. Get instant health category feedback (Underweight, Normal, Overweight, Obese) for men, women, and adults.',
+    description: 'Calculate Body Mass Index (BMI) and healthy weight range locally in your browser with clear reference categories for adult men and women.',
     keywords: [
       'bmi calculator',
       'body mass index calculator free online',
@@ -1812,8 +1754,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/case-converter': {
     slug: '/utility/case-converter',
     title: 'Text Case Converter (UPPERCASE, lowercase, Title Case, camelCase)',
-    metaTitle: 'Case Converter Online Free - UPPERCASE, lowercase, Title Case | FileZenith',
-    description: 'Convert text case online free. Switch between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, and kebab-case instantly with 1-click copy.',
+    metaTitle: 'Text Case Converter — Upper, Lower & Title Case',
+    description: 'Convert text between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, and kebab-case with 1-click clipboard copy.',
     keywords: [
       'case converter',
       'text case converter online free',
@@ -1859,8 +1801,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/social/youtube-thumbnail-downloader': {
     slug: '/social/youtube-thumbnail-downloader',
     title: 'YouTube Thumbnail Downloader & Photo Download (Full HD 1080p)',
-    metaTitle: 'YouTube Thumbnail Downloader — Download 1080p Full HD Covers | FileZenith',
-    description: 'Download YouTube video cover photos and thumbnails in 1080p Full HD (MaxRes), 640p HD, and HQ. Free online YouTube thumbnail downloader for videos and Shorts.',
+    metaTitle: 'YouTube Thumbnail Downloader — HD 1080p Covers',
+    description: 'Download YouTube video cover thumbnails in MaxRes 1080p HD, 640p, and HQ quality for videos and Shorts via URL.',
     keywords: [
       'youtube thumbnail downloader',
       'youtube thumbnail download',
@@ -1887,7 +1829,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/social/youtube-tag-extractor': {
     slug: '/social/youtube-tag-extractor',
     title: 'YouTube Tag Extractor & Video Keyword Finder',
-    metaTitle: 'YouTube Tag Extractor Free - Extract Tags from Video URL | FileZenith',
+    metaTitle: 'YouTube Tag Extractor — Free Video Keyword Finder',
     description: 'Extract hidden SEO tags, keywords, titles, and video descriptions from any YouTube video free online. Boost your YouTube SEO ranking with top tags.',
     keywords: [
       'youtube tag extractor',
@@ -1913,7 +1855,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/utility/epf-calculator',
     title: 'EPF Calculator: EPFO Interest Rate & Growth Projection',
     metaTitle: 'EPF Calculator 2026 - Calculate PF Balance & Interest | FileZenith',
-    description: 'Calculate your EPF (Employee Provident Fund) retirement balance using EPFO 8.25% interest rate. See employee vs employer contribution breakdown & annual increment projection.',
+    description: 'Project EPF retirement savings with the 8.25% EPFO rate, employee and employer contributions, and yearly salary increments locally.',
     keywords: [
       'epf calculator',
       'pf balance growth calculator',
@@ -1960,8 +1902,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/social/instagram-caption-copier': {
     slug: '/social/instagram-caption-copier',
     title: 'Free Instagram Caption Copier, Spacer & Hashtag Generator Online',
-    metaTitle: 'Instagram Caption Copier & Line Break Spacer Online Free | FileZenith',
-    description: 'Copy Instagram captions with clean line breaks, formatting spaces, and viral hashtags online free. Clean caption spacer, character counter, and instant 1-click clipboard copy.',
+    metaTitle: 'Instagram Caption Spacer & Copier Free | FileZenith',
+    description: 'Format Instagram captions with clean line breaks, spacing, and hashtags locally with character counting and 1-click clipboard copy.',
     keywords: [
       'instagram caption copier',
       'instagram caption spacer online',
@@ -2022,7 +1964,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/utility/coin-flip',
     title: 'Coin Flip Online | 3D Heads or Tails Coin Toss Simulator',
     metaTitle: 'Coin Flip Online | Free 3D Heads or Tails Simulator',
-    description: 'Flip a coin online with realistic 3D physics and sounds. Toss 1 to 4 coins at once for heads or tails, yes or no decisions, or custom bets. 100% free and unbiased.',
+    description: 'Flip 1 to 4 virtual coins online with 3D motion and sound effects for quick heads-or-tails and yes-or-no decisions in your browser.',
     keywords: [
       'coin flip',
       'flip a coin online',
@@ -2054,7 +1996,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/utility/dice-roller',
     title: 'Dice Roller Online | Roll 1 to 12 Dice (3D Physics & RPG)',
     metaTitle: 'Dice Roller Online | Free 3D Roll the Dice Simulator',
-    description: 'Roll dice online with authentic 3D tumbling physics and rattle sounds. Roll 1 to 12 standard D6 dice or polyhedral RPG dice (D4, D8, D10, D12, D20, D100). 100% free.',
+    description: 'Roll 1 to 12 virtual D6 or polyhedral tabletop dice (D4, D8, D10, D12, D20, D100) with 3D animation and sound inside your browser.',
     keywords: [
       'dice roller',
       'roll the dice online',
@@ -2086,7 +2028,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/utility/random-number-picker',
     title: 'Random Number Picker & Generator Online',
     metaTitle: 'Free Random Number Picker Online | Unbiased RNG Tool',
-    description: 'Generate truly random numbers online between any minimum and maximum. Pick single or multiple unique numbers without duplicates, lottery sets, and PINs. 100% free.',
+    description: 'Generate random integers or unique non-duplicate number sets between any minimum and maximum using Web Crypto randomness in your browser.',
     keywords: [
       'random number picker',
       'random number generator',
@@ -2139,8 +2081,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/text-to-speech': {
     slug: '/utility/text-to-speech',
     title: 'Free AI Text to Speech (TTS) Online Generator with Audio Download',
-    metaTitle: 'Free Text to Speech Online with Audio Download | Best AI Voice Generator',
-    description: 'Convert text to natural human speech online with direct audio download (WAV/WebM). Zero character limits, 100+ natural accents, live karaoke word highlighting, and speed tuning for YouTube, Reels & podcasts.',
+    metaTitle: 'Free Text to Speech Online & WAV Download | FileZenith',
+    description: 'Convert text to spoken audio directly in your browser and download WAV/WebM clips with speed tuning and live word highlighting, no signup.',
     keywords: [
       'free text to speech online no limit',
       'text to speech with audio download',
@@ -2218,8 +2160,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/tools/aadhaar-card-print': {
     slug: '/tools/aadhaar-card-print',
     title: 'Aadhaar Card Print Size & e-Aadhaar PDF Cropper (8.56 × 5.4 cm)',
-    metaTitle: 'Aadhaar Card Print Size (8.56 × 5.4 cm) & e-Aadhaar PDF Cropper | FileZenith',
-    description: 'Crop and format your official e-Aadhaar PDF into standard pocket wallet card size (8.56 × 5.4 cm / 85.6 × 54 mm) on A4 sheet. 100% private in-browser document cropping with zero server upload.',
+    metaTitle: 'Aadhaar Print Size & e-Aadhaar Cropper | FileZenith',
+    description: 'Crop e-Aadhaar PDFs to wallet card size (8.56 x 5.4 cm) on A4 or PVC sheets locally inside your browser without uploading files to servers.',
     keywords: [
       'aadhaar card print size',
       'eaadhaar pdf cropper',
@@ -2256,7 +2198,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/govt-job-tools',
     title: 'Free Govt Job Exam Resizers & Official ID Print Tools',
     metaTitle: 'Govt Job Photo & Signature Resizers, e-Aadhaar Print | FileZenith',
-    description: '100% Free online Govt Exam photo & signature resizers. Format SSC 20-50KB, UPSC OTR 350x350, Signature 10-20KB, NEET postcard, and print e-Aadhaar on A4 & PVC cards.',
+    description: 'Resize SSC, UPSC OTR, NEET, and IBPS photos or signatures, format 10-20KB scans, and crop e-Aadhaar cards on A4 sheets locally in browser.',
     keywords: [
       'govt job exam resizers',
       'sarkari result photo resizer',
@@ -2371,7 +2313,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/tools/upsc-photo-resizer',
     title: 'UPSC Photo & Signature Resizer (20 to 300KB, 350x350 OTR)',
     metaTitle: 'UPSC Photo & Signature Resizer (OTR Guidelines) | FileZenith',
-    description: 'Resize UPSC Civil Services IAS, CDS, NDA & OTR photo and signature to 20KB - 300KB. 350x350 px (1:1 square) format with candidate name and date stamp free online.',
+    description: 'Resize UPSC IAS, CDS, NDA, and OTR photos and signatures to 20KB–300KB (350x350 px) locally in browser. Confirm rules on the official portal.',
     keywords: [
       'upsc photo resizer 20 to 300kb',
       'upsc otr photo resizer 350x350',
@@ -2407,7 +2349,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/tools/neet-photo-resizer',
     title: 'NTA NEET Photo Resizer 2026 (Passport & Postcard 4x6)',
     metaTitle: 'NTA NEET UG Photo Resizer (Passport & Postcard) | FileZenith',
-    description: 'Resize NTA NEET UG Passport photo (10KB - 200KB) and Postcard photo (4x6 inch, 50KB - 300KB) with Candidate Name & Date of Photo (DOP) stamp. 100% free, white background compliant.',
+    description: 'Resize NTA NEET UG passport photo (10–200KB) and 4x6 postcard photo (50–300KB) with Name and DOP stamp. Confirm official NTA guidelines.',
     keywords: [
       'neet photo resizer online',
       'neet postcard size photo 4x6 converter',
@@ -2441,7 +2383,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/tools/photo-name-date-generator',
     title: 'Photo Name & Date Generator Online Free (DOP Stamp)',
     metaTitle: 'Photo Name & Date Stamp Generator | FileZenith',
-    description: 'Add Candidate Name and Date of Photo (DOP) on passport photo online free. Auto-generates standard bottom white bar with bold uppercase text for SSC, UPSC, NEET, and State PSC forms.',
+    description: 'Add Candidate Name and Date of Photo (DOP) onto passport photos for SSC, UPSC, and NEET forms locally in your browser without file uploads.',
     keywords: [
       'photo name and date generator online free',
       'add name and date on photo for ssc form',
@@ -2474,7 +2416,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/image/webp-to-jpg',
     title: 'Free WebP to JPG Converter Online',
     metaTitle: 'WebP to JPG Converter Online Free | FileZenith',
-    description: 'Convert WebP to JPG online free in seconds. Bulk convert multiple WebP images to high quality JPEG with custom quality slider and white background fill. 100% private in-browser.',
+    description: 'Convert multiple WebP images to JPG locally inside your browser with custom quality and white background fill without uploading files.',
     keywords: [
       'webp to jpg',
       'convert webp to jpg online free',
@@ -2510,7 +2452,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/image/jpg-to-webp',
     title: 'Free JPG to WebP Converter Online',
     metaTitle: 'JPG to WebP Converter Online Free | FileZenith',
-    description: 'Convert JPG, JPEG & PNG to modern WebP format online free. Shrink image file size by up to 80% while preserving crystal-clear quality for faster website speed and Core Web Vitals.',
+    description: 'Convert JPG, JPEG, and PNG images into smaller WebP files locally in your browser to speed up pages while keeping visual clarity.',
     keywords: [
       'jpg to webp',
       'convert jpg to webp online free',
@@ -2544,7 +2486,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/utility/url-encoder-decoder',
     title: 'Free URL Encoder & Decoder Online',
     metaTitle: 'URL Encoder & Decoder Online Free | FileZenith',
-    description: 'Encode or decode URLs, URI parameters, and percent-encoded query strings online free. Features RFC 3986 compliance, query parameter inspector table, and 100% browser privacy.',
+    description: 'Encode or decode URLs, URI components, and query parameters locally inside your browser with a clean query table and no server logging.',
     keywords: [
       'url encoder decoder',
       'url encode online',
@@ -2573,7 +2515,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/utility/hash-generator',
     title: 'Free MD5 & SHA Hash Generator Online',
     metaTitle: 'MD5 & SHA Hash Generator & Checksum Verifier | FileZenith',
-    description: 'Generate cryptographic MD5, SHA-1, SHA-256, SHA-384, and SHA-512 hashes for text and binary files in real-time. Verify file checksums with 100% in-browser Web Crypto privacy.',
+    description: 'Generate MD5, SHA-1, SHA-256, SHA-384, and SHA-512 checksums for text or files inside your browser using Web Crypto without file uploads.',
     keywords: [
       'md5 hash generator',
       'sha256 generator online',
@@ -2606,7 +2548,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/pdf/compress-to-100kb',
     title: 'Compress PDF to 100KB Online Free',
     metaTitle: 'Compress PDF to 100KB Free Online | FileZenith',
-    description: 'Compress PDF file size under 100KB online free. Ideal for Sarkari job portals, UPSC, SSC, state PSC marks cards, certificates, and ID uploads with zero server uploads.',
+    description: 'Compress PDFs under 100KB locally in your browser for UPSC, SSC, and portal document uploads. Confirm current limits on the official portal.',
     keywords: [
       'compress pdf to 100kb',
       'reduce pdf size to 100kb online free',
@@ -2633,7 +2575,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/pdf/compress-to-1mb',
     title: 'Compress PDF to 1MB Online Free',
     metaTitle: 'Compress PDF to 1MB Free Online | FileZenith',
-    description: 'Compress large PDF documents to under 1MB online free. Optimized for email attachments, university submissions, bank statements, and online applications with zero quality compromise.',
+    description: 'Compress multi-page PDFs below 1MB in your browser for email attachments, bank forms, and admissions without sending documents to servers.',
     keywords: [
       'compress pdf to 1mb',
       'reduce pdf size to 1mb online free',
@@ -2658,7 +2600,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/pdf/compress-to-300kb',
     title: 'Compress PDF to 300KB Online Free — UPSC & Govt Portal Optimizer',
     metaTitle: 'Compress PDF to 300KB Free Online | FileZenith',
-    description: 'Compress PDF files strictly under 300KB online free. Tailored for UPSC OTR, State PSC certificates, high court filings, and job portals with zero server uploads.',
+    description: 'Compress PDFs under 300KB locally in your browser for UPSC OTR, State PSC forms, and legal uploads. Confirm latest limits before submission.',
     keywords: [
       'compress pdf to 300kb',
       'reduce pdf size to 300kb online free',
@@ -2686,7 +2628,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/pdf/compress-to-500kb',
     title: 'Compress PDF to 500KB Online Free — Passport & University Submission',
     metaTitle: 'Compress PDF to 500KB Free Online | FileZenith',
-    description: 'Compress PDF under 500KB online free in seconds. Optimized for Passport Sewa, Indian High Courts e-filing, university admissions, and visa portals with 100% private in-browser compression.',
+    description: 'Compress PDFs under 500KB in your browser for Passport Sewa, university portals, and court filings. Confirm exact portal limits before upload.',
     keywords: [
       'compress pdf to 500kb',
       'reduce pdf size to 500kb online free',
@@ -2713,8 +2655,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/electricity-bill-calculator': {
     slug: '/utility/electricity-bill-calculator',
     title: 'Electricity Bill Calculator (Slab Tariff, UPPCL & APDCL Bill)',
-    metaTitle: 'Electricity Bill Calculator Online (UPPCL, APDCL, MSEDCL, Delhi) | FileZenith',
-    description: 'Calculate your monthly electricity bill online with state-wise tariff slabs (UPPCL Urban/Rural, APDCL Assam, Maharashtra MSEDCL, Delhi BSES with subsidy) and home appliance power consumption estimator.',
+    metaTitle: 'Electricity Bill Calculator — India Slab Tariffs',
+    description: 'Estimate monthly electricity bills using UPPCL, APDCL, MSEDCL, and Delhi slab tariffs plus appliance wattage usage locally in browser.',
     keywords: [
       'electricity bill calculator',
       'uppcl view bill',
@@ -2787,9 +2729,9 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   },
   '/image/visa-photo-maker': {
     slug: '/image/visa-photo-maker',
-    title: 'Online Visa & Passport Photo Maker (2x2 Inch / 35x45mm Free)',
-    metaTitle: 'Visa & Passport Photo Maker Online (2x2 Inch & 35x45mm Free)',
-    description: 'Create official passport and visa photos online for US DS-160 (2x2 inch), Schengen (35x45mm), UK, Canada & India. Includes biometric head oval guide and 4x6 printable grid.',
+    title: 'Embassy Visa Photo Maker Online (DS-160, Schengen, UK)',
+    metaTitle: 'Embassy Visa Photo Maker — DS-160 & Schengen Specs',
+    description: 'Crop international visa photos for US DS-160 (2x2 in), Schengen (35x45mm), UK, Canada, and UAE with head-chin oval guides in browser.',
     keywords: [
       'visa photo maker online',
       'passport photo maker 2x2 inch free',
@@ -2822,7 +2764,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/pdf/redact',
     title: 'Permanently Redact PDF Online (True Zero-Leak Blackout Tool)',
     metaTitle: 'Redact PDF Online Free — Permanent Blackout & Zero Leak',
-    description: 'Permanently black out and redact sensitive text, SSN, bank accounts, and PAN numbers in PDF documents. Flattens vector layers to permanently destroy text underneath.',
+    description: 'Black out sensitive text, PAN numbers, and account details in PDFs by flattening pages into pixels locally without uploading files.',
     keywords: [
       'redact pdf online free',
       'black out text in pdf permanently',
@@ -2941,8 +2883,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/invoice-generator': {
     slug: '/utility/invoice-generator',
     title: 'Free Proforma Invoice & Tax Invoice Generator (No Sign-Up PDF)',
-    metaTitle: 'Free Proforma Invoice & Tax Invoice Maker (Instant PDF No Login) | FileZenith',
-    description: 'Generate proforma invoices, freelance tax invoices, and HRA rent receipts free online. Learn invoice meanings, verify e-invoice portal guidelines, and download vector PDFs with zero sign-up.',
+    metaTitle: 'Proforma & Tax Invoice PDF Maker — Free No Login',
+    description: 'Create proforma invoices, GST freelance bills, and HRA rent receipts as printable vector PDFs inside your browser without signup or login.',
     keywords: [
       'proforma invoice',
       'e invoice',
@@ -2980,8 +2922,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/pdf/habit-tracker-planner': {
     slug: '/pdf/habit-tracker-planner',
     title: 'Free Printable Habit Tracker & Goal Planner PDF Generator (A4 / Letter)',
-    metaTitle: 'Free Printable Habit Tracker & Goal Planner PDF (Instant 300 DPI A4 & Letter)',
-    description: 'Design and download a free printable 30-day habit tracker, monthly goal planner & New Year resolution sheet in 300 DPI vector PDF. A4 & Letter formats, 100% free, no sign up.',
+    metaTitle: 'Printable Habit Tracker & Goal Planner PDF Free',
+    description: 'Create and download 30-day habit tracker PDFs and monthly goal planners in A4 or US Letter size locally inside your browser.',
     keywords: [
       'printable habit tracker pdf',
       'free habit tracker template printable a4',
@@ -3027,8 +2969,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/image/polaroid-maker': {
     slug: '/image/polaroid-maker',
     title: 'Free Polaroid & Vintage Memory Card Maker (Printable A4 PDF & PNG)',
-    metaTitle: 'Free Polaroid Maker Online — Vintage Photo Cards (Printable A4 PDF & PNG)',
-    description: 'Turn your couple photos & memories into vintage Polaroid cards with handwritten captions, date stamps & Spotify codes. Free printable A4 sheet & 300 DPI PNG. No watermark.',
+    metaTitle: 'Vintage Polaroid Card Maker — A4 PDF & 300 DPI',
+    description: 'Create printable vintage Polaroid photo cards with captions, dates, and track badges as A4 sheets or PNGs in your browser, watermark-free.',
     keywords: [
       'polaroid frame maker online free',
       'vintage photo card maker printable pdf',
@@ -3074,8 +3016,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/image/greeting-card-maker': {
     slug: '/image/greeting-card-maker',
     title: 'Free Printable Greeting & Love Card Maker (Bi-Fold A4 PDF & Digital PNG)',
-    metaTitle: 'Free Printable Greeting & Love Card Maker — Bi-Fold A4 PDF & PNG (No Watermark)',
-    description: 'Design free printable greeting cards, romantic love notes, anniversary vows & birthday cards with photos. Instant bi-fold A4 PDF with fold lines & 300 DPI PNG. 100% free, no sign up.',
+    metaTitle: 'Printable Bi-Fold Greeting & Love Card PDF Maker',
+    description: 'Design foldable bi-fold greeting, anniversary, and birthday cards with photos as printable A4 PDFs or 300 DPI PNGs locally in browser.',
     keywords: [
       'free printable greeting card maker',
       'printable love card maker with photo',
@@ -3125,8 +3067,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/tools/pan-card-photo-resizer': {
     slug: '/tools/pan-card-photo-resizer',
     title: 'PAN Card Photo & Signature Resizer (213x213 & 300 DPI) — Free NSDL & UTI Tool',
-    metaTitle: 'PAN Card Photo & Signature Resizer (213x213 & 300 DPI) — Free NSDL & UTI Tool',
-    description: 'Resize photo to exact 213x213 px and signature to 444x205 px at 300 DPI (<50KB) for NSDL Protean & UTIITSL PAN card portals. Features paper shadow stripper & 300KB PDF compressor.',
+    metaTitle: 'PAN Card Photo & Signature Resizer — 213x213 px',
+    description: 'Resize PAN card photos to 213x213 px and signatures to 444x205 px at 300 DPI (<50KB) for NSDL Protean & UTIITSL locally in browser.',
     keywords: [
       'pan card photo resizer 213x213',
       'pan card signature resizer 444x205',
@@ -3195,8 +3137,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/tools/html-to-pdf': {
     slug: '/tools/html-to-pdf',
     title: 'HTML & URL to PDF Converter — Convert Webpage Link, Code & File [Free, No Watermark]',
-    metaTitle: 'HTML & URL to PDF Converter — Convert Webpage Link, Code & File [Free, No Watermark]',
-    description: 'Convert any webpage URL link, raw HTML code, or .html file into crisp A4/Letter vector PDF documents. 1-click web link fetcher, live split-screen paper preview, custom margins, and CSS backgrounds. 100% free, private in-browser, no watermarks.',
+    metaTitle: 'HTML & URL to PDF Converter — Free, No Watermark',
+    description: 'Convert raw HTML, local .html files, or fetched public URLs into printable PDFs inside your browser with custom margins and zero watermarks.',
     keywords: [
       'url to pdf converter',
       'convert url to pdf online free',

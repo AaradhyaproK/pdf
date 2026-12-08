@@ -31,7 +31,7 @@ import {
 export const metadata: Metadata = {
   title: 'PAN Card Photo Resizer — 213x213 px, 300 DPI',
   description:
-    'Resize photo to exact 213x213 px and signature to 444x205 px at 300 DPI (<50KB) for NSDL Protean & UTIITSL PAN cards. Free paper shadow stripper, 300KB PDF compressor & instant dual package. 100% free, private in-browser, no login.',
+    'Resize PAN card photos to 213x213 px and signatures to 444x205 px at 300 DPI (<50KB) for NSDL Protean and UTIITSL portals locally in your browser.',
   keywords: [
     'pan card photo resizer 213x213',
     'pan card signature resizer 444x205',
@@ -344,7 +344,7 @@ export default function PanCardPhotoResizerPage() {
               </h2>
             </div>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Government PAN application servers reject files that deviate even by 1 pixel or lack binary 300 DPI headers. Here is the official specification matrix verified for Form 49A, Form 49AA, and PAN Card correction requests:
+              PAN portals reject uploads whose pixel dimensions, file limits, or JPEG density markers do not match current specifications. File requirements can change — confirm the latest dimensions, format, and size limits on the official NSDL Protean or UTIITSL application portal before uploading.
             </p>
           </div>
 

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Install FileZenith Web App | Browser PDF & Image Tools',
+  title: 'Install FileZenith Web App — Browser Tools',
   description:
     'Install FileZenith as a desktop or mobile web app on Android, iPhone, Mac, and Windows for fast browser PDF and image tools without store downloads.',
   alternates: {

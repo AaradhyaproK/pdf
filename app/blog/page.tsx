@@ -10,7 +10,7 @@ const blogOgImage = `${siteUrl}/api/og?title=${encodeURIComponent('Guides, Tutor
 
 export const metadata: Metadata = {
   title: 'Guides, Tutorials & Practical File Tips',
-  description: 'Step-by-step practical guides on compressing images to 20KB & 50KB, reducing PDF under 100KB & 200KB, passport photo specifications 2026, RRB NTPC/SSC photo guidelines, and in-browser privacy tips.',
+  description: 'Step-by-step guides on compressing images to 20KB–50KB, shrinking PDFs to 100KB–200KB, exam photo rules, and browser privacy.',
   keywords: [
     'filezenith blog',
     'file processing tutorials and guides',
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Guides, Tutorials & Practical File Tips',
-    description: 'Step-by-step practical guides on compressing images to 20KB & 50KB, reducing PDF under 100KB & 200KB, passport photo specifications 2026, and in-browser privacy tips.',
+    description: 'Step-by-step guides on compressing images to 20KB–50KB, shrinking PDFs to 100KB–200KB, exam photo rules, and browser privacy.',
     url: `${siteUrl}/blog`,
     siteName: 'FileZenith',
     type: 'website',
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Guides, Tutorials & Practical File Tips',
-    description: 'Step-by-step practical guides on compressing images to 20KB & 50KB, reducing PDF under 100KB & 200KB, and passport photo specifications.',
+    description: 'Step-by-step guides on compressing images to 20KB–50KB, shrinking PDFs to 100KB–200KB, exam photo rules, and browser privacy.',
     images: [blogOgImage],
   },
 };
@@ -66,7 +66,7 @@ export default function BlogIndexPage() {
     '@context': 'https://schema.org',
     '@type': 'Blog',
     name: 'FileZenith Guides, Tutorials & Practical File Tips',
-    description: 'Practical step-by-step guides on compressing images to 20KB & 50KB, reducing PDF under 100KB & 200KB, passport photo specifications, and in-browser privacy tips.',
+    description: 'Practical guides on compressing images to 20KB–50KB, shrinking PDFs under 100KB–200KB, exam photo rules, and browser privacy.',
     url: `${siteUrl}/blog`,
     publisher: {
       '@type': 'Organization',

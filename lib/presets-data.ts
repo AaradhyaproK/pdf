@@ -33,6 +33,7 @@ export interface PresetConfig {
   tips: string[];
   officialGuidelines: string;
   lastVerifiedDate: string;
+  officialPortals?: Array<{ name: string; url: string }>;
   faq: Array<{ question: string; answer: string }>;
   relatedTools: RelatedToolItem[];
   keywords: string[];
@@ -48,12 +49,12 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
     fixedWidth: 400,
     fixedHeight: 200,
     isSignature: true,
-    title: 'Signature Resizer 10 to 20KB Online Free (Magic B&W Clean) | FileZenith',
+    title: 'Signature Resizer 10 to 20KB Online Free (Paper Scan) | FileZenith',
     metaTitle: 'Signature Resizer 10 to 20KB Online Free | FileZenith',
-    metaDescription: 'Resize signature to 10KB - 20KB online free for SSC CGL, IBPS PO/Clerk, SBI, Railway RRB, and State PSCs. Magic B&W cleanup removes shadows and yellow paper tint. 100% private in-browser.',
-    h1: 'Signature Resizer 10 to 20KB (Online Form Specialist)',
-    shortDescription: 'Resize, clean, and crop signature scans to 10KB–20KB for government job portals (SSC, IBPS, SBI, Railway RRB).',
-    longDescription: 'Most Indian recruitment portals (SSC CGL, CHSL, IBPS PO/Clerk, SBI, RRB NTPC, State PSCs) reject uploaded signatures if the file size exceeds 20KB, falls below 10KB, or has dark paper shadows. Our client-side studio crops, cleans background noise with Magic B&W thresholding, and binary-searches JPEG quality to hit 10–20KB safely.',
+    metaDescription: 'Resize uploaded paper signature scans to 10KB–20KB with Magic B&W cleanup for SSC, IBPS, SBI, and RRB portals locally in your browser.',
+    h1: 'Signature Resizer 10 to 20KB (Paper Scan Optimizer)',
+    shortDescription: 'Compress and clean uploaded phone photos of paper signatures to 10KB–20KB for SSC, IBPS, SBI, and RRB portals (need to draw or type a signature from scratch? Use Online Signature Maker).',
+    longDescription: 'Already signed on paper and need to shrink a camera photo? This tool crops, cleans background shadows with Magic B&W thresholding, and compresses JPEG output strictly between 10KB and 20KB locally in your browser. To draw or type a new digital signature from scratch, use our Online Signature Maker.',
     targetSize: '10 KB to 20 KB',
     minimumSize: '10 KB',
     maximumSize: '20 KB',
@@ -80,6 +81,11 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
     ],
     officialGuidelines: 'Official recruitment portal standards (SSC, IBPS, UPSC, State PSCs) require signatures to be signed on white paper with black/blue pen, cropped neatly without border shadows, and weighted strictly between 10KB and 20KB in JPEG/JPG format.',
     lastVerifiedDate: 'Verified September 2026',
+    officialPortals: [
+      { name: 'SSC Official Portal', url: 'https://ssc.gov.in' },
+      { name: 'IBPS Recruitment Portal', url: 'https://www.ibps.in' },
+      { name: 'RRB Application Portal', url: 'https://www.rrbapply.gov.in' },
+    ],
     faq: [
       { question: 'Why does online job portal reject my signature upload?', answer: 'Government portals like SSC, IBPS, and SBI reject signatures if the file size exceeds 20KB, falls below 10KB, or has low contrast with gray/yellow paper backgrounds. Our tool uses binary search compression and B&W enhancement to fix all three issues.' },
       { question: 'What is Magic B&W Signature Cleanup?', answer: 'Our Magic B&W mode thresholding converts shadows, mobile photo yellow tint, and paper grain into pure white while forcing pen ink to crisp high-contrast black.' },
@@ -131,9 +137,9 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
     fixedWidth: 413,
     fixedHeight: 531,
     allowNameDate: true,
-    title: 'SSC Photo Resizer 20 to 50KB Online Free (3.5x4.5cm Name & Date) | FileZenith',
+    title: 'SSC Photo Resizer (20 to 50KB with Name & Date) | FileZenith',
     metaTitle: 'SSC Photo Resizer (20 to 50KB with Name & Date) | FileZenith',
-    metaDescription: 'Resize SSC CGL, CHSL, MTS, GD Constable & CPO photo to 20KB - 50KB with candidate name and date of photo (DOP) stamp. 3.5cm x 4.5cm (413x531 px) format 100% free & secure.',
+    metaDescription: 'Resize SSC CGL, CHSL, MTS & GD photo to 20KB–50KB with optional Name and Date (DOP) stamp at 413x531 px locally in your browser.',
     h1: 'SSC Photo Resizer (20 to 50KB with Name & Date Stamp)',
     shortDescription: 'Format passport photo (3.5 × 4.5 cm, 20KB–50KB) with candidate name and DOP stamp for SSC CGL, CHSL, MTS, GD, and CPO applications.',
     longDescription: 'Staff Selection Commission (SSC) application portals mandate passport photos sized strictly between 20KB and 50KB with exact dimensions of 3.5 cm × 4.5 cm (413 × 531 pixels at 300 DPI). Optionally print candidate full name and date of photo (DOP) in the bottom white bar as specified by official recruitment notices.',
@@ -163,8 +169,11 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
     ],
     officialGuidelines: 'SSC official guidelines mandate 3.5 cm × 4.5 cm dimensions (413 × 531 pixels at 300 DPI), clear light background, neutral expression, both ears visible, and file size strictly between 20KB and 50KB in JPEG/JPG format.',
     lastVerifiedDate: 'Verified September 2026',
+    officialPortals: [
+      { name: 'SSC Official Portal', url: 'https://ssc.gov.in' },
+    ],
     faq: [
-      { question: 'Will SSC reject my application if the photo is without Name and Date?', answer: 'Certain SSC notifications (like CGL, CHSL, GD, and MTS) explicitly mandate Candidate Full Name and Date of Photo (DOP) printed at the bottom. Even with live webcam capture on new portals, adding Name and DOP guarantees compliance and eliminates verification disputes.' },
+      { question: 'Will SSC reject my application if the photo is without Name and Date?', answer: 'Certain SSC notifications require Candidate Full Name and Date of Photo (DOP) printed below the portrait, while newer cycles use live capture. Adding Name and DOP when specified in the notice helps meet formatting requirements—always check the active notification PDF.' },
       { question: 'What are the exact pixel dimensions for SSC photo and signature?', answer: 'The official SSC photo dimensions are 3.5 cm width × 4.5 cm height (413 × 531 pixels at 300 DPI or 100 × 120 pixels). SSC signature must be 4.0 cm × 2.0 cm (140 × 60 pixels) weighted 10KB to 20KB.' },
       { question: 'How to compress SSC photo to 20 to 50 KB on mobile?', answer: 'Simply upload your mobile camera picture above. Our canvas binary-search engine automatically crops it to 3.5x4.5cm and optimizes file size to ~45KB in 1 click without any quality loss.' },
       { question: 'Can I wear spectacles or cap in SSC photograph?', answer: 'No! SSC strictly disallows spectacles, sunglasses, caps, masks, or mufflers. Wearing spectacles is one of the most common reasons for SSC application form rejection.' },
@@ -211,9 +220,9 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
     fixedWidth: 350,
     fixedHeight: 350,
     allowNameDate: true,
-    title: 'UPSC Photo & Signature Resizer (20 to 300KB, 350x350 OTR) | FileZenith',
-    metaTitle: 'UPSC Photo & Signature Resizer (OTR Guidelines) | FileZenith',
-    metaDescription: 'Resize UPSC Civil Services IAS, CDS, NDA & OTR photo and signature to 20KB - 300KB. 350x350 px (1:1 square) format with candidate name and date stamp free online.',
+    title: 'UPSC Photo & Signature Resizer (20 to 300KB OTR) | FileZenith',
+    metaTitle: 'UPSC Photo & Signature Resizer (20-300KB OTR) | FileZenith',
+    metaDescription: 'Resize UPSC IAS, CDS, NDA & OTR photo and signature to 20KB–300KB at 350x350 px with optional Name and Date stamp locally in browser.',
     h1: 'UPSC Photo & Signature Resizer (OTR Guidelines)',
     shortDescription: 'Resize passport photo and signature to 350×350 pixels (20KB–300KB) for UPSC Civil Services, NDA, CDS, and OTR registration.',
     longDescription: 'Union Public Service Commission (UPSC) One Time Registration (OTR) demands square photographs (minimum 350 × 350 pixels up to 1000 × 1000 pixels) with Candidate Full Name and Date of Photo printed at the bottom bar. The file weight must strictly be between 20KB and 300KB in JPG/JPEG format.',
@@ -243,6 +252,10 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
     ],
     officialGuidelines: 'UPSC Civil Services OTR requires photo and signature images between 20KB and 300KB, minimum resolution 350×350 pixels (square 1:1 ratio), candidate name and date of photo printed at the bottom.',
     lastVerifiedDate: 'Verified September 2026',
+    officialPortals: [
+      { name: 'UPSC OTR Portal', url: 'https://upsconline.nic.in' },
+      { name: 'UPSC Official Website', url: 'https://upsc.gov.in' },
+    ],
     faq: [
       { question: 'What is the 10-day date rule for UPSC photograph?', answer: 'According to the latest UPSC examination instructions, the photograph must not be more than 10 days old from the commencement of the online application process. Candidate name and date must be printed on the bottom.' },
       { question: 'What are the exact pixel and file size limits for UPSC OTR?', answer: 'Both photograph and signature must be square 1:1 ratio (minimum 350 × 350 pixels, maximum 1000 × 1000 pixels) with file size strictly between 20 KB and 300 KB in JPG/JPEG format.' },
@@ -313,6 +326,10 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
     ],
     officialGuidelines: 'IBPS and SBI bank exam portals require passport photograph size between 20KB and 50KB with dimensions 200×230 pixels (4.5cm × 3.5cm) in JPEG/JPG format.',
     lastVerifiedDate: 'Verified September 2026',
+    officialPortals: [
+      { name: 'IBPS Official Portal', url: 'https://www.ibps.in' },
+      { name: 'SBI Careers Portal', url: 'https://sbi.co.in/careers' },
+    ],
     faq: [
       { question: 'What is the exact photo size for IBPS PO/Clerk?', answer: 'IBPS requires 20KB to 50KB file weight and 200 × 230 pixels dimension.' },
       { question: 'What is the IBPS signature size requirement?', answer: 'IBPS signature must be between 10KB and 20KB with 140 × 60 pixels dimension.' },
@@ -371,6 +388,9 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
     ],
     officialGuidelines: 'Railway Recruitment Board (RRB NTPC, Group D, Technicians) mandates color passport photo with light background, file size 30KB to 50KB, dimensions 35mm × 45mm (320×240 pixels).',
     lastVerifiedDate: 'Verified September 2026',
+    officialPortals: [
+      { name: 'Railway RRB Apply Portal', url: 'https://www.rrbapply.gov.in' },
+    ],
     faq: [
       { question: 'What is the minimum file size for RRB Railway photo?', answer: 'RRB requires a minimum of 30KB and maximum of 50KB. Files under 30KB will be rejected by the portal.' },
       { question: 'Can I use photo with cap or dark glasses?', answer: 'No, Railway board strictly rejects photographs with caps, goggles, or heavy shadows.' }
@@ -403,9 +423,9 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
     fixedWidth: 400,
     fixedHeight: 600,
     allowNameDate: true,
-    title: 'NEET Photo Resizer 2026 (Passport 10-200KB & Postcard 4x6) | FileZenith',
+    title: 'NEET Photo Resizer (Passport 10–200KB & 4x6) | FileZenith',
     metaTitle: 'NTA NEET UG Photo Resizer (Passport & Postcard) | FileZenith',
-    metaDescription: 'Resize NTA NEET UG Passport photo (10KB - 200KB) and Postcard photo (4x6 inch, 50KB - 300KB) with Candidate Name & Date of Photo (DOP) stamp. 100% free, white background compliant.',
+    metaDescription: 'Resize NTA NEET UG passport photo (10–200KB) and 4x6 postcard photo (50–300KB) with Name and DOP stamp locally in your browser.',
     h1: 'NTA NEET UG Photo Resizer (Passport & Postcard Format)',
     shortDescription: 'Format NEET Passport (10KB–200KB) & Postcard 4"×6" photo with candidate name & DOP stamp.',
     longDescription: 'National Testing Agency (NTA) NEET UG online application requires two photographs: a Passport photograph (10KB to 200KB) and a Postcard 4"×6" photograph (50KB to 300KB). Both must have a pure white background with Candidate Full Name and Date of Taking Photograph (DOP) printed clearly at the bottom.',
@@ -435,6 +455,10 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
     ],
     officialGuidelines: 'NTA NEET UG mandates Passport photo (10KB - 200KB) and Postcard 4"×6" photo (50KB - 300KB) with pure white background, 80% face coverage showing ears, and candidate name with date of taking photograph printed at the bottom.',
     lastVerifiedDate: 'Verified September 2026',
+    officialPortals: [
+      { name: 'NTA NEET UG Portal', url: 'https://neet.nta.nic.in' },
+      { name: 'NTA Exams Directory', url: 'https://exams.nta.ac.in' },
+    ],
     faq: [
       { question: 'What is the difference between NEET Passport and Postcard photo?', answer: 'NEET requires both: 1. Passport photo (standard 3.5×4.5cm, 10KB–200KB) used on the admit card and confirmation page. 2. Postcard photo (large 4×6 inch size, 50KB–300KB) to be pasted on the attendance sheet at the examination hall.' },
       { question: 'Is Candidate Name and Date mandatory on NEET photograph?', answer: 'Yes! NTA NEET information bulletin explicitly mandates that the photograph must clearly state the candidate name along with the date on which photo was taken.' },
@@ -657,12 +681,12 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
     portalName: 'Govt Recruitment Photo Stamp',
     defaultTargetKB: 45,
     allowNameDate: true,
-    title: 'Photo Name & Date Generator Online Free (DOP Stamp) | FileZenith',
-    metaTitle: 'Photo Name & Date Stamp Generator | FileZenith',
-    metaDescription: 'Add Candidate Name and Date of Photo (DOP) on passport photo online free. Auto-generates standard bottom white bar with bold uppercase text for SSC, UPSC, NEET, and State PSC forms.',
+    title: 'Photo Name & Date Stamp Generator (DOP Maker) | FileZenith',
+    metaTitle: 'Photo Name & Date Stamp Generator Online Free | FileZenith',
+    metaDescription: 'Add Candidate Name and Date of Photo (DOP) bar onto passport photos for SSC, UPSC, NEET, and State PSC forms locally in your browser.',
     h1: 'Photo Name & Date Stamp Generator (DOP Maker)',
     shortDescription: 'Overlay candidate full name and date of photo taking bar on any passport photograph for official forms.',
-    longDescription: 'Add candidate full name and date of photo (DOP) stamp over a solid white bar at the bottom 18% of any passport photograph. Fully compliant with guidelines published by SSC, UPSC, NTA NEET, and State PSC recruitment boards.',
+    longDescription: 'Add candidate full name and date of photo (DOP) stamp over a solid white bar at the bottom 18% of any passport photograph for SSC, UPSC, NTA NEET, and State PSC uploads.',
     targetSize: '20 KB to 50 KB',
     allowedFormats: ['JPG', 'JPEG', 'PNG'],
     instructions: [
@@ -683,6 +707,11 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
     ],
     officialGuidelines: 'Generates candidate name and date stamp over a solid white bar at the bottom 18% of passport photograph as required by SSC, UPSC, NTA NEET, and State PSC applications.',
     lastVerifiedDate: 'Verified September 2026',
+    officialPortals: [
+      { name: 'SSC Official Portal', url: 'https://ssc.gov.in' },
+      { name: 'NTA Exams Portal', url: 'https://exams.nta.ac.in' },
+      { name: 'UPSC OTR Portal', url: 'https://upsconline.nic.in' },
+    ],
     faq: [
       { question: 'How to add Name and Date to photo without Photoshop?', answer: 'Simply upload your passport photo above, enter your name and date of photo taking, and click Download. Our tool renders the official bottom white bar with crisp typography in less than 1 second.' },
       { question: 'Should I write Date of Birth (DOB) or Date of Photo (DOP)?', answer: 'Always write Date of Photo (DOP) unless the notification specifically requests DOB. Writing DOB instead of DOP is a common candidate mistake that leads to scrutiny.' },
@@ -734,6 +763,11 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
     tips: ['Ensure both photo and signature are oriented right side up.'],
     officialGuidelines: 'Combines passport photo (top) and signature (bottom) into a single unified image file for single-upload job application forms.',
     lastVerifiedDate: 'Verified September 2026',
+    officialPortals: [
+      { name: 'SSC Official Portal', url: 'https://ssc.gov.in' },
+      { name: 'IBPS Portal', url: 'https://www.ibps.in' },
+      { name: 'RRB Apply Portal', url: 'https://www.rrbapply.gov.in' },
+    ],
     faq: [
       { question: 'How does Photo and Signature Joiner work?', answer: 'Upload your photo in dropzone 1 and signature in dropzone 2. The canvas stacks them vertically into one combined JPEG file under 50KB.' }
     ],
@@ -775,6 +809,11 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
     tips: ['Avoid shadows across signature when taking phone photo.'],
     officialGuidelines: 'Applies real-time pixel luminance thresholding (L = 0.299R + 0.587G + 0.114B) to eliminate paper shadows, yellow tone, and background noise.',
     lastVerifiedDate: 'Verified September 2026',
+    officialPortals: [
+      { name: 'SSC Official Portal', url: 'https://ssc.gov.in' },
+      { name: 'IBPS Portal', url: 'https://www.ibps.in' },
+      { name: 'UPSC OTR Portal', url: 'https://upsconline.nic.in' },
+    ],
     faq: [
       { question: 'How to make phone photo signature clean white background?', answer: 'Upload phone photo of signature, enable Magic B&W cleanup toggle, and download crisp black ink on pure white background.' }
     ],
@@ -1167,9 +1206,9 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
     fixedWidth: 400,
     fixedHeight: 500,
     allowNameDate: true,
-    title: 'JEE & CUET Photo Resizer Online (10 to 200KB) Free | FileZenith',
+    title: 'JEE & CUET Photo Resizer (10 to 200KB NTA) | FileZenith',
     metaTitle: 'JEE & CUET Photo Resizer (10-200KB NTA Format) | FileZenith',
-    metaDescription: 'Resize photos for NTA JEE Main, JEE Advanced, and CUET UG/PG applications to 10KB - 200KB. 80% face coverage, white background, optional DOP name and date stamp.',
+    metaDescription: 'Resize photos for NTA JEE Main, JEE Advanced, and CUET UG/PG forms to 10KB–200KB on a white background with optional DOP name and date bar.',
     h1: 'NTA JEE & CUET Photo Resizer (10 to 200KB)',
     shortDescription: 'Unified photo resizer for NTA JEE Main, JEE Advanced, and CUET UG/PG entrance exams.',
     longDescription: 'National Testing Agency (NTA) enforces standardized photo requirements across JEE Main and CUET: 10KB to 200KB file size, 80% face coverage, white background, and optional candidate name & date of photo (DOP). Our tool provides 1-click preset formatting.',
@@ -1193,13 +1232,17 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
     ],
     officialGuidelines: 'NTA guidelines for JEE and CUET: 10-200 KB JPG passport photo with 80% face coverage against white background.',
     lastVerifiedDate: 'Verified September 2026',
+    officialPortals: [
+      { name: 'NTA JEE Main Portal', url: 'https://jeemain.nta.nic.in' },
+      { name: 'NTA Exams Portal', url: 'https://exams.nta.ac.in' },
+    ],
     faq: [
-      { question: 'Can the same photo be used for both JEE Main and CUET?', answer: 'Yes! Both JEE and CUET are conducted by NTA and share the exact same photo specifications (10–200 KB, 80% face coverage on white background).' }
+      { question: 'Can the same photo be used for both JEE Main and CUET?', answer: 'Both JEE Main and CUET are conducted by NTA with similar photo rules (10–200 KB on white background), though always confirm the current notice bulletin for Name/DOP preferences.' }
     ],
     relatedTools: [
-      { name: 'JEE Photo Resizer', slug: '/tools/jee-cuet-photo-resizer', desc: 'JEE Main photo tool.' },
-      { name: 'CUET Photo Resizer', slug: '/tools/jee-cuet-photo-resizer', desc: 'CUET photo tool.' },
-      { name: 'NEET Photo Resizer', slug: '/tools/neet-photo-resizer', desc: 'NEET photo tool.' }
+      { name: 'Signature Resizer (10-20KB)', slug: '/tools/signature-resizer-10-to-20kb', desc: 'Format JEE or CUET signature.' },
+      { name: 'Photo Name & Date Generator', slug: '/tools/photo-name-date-generator', desc: 'Add candidate name and DOP stamp.' },
+      { name: 'NEET Photo Resizer', slug: '/tools/neet-photo-resizer', desc: 'NEET passport & postcard tool.' }
     ],
     keywords: [
       'jee cuet photo resizer',
@@ -1337,9 +1380,9 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
     maxKB: 100,
     fixedWidth: 413,
     fixedHeight: 531,
-    title: 'CTET Photo & Signature Resizer 2026 (10 to 100KB Free) | FileZenith',
-    metaTitle: 'CTET Photo & Signature Resizer (10-100KB CBSE Format) | FileZenith',
-    metaDescription: 'Resize passport photo (10KB to 100KB) and signature (3KB to 30KB) for CBSE CTET 2026 online form. 3.5cm x 4.5cm photo and 3.5cm x 1.5cm signature 100% compliant.',
+    title: 'CTET Photo & Signature Resizer (10-100KB) | FileZenith',
+    metaTitle: 'CTET Photo & Signature Resizer (10-100KB CBSE) | FileZenith',
+    metaDescription: 'Resize CBSE CTET photo (10–100KB, 3.5x4.5cm) and signature (3–30KB, 3.5x1.5cm) locally in your browser to match portal format specs.',
     h1: 'CTET Photo & Signature Resizer (CBSE Official Format)',
     shortDescription: 'Crop and compress photograph (10KB–100KB, 3.5×4.5 cm) and signature (3KB–30KB) for CBSE CTET teacher eligibility forms.',
     longDescription: 'CBSE Central Teacher Eligibility Test (CTET) mandates that candidate photographs be sized strictly between 10KB and 100KB with 3.5 cm × 4.5 cm dimensions, while the signature scan must be between 3KB and 30KB (3.5 cm × 1.5 cm). Our client-side engine formats both in 2 seconds with zero compression blur.',
@@ -1367,6 +1410,9 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
     ],
     officialGuidelines: 'CBSE CTET guidelines: 10-100KB JPG photo (3.5x4.5cm) and 3-30KB signature (3.5x1.5cm).',
     lastVerifiedDate: 'Verified October 2026',
+    officialPortals: [
+      { name: 'CBSE CTET Official Portal', url: 'https://ctet.nic.in' },
+    ],
     faq: [
       { question: 'What is the required photo size for CTET 2026?', answer: 'The photo must be between 10 KB and 100 KB in JPG/JPEG format with dimensions of 3.5 cm × 4.5 cm.' },
       { question: 'What is the signature size for CTET?', answer: 'CTET signature scan must be between 3 KB and 30 KB with dimensions of 3.5 cm × 1.5 cm.' }

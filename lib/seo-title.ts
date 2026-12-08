@@ -42,20 +42,20 @@ export function stripBrandSuffix(title: string): string {
 function trimToWordBoundary(title: string, maxLength: number): string {
   if (title.length <= maxLength) return title;
 
-  // 1. Prefer cutting at a clause separator.
+  // 1. Prefer cutting at a clause separator only when it preserves a strong keyword stem.
   const separatorIndex = title.lastIndexOf(' — ', maxLength);
-  if (separatorIndex > maxLength * 0.4) {
+  if (separatorIndex >= Math.max(32, maxLength * 0.62)) {
     return title.slice(0, separatorIndex).trim();
   }
 
   const pipeIndex = title.lastIndexOf(' | ', maxLength);
-  if (pipeIndex > maxLength * 0.4) {
+  if (pipeIndex >= Math.max(32, maxLength * 0.62)) {
     return title.slice(0, pipeIndex).trim();
   }
 
   // 2. Drop a trailing parenthetical if that is enough.
   const parenIndex = title.lastIndexOf(' (', maxLength);
-  if (parenIndex > maxLength * 0.4 && title.slice(0, parenIndex).trim().length <= maxLength) {
+  if (parenIndex >= Math.max(32, maxLength * 0.62) && title.slice(0, parenIndex).trim().length <= maxLength) {
     return title.slice(0, parenIndex).trim();
   }
 

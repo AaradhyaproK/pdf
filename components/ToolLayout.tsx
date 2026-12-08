@@ -247,16 +247,27 @@ export function ToolLayout({
             )}
 
             {/* Honest Processing Mode & Trust Reassurance Near Tool Controls */}
-            <div className="px-3.5 py-2.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 min-w-0">
-                <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true" />
-                <span className="font-semibold text-slate-800">{profile.shortNotice}</span>
+            <div className="px-3.5 py-2.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 text-xs text-slate-700 space-y-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true" />
+                  <span className="font-semibold text-slate-800">{profile.shortNotice}</span>
+                </div>
+                <div className="flex items-center gap-3 text-[11px] font-bold text-indigo-700 shrink-0">
+                  <Link prefetch={false} href="/privacy" className="hover:underline">Privacy</Link>
+                  <Link prefetch={false} href="/security" className="hover:underline">Security</Link>
+                  <Link prefetch={false} href="/data-processing" className="hover:underline">Data Processing</Link>
+                </div>
               </div>
-              <div className="flex items-center gap-3 text-[11px] font-bold text-indigo-700 shrink-0">
-                <Link prefetch={false} href="/privacy" className="hover:underline">Privacy</Link>
-                <Link prefetch={false} href="/security" className="hover:underline">Security</Link>
-                <Link prefetch={false} href="/data-processing" className="hover:underline">Data Processing</Link>
-              </div>
+              {(normSlug.startsWith('/pdf/compress-to-') ||
+                normSlug.startsWith('/image/compress-to-') ||
+                normSlug === '/image/passport-maker' ||
+                normSlug === '/image/visa-photo-maker' ||
+                normSlug.startsWith('/tools/')) && (
+                <p className="text-[11px] font-medium text-amber-900 bg-amber-50/90 border border-amber-200/80 rounded-xl px-2.5 py-1.5">
+                  File requirements can change. Confirm the latest dimensions, format and size limits on the official application portal before uploading.
+                </p>
+              )}
             </div>
 
             {/* Function-Centric Interactive Workspace Area */}

@@ -40,8 +40,8 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
   'pdf-tools': {
     slug: 'pdf-tools',
     title: 'Free Online PDF Tools: Merge, Split, Compress & Edit PDF Files',
-    metaTitle: 'Free Online PDF Tools: Merge, Compress 100KB/200KB, Split & Edit | FileZenith',
-    metaDescription: '100% Free client-side PDF tools. Merge PDF files, split pages, compress PDF under 100KB & 200KB, convert PDF to Word DOCX, extract OCR text, watermark, remove passwords & mask Aadhaar offline with zero cloud server uploads.',
+    metaTitle: 'Free Online PDF Tools: Merge, Compress & Split | FileZenith',
+    metaDescription: 'Free browser PDF tools: merge PDFs, split pages, compress files to 100KB or 200KB, convert PDF to Word DOCX, OCR, and mask Aadhaar locally.',
     h1: 'Free Online PDF Tools & Document Utilities',
     intro: 'Organize, compress, convert, and edit your PDF files directly inside your browser. Powered by WebAssembly and local client-side processing — your confidential documents are never uploaded to any cloud server, with zero file size caps and zero subscriptions.',
     subgroups: [
@@ -188,8 +188,8 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
   'image-tools': {
     slug: 'image-tools',
     title: 'Free Online Image Tools: Compress, Convert, Resize & Edit Images',
-    metaTitle: 'Free Online Image Tools: Compress 20KB/50KB, Convert HEIC/WebP & Resize | FileZenith',
-    metaDescription: '100% Free in-browser image tools. Compress image to 20KB & 50KB, resize photos, convert iPhone HEIC to JPG, WebP/PNG converter, AI background remover, passport photo maker & Aadhaar print tool with zero server uploads.',
+    metaTitle: 'Free Online Image Tools: Compress, Convert & Resize | FileZenith',
+    metaDescription: 'Free browser image tools: compress to 20KB or 50KB, resize dimensions, convert HEIC/WebP to JPG, remove backgrounds, and crop passport photos.',
     h1: 'Free Online Image Tools & Compressors',
     intro: 'Process, compress, convert, and resize images directly in your browser. No files uploaded to external servers, no watermark, and no account required.',
     subgroups: [
@@ -342,7 +342,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
   'utility-tools': {
     slug: 'utility-tools',
     title: 'Free Online Utility Tools: Calculators, Converters & Daily Productivity',
-    metaTitle: 'Free Online Utilities: Calculators, Converters & Text Tools | FileZenith',
+    metaTitle: 'Free Online Utilities: Calculators & Tools | FileZenith',
     metaDescription: 'Free browser utilities: electricity bill, EPF, age, EMI and tax calculators, Apple Pages/Numbers converters, text tools, and developer formatters.',
     h1: 'Free Online Utilities, Calculators & Productivity Tools',
     intro: 'A complete suite of free browser utilities for students, developers, job seekers, and daily productivity. Calculate loans and taxes, convert Apple Pages and Numbers, format text, and generate passwords directly in your browser.',
@@ -711,7 +711,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
   'developer-tools': {
     slug: 'developer-tools',
     title: 'Free Developer Tools: Base64 Encoder, JSON Formatter & QR Generator',
-    metaTitle: 'Free Developer Tools: Base64, JSON Formatter, QR Code | FileZenith',
+    metaTitle: 'Free Developer Tools: Base64, JSON & QR Code | FileZenith',
     metaDescription: 'Free browser-based developer utilities: Base64 encoder/decoder, JSON formatter and validator, and customizable QR code generator.',
     h1: 'Free Online Developer Utilities',
     intro: 'Essential client-side developer tools for encoding, decoding, formatting JSON data, and generating QR codes securely.',
@@ -843,7 +843,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
     slug: 'govt-job-tools',
     title: 'Free Govt Job Exam Resizers & ID Tools: SSC, UPSC, Aadhaar Card Print',
     metaTitle: 'Govt Job Photo & Signature Resizers, e-Aadhaar Print | FileZenith',
-    metaDescription: '100% Free online Govt Exam photo & signature resizers. Format SSC 20-50KB, UPSC OTR 350x350, Signature 10-20KB, NEET postcard, and print e-Aadhaar on A4 & PVC cards.',
+    metaDescription: 'Free exam photo and signature resizers for SSC 20-50KB, UPSC OTR 350x350, 10-20KB signatures, NEET postcards, and e-Aadhaar A4 or PVC printing.',
     h1: 'Govt Job Exam Resizers & Official ID Print Tools',
     intro: 'Format passport photos, signatures, and ID cards for Indian recruitment portals and official identity prints directly in your web browser with 100% client-side privacy.',
     subgroups: [
@@ -989,8 +989,8 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
   'csc-cyber-cafe-tools': {
     slug: 'csc-cyber-cafe-tools',
     title: 'CSC & Cyber Cafe Fast Toolkit: 1-Click Aadhaar Print, PAN 213x213, Marksheet PDF Merger & Exam Resizers',
-    metaTitle: 'CSC & Cyber Cafe Fast Toolkit (Aadhaar Print, PAN 213x213, Marksheets) | FileZenith',
-    metaDescription: 'Essential daily toolkit for CSC VLEs & Cyber Cafe operators. 1-Click e-Aadhaar A4 & PVC Print, PAN Card 213x213 Cropper, Marksheets PDF Merger under 500KB, Photo & Signature Joiner, SSC DOP Date Stamp, and 10-20KB Signature Resizer.',
+    metaTitle: 'CSC & Cyber Cafe Toolkit: Aadhaar, PAN & Exam Tools | FileZenith',
+    metaDescription: 'Daily browser toolkit for CSC VLEs & cyber cafes: e-Aadhaar print cropper, PAN 213x213 resizer, 500KB marksheet merger, and 10-20KB signature tools.',
     h1: 'CSC & Cyber Cafe Daily Fast Toolkit',
     intro: 'High-speed daily workstation for CSC VLEs, Jan Seva Kendra operators, and Cyber Cafe owners. Format customer photos, resize signatures, merge educational marksheets under 500KB, crop e-Aadhaar for instant PVC / A4 printing, and prepare sarkari exam forms in seconds with 100% private in-browser processing.',
     subgroups: [

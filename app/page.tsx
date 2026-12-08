@@ -39,14 +39,14 @@ const HOMEPAGE_FAQS = [
 ];
 
 export const metadata: Metadata = {
-  title: 'FileZenith — 100% Free Online PDF, Image & Utility Studio',
-  description: 'All-in-one private online file studio with 100+ tools. Compress PDF, convert images, resize exam photos, and calculate EMI/SIP/GST — 100% free, zero server upload.',
+  title: 'FileZenith — Free Browser PDF, Image & Exam Tools',
+  description: 'Free browser-local PDF, image, exam photo, and calculator tools. Compress PDFs, convert images, resize exam photos, and more without uploads.',
   alternates: {
     canonical: 'https://www.filezenith.com/',
   },
   openGraph: {
-    title: 'FileZenith — 100% Free Online PDF, Image & Utility Studio',
-    description: 'All-in-one private online file studio with 100+ tools. Compress PDF, convert images, resize exam photos, and calculate EMI/SIP/GST — 100% free, zero server upload.',
+    title: 'FileZenith — Free Browser PDF, Image & Exam Tools',
+    description: 'Free browser-local PDF, image, exam photo, and calculator tools. Compress PDFs, convert images, resize exam photos, and more without uploads.',
     url: 'https://www.filezenith.com',
     siteName: 'FileZenith',
     images: [

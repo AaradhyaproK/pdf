@@ -165,7 +165,7 @@ export default async function ToolPresetPage({ params }: PageProps) {
   // 4. FAQPage Schema
   const fullSlug = `/tools/${slug}`;
   const deepDive = TOOL_DEEP_DIVES[fullSlug];
-  const activeFaqs = deepDive?.faqs || preset.faq;
+  const activeFaqs = deepDive?.faqs?.length ? deepDive.faqs : preset.faq;
 
   const faqSchema = {
     '@context': 'https://schema.org',
@@ -202,15 +202,15 @@ export default async function ToolPresetPage({ params }: PageProps) {
 
       <div className="max-w-7xl mx-auto space-y-8">
         {/* Breadcrumbs Navigation */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-bold text-slate-500">
-          <Link href="/" className="hover:text-indigo-600 transition-colors">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-bold text-slate-600">
+          <Link href="/" className="hover:text-indigo-700 transition-colors">
             Home
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-          <Link href="/govt-job-tools" className="hover:text-indigo-600 transition-colors">
+          <ChevronRight className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
+          <Link href="/govt-job-tools" className="hover:text-indigo-700 transition-colors">
             Govt Job Tools
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+          <ChevronRight className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
           <span className="text-slate-900 font-extrabold truncate">{preset.portalName}</span>
         </nav>
 
@@ -265,7 +265,7 @@ export default async function ToolPresetPage({ params }: PageProps) {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-200 text-slate-500 font-bold bg-slate-50/60">
+                    <tr className="border-b border-slate-200 text-slate-600 font-bold bg-slate-50/60">
                       <th className="p-2.5 rounded-l-xl">Recruitment Portal</th>
                       <th className="p-2.5">Target Size (KB)</th>
                       <th className="p-2.5">Dimensions</th>
@@ -292,7 +292,7 @@ export default async function ToolPresetPage({ params }: PageProps) {
                       <td className="p-2.5">Bank (IBPS, SBI, RRB) Signature</td>
                       <td className="p-2.5 text-emerald-700 font-bold">10 KB – 20 KB</td>
                       <td className="p-2.5">140 × 60 px (2:1 Ratio)</td>
-                      <td className="p-2.5 text-slate-400">No</td>
+                      <td className="p-2.5 text-slate-600">No</td>
                       <td className="p-2.5">Pure White Ink</td>
                     </tr>
                     <tr className={slug === 'neet-photo-resizer' ? 'bg-indigo-50/50 font-bold text-indigo-950' : ''}>
@@ -306,7 +306,7 @@ export default async function ToolPresetPage({ params }: PageProps) {
                       <td className="p-2.5">Railway RRB (ALP, Tech, NTPC)</td>
                       <td className="p-2.5 text-emerald-700 font-bold">30 KB – 70 KB</td>
                       <td className="p-2.5">35 × 45 mm</td>
-                      <td className="p-2.5 text-slate-400">Optional</td>
+                      <td className="p-2.5 text-slate-600">Optional</td>
                       <td className="p-2.5">White / Plain</td>
                     </tr>
                   </tbody>
@@ -361,8 +361,8 @@ export default async function ToolPresetPage({ params }: PageProps) {
                   <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
                   <span className="uppercase text-[10px] font-black">Official Verification Disclaimer</span>
                 </div>
-                <p className="text-amber-800/90 font-medium">
-                  Always verify the latest requirements on the official application website before final submission. Last verified: <strong className="font-extrabold">{preset.lastVerifiedDate}</strong>.
+                <p className="text-amber-900 font-medium">
+                  File requirements can change. Confirm the latest dimensions, format and size limits on the official application portal before uploading. Preset notes checked: <strong className="font-extrabold">{preset.lastVerifiedDate}</strong>.
                 </p>
               </div>
             </section>
@@ -398,7 +398,7 @@ export default async function ToolPresetPage({ params }: PageProps) {
                   <h2 className="text-lg sm:text-2xl font-black text-slate-900 leading-snug">
                     {deepDive.heading}
                   </h2>
-                  <p className="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
                     {deepDive.subheading}
                   </p>
                 </div>
@@ -486,55 +486,43 @@ export default async function ToolPresetPage({ params }: PageProps) {
                     <span className="font-extrabold text-slate-900 flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600" /> SSC Examinations
                     </span>
-                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                    <p className="text-[11px] text-slate-600 leading-relaxed">
                       SSC CGL, CHSL, MTS, CPO SI, GD Constable, Stenographer Grade C & D, Selection Posts (3.5×4.5 cm, 20–50 KB with Name & Date DOP).
                     </p>
                   </div>
 
                   <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
                     <span className="font-extrabold text-slate-900 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600" /> UPSC Civil Services & Defense
+                      <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600" aria-hidden="true" /> UPSC Civil Services & Defense
                     </span>
-                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                    <p className="text-[11px] text-slate-600 leading-relaxed">
                       UPSC IAS, IPS, IFS, NDA, CDS, CAPF (AC), IES, and OTR One-Time Registration (350×350 px, 20–300 KB).
                     </p>
                   </div>
 
                   <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
                     <span className="font-extrabold text-slate-900 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600" /> Banking & Insurance Portals
+                      <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600" aria-hidden="true" /> Banking & Insurance Portals
                     </span>
-                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                    <p className="text-[11px] text-slate-600 leading-relaxed">
                       IBPS PO, IBPS Clerk, IBPS RRB Scale I/II/III, SBI PO, SBI Clerk, RBI Grade B, LIC AAO (Photo 20–50 KB, Signature 10–20 KB).
                     </p>
                   </div>
 
                   <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
                     <span className="font-extrabold text-slate-900 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600" /> Railway RRB & Police
+                      <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600" aria-hidden="true" /> Railway RRB & Police
                     </span>
-                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                    <p className="text-[11px] text-slate-600 leading-relaxed">
                       RRB NTPC, RRB Group D, RRB ALP, Technician, Delhi Police, UP Police SI, Bihar Police (30–70 KB, white background).
                     </p>
                   </div>
                 </div>
 
-                {/* Search Keywords Tags Matrix */}
-                <div className="pt-2">
-                  <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 block mb-2">
-                    High Search Intent Queries:
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {preset.keywords.map((kw, i) => (
-                      <span
-                        key={i}
-                        className="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200/80 text-[10px] font-bold text-slate-600 hover:text-indigo-600 transition-colors"
-                      >
-                        {kw}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                {/* Portal Verification Reminder */}
+                <p className="text-xs font-medium text-slate-600 bg-slate-50 border border-slate-200 rounded-2xl p-3.5 leading-relaxed">
+                  File requirements can change between exam cycles. Confirm the latest pixel dimensions, allowed JPEG format, and KB size limits in the official {preset.portalName} notification before uploading.
+                </p>
               </div>
             </section>
 
@@ -559,9 +547,9 @@ export default async function ToolPresetPage({ params }: PageProps) {
                       <div className="space-y-1">
                         <h3 className="font-extrabold text-xs sm:text-sm text-slate-900 group-hover:text-indigo-600 transition-colors flex items-center justify-between">
                           <span>{rel.name}</span>
-                          <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-1 transition-all" />
+                          <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-indigo-600 group-hover:translate-x-1 transition-all" aria-hidden="true" />
                         </h3>
-                        <p className="text-[11px] text-slate-500 font-medium leading-snug">
+                        <p className="text-[11px] text-slate-600 font-medium leading-snug">
                           {rel.desc}
                         </p>
                       </div>
@@ -593,19 +581,19 @@ export default async function ToolPresetPage({ params }: PageProps) {
 
               <div className="space-y-2.5 text-xs">
                 <div className="flex justify-between py-1 border-b border-slate-100">
-                  <span className="text-slate-500 font-medium">Target File Size</span>
+                  <span className="text-slate-600 font-medium">Target File Size</span>
                   <span className="font-bold text-slate-900">{preset.targetSize}</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-slate-100">
-                  <span className="text-slate-500 font-medium">Minimum Limit</span>
+                  <span className="text-slate-600 font-medium">Minimum Limit</span>
                   <span className="font-bold text-slate-900">{preset.minimumSize || '10 KB'}</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-slate-100">
-                  <span className="text-slate-500 font-medium">Maximum Limit</span>
+                  <span className="text-slate-600 font-medium">Maximum Limit</span>
                   <span className="font-bold text-slate-900">{preset.maximumSize || '50 KB'}</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-slate-100">
-                  <span className="text-slate-500 font-medium">Output Dimensions</span>
+                  <span className="text-slate-600 font-medium">Output Dimensions</span>
                   <span className="font-bold text-slate-900">
                     {preset.fixedWidth && preset.fixedHeight
                       ? `${preset.fixedWidth} × ${preset.fixedHeight} px`
@@ -613,13 +601,13 @@ export default async function ToolPresetPage({ params }: PageProps) {
                   </span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-slate-100">
-                  <span className="text-slate-500 font-medium">Name & Date Bar</span>
+                  <span className="text-slate-600 font-medium">Name & Date Bar</span>
                   <span className="font-bold text-slate-900">
                     {preset.allowNameDate ? 'Supported' : 'Not Required'}
                   </span>
                 </div>
                 <div className="flex justify-between py-1">
-                  <span className="text-slate-500 font-medium">Allowed Formats</span>
+                  <span className="text-slate-600 font-medium">Allowed Formats</span>
                   <span className="font-bold text-slate-900">
                     {preset.allowedFormats.join(', ')}
                   </span>
@@ -627,49 +615,34 @@ export default async function ToolPresetPage({ params }: PageProps) {
               </div>
             </div>
 
-            {/* Official Indian Recruitment Portals Link Card */}
+            {/* Official Exam Portal Citations Card */}
             <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3">
               <h3 className="text-xs font-black uppercase tracking-wider text-slate-900">
-                Official Application Portals
+                Official Portal Verification
               </h3>
-              <div className="space-y-2 text-xs font-bold">
-                <a
-                  href="https://ssc.gov.in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-indigo-50/50 border border-slate-200 hover:border-indigo-200 text-slate-700 hover:text-indigo-600 transition-colors"
-                >
-                  <span>SSC Official Portal</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
-                </a>
-                <a
-                  href="https://upsconline.nic.in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-indigo-50/50 border border-slate-200 hover:border-indigo-200 text-slate-700 hover:text-indigo-600 transition-colors"
-                >
-                  <span>UPSC OTR Registration</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
-                </a>
-                <a
-                  href="https://exams.nta.ac.in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-indigo-50/50 border border-slate-200 hover:border-indigo-200 text-slate-700 hover:text-indigo-600 transition-colors"
-                >
-                  <span>NTA Examination Portal</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
-                </a>
-                <a
-                  href="https://myaadhaar.uidai.gov.in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-indigo-50/50 border border-slate-200 hover:border-indigo-200 text-slate-700 hover:text-indigo-600 transition-colors"
-                >
-                  <span>UIDAI MyAadhaar Portal</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
-                </a>
-              </div>
+              {preset.officialPortals && preset.officialPortals.length > 0 ? (
+                <div className="space-y-2 text-xs font-bold">
+                  {preset.officialPortals.map((portal) => (
+                    <a
+                      key={portal.url}
+                      href={portal.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-indigo-50/50 border border-slate-200 hover:border-indigo-200 text-slate-700 hover:text-indigo-700 transition-colors"
+                    >
+                      <span>{portal.name}</span>
+                      <ExternalLink className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-xs text-slate-600 font-medium leading-relaxed">
+                  Check the current official notification brochure published by {preset.portalName} for the active recruitment cycle before uploading.
+                </p>
+              )}
+              <p className="text-[11px] text-slate-600 leading-relaxed pt-1 border-t border-slate-100">
+                File requirements can change. Confirm the latest dimensions, format and size limits on the official application portal before uploading.
+              </p>
             </div>
 
             {/* 100% In-Browser Privacy Trust Notice */}

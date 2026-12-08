@@ -18,9 +18,9 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'About FileZenith — Mission, Architecture & Team | FileZenith',
+  title: 'About FileZenith — Mission, Architecture & Team',
   description:
-    'Meet Aaradhya Pathak and Snab Innovations behind FileZenith in Nashik, India. Learn how browser-local processing protects document privacy without server queues.',
+    'Meet Aaradhya Pathak and Snab Innovations behind FileZenith in Nashik, India. Learn how browser-local processing helps protect document privacy.',
   alternates: {
     canonical: 'https://www.filezenith.com/about',
   },

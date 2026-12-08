@@ -23,9 +23,9 @@ import {
 import { TOOL_DEEP_DIVES } from '@/lib/tool-deep-dives';
 
 export const metadata: Metadata = {
-  title: 'Aadhaar Card Print Size & e-Aadhaar PDF Cropper (8.56 × 5.4 cm)',
+  title: 'Aadhaar Print Size & e-Aadhaar PDF Cropper',
   description:
-    'Crop and format your official e-Aadhaar PDF into standard pocket wallet card size (8.56 × 5.4 cm / 3.37 × 2.125 in) for A4 paper and PVC print. 100% private in-browser tool.',
+    'Crop e-Aadhaar PDFs to wallet card size (8.56 x 5.4 cm) for A4 paper or PVC printing locally in your browser without server file uploads.',
   keywords: [
     'aadhaar card print size',
     'eaadhaar pdf cropper',
@@ -48,9 +48,9 @@ export const metadata: Metadata = {
     canonical: 'https://www.filezenith.com/tools/aadhaar-card-print',
   },
   openGraph: {
-    title: 'Aadhaar Card Print Size & e-Aadhaar PDF Cropper (8.56 × 5.4 cm)',
+    title: 'Aadhaar Print Size & e-Aadhaar PDF Cropper',
     description:
-      'Exact official Aadhaar card dimensions (8.56 × 5.4 cm / 3.37 × 2.125 in). Crop & print e-Aadhaar PDF front and back for wallet PVC card and A4 paper.',
+      'Crop e-Aadhaar PDFs to standard wallet card dimensions (8.56 x 5.4 cm) for A4 paper and PVC printing locally in your browser.',
     url: 'https://www.filezenith.com/tools/aadhaar-card-print',
     siteName: 'FileZenith',
     type: 'website',
@@ -65,9 +65,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Aadhaar Card Print Size & e-Aadhaar PDF Cropper (8.56 × 5.4 cm)',
+    title: 'Aadhaar Print Size & e-Aadhaar PDF Cropper',
     description:
-      'Crop and print e-Aadhaar PDF or scanned card on A4 paper and PVC card (exact 8.56 × 5.4 cm / 85.6 × 54 mm). 100% client-side privacy.',
+      'Crop e-Aadhaar PDFs onto A4 paper or wallet card dimensions (8.56 x 5.4 cm) locally in your browser.',
     images: ['https://www.filezenith.com/api/og?title=Aadhaar%20Card%20Print%20Tool&category=ID%20Card%20Studio&desc=Crop%20and%20print%20e-Aadhaar%20PDF%20on%20A4%20and%20PVC%20card%20(85.6x54mm).%20100%25%20private%20in-browser.'],
   },
 };
