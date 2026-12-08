@@ -339,168 +339,13 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
     ]
   },
 
-  'utility': {
-    slug: 'utility',
-    title: 'Free Online Utility Tools: Calculators, Converters & Daily Productivity',
-    metaTitle: 'Free Online Utilities: Electricity Bill, EPF, Age, EMI Calculators & Converters | FileZenith',
-    metaDescription: '35+ Free browser utilities: Electricity bill calculator with state slabs & subsidies, EPF 8.25% balance calculator, exact age calculator, home loan EMI, income tax FY 2026-27, Apple Pages/Numbers converters & typing speed test.',
-    h1: 'Free Online Utilities, Calculators & Productivity Tools',
-    intro: 'A complete suite of free browser utilities for students, developers, job seekers, and daily productivity. Calculate loans and taxes, convert Apple Pages and Numbers, format text, and generate secure passwords — 100% private in your browser.',
-    subgroups: [
-      {
-        title: 'Financial & Government Calculators',
-        description: 'Instant, precise financial and educational calculators for loans, taxes, EPF, age, and marks.',
-        tools: [
-          { name: 'Electricity Bill Calculator', slug: '/utility/electricity-bill-calculator', description: 'Calculate monthly electricity bill with state tariff slabs & subsidies.', isPopular: true, badge: 'State Slabs', iconName: 'DollarSign' },
-          { name: 'EPF Balance Growth Calculator', slug: '/utility/epf-calculator', description: 'EPFO 8.25% retirement interest and maturity corpus calculator.', isPopular: true, badge: 'EPFO 8.25%', iconName: 'Coins' },
-          { name: 'Age Calculator & Birthday', slug: '/utility/age-calculator', description: 'Calculate exact age in years, months, days, hours, and minutes with cut-off dates.', isPopular: true, badge: '#1 Trending', iconName: 'Calendar' },
-          { name: 'Percentage Calculator', slug: '/utility/percentage-calculator', description: 'Calculate percentage difference, marks percentage, and discounts.', isPopular: true, badge: 'Daily Tool', iconName: 'Percent' },
-          { name: 'CGPA to Percentage Calculator', slug: '/utility/cgpa-to-percentage', description: 'Convert CBSE, University CGPA/SGPA to percentage using standard 9.5 formula.', isPopular: true, badge: 'Student Tool', iconName: 'GraduationCap' },
-          { name: 'EMI Loan Calculator', slug: '/utility/emi-calculator', description: 'Calculate home, car, and personal loan monthly EMI with amortization schedule.', isPopular: true, badge: 'High RPM', iconName: 'DollarSign' },
-          { name: 'Bike Loan EMI Calculator', slug: '/utility/bike-emi-calculator', description: 'Two-wheeler EMI from on-road price, down payment, rate and tenure.', isPopular: true, badge: 'Bike Finance', iconName: 'DollarSign' },
-          { name: 'Income Tax Calculator (Old vs New)', slug: '/utility/income-tax-calculator', description: 'Compare Old vs New Tax Regime savings for FY 2026-27.', isPopular: true, badge: 'Tax Season', iconName: 'DollarSign' },
-          { name: 'SIP Mutual Fund Calculator', slug: '/utility/sip-calculator', description: 'Calculate future wealth compounding returns for monthly SIP investments.', isPopular: true, badge: 'Wealth', iconName: 'DollarSign' },
-          { name: 'Step-Up SIP Calculator', slug: '/utility/step-up-sip-calculator', description: 'Raise your SIP every year and see the year-by-year corpus growth.', isPopular: true, badge: 'Step-Up Plan', iconName: 'TrendingUp' },
-          { name: 'CTC to In-Hand Salary Calculator', slug: '/utility/salary-calculator', description: 'Calculate monthly take-home salary after PF, PT, and TDS deductions.', isPopular: true, badge: 'Salary', iconName: 'DollarSign' },
-          { name: 'Free Invoice & Rent Receipt Maker', slug: '/utility/invoice-generator', description: 'Create professional client invoices and HRA rent receipts with instant vector PDF download.', isPopular: true, badge: 'Zero Sign-Up', iconName: 'Receipt' },
-          { name: 'GST Tax Calculator', slug: '/utility/gst-calculator', description: 'Add or remove GST tax for 5%, 12%, 18%, 28% slabs with CGST/SGST split.', isPopular: true, badge: 'Tax Tool', iconName: 'Percent' },
-          { name: 'BMI & Health Calculator', slug: '/utility/bmi-calculator', description: 'Calculate Body Mass Index, health category, and ideal weight target.', isPopular: true, badge: 'Health', iconName: 'Zap' }
-        ]
-      },
-      {
-        title: 'Apple iWork & Office Document Converters',
-        description: 'Convert between Apple Pages, Numbers, Microsoft Word, and Excel formats.',
-        tools: [
-          { name: 'Pages to Word (DOCX)', slug: '/utility/pages-to-word', description: 'Convert Apple Pages (.pages) to editable Word (.docx) for Windows PC.', isPopular: true, badge: 'Apple Tool', iconName: 'FileText' },
-          { name: 'Word to Pages Converter', slug: '/utility/word-to-pages', description: 'Convert Microsoft Word (.docx) documents to Apple Pages format.', isPopular: true, badge: 'New', iconName: 'FileCode' },
-          { name: 'Numbers to Excel (XLSX)', slug: '/utility/numbers-to-excel', description: 'Convert Apple Numbers (.numbers) spreadsheets to Microsoft Excel (.xlsx).', isPopular: true, badge: 'Apple Tool', iconName: 'Table' },
-          { name: 'Excel to Numbers Converter', slug: '/utility/excel-to-numbers', description: 'Convert Excel workbooks to Apple Numbers format cleanly.', isPopular: true, badge: 'New', iconName: 'Table' },
-          { name: 'Keynote to PowerPoint & PDF', slug: '/utility/keynote-to-powerpoint', description: 'Convert Apple Keynote (.key) presentations into universal PDF and slide decks.', isPopular: true, badge: 'Keynote .key', iconName: 'Presentation' },
-          { name: 'Markdown Editor & PDF', slug: '/utility/markdown-editor', description: 'Live Markdown preview editor with instant PDF and HTML export.', iconName: 'FileText' }
-        ]
-      },
-      {
-        title: 'Writing, Speech & Text Utilities',
-        description: 'Count words, test typing speed, generate stylish fonts, and convert numbers to words.',
-        tools: [
-          { name: 'Word & Character Counter', slug: '/utility/word-counter', description: 'Count words, characters, sentences, paragraphs, and reading time in real-time.', isPopular: true, badge: 'Upgraded', iconName: 'Type' },
-          { name: 'Typing Speed Test (WPM Cert)', slug: '/utility/typing-speed-test', description: 'Test typing speed in WPM with accuracy score and downloadable PNG certificate.', isPopular: true, badge: 'Viral Test', iconName: 'Zap' },
-          { name: 'Fancy Text Generator', slug: '/utility/fancy-text-generator', description: 'Generate 30+ stylish Unicode fonts for Instagram bio and WhatsApp.', isPopular: true, badge: 'Cool Fonts', iconName: 'Sparkles' },
-          { name: 'Number to Words Converter', slug: '/utility/number-to-words', description: 'Convert numbers into words and currency cheques (USD / INR Lakhs & Crores).', isPopular: true, badge: 'Cheque Tool', iconName: 'DollarSign' },
-          { name: 'Text Case Converter', slug: '/utility/case-converter', description: 'Convert text to UPPERCASE, lowercase, Title Case, camelCase, and snake_case.', badge: 'Writing', iconName: 'Type' },
-          { name: 'Free Text to Speech (TTS)', slug: '/utility/text-to-speech', description: 'Browser-based voice synthesizer with zero character caps.', badge: 'No Limit', iconName: 'Volume2' }
-        ]
-      },
-      {
-        title: 'Developer & Security Utilities',
-        description: 'Fast, secure utilities for web developers and programmers.',
-        tools: [
-          { name: 'Password Generator', slug: '/utility/password-generator', description: 'Generate strong, cryptographically secure passwords 100% offline.', isPopular: true, badge: 'Secure', iconName: 'Lock' },
-          { name: 'PDF & EXIF Metadata Remover', slug: '/utility/metadata-remover', description: 'Scrub hidden camera EXIF, GPS location, author name, and editing software from PDFs and images.', isPopular: true, badge: 'Privacy Scrub', iconName: 'EyeOff' },
-          { name: 'QR Code Generator', slug: '/utility/qr-generator', description: 'Create custom QR codes for URLs, WiFi credentials, vCards, and text.', isPopular: true, badge: 'Custom QR', iconName: 'QrCode' },
-          { name: 'JSON Formatter & Validator', slug: '/utility/json-formatter', description: 'Format, beautify, minify, and validate JSON data with syntax highlighting.', isPopular: true, badge: 'Popular', iconName: 'Code2' },
-          { name: 'Base64 Encoder / Decoder', slug: '/utility/base64', description: 'Encode or decode text, files, and images into Base64 format securely.', isPopular: true, iconName: 'Code2' },
-          { name: 'Hash Generator (MD5 / SHA)', slug: '/utility/hash-generator', description: 'Generate MD5, SHA-1, SHA-256 and verify file checksum integrity.', isPopular: true, badge: 'Checksum', iconName: 'Hash' },
-          { name: 'URL Encoder / Decoder', slug: '/utility/url-encoder-decoder', description: 'Encode or decode URLs and inspect query parameters cleanly.', isPopular: true, badge: 'RFC 3986', iconName: 'FileCode' }
-        ]
-      }
-    ],
-    popularTools: [
-      { name: 'Electricity Bill Calculator', slug: '/utility/electricity-bill-calculator', description: 'Calculate monthly electricity bill with state tariff slabs & subsidies.' },
-      { name: 'Age Calculator & Birthday', slug: '/utility/age-calculator', description: 'Find your exact age down to days and minutes for exam forms.' },
-      { name: 'EMI Loan Calculator', slug: '/utility/emi-calculator', description: 'Calculate monthly EMI loan repayments for home and car loans.' },
-      { name: 'Income Tax Calculator', slug: '/utility/income-tax-calculator', description: 'Compare Old vs New Tax Regime savings for FY 2026-27.' },
-      { name: 'Pages to Word (DOCX)', slug: '/utility/pages-to-word', description: 'Convert Apple Pages files to Microsoft Word on Windows PC.' },
-      { name: 'Typing Speed Test', slug: '/utility/typing-speed-test', description: 'Test your WPM typing speed and download a verified certificate.' }
-    ],
-    faqs: [
-      {
-        question: 'Are FileZenith financial calculators updated with the latest 2026-27 rules?',
-        answer: 'Yes! Our Income Tax Calculator incorporates both the revised Old and New Tax Regimes for FY 2026-27 (AY 2027-28), including updated standard deduction caps and slab thresholds. Our EPF Calculator uses the official 8.25% EPFO interest rate.'
-      },
-      {
-        question: 'How does the Electricity Bill Calculator handle state tariff slabs and subsidies?',
-        answer: 'Our Electricity Bill Calculator includes pre-configured tariff slabs for major state electricity boards (including MSEDCL, BSES Delhi, UPPCL, BESCOM, TANGEDCO). It automatically factors in free unit subsidies (such as Delhi 200 units or Karnataka Gruha Jyothi) and fixed meter charges.'
-      },
-      {
-        question: 'How can I open Apple Pages (.pages) or Numbers (.numbers) on a Windows PC?',
-        answer: 'Windows PC cannot natively open Apple iWork files. Use our "Pages to Word" or "Numbers to Excel" converters. Upload your .pages or .numbers file, and our tool extracts the internal document XML and converts it into standard Microsoft Word (.docx) or Excel (.xlsx) formats.'
-      },
-      {
-        question: 'Are generated passwords safe and kept private?',
-        answer: 'Yes. Our Password Generator utilizes your browser native window.crypto.getRandomValues() cryptographic API. Passwords are generated strictly in your computer local memory and are never transmitted across the network or stored in any log.'
-      },
-      {
-        question: 'How does the Typing Speed Test calculate WPM and accuracy?',
-        answer: 'WPM (Words Per Minute) is calculated using the international standard formula: (Total Characters typed / 5) divided by time in minutes. Errors reduce your Net WPM score. Once finished, you can download a personalized PNG certificate showing your typing speed and accuracy.'
-      },
-      {
-        question: 'Does the QR Code Generator create permanent, non-expiring QR codes?',
-        answer: 'Yes! FileZenith generates static QR codes where your data (URL, WiFi, text) is directly encoded into the matrix. Static QR codes never expire, have zero scan limits, and do not redirect through third-party servers.'
-      },
-      {
-        question: 'How do I convert CGPA to percentage using the official formula?',
-        answer: 'For CBSE Class 10/12 and most Indian engineering universities, the standard formula is Percentage = CGPA × 9.5. Our CGPA to Percentage Calculator computes this instantly and also supports university-specific multipliers (such as Mumbai University or VTU).'
-      },
-      {
-        question: 'Can I use these utility tools offline without an active internet connection?',
-        answer: 'Yes! Once the page is loaded in your browser, virtually all utility tools (calculators, text converters, password generators, and decision tools) execute purely via client-side JavaScript and work completely offline.'
-      }
-    ],
-    relatedCategories: [
-      { name: 'PDF Tools', slug: '/pdf-tools', desc: 'Merge, split, and compress PDF documents.' },
-      { name: 'Image Tools', slug: '/image-tools', desc: 'Compress, convert, and resize images.' },
-      { name: 'Social Media Tools', slug: '/social-tools', desc: 'WhatsApp direct chat, thumbnail downloads, and bio fonts.' },
-      { name: 'Govt Job Exam Tools', slug: '/govt-job-tools', desc: 'SSC, UPSC, Aadhaar print, and signature resizers.' }
-    ],
-    keywords: [
-      'free online utility tools',
-      'online calculators and converters',
-      'electricity bill calculator india',
-      'calculate electricity bill from meter reading',
-      'msedcl electricity bill calculator',
-      'bses delhi electricity bill calculator',
-      'uppcl bijli bill calculator',
-      'bescom tangedco power tariff calculator',
-      'gruha jyothi free electricity calculator',
-      'epf balance growth calculator 8.25',
-      'epfo pension maturity corpus calculator',
-      'age calculator online exact years months days',
-      'date of birth age calculator for sarkari exams',
-      'income tax calculator old vs new regime 2026-27',
-      'ctc to in hand take home salary calculator',
-      'home loan emi calculator with amortization schedule',
-      'car loan personal loan emi calculator',
-      'sip mutual fund compounding return calculator',
-      'gst calculator add remove gst 5 12 18 28',
-      'cgpa to percentage cbse 9.5 calculator',
-      'mumbai university vtu cgpa to percentage',
-      'percentage marks discount difference calculator',
-      'pages to word converter free apple mac',
-      'convert .pages to docx windows pc',
-      'numbers to excel converter online .numbers to .xlsx',
-      'keynote to powerpoint pptx converter',
-      'free invoice generator and hra rent receipt maker',
-      'typing speed test online wpm certificate free',
-      'word and character counter reading time',
-      'fancy text generator for bio',
-      'free offline password generator cryptographically secure',
-      'exif metadata remover pdf photo privacy scrub',
-      'custom vector qr code generator with logo colors',
-      'json formatter validator beautifier minify',
-      'base64 encoder decoder image to data url',
-      'pomodoro timer 25 min study clock',
-      'spin the wheel random winner picker confetti'
-    ]
-  },
-
   'utility-tools': {
     slug: 'utility-tools',
     title: 'Free Online Utility Tools: Calculators, Converters & Daily Productivity',
-    metaTitle: 'Free Online Utilities: Electricity Bill, EPF, Age, EMI Calculators & Converters | FileZenith',
-    metaDescription: '35+ Free browser utilities: Electricity bill calculator with state slabs & subsidies, EPF 8.25% balance calculator, exact age calculator, home loan EMI, income tax FY 2026-27, Apple Pages/Numbers converters & typing speed test.',
+    metaTitle: 'Free Online Utilities: Calculators, Converters & Text Tools | FileZenith',
+    metaDescription: 'Free browser utilities: electricity bill, EPF, age, EMI and tax calculators, Apple Pages/Numbers converters, text tools, and developer formatters.',
     h1: 'Free Online Utilities, Calculators & Productivity Tools',
-    intro: 'A complete suite of free browser utilities for students, developers, job seekers, and daily productivity. Calculate loans and taxes, convert Apple Pages and Numbers, format text, and generate secure passwords — 100% private in your browser.',
+    intro: 'A complete suite of free browser utilities for students, developers, job seekers, and daily productivity. Calculate loans and taxes, convert Apple Pages and Numbers, format text, and generate passwords directly in your browser.',
     subgroups: [
       {
         title: 'Financial & Government Calculators',
@@ -526,7 +371,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
         title: 'Apple iWork & Office Document Converters',
         description: 'Convert between Apple Pages, Numbers, Microsoft Word, and Excel formats.',
         tools: [
-          { name: 'Pages to Word (DOCX)', slug: '/utility/pages-to-word', description: 'Convert Apple Pages (.pages) to editable Word (.docx) for Windows PC.', isPopular: true, badge: 'Apple Tool', iconName: 'FileText' },
+          { name: 'PDF to Word (DOCX)', slug: '/utility/pages-to-word', description: 'Convert Apple Pages (.pages) to editable Word (.docx) for Windows PC.', isPopular: true, badge: 'Apple Tool', iconName: 'FileText' },
           { name: 'Word to Pages Converter', slug: '/utility/word-to-pages', description: 'Convert Microsoft Word (.docx) documents to Apple Pages format.', isPopular: true, badge: 'New', iconName: 'FileCode' },
           { name: 'Numbers to Excel (XLSX)', slug: '/utility/numbers-to-excel', description: 'Convert Apple Numbers (.numbers) spreadsheets to Microsoft Excel (.xlsx).', isPopular: true, badge: 'Apple Tool', iconName: 'Table' },
           { name: 'Excel to Numbers Converter', slug: '/utility/excel-to-numbers', description: 'Convert Excel workbooks to Apple Numbers format cleanly.', isPopular: true, badge: 'New', iconName: 'Table' },
@@ -646,126 +491,69 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
       'base64 encoder decoder image to data url',
       'pomodoro timer 25 min study clock',
       'spin the wheel random winner picker confetti'
-    ]
-  },
-
-  'social': {
-    slug: 'social',
-    title: 'Free Online Creator Utilities: QR Codes, Link Cleaners & Content Tools',
-    metaTitle: 'Free Online Creator Utilities: QR Codes, Link Cleaners & Content Tools | FileZenith',
-    metaDescription: '100% Free online creator tools: Custom QR codes, URL encoders, clean link utilities, and Markdown content tools — no app installs or logins required.',
-    h1: 'Free Online Creator Utilities & Link Tools',
-    intro: 'Streamline your publishing and link-sharing workflow with instant, client-side tools. Generate branded QR codes, clean UTM links, encode URLs, and format Markdown content with 100% in-browser privacy.',
-    subgroups: [
-      {
-        title: 'Publishing & Link Utilities',
-        description: 'Clean URLs, encode parameters, and generate scannable links.',
-        tools: [
-          { name: 'Custom QR Code Generator', slug: '/utility/qr-generator', description: 'Generate custom QR codes linking to your social profiles, Linktree, and channels.', isPopular: true, badge: 'Custom QR', iconName: 'QrCode' },
-          { name: 'URL Encoder / Decoder', slug: '/utility/url-encoder-decoder', description: 'Encode campaign UTM parameters and inspect query strings cleanly.', isPopular: true, badge: 'RFC 3986', iconName: 'FileCode' },
-          { name: 'Base64 Encoder / Decoder', slug: '/utility/base64', description: 'Encode or decode text, files, and images into Base64 format securely.', isPopular: true, badge: 'Base64', iconName: 'Code2' }
-        ]
-      },
-      {
-        title: 'Content & Privacy Tools',
-        description: 'Format documents and scrub metadata before publishing online.',
-        tools: [
-          { name: 'Markdown Editor & PDF', slug: '/utility/markdown-editor', description: 'Write Markdown with real-time live preview and export to styled PDF.', isPopular: true, badge: 'Markdown', iconName: 'FileText' },
-          { name: 'PDF & EXIF Metadata Remover', slug: '/utility/metadata-remover', description: 'Scrub hidden camera EXIF, GPS location, author name, and software tags.', isPopular: true, badge: 'Privacy Scrub', iconName: 'EyeOff' },
-          { name: 'Free Text to Speech (TTS)', slug: '/utility/text-to-speech', description: 'Browser-based voice synthesizer with zero character caps.', isPopular: true, badge: 'No Limit', iconName: 'Volume2' }
-        ]
-      }
-    ],
-    popularTools: [
-      { name: 'Custom QR Code Generator', slug: '/utility/qr-generator', description: 'Generate custom QR codes linking to your social profiles and websites.' },
-      { name: 'URL Encoder / Decoder', slug: '/utility/url-encoder-decoder', description: 'Encode campaign UTM parameters and clean redirected URLs.' },
-      { name: 'Markdown Editor & PDF', slug: '/utility/markdown-editor', description: 'Live Markdown writing with instant PDF export.' },
-      { name: 'PDF & EXIF Metadata Remover', slug: '/utility/metadata-remover', description: 'Scrub sensitive camera metadata and author names before sharing.' }
-    ],
-    faqs: [
-      {
-        question: 'How does the Custom QR Code Generator work?',
-        answer: 'Our tool generates vector QR codes entirely in your browser using pure JavaScript. You can embed URLs, Wi-Fi credentials, or vCards and download crisp SVG or PNG images.'
-      },
-      {
-        question: 'Why should I remove EXIF metadata before posting files online?',
-        answer: 'Camera and smartphone photos store hidden EXIF metadata containing exact GPS coordinates, camera serial numbers, and capture timestamps. Removing this data prevents inadvertent location leakage.'
-      },
-      {
-        question: 'Are my converted links or files logged on any server?',
-        answer: 'Never. All conversions and code generation execute entirely inside your local browser memory. No links, text, or files are ever transmitted or saved to external databases.'
-      }
-    ],
-    relatedCategories: [
-      { name: 'Utility Studio', slug: '/utility-tools', desc: 'Calculators, formatting & office tools' },
-      { name: 'Developer Tools', slug: '/developer-tools', desc: 'Formatting, encoding & testing utilities' }
-    ],
-    keywords: [
-      'custom vector qr code generator with logo colors',
-      'utm campaign link builder clean url encoder',
-      'markdown editor online live preview pdf export',
-      'exif metadata remover photo privacy scrub',
-      'base64 encoder decoder browser'
     ]
   },
 
   'social-tools': {
     slug: 'social-tools',
-    title: 'Free Online Creator Utilities: QR Codes, Link Cleaners & Content Tools',
-    metaTitle: 'Free Online Creator Utilities: QR Codes, Link Cleaners & Content Tools | FileZenith',
-    metaDescription: '100% Free online creator tools: Custom QR codes, URL encoders, clean link utilities, and Markdown content tools — no app installs or logins required.',
-    h1: 'Free Online Creator Utilities & Link Tools',
-    intro: 'Streamline your publishing and link-sharing workflow with instant, client-side tools. Generate branded QR codes, clean UTM links, encode URLs, and format Markdown content with 100% in-browser privacy.',
+    title: 'Free Online Social & Creator Tools: YouTube Thumbnails, WhatsApp & Text Utilities',
+    metaTitle: 'Free Social & Creator Tools: YouTube & WhatsApp | FileZenith',
+    metaDescription: 'Free online creator tools: download YouTube thumbnails, extract video tags, start direct WhatsApp chats, format Instagram captions, and build QR codes.',
+    h1: 'Free Online Social Media & Creator Utilities',
+    intro: 'Streamline content publishing and quick messaging workflows without installs or logins. Download HD YouTube covers, extract video metadata, format clean social captions, start unsaved WhatsApp chats, and generate vector QR codes.',
     subgroups: [
       {
-        title: 'Publishing & Link Utilities',
-        description: 'Clean URLs, encode parameters, and generate scannable links.',
+        title: 'YouTube, WhatsApp & Social Caption Tools',
+        description: 'Everyday creator and messaging utilities built for speed and convenience.',
         tools: [
-          { name: 'Custom QR Code Generator', slug: '/utility/qr-generator', description: 'Generate custom QR codes linking to your social profiles, Linktree, and channels.', isPopular: true, badge: 'Custom QR', iconName: 'QrCode' },
-          { name: 'URL Encoder / Decoder', slug: '/utility/url-encoder-decoder', description: 'Encode campaign UTM parameters and inspect query strings cleanly.', isPopular: true, badge: 'RFC 3986', iconName: 'FileCode' },
-          { name: 'Base64 Encoder / Decoder', slug: '/utility/base64', description: 'Encode or decode text, files, and images into Base64 format securely.', isPopular: true, badge: 'Base64', iconName: 'Code2' }
+          { name: 'YouTube Thumbnail Downloader', slug: '/social/youtube-thumbnail-downloader', description: 'Fetch and save HD (1280×720) & 4K YouTube video cover thumbnails.', isPopular: true, badge: 'HD Covers', iconName: 'Image' },
+          { name: 'YouTube Tag Extractor', slug: '/social/youtube-tag-extractor', description: 'Inspect video metadata and extract public topic tags from YouTube URLs.', isPopular: true, badge: 'SEO Tags', iconName: 'Code2' },
+          { name: 'WhatsApp Direct Chat', slug: '/social/whatsapp-direct-chat', description: 'Open direct wa.me WhatsApp chats without saving phone contacts.', isPopular: true, badge: 'Direct Chat', iconName: 'Share2' },
+          { name: 'Instagram Line Break & Caption Copier', slug: '/social/instagram-caption-copier', description: 'Preserve clean spacing and invisible line breaks for Instagram captions and bios.', isPopular: true, badge: 'Captions', iconName: 'Type' }
         ]
       },
       {
-        title: 'Content & Privacy Tools',
-        description: 'Format documents and scrub metadata before publishing online.',
+        title: 'Publishing, QR & Privacy Utilities',
+        description: 'Prepare share links, clean hidden photo metadata, and stylize social bios locally.',
         tools: [
-          { name: 'Markdown Editor & PDF', slug: '/utility/markdown-editor', description: 'Write Markdown with real-time live preview and export to styled PDF.', isPopular: true, badge: 'Markdown', iconName: 'FileText' },
-          { name: 'PDF & EXIF Metadata Remover', slug: '/utility/metadata-remover', description: 'Scrub hidden camera EXIF, GPS location, author name, and software tags.', isPopular: true, badge: 'Privacy Scrub', iconName: 'EyeOff' },
-          { name: 'Free Text to Speech (TTS)', slug: '/utility/text-to-speech', description: 'Browser-based voice synthesizer with zero character caps.', isPopular: true, badge: 'No Limit', iconName: 'Volume2' }
+          { name: 'Custom QR Code Generator', slug: '/utility/qr-generator', description: 'Generate SVG and PNG QR codes linking to profiles, menus, and websites.', isPopular: true, badge: 'Custom QR', iconName: 'QrCode' },
+          { name: 'Fancy Text Generator', slug: '/utility/fancy-text-generator', description: 'Generate Unicode font variations for bios, captions, and profile names.', isPopular: true, badge: 'Unicode', iconName: 'Sparkles' },
+          { name: 'Text Case & Repeater Utilities', slug: '/utility/text-repeater', description: 'Repeat phrases or format lines cleanly in browser memory.', badge: 'Text', iconName: 'Type' },
+          { name: 'PDF & EXIF Metadata Remover', slug: '/utility/metadata-remover', description: 'Scrub camera EXIF, GPS tags, and author fields before posting photos.', isPopular: true, badge: 'Privacy Scrub', iconName: 'EyeOff' }
         ]
       }
     ],
     popularTools: [
-      { name: 'Custom QR Code Generator', slug: '/utility/qr-generator', description: 'Generate custom QR codes linking to your social profiles and websites.' },
-      { name: 'URL Encoder / Decoder', slug: '/utility/url-encoder-decoder', description: 'Encode campaign UTM parameters and clean redirected URLs.' },
-      { name: 'Markdown Editor & PDF', slug: '/utility/markdown-editor', description: 'Live Markdown writing with instant PDF export.' },
-      { name: 'PDF & EXIF Metadata Remover', slug: '/utility/metadata-remover', description: 'Scrub sensitive camera metadata and author names before sharing.' }
+      { name: 'YouTube Thumbnail Downloader', slug: '/social/youtube-thumbnail-downloader', description: 'Download HD & HQ YouTube thumbnails quickly.' },
+      { name: 'YouTube Tag Extractor', slug: '/social/youtube-tag-extractor', description: 'Inspect video keywords and tags from a public URL.' },
+      { name: 'WhatsApp Direct Chat', slug: '/social/whatsapp-direct-chat', description: 'Message phone numbers directly without saving contacts.' },
+      { name: 'Instagram Line Break Copier', slug: '/social/instagram-caption-copier', description: 'Format captions with preserved line breaks.' }
     ],
     faqs: [
       {
-        question: 'How does the Custom QR Code Generator work?',
-        answer: 'Our tool generates vector QR codes entirely in your browser using pure JavaScript. You can embed URLs, Wi-Fi credentials, or vCards and download crisp SVG or PNG images.'
+        question: 'Do YouTube Thumbnail Downloader and Tag Extractor require FileZenith login?',
+        answer: 'No. Paste any public YouTube video link to inspect public thumbnails and metadata without signing in or installing browser extensions.'
       },
       {
-        question: 'Why should I remove EXIF metadata before posting files online?',
-        answer: 'Camera and smartphone photos store hidden EXIF metadata containing exact GPS coordinates, camera serial numbers, and capture timestamps. Removing this data prevents inadvertent location leakage.'
+        question: 'How does WhatsApp Direct Chat open chats without saving a contact?',
+        answer: 'The tool formats an official wa.me deep link locally in your browser from the country code, phone number, and optional prefilled text you enter. No phone numbers are saved to FileZenith servers.'
       },
       {
-        question: 'Are my converted links or files logged on any server?',
-        answer: 'Never. All conversions and code generation execute entirely inside your local browser memory. No links, text, or files are ever transmitted or saved to external databases.'
+        question: 'Which social utilities run strictly locally vs querying external endpoints?',
+        answer: 'WhatsApp Direct Chat, Instagram Caption Copier, QR Code Generator, Fancy Text, and Metadata Remover execute locally in your browser. YouTube Thumbnail Downloader and Tag Extractor query public YouTube endpoints (and /api/download-image for cover downloads). See our Data Processing page for exact details.'
       }
     ],
     relatedCategories: [
       { name: 'Utility Studio', slug: '/utility-tools', desc: 'Calculators, formatting & office tools' },
-      { name: 'Developer Tools', slug: '/developer-tools', desc: 'Formatting, encoding & testing utilities' }
+      { name: 'Image Tools', slug: '/image-tools', desc: 'Crop, compress & convert photos locally' },
+      { name: 'Private File Tools', slug: '/private-file-tools', desc: 'Browser-local document & privacy tools' }
     ],
     keywords: [
-      'custom vector qr code generator with logo colors',
-      'utm campaign link builder clean url encoder',
-      'markdown editor online live preview pdf export',
-      'exif metadata remover photo privacy scrub',
-      'base64 encoder decoder browser'
+      'youtube thumbnail downloader hd',
+      'youtube tag extractor tool',
+      'whatsapp direct chat without saving number',
+      'instagram caption line break spacer',
+      'custom qr code generator'
     ]
   },
 
@@ -1001,6 +789,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
           { name: 'Typing Speed Test', slug: '/utility/typing-speed-test', description: 'Test typing speed in WPM with accuracy score.', isPopular: true, badge: 'Viral Test', iconName: 'Zap' },
           { name: 'Fancy Text Generator', slug: '/utility/fancy-text-generator', description: 'Generate cool Unicode fonts for Instagram bio and WhatsApp.', isPopular: true, badge: 'Cool Fonts', iconName: 'Sparkles' },
           { name: 'Number to Words Converter', slug: '/utility/number-to-words', description: 'Convert numbers into words and currency cheques (USD/INR).', isPopular: true, badge: 'Cheque Tool', iconName: 'DollarSign' },
+          { name: 'Text Repeater (Up to 10k)', slug: '/utility/text-repeater', description: 'Repeat words, lines, or emojis locally up to 10,000 times.', badge: 'Text', iconName: 'Sparkles' },
           { name: 'Markdown Editor', slug: '/utility/markdown-editor', description: 'Live Markdown preview editor with export.', iconName: 'FileText' }
         ]
       }
@@ -1314,6 +1103,73 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
       'csc center fast photo resizer',
       'aadhaar card print action file alternative'
     ]
+  },
+
+  'private-file-tools': {
+    slug: 'private-file-tools',
+    title: 'Private Browser File Tools: No Upload PDF, Redaction & Document Hub',
+    metaTitle: 'Private In-Browser PDF & Image Tools | FileZenith',
+    metaDescription: 'Use private browser-based PDF, redaction, password, Aadhaar masking, and image tools with local processing where supported and zero FileZenith file storage.',
+    h1: 'Private Browser-Based PDF & Image Tools',
+    intro: 'Designed for privacy-sensitive workflows: compress, redact, mask IDs, merge, split, unlock, and scrub metadata from PDFs and photos locally inside your browser without uploading document files to FileZenith storage servers.',
+    subgroups: [
+      {
+        title: 'Local Document Privacy & Redaction Tools',
+        description: 'Redact sensitive text, mask Aadhaar digits, scrub EXIF metadata, and manage PDF passwords on your device.',
+        tools: [
+          { name: 'Permanently Redact PDF', slug: '/pdf/redact', description: 'Black out sensitive clauses, account numbers, and names locally in browser memory.', isPopular: true, badge: 'Redaction', iconName: 'EyeOff' },
+          { name: 'Mask Aadhaar Card PDF', slug: '/pdf/mask-aadhaar', description: 'Hide the first 8 digits of e-Aadhaar PDFs locally before offline verification.', isPopular: true, badge: 'Local Masking', iconName: 'ShieldCheck' },
+          { name: 'PDF & EXIF Metadata Remover', slug: '/utility/metadata-remover', description: 'Remove author tags, device software traces, and GPS EXIF coordinates locally.', isPopular: true, badge: 'Metadata Scrub', iconName: 'ShieldCheck' },
+          { name: 'Password Protect PDF', slug: '/pdf/protect', description: 'Lock PDFs with standard 128-bit password encryption directly inside your browser.', badge: 'Encryption', iconName: 'Lock' },
+          { name: 'Unlock User-Owned PDF', slug: '/pdf/remove-password', description: 'Remove known passwords from bank statements and forms without server uploads.', badge: 'Local Unlock', iconName: 'LockOpen' }
+        ]
+      },
+      {
+        title: 'Local Compression, Conversion & Portal Sizing',
+        description: 'Prepare job forms, marksheets, and passport photos without sending private documents to remote file servers.',
+        tools: [
+          { name: 'Compress PDF to 200KB', slug: '/pdf/compress-to-200kb', description: 'Shrink sensitive certificates and marksheets under 200KB in browser RAM.', isPopular: true, badge: '200KB Target', iconName: 'Minimize2' },
+          { name: 'Compress PDF to 100KB', slug: '/pdf/compress-to-100kb', description: 'Tight local PDF compression for portal forms.', badge: '100KB Target', iconName: 'Minimize2' },
+          { name: 'Merge PDF Locally', slug: '/pdf/merge', description: 'Combine multiple scanned PDFs in order without server queues.', isPopular: true, badge: 'Local Merge', iconName: 'Combine' },
+          { name: 'Split PDF Pages', slug: '/pdf/split', description: 'Extract specific pages from sensitive multi-page PDFs locally.', badge: 'Split', iconName: 'Split' },
+          { name: 'PDF to Word (DOCX)', slug: '/pdf/pdf-to-word', description: 'Extract text into editable DOCX directly in browser memory.', badge: 'DOCX', iconName: 'FileText' },
+          { name: 'PDF to Excel (XLSX)', slug: '/pdf/pdf-to-excel', description: 'Convert local financial statements and tables into Excel XLSX.', badge: 'XLSX', iconName: 'Table' },
+          { name: 'Pics to PDF Converter', slug: '/image/pics-to-pdf', description: 'Bundle private scans and photos into PDF locally.', badge: 'Local PDF', iconName: 'Camera' },
+          { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', description: 'Shrink identity photos locally using HTML5 Canvas.', badge: '50KB Target', iconName: 'Image' }
+        ]
+      }
+    ],
+    popularTools: [
+      { name: 'Mask Aadhaar Card PDF', slug: '/pdf/mask-aadhaar', description: 'Mask the first 8 Aadhaar digits locally in browser RAM.' },
+      { name: 'Permanently Redact PDF', slug: '/pdf/redact', description: 'Remove private details from PDF pages locally.' },
+      { name: 'PDF & EXIF Metadata Remover', slug: '/utility/metadata-remover', description: 'Scrub GPS location and hidden metadata tags locally.' },
+      { name: 'Compress PDF to 200KB', slug: '/pdf/compress-to-200kb', description: 'Compress sensitive PDFs privately without file uploads.' }
+    ],
+    faqs: [
+      {
+        question: 'Which FileZenith tools process documents strictly on my device?',
+        answer: 'PDF compression, merge, split, edit, organize, redaction, Aadhaar masking, PDF password encryption/unlocking, PDF-to-Word/Excel, image compression/conversion, metadata removal, and calculators run inside your browser without uploading files to FileZenith servers. Exceptions for URL fetch and CDN AI/OCR models are documented on our Data Processing page.'
+      },
+      {
+        question: 'What happens to temporary file buffers when I close the tab?',
+        answer: 'Uploaded files stay only in active tab RAM during conversion. Resetting the tool or closing your browser tab releases temporary memory buffers and Object URLs.'
+      },
+      {
+        question: 'Where can I check technical request details, memory caps, and analytics disclosures?',
+        answer: 'Review our Data Processing Transparency page (/data-processing), Privacy Policy (/privacy), and Security Architecture (/security) for per-tool breakdowns.'
+      }
+    ],
+    relatedCategories: [
+      { name: 'PDF Tools', slug: '/pdf-tools', desc: 'Complete PDF editing and conversion suite' },
+      { name: 'Image Tools', slug: '/image-tools', desc: 'Compression, cropping & format conversion' },
+      { name: 'Government Exam Tools', slug: '/govt-job-tools', desc: 'SSC, UPSC, IBPS, RRB, PAN & Aadhaar sizing' }
+    ],
+    keywords: [
+      'private browser pdf tools',
+      'no upload pdf compressor and editor',
+      'offline pdf redaction and metadata removal',
+      'client-side file converter privacy'
+    ]
   }
 };
 
@@ -1350,7 +1206,7 @@ export function getCategoryMetadata(slug: string): Metadata {
     },
     twitter: {
       card: 'summary_large_image',
-      title: category.metaTitle,
+      title: normalizeTitle(category.metaTitle),
       description: category.metaDescription,
       images: [ogImageUrl],
     },

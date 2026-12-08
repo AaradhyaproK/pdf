@@ -1,0 +1,194 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import {
+  ShieldCheck,
+  Cpu,
+  Globe,
+  HardDrive,
+  Trash2,
+  AlertCircle,
+  ChevronRight,
+} from 'lucide-react';
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.filezenith.com';
+const CANONICAL = `${SITE_URL}/data-processing`;
+const OG_IMAGE = `${SITE_URL}/api/og?title=${encodeURIComponent('Data Processing Architecture & Privacy Transparency')}&category=${encodeURIComponent('Trust & Security')}&desc=${encodeURIComponent('Accurate per-tool breakdown of browser-local processing, on-demand CDN assets, network helpers, memory limits, and analytics telemetry.')}&badge=${encodeURIComponent('Transparency')}`;
+
+export const metadata: Metadata = {
+  title: 'Data Processing & Tool Architecture | FileZenith',
+  description:
+    'Learn which FileZenith tools process files locally in your browser, which helpers fetch URLs or CDN AI/OCR assets, memory limits, and analytics disclosures.',
+  alternates: {
+    canonical: CANONICAL,
+  },
+  openGraph: {
+    title: 'Data Processing & Tool Architecture | FileZenith',
+    description:
+      'Exact breakdown of browser-local PDF, image, and utility processing versus network-assisted helpers, third-party CDN assets, memory limits, and logging.',
+    url: CANONICAL,
+    siteName: 'FileZenith',
+    type: 'website',
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'FileZenith Data Processing Architecture' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Data Processing & Tool Architecture | FileZenith',
+    description:
+      'Exact breakdown of browser-local processing versus network-assisted helpers, CDN model downloads, memory limits, and logging disclosures.',
+    images: [OG_IMAGE],
+  },
+};
+
+const SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'Data Processing', item: CANONICAL },
+  ],
+};
+
+export default function DataProcessingPage() {
+  return (
+    <main className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-12 space-y-8 text-slate-700">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }}
+      />
+
+      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-bold text-slate-600">
+        <Link href="/" className="hover:text-indigo-700 transition-colors">Home</Link>
+        <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+        <span className="text-slate-900">Data Processing</span>
+      </nav>
+
+      <header className="space-y-3 p-5 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-2xs">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-black border border-emerald-200">
+          <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+          <span>Transparent Processing Architecture</span>
+        </div>
+        <h1 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+          How FileZenith Processes Files &amp; Technical Requests
+        </h1>
+        <p className="text-sm text-slate-600 leading-relaxed font-medium">
+          FileZenith is designed for privacy-sensitive workflows: core document, image, exam-resizing, and calculator tools run locally inside your browser without uploading your files to FileZenith storage servers. Because a few specialized features require public CDN model packs or cross-origin URL lookups, this page accurately labels each category so you know what runs locally and what crosses the network.
+        </p>
+      </header>
+
+      <section className="space-y-4">
+        <h2 className="text-xl font-black text-slate-900 flex items-center gap-2">
+          <Cpu className="w-5 h-5 text-indigo-600" aria-hidden="true" />
+          <span>1. Classification by Processing Mode</span>
+        </h2>
+
+        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs">
+          <table className="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr className="border-b border-slate-200 bg-slate-50">
+                <th className="p-3 sm:p-4 font-black text-slate-900">Mode</th>
+                <th className="p-3 sm:p-4 font-black text-slate-900">Affected Tools</th>
+                <th className="p-3 sm:p-4 font-black text-slate-900">Network / File Behavior</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              <tr>
+                <td className="p-3 sm:p-4 font-extrabold text-emerald-800 align-top">
+                  Local Browser Processing
+                </td>
+                <td className="p-3 sm:p-4 font-medium align-top">
+                  All PDF compress, merge, split, edit, organize, page-numbers, watermark, redact, mask-aadhaar, protect, unlock, PDF-to-Word/Excel/AZW3/Image tools; Image compress, resize, crop, format conversion, HEIC, passport/visa, greeting/polaroid makers; PAN, Aadhaar print, SSC/UPSC/IBPS/RRB exam resizers; calculators, text/dev utilities (including local browser Speech Synthesis TTS).
+                </td>
+                <td className="p-3 sm:p-4 align-top">
+                  Processed locally in your browser where supported using JavaScript, Canvas, Web Workers, and bundled libraries (`pdf-lib`, `pdfjs-dist`, `xlsx`, `docx`, `heic2any`). Your files are not uploaded to FileZenith servers.
+                </td>
+              </tr>
+              <tr>
+                <td className="p-3 sm:p-4 font-extrabold text-indigo-800 align-top">
+                  Local File Execution + CDN Model/Asset Fetch
+                </td>
+                <td className="p-3 sm:p-4 font-medium align-top">
+                  <Link href="/pdf/ocr" className="text-indigo-700 font-bold hover:underline">/pdf/ocr</Link>,{' '}
+                  <Link href="/image/remove-background" className="text-indigo-700 font-bold hover:underline">/image/remove-background</Link>,{' '}
+                  <Link href="/tools/online-signature-maker" className="text-indigo-700 font-bold hover:underline">/tools/online-signature-maker</Link> (Type Mode fonts)
+                </td>
+                <td className="p-3 sm:p-4 align-top">
+                  Your PDF pages, images, and signature strokes remain inside your browser. However, running OCR fetches Tesseract WASM/traineddata from <code>cdn.jsdelivr.net</code>; removing backgrounds fetches ONNX/WASM weights from <code>staticimgly.com</code>; and signature font previews load cursive stylesheets from <code>fonts.googleapis.com</code>.
+                </td>
+              </tr>
+              <tr>
+                <td className="p-3 sm:p-4 font-extrabold text-amber-800 align-top">
+                  Server-Assisted / External API Lookup
+                </td>
+                <td className="p-3 sm:p-4 font-medium align-top">
+                  <Link href="/tools/html-to-pdf" className="text-indigo-700 font-bold hover:underline">/tools/html-to-pdf</Link> (&quot;Fetch URL&quot; mode),{' '}
+                  <Link href="/social/youtube-thumbnail-downloader" className="text-indigo-700 font-bold hover:underline">/social/youtube-thumbnail-downloader</Link>,{' '}
+                  <Link href="/social/youtube-tag-extractor" className="text-indigo-700 font-bold hover:underline">/social/youtube-tag-extractor</Link>,{' '}
+                  <Link href="/contact" className="text-indigo-700 font-bold hover:underline">/contact</Link>
+                </td>
+                <td className="p-3 sm:p-4 align-top">
+                  Browser security (CORS) prevents directly reading remote websites. Entering a live URL in HTML-to-PDF sends only that URL to <code>POST /api/fetch-url</code> (raw HTML code/file input stays local). YouTube tools query <code>youtube.com/oembed</code>, <code>noembed.com</code>, or proxy image downloads via <code>GET /api/download-image</code>. Contact messages submit to <code>POST /api/contact</code>.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-2.5">
+          <h2 className="text-base font-black text-slate-900 flex items-center gap-2">
+            <HardDrive className="w-4 h-4 text-indigo-600" aria-hidden="true" />
+            <span>2. File Storage &amp; Logging</span>
+          </h2>
+          <ul className="space-y-1.5 text-xs sm:text-sm text-slate-600 list-disc pl-5">
+            <li>FileZenith does not maintain cloud file buckets or databases storing your uploaded PDFs, photos, or converted outputs.</li>
+            <li>Uploaded documents are never logged to application analytics, server access payloads, or error telemetry.</li>
+            <li>Browser <code>localStorage</code> and <code>sessionStorage</code> are used strictly for anonymous local UI state (such as consent preference, dismissed banners, and device-only visit counters) without transmitting data to servers.</li>
+            <li>Submitting the <Link href="/contact" className="text-indigo-700 font-semibold hover:underline">Contact form</Link> delivers your inquiry fields (`name`, `email`, `subject`, `message`) to our support webhook when configured.</li>
+          </ul>
+        </div>
+
+        <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-2.5">
+          <h2 className="text-base font-black text-slate-900 flex items-center gap-2">
+            <Trash2 className="w-4 h-4 text-emerald-600" aria-hidden="true" />
+            <span>3. Browser Memory, Limits &amp; Tab Close</span>
+          </h2>
+          <ul className="space-y-1.5 text-xs sm:text-sm text-slate-600 list-disc pl-5">
+            <li><strong>Device Memory Limits:</strong> Local PDF rendering, OCR, and AI segmentation execute inside browser RAM. Large multi-hundred-megabyte files on low-memory mobile devices may fail or trigger out-of-memory browser resets.</li>
+            <li><strong>Safety Caps:</strong> Exam/ID photo studios enforce sensible guards such as a <code>25 MB</code> input ceiling and <code>4096px</code> canvas limits to avoid freezing mobile tabs.</li>
+            <li><strong>Closing the Tab:</strong> Resetting a tool or closing the browser tab releases React state, Canvas buffers, TypedArrays, and temporary <code>blob:</code> Object URLs held in that page session.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 space-y-3">
+        <h2 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
+          <Globe className="w-4 h-4 text-indigo-600" aria-hidden="true" />
+          <span>4. Analytics, Advertising &amp; Embedded Third-Party Services</span>
+        </h2>
+        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Even when using local file tools, standard web requests can share technical browser request metadata (such as IP address, user-agent, page URL, and timestamps) with hosting/CDN infrastructure and optional measurement tags:
+        </p>
+        <ul className="space-y-1.5 text-xs sm:text-sm text-slate-600 list-disc pl-5">
+          <li><strong>Google Analytics (GA4):</strong> Configured with IP anonymization, Google Signals disabled, and ad-data redaction. Event tracking records only non-document operational events (tool slug, preset name, broad input/output file size buckets, generic status, or error category) — never filenames, extracted PDF text, or document content.</li>
+          <li><strong>Google AdSense:</strong> Loaded asynchronously for supported pages after consent/idle rules; manages advertising cookies subject to your choices in <Link href="/privacy" className="text-indigo-700 font-semibold hover:underline">Privacy Policy</Link>.</li>
+          <li><strong>Third-Party Assets &amp; Widgets:</strong> QR code previews on the install page fetch from <code>api.qrserver.com</code>, showcase badges on trust/landing pages load from <code>api.producthunt.com</code>, and optional Cloudflare Web Analytics loads from <code>static.cloudflareinsights.com</code> when configured.</li>
+        </ul>
+      </section>
+
+      <section className="p-5 rounded-2xl bg-amber-50 border border-amber-200 space-y-2 text-xs sm:text-sm text-amber-950">
+        <p className="font-black flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 text-amber-700 shrink-0" aria-hidden="true" />
+          <span>Compliance &amp; Security Note</span>
+        </p>
+        <p>
+          FileZenith provides free browser tools designed for privacy-sensitive workflows, without formal third-party compliance audits, BAAs, or regulatory certifications (such as HIPAA or SOC 2 attestations). Review our{' '}
+          <Link href="/privacy" className="font-bold underline">Privacy Policy</Link>,{' '}
+          <Link href="/security" className="font-bold underline">Security Architecture</Link>, and{' '}
+          <Link href="/terms" className="font-bold underline">Terms of Service</Link>, or explore purely{' '}
+          <Link href="/private-file-tools" className="font-bold underline">Local Private File Tools</Link>.
+        </p>
+      </section>
+    </main>
+  );
+}

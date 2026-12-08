@@ -1,66 +1,102 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { MetadataRoute } from 'next';
 import { SEO_REGISTRY, NOINDEX_SLUGS } from '@/lib/seo-config';
 import { PRESET_REGISTRY } from '@/lib/presets-data';
 import { CATEGORY_REGISTRY } from '@/lib/categories-data';
 import { getAllPosts } from '@/lib/blog';
 
+const FALLBACK_DATE = new Date('2026-12-08T00:00:00.000Z');
+
+function getFileMtime(relPath: string, fallback = FALLBACK_DATE): Date {
+  try {
+    const abs = path.join(/*turbopackIgnore: true*/ process.cwd(), relPath);
+    if (fs.existsSync(abs)) {
+      return fs.statSync(abs).mtime;
+    }
+  } catch {
+    // Fallback if inspected outside standard filesystem context
+  }
+  return fallback;
+}
+
+function getToolLastModified(slug: string, configMtime: Date): Date {
+  const clean = slug.replace(/^\/+/, '');
+  const candidate = path.join(/*turbopackIgnore: true*/ process.cwd(), 'app', clean, 'page.tsx');
+  try {
+    if (fs.existsSync(candidate)) {
+      const mtime = fs.statSync(candidate).mtime;
+      return mtime > configMtime ? mtime : configMtime;
+    }
+  } catch {
+    // Ignore fs errors
+  }
+  return configMtime;
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.filezenith.com';
   const defaultOgImage = `${baseUrl}/filezenith-og.png`;
-  const siteBuildDate = new Date('2026-12-03T00:00:00.000Z');
+  const categoryMtime = getFileMtime('lib/categories-data.ts');
+  const seoConfigMtime = getFileMtime('lib/seo-config.ts');
+  const presetMtime = getFileMtime('lib/presets-data.ts');
 
   const categoryRoutes = Object.keys(CATEGORY_REGISTRY).map((slug) => ({
     url: `${baseUrl}/${slug}`,
-    lastModified: siteBuildDate,
+    lastModified: getFileMtime(`app/${slug}/page.tsx`, categoryMtime),
     changeFrequency: 'weekly' as const,
     priority: 0.9,
     images: [defaultOgImage],
   }));
 
-  const toolRoutes = Object.entries(SEO_REGISTRY).map(([slug]) => ({
+  const toolRoutes = Object.entries(SEO_REGISTRY).map(([slug, tool]) => ({
     url: `${baseUrl}${slug}`,
-    lastModified: siteBuildDate,
-    changeFrequency: 'daily' as const,
-    priority: slug.includes('compress') || slug.includes('edit') || slug.includes('pics-to-pdf') || slug.includes('excel') || slug.includes('azw3') ? 0.95 : 0.85,
-    images: [defaultOgImage],
+    lastModified: getToolLastModified(slug, seoConfigMtime),
+    changeFrequency: 'weekly' as const,
+    priority:
+      slug.includes('compress') || slug.includes('edit') || slug.includes('pics-to-pdf') || slug.includes('excel') || slug.includes('azw3')
+        ? 0.95
+        : 0.85,
+    images: [
+      `${baseUrl}/api/og?title=${encodeURIComponent(tool.title)}&category=${encodeURIComponent(tool.category.toUpperCase())}&badge=${encodeURIComponent('Browser Tool')}`,
+    ],
   }));
 
   const presetRoutes = Object.keys(PRESET_REGISTRY).map((slug) => ({
     url: `${baseUrl}/tools/${slug}`,
-    lastModified: siteBuildDate,
+    lastModified: presetMtime,
     changeFrequency: 'weekly' as const,
     priority: 0.9,
     images: [defaultOgImage],
   }));
 
-  const staticRoutes = [
-    '',
-    '/about',
-    '/affiliate-disclosure',
-    '/blog',
-    '/contact',
-    '/csc-cyber-cafe-tools',
-    '/download-app',
-    '/editorial-policy',
-    '/privacy',
-    '/security',
-    '/studio',
-    '/terms',
-    '/tools/online-signature-maker',
-    '/tools/pan-card-photo-resizer',
-    '/tools/aadhaar-card-print',
-  ].map((route) => ({
+  const staticRouteMap: Array<{ route: string; file: string; priority: number }> = [
+    { route: '', file: 'app/page.tsx', priority: 1.0 },
+    { route: '/about', file: 'app/about/page.tsx', priority: 0.7 },
+    { route: '/affiliate-disclosure', file: 'app/affiliate-disclosure/page.tsx', priority: 0.6 },
+    { route: '/blog', file: 'app/blog/page.tsx', priority: 0.9 },
+    { route: '/contact', file: 'app/contact/page.tsx', priority: 0.7 },
+    { route: '/csc-cyber-cafe-tools', file: 'app/csc-cyber-cafe-tools/page.tsx', priority: 0.9 },
+    { route: '/data-processing', file: 'app/data-processing/page.tsx', priority: 0.7 },
+    { route: '/download-app', file: 'app/download-app/page.tsx', priority: 0.7 },
+    { route: '/editorial-policy', file: 'app/editorial-policy/page.tsx', priority: 0.6 },
+    { route: '/privacy', file: 'app/privacy/page.tsx', priority: 0.7 },
+    { route: '/private-file-tools', file: 'app/private-file-tools/page.tsx', priority: 0.9 },
+    { route: '/security', file: 'app/security/page.tsx', priority: 0.7 },
+    { route: '/sitemap', file: 'app/sitemap/page.tsx', priority: 0.6 },
+    { route: '/studio', file: 'app/studio/page.tsx', priority: 0.85 },
+    { route: '/terms', file: 'app/terms/page.tsx', priority: 0.7 },
+    { route: '/tools/online-signature-maker', file: 'app/tools/online-signature-maker/page.tsx', priority: 0.95 },
+    { route: '/tools/pan-card-photo-resizer', file: 'app/tools/pan-card-photo-resizer/page.tsx', priority: 0.95 },
+    { route: '/tools/aadhaar-card-print', file: 'app/tools/aadhaar-card-print/page.tsx', priority: 0.95 },
+    { route: '/tools/html-to-pdf', file: 'app/tools/html-to-pdf/page.tsx', priority: 0.9 },
+  ];
+
+  const staticRoutes = staticRouteMap.map(({ route, file, priority }) => ({
     url: `${baseUrl}${route}`,
-    lastModified: siteBuildDate,
+    lastModified: getFileMtime(file),
     changeFrequency: 'weekly' as const,
-    priority:
-      route === ''
-        ? 1.0
-        : route.startsWith('/tools/')
-          ? 0.95
-          : route === '/blog' || route === '/csc-cyber-cafe-tools'
-            ? 0.9
-            : 0.7,
+    priority,
     images: [defaultOgImage],
   }));
 
@@ -73,22 +109,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     images: [post.image ? `${baseUrl}${post.image}` : defaultOgImage],
   }));
 
-  // Explicitly exclude redirected URLs so sitemap only contains clean 200 OK canonicals
-  // Note: These URLs are redirected for UX consolidation, but we keep them out of sitemap
-  // to prevent duplicate content issues. The new consolidated URLs should rank instead.
-  // However, we keep a subset of high-volume specific keywords that Google may still want
-  // to index for long-tail traffic. Only truly legacy/duplicate URLs are excluded.
   const REDIRECTED_SLUGS = new Set([
-    // Category Aliases - these are category hubs, not individual tools
     '/pdf',
     '/image',
     '/utility',
     '/social',
-
-    // Redirected legacy target size without dedicated directory
     '/pdf/compress-to-50kb',
-
-    // Exam Resizer Consolidations - these are merged into parent tools
     '/tools/railway-rrb-photo-resizer',
     '/tools/ibps-photo-resizer',
     '/tools/sbi-po-photo-resizer',
@@ -96,19 +122,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/tools/upsc-otr-photo-resizer',
     '/tools/jee-photo-resizer',
     '/tools/cuet-photo-resizer',
-
-    // Novelty Duplicates
     '/utility/roll-the-dice',
-
-    // Retired Social Downloaders (301 -> /social-tools)
     '/social/youtube-downloader',
     '/social/youtube-shorts-downloader',
     '/social/twitter-downloader',
     '/social/linkedin-downloader',
     '/social/instagram-downloader',
     '/social/instagram-reels-downloader',
-
-    // Legacy Redirects - these have better alternatives
     '/image/to-pdf',
     '/image/png-to-pdf',
     '/image/heic-to-jpg',
@@ -129,7 +149,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return !REDIRECTED_SLUGS.has(slug) && !NOINDEX_SLUGS.has(slug);
   });
 
-  // Deduplicate by URL (preserving higher priority)
   const routeMap = new Map<string, MetadataRoute.Sitemap[number]>();
   for (const item of allRoutes) {
     const existing = routeMap.get(item.url);

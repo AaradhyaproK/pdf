@@ -13,7 +13,8 @@ import {
   X,
   ArrowLeft,
   Download,
-  Share2,
+  Landmark,
+  ShieldCheck,
   Menu,
   BookOpen,
 } from 'lucide-react';
@@ -267,21 +268,22 @@ export function Navbar() {
               <span className="text-xs font-extrabold tracking-tight text-slate-800">Search</span>
             </button>
 
-            <button
-              onClick={() => {
-                setIsMobileMenuOpen((prev) => !prev);
-                setSearchOpen(false);
-              }}
-              className={`w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer border shrink-0 ${
-                isMobileMenuOpen
-                  ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
-                  : 'bg-slate-100 text-slate-800 hover:bg-slate-200 border-slate-200/90'
-              }`}
-              aria-label="Toggle menu"
-              title="Navigation Menu"
-            >
-              {isMobileMenuOpen ? <X className="w-4 h-4 stroke-[2.5]" /> : <Menu className="w-4 h-4 stroke-[2.2]" />}
-            </button>
+              <button
+                onClick={() => {
+                  setIsMobileMenuOpen((prev) => !prev);
+                  setSearchOpen(false);
+                }}
+                className={`w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer border shrink-0 ${
+                  isMobileMenuOpen
+                    ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+                    : 'bg-slate-100 text-slate-800 hover:bg-slate-200 border-slate-200/90'
+                }`}
+                aria-expanded={isMobileMenuOpen}
+                aria-label="Toggle menu"
+                title="Navigation Menu"
+              >
+                {isMobileMenuOpen ? <X className="w-4 h-4 stroke-[2.5]" aria-hidden="true" /> : <Menu className="w-4 h-4 stroke-[2.2]" aria-hidden="true" />}
+              </button>
           </div>
         </div>
       )}
@@ -306,69 +308,95 @@ export function Navbar() {
           />
           <div className="flex flex-col">
             <span className="font-black text-xl tracking-tight text-slate-900 leading-none">FileZenith</span>
-            <span className="text-[10px] text-slate-500 font-medium tracking-wide">100% Client-Side Engine</span>
+            <span className="text-[10px] text-slate-600 font-medium tracking-wide">Private Browser Tools</span>
           </div>
         </Link>
 
-        <nav className="flex items-center gap-1 lg:gap-1.5 text-xs lg:text-sm font-bold text-slate-700">
-          {/* PDF Studio */}
-          <div className="relative py-4" onMouseEnter={() => handleMouseEnter('pdf')} onMouseLeave={handleMouseLeave}>
+        <nav aria-label="Primary" className="flex items-center gap-0.5 lg:gap-1 text-xs font-bold text-slate-700">
+          {/* PDF Tools */}
+          <div className="relative py-4 flex items-center" onMouseEnter={() => handleMouseEnter('pdf')} onMouseLeave={handleMouseLeave}>
             <Link
               prefetch={false}
               href="/pdf-tools"
               onClick={closeAllNavbars}
               className={`fz-nav-item ${isActive('/pdf') ? 'fz-nav-active' : ''}`}
             >
-              <FileText className="w-4 h-4 text-slate-700 shrink-0" />
-              <span>PDF Studio</span>
-              <ChevronDown className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform ${activeDropdown === 'pdf' ? 'rotate-180 text-slate-900' : ''}`} />
+              <FileText className="w-3.5 h-3.5 text-slate-700 shrink-0" aria-hidden="true" />
+              <span>PDF Tools</span>
             </Link>
+            <button
+              type="button"
+              onClick={() => setActiveDropdown((p) => (p === 'pdf' ? null : 'pdf'))}
+              aria-expanded={activeDropdown === 'pdf'}
+              aria-haspopup="menu"
+              aria-label="Toggle PDF Tools menu"
+              className="p-1 text-slate-600 hover:text-slate-900 rounded cursor-pointer"
+            >
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${activeDropdown === 'pdf' ? 'rotate-180 text-slate-900' : ''}`} aria-hidden="true" />
+            </button>
             {activeDropdown === 'pdf' && <NavbarDropdownPanel activeDropdown="pdf" closeAllNavbars={closeAllNavbars} />}
           </div>
 
-          {/* Image Studio */}
-          <div className="relative py-4" onMouseEnter={() => handleMouseEnter('image')} onMouseLeave={handleMouseLeave}>
+          {/* Image Tools */}
+          <div className="relative py-4 flex items-center" onMouseEnter={() => handleMouseEnter('image')} onMouseLeave={handleMouseLeave}>
             <Link
               prefetch={false}
               href="/image-tools"
               onClick={closeAllNavbars}
               className={`fz-nav-item ${isActive('/image') ? 'fz-nav-active' : ''}`}
             >
-              <ImageIcon className="w-4 h-4 text-slate-700 shrink-0" />
-              <span>Image Studio</span>
-              <ChevronDown className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform ${activeDropdown === 'image' ? 'rotate-180 text-slate-900' : ''}`} />
+              <ImageIcon className="w-3.5 h-3.5 text-slate-700 shrink-0" aria-hidden="true" />
+              <span>Image Tools</span>
             </Link>
+            <button
+              type="button"
+              onClick={() => setActiveDropdown((p) => (p === 'image' ? null : 'image'))}
+              aria-expanded={activeDropdown === 'image'}
+              aria-haspopup="menu"
+              aria-label="Toggle Image Tools menu"
+              className="p-1 text-slate-600 hover:text-slate-900 rounded cursor-pointer"
+            >
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${activeDropdown === 'image' ? 'rotate-180 text-slate-900' : ''}`} aria-hidden="true" />
+            </button>
             {activeDropdown === 'image' && <NavbarDropdownPanel activeDropdown="image" closeAllNavbars={closeAllNavbars} />}
           </div>
 
-          {/* Daily Utilities */}
-          <div className="relative py-4" onMouseEnter={() => handleMouseEnter('utility')} onMouseLeave={handleMouseLeave}>
+          {/* Government Tools */}
+          <div className="relative py-4">
+            <Link
+              prefetch={false}
+              href="/govt-job-tools"
+              onClick={closeAllNavbars}
+              className={`fz-nav-item ${isActive('/govt-job-tools') || isActive('/tools') || isActive('/csc-cyber-cafe-tools') ? 'fz-nav-active' : ''}`}
+            >
+              <Landmark className="w-3.5 h-3.5 text-slate-700 shrink-0" aria-hidden="true" />
+              <span className="hidden xl:inline">Government Tools</span>
+              <span className="xl:hidden">Govt Tools</span>
+            </Link>
+          </div>
+
+          {/* Utility Tools */}
+          <div className="relative py-4 flex items-center" onMouseEnter={() => handleMouseEnter('utility')} onMouseLeave={handleMouseLeave}>
             <Link
               prefetch={false}
               href="/utility-tools"
               onClick={closeAllNavbars}
-              className={`fz-nav-item ${isActive('/utility') ? 'fz-nav-active' : ''}`}
+              className={`fz-nav-item ${isActive('/utility') || isActive('/social') ? 'fz-nav-active' : ''}`}
             >
-              <Wrench className="w-4 h-4 text-slate-700 shrink-0" />
-              <span>Daily Utilities</span>
-              <ChevronDown className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform ${activeDropdown === 'utility' ? 'rotate-180 text-slate-900' : ''}`} />
+              <Wrench className="w-3.5 h-3.5 text-slate-700 shrink-0" aria-hidden="true" />
+              <span>Utility Tools</span>
             </Link>
+            <button
+              type="button"
+              onClick={() => setActiveDropdown((p) => (p === 'utility' ? null : 'utility'))}
+              aria-expanded={activeDropdown === 'utility'}
+              aria-haspopup="menu"
+              aria-label="Toggle Utility Tools menu"
+              className="p-1 text-slate-600 hover:text-slate-900 rounded cursor-pointer"
+            >
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${activeDropdown === 'utility' ? 'rotate-180 text-slate-900' : ''}`} aria-hidden="true" />
+            </button>
             {activeDropdown === 'utility' && <NavbarDropdownPanel activeDropdown="utility" closeAllNavbars={closeAllNavbars} />}
-          </div>
-
-          {/* Social Tools */}
-          <div className="relative py-4" onMouseEnter={() => handleMouseEnter('social')} onMouseLeave={handleMouseLeave}>
-            <Link
-              prefetch={false}
-              href="/social-tools"
-              onClick={closeAllNavbars}
-              className={`fz-nav-item ${isActive('/social') ? 'fz-nav-active' : ''}`}
-            >
-              <Share2 className="w-4 h-4 text-slate-700 shrink-0" />
-              <span>Social Tools</span>
-              <ChevronDown className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform ${activeDropdown === 'social' ? 'rotate-180 text-slate-900' : ''}`} />
-            </Link>
-            {activeDropdown === 'social' && <NavbarDropdownPanel activeDropdown="social" closeAllNavbars={closeAllNavbars} />}
           </div>
 
           {/* Guides & Blog Direct Link */}
@@ -379,43 +407,57 @@ export function Navbar() {
               onClick={closeAllNavbars}
               className={`fz-nav-item ${isActive('/blog') ? 'fz-nav-active' : ''}`}
             >
-              <BookOpen className="w-4 h-4 text-slate-700 shrink-0" />
-              <span>Guides &amp; Blog</span>
+              <BookOpen className="w-3.5 h-3.5 text-slate-700 shrink-0" aria-hidden="true" />
+              <span>Guides</span>
+            </Link>
+          </div>
+
+          {/* Privacy Direct Link */}
+          <div className="relative py-4">
+            <Link
+              prefetch={false}
+              href="/privacy"
+              onClick={closeAllNavbars}
+              className={`fz-nav-item ${isActive('/privacy') || isActive('/data-processing') ? 'fz-nav-active' : ''}`}
+            >
+              <ShieldCheck className="w-3.5 h-3.5 text-slate-700 shrink-0" aria-hidden="true" />
+              <span>Privacy</span>
             </Link>
           </div>
         </nav>
 
-        <div ref={searchContainerRef} className="relative flex items-center w-40 lg:w-56 xl:w-64 shrink-0">
+        <div ref={searchContainerRef} className="relative flex items-center w-36 lg:w-48 xl:w-56 shrink-0">
           <div
             className={`w-full relative flex items-center rounded-full transition-all duration-200 ${
               searchOpen
                 ? 'ring-2 ring-slate-900/20 bg-white border border-slate-800 shadow-md'
-                : 'bg-slate-100/90 hover:bg-slate-200/60 border border-slate-200/90'
+                : 'bg-slate-100/90 hover:bg-slate-200/60 border border-slate-200/90 focus-within:ring-2 focus-within:ring-indigo-500/30 focus-within:border-indigo-500'
             }`}
           >
-            <Search className="w-4 h-4 text-slate-500 absolute left-3.5 pointer-events-none stroke-[2.2]" />
+            <Search className="w-4 h-4 text-slate-500 absolute left-3.5 pointer-events-none stroke-[2.2]" aria-hidden="true" />
             <input
               ref={desktopSearchInputRef}
               type="text"
+              aria-label="Search FileZenith tools"
               value={searchQuery}
               onFocus={() => setSearchOpen(true)}
               onChange={(e) => {
                 setSearchQuery(e.target.value);
                 if (!searchOpen) setSearchOpen(true);
               }}
-              placeholder="Search 100+ tools..."
-              className="w-full pl-9 pr-14 py-1.5 bg-transparent text-xs font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none"
+              placeholder="Search tools..."
+              className="w-full pl-9 pr-14 py-1.5 bg-transparent text-xs font-semibold text-slate-900 placeholder:text-slate-500 focus:outline-none"
             />
             {searchQuery ? (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
+                className="absolute right-3 text-slate-500 hover:text-slate-700 p-1 cursor-pointer"
                 aria-label="Clear search"
               >
-                <X className="w-3.5 h-3.5" />
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             ) : (
-              <kbd className="absolute right-3 pointer-events-none px-1.5 py-0.5 text-[10px] font-extrabold text-slate-400 bg-white rounded border border-slate-200 shadow-2xs">
+              <kbd className="absolute right-3 pointer-events-none px-1.5 py-0.5 text-[10px] font-extrabold text-slate-600 bg-white rounded border border-slate-200 shadow-2xs">
                 ⌘K
               </kbd>
             )}

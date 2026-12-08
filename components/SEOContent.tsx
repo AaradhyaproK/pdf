@@ -630,36 +630,66 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
     { name: 'Pages to Word Converter', slug: '/utility/pages-to-word', desc: 'Convert Apple Pages files to editable Microsoft Word DOCX.' },
   ];
 
-  // Internal Link Recommendations per category
+  // Contextual Workflow Internal Link Recommendations
   const relatedTools = isIWorkOfficeTool
     ? iWorkOfficeCluster
         .filter((item) => item.slug !== slug)
         .concat([
           { name: 'PDF to Excel Converter', slug: '/pdf/pdf-to-excel', desc: 'Extract PDF tables into formula-ready Excel XLSX spreadsheets.' },
-          { name: 'CSV to JSON / Formatter', slug: '/utility/json-formatter', desc: 'Convert spreadsheets and tabular records instantly.' },
+          { name: 'JSON Formatter & CSV Converter', slug: '/utility/json-formatter', desc: 'Convert spreadsheets and tabular records instantly.' },
         ])
+    : slug.startsWith('/pdf/compress')
+    ? [
+        { name: 'Compress PDF to 100KB', slug: '/pdf/compress-to-100kb', desc: 'High compression for strict 100KB certificate uploads.' },
+        { name: 'Compress PDF to 200KB', slug: '/pdf/compress-to-200kb', desc: 'Balanced 200KB target for job & admission portals.' },
+        { name: 'Compress PDF to 300KB', slug: '/pdf/compress-to-300kb', desc: 'UPSC OTR & court e-filing 300KB target.' },
+        { name: 'Compress PDF to 500KB', slug: '/pdf/compress-to-500kb', desc: 'Passport & university 500KB document target.' },
+        { name: 'Merge PDF Files Free', slug: '/pdf/merge', desc: 'Combine multiple PDF documents into one.' },
+        { name: 'Split PDF Pages', slug: '/pdf/split', desc: 'Extract specific pages into smaller files.' },
+        { name: 'PDF to JPG / PNG', slug: '/pdf/to-image', desc: 'Export PDF pages as crisp image files.' },
+      ]
+        .filter((t) => t.slug !== slug)
+        .slice(0, 6)
     : tool.category === 'pdf'
     ? [
         { name: 'PDF to Excel Converter', slug: '/pdf/pdf-to-excel', desc: 'Extract PDF tables into formula-ready Excel XLSX & CSV.' },
-        { name: 'PDF to Word Converter', slug: '/pdf/pdf-to-word', desc: 'Convert PDF to editable Word DOCX 100% privately.' },
+        { name: 'PDF to Word Converter', slug: '/pdf/pdf-to-word', desc: 'Convert PDF to editable Word DOCX locally.' },
         { name: 'Compress PDF Online (Under 200KB)', slug: '/pdf/compress-to-200kb', desc: 'Reduce PDF file size for portal submissions.' },
-        { name: 'Unlock / Remove PDF Password', slug: '/pdf/remove-password', desc: 'Unlock password-protected bank statements & salary slips.' },
+        { name: 'Unlock User PDF Password', slug: '/pdf/remove-password', desc: 'Remove known passwords from statements locally.' },
         { name: 'Merge PDF Files Free', slug: '/pdf/merge', desc: 'Combine multiple PDF documents into one.' },
+        { name: 'Split PDF Pages', slug: '/pdf/split', desc: 'Extract selected pages into a separate PDF.' },
+      ].filter((t) => t.slug !== slug)
+    : slug.includes('signature')
+    ? [
+        { name: 'Compress Image to 20KB', slug: '/image/compress-to-20kb', desc: 'Shrink photos & scans strictly below 20KB.' },
+        { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', desc: 'Resize passport photos under 50KB.' },
+        { name: 'SSC Photo Resizer', slug: '/tools/ssc-photo-resizer', desc: 'Resize photos for SSC exam portals.' },
+        { name: 'PAN Card Photo Resizer', slug: '/tools/pan-card-photo-resizer', desc: '213×213 px & 444×205 px PAN photo/signature presets.' },
+        { name: 'Passport Photo Maker', slug: '/image/passport-maker', desc: 'Crop passport photos cleanly in your browser.' },
       ].filter((t) => t.slug !== slug)
     : tool.category === 'image'
     ? [
-        { name: 'Convert PNG to JPG Online', slug: '/image/png-to-jpg', desc: 'Bulk convert PNG images to JPG with custom quality.' },
-        { name: 'Turn Pics to PDF Document', slug: '/image/pics-to-pdf', desc: 'Combine photos, scans, and receipts into PDF.' },
+        { name: 'Compress Image to 20KB', slug: '/image/compress-to-20kb', desc: 'Shrink signature & photo scans under 20KB.' },
         { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', desc: 'Shrink photo under 50KB for online forms.' },
-        { name: 'AI Image Background Remover', slug: '/image/remove-background', desc: 'Isolate subjects and export transparent PNG cutouts.' },
-      ]
+        { name: 'Convert PNG to JPG Online', slug: '/image/png-to-jpg', desc: 'Bulk convert PNG images to JPG with custom fill.' },
+        { name: 'Turn Pics to PDF Document', slug: '/image/pics-to-pdf', desc: 'Combine photos, scans, and receipts into PDF.' },
+        { name: 'Passport Photo Maker', slug: '/image/passport-maker', desc: 'Prepare passport photos with standard presets.' },
+      ].filter((t) => t.slug !== slug)
+    : tool.category === 'social'
+    ? [
+        { name: 'YouTube Thumbnail Downloader', slug: '/social/youtube-thumbnail-downloader', desc: 'Save HD 1280×720 video cover thumbnails.' },
+        { name: 'YouTube Tag Extractor', slug: '/social/youtube-tag-extractor', desc: 'Inspect public keywords on YouTube URLs.' },
+        { name: 'WhatsApp Direct Chat', slug: '/social/whatsapp-direct-chat', desc: 'Message unsaved phone numbers directly.' },
+        { name: 'Instagram Caption Copier', slug: '/social/instagram-caption-copier', desc: 'Preserve clean Instagram line breaks.' },
+        { name: 'Text Repeater Tool', slug: '/utility/text-repeater', desc: 'Repeat phrases or lines up to 10,000 times.' },
+      ].filter((t) => t.slug !== slug)
     : [
+        { name: 'Word Counter & Density Analyzer', slug: '/utility/word-counter', desc: 'Count words, characters, and reading speed locally.' },
+        { name: 'Text Repeater Tool', slug: '/utility/text-repeater', desc: 'Repeat words, lines, or phrases up to 10,000 times.' },
+        { name: 'Text Case Converter', slug: '/utility/case-converter', desc: 'Switch between Title Case, UPPERCASE, and snake_case.' },
         { name: 'Free Vector QR Code Generator', slug: '/utility/qr-generator', desc: 'Create SVG/PNG QR codes with custom logos.' },
-        { name: 'Word Counter & Density Analyzer', slug: '/utility/word-counter', desc: 'Count words, characters, reading speed, and SEO keywords.' },
         { name: 'JSON Formatter & CSV Converter', slug: '/utility/json-formatter', desc: 'Validate, format, and convert JSON arrays to CSV/YAML.' },
-        { name: 'Bike Loan EMI Calculator', slug: '/utility/bike-emi-calculator', desc: 'Two-wheeler EMI from on-road price, down payment and tenure.' },
-        { name: 'Step-Up SIP Calculator', slug: '/utility/step-up-sip-calculator', desc: 'Raise your SIP every year and project the corpus.' },
-      ];
+      ].filter((t) => t.slug !== slug);
 
   const recommendedArticles = getRelatedGuidesAndArticles(slug, tool.category);
 
@@ -846,17 +876,17 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
                   aria-expanded={isOpen}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className={`text-xs sm:text-sm font-black shrink-0 ${isOpen ? 'text-indigo-600' : 'text-slate-400'}`}>
+                    <span className={`text-xs sm:text-sm font-black shrink-0 ${isOpen ? 'text-indigo-700' : 'text-slate-600'}`}>
                       Q{idx + 1}.
                     </span>
-                    <h3 className="text-xs sm:text-base font-extrabold text-slate-900 leading-snug">
+                    <span className="text-xs sm:text-base font-extrabold text-slate-900 leading-snug">
                       {faq.question}
-                    </h3>
+                    </span>
                   </div>
                   <div className={`p-1.5 rounded-full shrink-0 transition-transform duration-150 ${
-                    isOpen ? 'rotate-180 bg-indigo-100 text-indigo-700' : 'bg-slate-100 text-slate-400'
+                    isOpen ? 'rotate-180 bg-indigo-100 text-indigo-700' : 'bg-slate-100 text-slate-600'
                   }`}>
-                    <ChevronDown className="w-4 h-4" />
+                    <ChevronDown className="w-4 h-4" aria-hidden="true" />
                   </div>
                 </button>
 
@@ -960,7 +990,7 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
                   {rel.desc}
                 </p>
               </div>
-              <div className="pt-2 flex items-center text-[10px] font-black text-slate-400 group-hover:text-indigo-600">
+              <div className="pt-2 flex items-center text-[10px] font-black text-slate-600 group-hover:text-indigo-700">
                 <span>Use Tool Now &rarr;</span>
               </div>
             </Link>

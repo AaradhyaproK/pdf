@@ -166,7 +166,7 @@ export const ALL_TOOLS: ToolItem[] = [
     category: 'image',
     tags: ['image', 'exam'],
     icon: UserCheck,
-    badge: '300 DPI Guaranteed',
+    badge: '300 DPI Preset',
     colorClass: 'text-blue-600',
     iconBgClass: 'bg-blue-50 text-blue-600 border-blue-100 group-hover:bg-blue-600 group-hover:text-white',
     hoverTitleClass: 'group-hover:text-blue-600',

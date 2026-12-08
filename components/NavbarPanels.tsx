@@ -2,7 +2,6 @@
 
 import { useState, useRef, useEffect, useMemo } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { matchTool, rankToolsForSearch, isPicsToPdfQuery } from '@/lib/tool-search';
 import { TOOLS_NAV_LIST, type NavToolItem } from '@/lib/tools-nav-list';
 import {
@@ -70,11 +69,11 @@ export function NavbarDropdownPanel({
             onClick={closeAllNavbars}
             className="text-xs font-black uppercase tracking-wider text-slate-900 hover:text-indigo-600 flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <FileText className="w-4 h-4 text-rose-600" />
-            <span>PDF Studio Hub →</span>
+            <FileText className="w-4 h-4 text-rose-600" aria-hidden="true" />
+            <span>PDF Tools Hub →</span>
           </Link>
           <span className="text-[10px] bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full font-bold border border-slate-200/80">
-            {PDF_TOOLS.length} Tools • 100% Private
+            {PDF_TOOLS.length} Tools • Browser-Local
           </span>
         </div>
         <div className="overflow-y-auto overscroll-contain pr-1 pb-2 grid grid-cols-3 gap-1.5">
@@ -320,24 +319,28 @@ export function NavbarMobileMenuPanel({
 
         <div className="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/90 space-y-2.5">
           <div className="flex items-center justify-between">
-            <Link prefetch={false} href="/csc-cyber-cafe-tools" onClick={closeAllNavbars} className="flex items-center gap-2 group cursor-pointer">
+            <Link prefetch={false} href="/govt-job-tools" onClick={closeAllNavbars} className="flex items-center gap-2 group cursor-pointer">
               <div className="p-2 rounded-xl bg-amber-100 text-amber-800 border border-amber-200">
-                <Printer className="w-4 h-4" />
+                <Printer className="w-4 h-4" aria-hidden="true" />
               </div>
               <div>
-                <h4 className="text-xs font-black text-slate-900 group-hover:text-amber-800 transition-colors">CSC &amp; Cyber Cafe Hub</h4>
-                <p className="text-[10px] text-slate-600 font-medium">Aadhaar PVC, PAN 213x213 &amp; Marksheets</p>
+                <h4 className="text-xs font-black text-slate-900 group-hover:text-amber-800 transition-colors">Government Exam &amp; CSC Hub</h4>
+                <p className="text-[10px] text-slate-600 font-medium">SSC, UPSC, IBPS, RRB, PAN &amp; Aadhaar Sizing</p>
               </div>
             </Link>
-            <Link prefetch={false} href="/csc-cyber-cafe-tools" onClick={closeAllNavbars} className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white text-amber-800 border border-amber-200 shadow-2xs hover:bg-amber-50">
+            <Link prefetch={false} href="/govt-job-tools" onClick={closeAllNavbars} className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white text-amber-800 border border-amber-200 shadow-2xs hover:bg-amber-50">
               Open Hub →
             </Link>
           </div>
           <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-amber-200/60">
             <Link prefetch={false} href="/tools/aadhaar-card-print" onClick={closeAllNavbars} className="p-2 rounded-xl bg-white hover:bg-amber-50/60 border border-amber-100 text-[11px] font-bold text-slate-800 truncate block active:scale-98 transition-all">Aadhaar A4 &amp; PVC Print</Link>
             <Link prefetch={false} href="/tools/pan-card-photo-resizer" onClick={closeAllNavbars} className="p-2 rounded-xl bg-white hover:bg-amber-50/60 border border-amber-100 text-[11px] font-bold text-slate-800 truncate block active:scale-98 transition-all">PAN Photo 213x213</Link>
+            <Link prefetch={false} href="/tools/ibps-sbi-photo-resizer" onClick={closeAllNavbars} className="p-2 rounded-xl bg-white hover:bg-amber-50/60 border border-amber-100 text-[11px] font-bold text-slate-800 truncate block active:scale-98 transition-all">IBPS / SBI Resizer</Link>
+            <Link prefetch={false} href="/tools/rrb-railway-photo-resizer" onClick={closeAllNavbars} className="p-2 rounded-xl bg-white hover:bg-amber-50/60 border border-amber-100 text-[11px] font-bold text-slate-800 truncate block active:scale-98 transition-all">Railway RRB Resizer</Link>
             <Link prefetch={false} href="/pdf/combine-marksheets" onClick={closeAllNavbars} className="p-2 rounded-xl bg-white hover:bg-amber-50/60 border border-amber-100 text-[11px] font-bold text-slate-800 truncate block active:scale-98 transition-all">Marksheets &lt;500KB</Link>
             <Link prefetch={false} href="/tools/signature-resizer-10-to-20kb" onClick={closeAllNavbars} className="p-2 rounded-xl bg-white hover:bg-amber-50/60 border border-amber-100 text-[11px] font-bold text-slate-800 truncate block active:scale-98 transition-all">Signature 10-20KB</Link>
+            <Link prefetch={false} href="/private-file-tools" onClick={closeAllNavbars} className="p-2 rounded-xl bg-white hover:bg-amber-50/60 border border-amber-100 text-[11px] font-bold text-slate-800 truncate block active:scale-98 transition-all">Private File Hub</Link>
+            <Link prefetch={false} href="/csc-cyber-cafe-tools" onClick={closeAllNavbars} className="p-2 rounded-xl bg-white hover:bg-amber-50/60 border border-amber-100 text-[11px] font-bold text-slate-800 truncate block active:scale-98 transition-all">CSC Center Hub</Link>
           </div>
         </div>
 
@@ -345,11 +348,11 @@ export function NavbarMobileMenuPanel({
           <div className="flex items-center justify-between">
             <Link prefetch={false} href="/blog" onClick={closeAllNavbars} className="flex items-center gap-2 group cursor-pointer">
               <div className="p-2 rounded-xl bg-indigo-100 text-indigo-700 border border-indigo-200">
-                <BookOpen className="w-4 h-4" />
+                <BookOpen className="w-4 h-4" aria-hidden="true" />
               </div>
               <div>
                 <h4 className="text-xs font-black text-slate-900 group-hover:text-indigo-600 transition-colors">Guides &amp; Tutorials</h4>
-                <p className="text-[10px] text-slate-500 font-medium">43+ step-by-step exam &amp; file guides</p>
+                <p className="text-[10px] text-slate-600 font-medium">52+ step-by-step exam &amp; file guides</p>
               </div>
             </Link>
             <Link prefetch={false} href="/blog" onClick={closeAllNavbars} className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white text-indigo-600 border border-indigo-200 shadow-2xs hover:bg-indigo-50">
@@ -381,7 +384,6 @@ export function NavbarSearchPanel({
   onClose: () => void;
   onSelectTool: (slug: string) => void;
 }) {
-  const router = useRouter();
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'pdf' | 'image' | 'utility' | 'social'>('all');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -419,14 +421,13 @@ export function NavbarSearchPanel({
         setSelectedIndex((prev) => (filteredTools.length > 0 ? (prev - 1 + filteredTools.length) % filteredTools.length : 0));
       } else if (e.key === 'Enter' && filteredTools.length > 0 && filteredTools[selectedIndex]) {
         e.preventDefault();
-        router.push(filteredTools[selectedIndex].slug);
-        onClose();
+        onSelectTool(filteredTools[selectedIndex].slug);
         setSearchQuery('');
       }
     };
     window.addEventListener('keydown', handleNavigationKeys);
     return () => window.removeEventListener('keydown', handleNavigationKeys);
-  }, [filteredTools, selectedIndex, router, onClose, setSearchQuery]);
+  }, [filteredTools, selectedIndex, onSelectTool, setSearchQuery]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     isDraggingRef.current = false;
