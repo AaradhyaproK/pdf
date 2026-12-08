@@ -172,19 +172,21 @@ export function FullPageViewerModal({
             <button
               type="button"
               onClick={handleRotate}
+              aria-label="Rotate page"
               className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1 transition-colors cursor-pointer"
               title="Rotate Page"
             >
-              <RotateCw className="w-3.5 h-3.5 text-indigo-600" />
+              <RotateCw className="w-3.5 h-3.5 text-indigo-600" aria-hidden="true" />
             </button>
 
             <button
               type="button"
               onClick={handleDownloadSinglePage}
+              aria-label="Download page image"
               className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1 transition-colors cursor-pointer"
               title="Save Image"
             >
-              <Download className="w-3.5 h-3.5 text-emerald-600" />
+              <Download className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
             </button>
 
             <button

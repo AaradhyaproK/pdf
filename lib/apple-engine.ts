@@ -1,7 +1,6 @@
 import JSZip from 'jszip';
 import { convertPdfToDocx, convertDocxToPdf } from '@/lib/pdf-word-engine';
-import * as XLSX from 'xlsx';
-import { PDFDocument, rgb, StandardFonts, PageSizes } from 'pdf-lib';
+import type * as XLSXTypes from 'xlsx';
 
 /**
  * Converts an Apple Pages (.pages) file to Microsoft Word (.docx) 100% client-side.
@@ -172,9 +171,10 @@ export async function convertNumbersToExcel(
   onProgress?: (percent: number, message: string) => void
 ): Promise<{ blob: Blob; rowCount: number; sheetCount: number }> {
   onProgress?.(10, 'Reading Apple Numbers spreadsheet...');
+  const XLSX = await import('xlsx');
   const arrayBuffer = await file.arrayBuffer();
 
-  let wb: XLSX.WorkBook | null = null;
+  let wb: XLSXTypes.WorkBook | null = null;
 
   // Step 1: Direct parse with SheetJS native Numbers engine (handles modern & legacy Numbers with Index/Document.iwa)
   try {
@@ -383,6 +383,8 @@ export async function convertExcelToNumbers(
   onProgress?: (percent: number, message: string) => void
 ): Promise<{ blob: Blob; rowCount: number; sheetCount: number; fileSizeKB: number }> {
   onProgress?.(15, 'Reading Microsoft Excel workbook...');
+  const XLSX = await import('xlsx');
+  const { PDFDocument, rgb, StandardFonts, PageSizes } = await import('pdf-lib');
   const arrayBuffer = await file.arrayBuffer();
   const wb = XLSX.read(arrayBuffer, { type: 'array' });
 

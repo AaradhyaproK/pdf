@@ -1,5 +1,4 @@
 import exifr from 'exifr';
-import { PDFDocument } from 'pdf-lib';
 
 export interface GPSInfo {
   hasGps: boolean;
@@ -298,6 +297,7 @@ export async function parseFileMetadata(file: File): Promise<ParsedMetadataResul
   const sizeFormatted = sizeKb >= 1024 ? `${(sizeKb / 1024).toFixed(2)} MB` : `${sizeKb} KB`;
 
   if (isPdf) {
+    const { PDFDocument } = await import('pdf-lib');
     const arrayBuffer = await file.arrayBuffer();
     const pdfDoc = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
 

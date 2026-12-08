@@ -256,6 +256,15 @@ export default function HashGeneratorPage() {
         ) : (
           <div className="space-y-4">
             <div
+              role="button"
+              tabIndex={0}
+              aria-label="Upload file to compute cryptographic hash checksums"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  fileInputRef.current?.click();
+                }
+              }}
               onClick={() => fileInputRef.current?.click()}
               onDragOver={(e) => e.preventDefault()}
               onDrop={(e) => {
@@ -265,13 +274,13 @@ export default function HashGeneratorPage() {
               className="p-8 sm:p-12 border-2 border-dashed border-indigo-300 hover:border-indigo-500 rounded-3xl bg-indigo-50/20 hover:bg-indigo-50/40 transition-all text-center cursor-pointer space-y-3 group"
             >
               <div className="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mx-auto shadow-sm group-hover:scale-105 transition-transform">
-                <Upload className="w-7 h-7" />
+                <Upload className="w-7 h-7" aria-hidden="true" />
               </div>
               <div>
                 <h3 className="text-base sm:text-lg font-black text-slate-900">
                   {selectedFile ? selectedFile.name : 'Select or drop any file to compute checksum'}
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   {selectedFile
                     ? `${formatFileSize(selectedFile.size)} • Click to choose a different file`
                     : 'Supports all file formats (EXE, ZIP, PDF, DMG, ISO, APK). 100% computed on device.'}

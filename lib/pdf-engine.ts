@@ -1,14 +1,5 @@
 import forge from 'node-forge';
-import {
-  PDFDocument,
-  rgb,
-  degrees,
-  StandardFonts,
-  PDFHexString,
-  PDFRawStream,
-  PDFStream,
-  PDFName,
-} from 'pdf-lib';
+// pdf-lib is lazy-loaded inside async PDF helpers so initial tool routes stay small.
 
 // --- Standard PDF Security Handler (Revision 3 / 128-bit Encryption) Helpers ---
 // Official ISO 32000-1 PDF Specification Padding Bytes (32 bytes)
@@ -167,6 +158,7 @@ export interface WatermarkOptions {
  * Supports PDFs, JPGs, PNGs, WebP, and other image formats without restriction.
  */
 export async function mergePDFs(files: File[]): Promise<Uint8Array> {
+  const { PDFDocument } = await import('pdf-lib');
   const mergedPdf = await PDFDocument.create();
 
   for (const file of files) {
@@ -237,6 +229,7 @@ export async function mergePDFs(files: File[]): Promise<Uint8Array> {
  * Splits a PDF document based on page numbers/ranges (e.g., "1, 3, 5-8").
  */
 export async function splitPDF(file: File, rangeStr: string): Promise<Uint8Array> {
+  const { PDFDocument } = await import('pdf-lib');
   const arrayBuffer = await file.arrayBuffer();
   const srcPdf = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
   const totalPages = srcPdf.getPageCount();
@@ -314,6 +307,7 @@ export async function compressPDF(
       const res = await fetch(jpegUrl);
       const jpgBuf = await res.arrayBuffer();
 
+      const { PDFDocument } = await import('pdf-lib');
       const newPdf = await PDFDocument.create();
       const embeddedJpg = await newPdf.embedJpg(jpgBuf);
       const newPage = newPdf.addPage([origW, origH]);
@@ -354,6 +348,7 @@ export async function compressPDF(
   const origSizeKB = file.size / 1024;
 
   const renderPass = async (s: number, q: number) => {
+    const { PDFDocument } = await import('pdf-lib');
     const newPdf = await PDFDocument.create();
     for (let i = 1; i <= totalPages; i++) {
       const page = await pdfjsDoc.getPage(i);
@@ -478,6 +473,7 @@ export async function compressPDF(
  * Watermarks a PDF document with custom text or image overlay.
  */
 export async function watermarkPDF(file: File, options: WatermarkOptions): Promise<Uint8Array> {
+  const { PDFDocument, rgb, degrees, StandardFonts } = await import('pdf-lib');
   const arrayBuffer = await file.arrayBuffer();
   const pdfDoc = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
   const pages = pdfDoc.getPages();
@@ -493,7 +489,7 @@ export async function watermarkPDF(file: File, options: WatermarkOptions): Promi
   }
 
   const font = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-  const color = hexToRgb(options.colorHex || '#ff0000');
+  const color = hexToRgb(options.colorHex || '#ff0000', rgb);
   const opacity = options.opacity / 100;
   const rotationDeg = degrees(options.rotation || 0);
   const fontSize = options.fontSize || 36;
@@ -543,6 +539,7 @@ export async function protectPDF(
   userPassword?: string,
   ownerPassword?: string
 ): Promise<Uint8Array> {
+  const { PDFDocument, PDFHexString, PDFRawStream, PDFStream } = await import('pdf-lib');
   const arrayBuffer = await file.arrayBuffer();
   const pdfDoc = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
 
@@ -615,6 +612,7 @@ export async function organizePDFPages(
   file: File,
   pageOps: { originalIndex: number; rotation: number; delete?: boolean }[]
 ): Promise<Uint8Array> {
+  const { PDFDocument, degrees } = await import('pdf-lib');
   const arrayBuffer = await file.arrayBuffer();
   const srcPdf = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
   const newPdf = await PDFDocument.create();
@@ -809,12 +807,12 @@ function parsePageRanges(rangeStr: string, maxPages: number): number[] {
   return Array.from(pages).sort((a, b) => a - b);
 }
 
-function hexToRgb(hex: string) {
+function hexToRgb<T>(hex: string, rgbFn: (r: number, g: number, b: number) => T): T {
   const cleanHex = hex.replace('#', '');
   const r = parseInt(cleanHex.substring(0, 2), 16) / 255;
   const g = parseInt(cleanHex.substring(2, 4), 16) / 255;
   const b = parseInt(cleanHex.substring(4, 6), 16) / 255;
-  return rgb(r, g, b);
+  return rgbFn(r, g, b);
 }
 
 function getCoordinates(

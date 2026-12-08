@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
-import { PDFDocument } from 'pdf-lib';
 import { renderPDFPagesToImages } from '@/lib/pdf-engine';
 import { toast } from 'sonner';
 import {
@@ -135,7 +134,8 @@ export default function CombineMarksheetsPage() {
       let quality = 0.82;
       let finalBytes: Uint8Array | null = null;
 
-      // Iterative optimization to guarantee size < targetSizeKb
+      const { PDFDocument } = await import('pdf-lib');
+      // Iterative optimization to check size < targetSizeKb
       for (let attempt = 0; attempt < 4; attempt++) {
         const mergedPdf = await PDFDocument.create();
 

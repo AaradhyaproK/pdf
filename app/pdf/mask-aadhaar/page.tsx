@@ -2,7 +2,6 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
-import { PDFDocument } from 'pdf-lib';
 import { toast } from 'sonner';
 import { triggerBrowserDownload } from '@/lib/download-helper';
 import { renderPDFPagesToImages } from '@/lib/pdf-engine';
@@ -649,6 +648,7 @@ export default function MaskAadhaarPage() {
       setMaskedPreviewUrl(dataUrl);
 
       // 2. Embed into PDF
+      const { PDFDocument } = await import('pdf-lib');
       const pdfDoc = await PDFDocument.create();
       const page = pdfDoc.addPage([highResCanvas.width, highResCanvas.height]);
       const imageBytes = await fetch(dataUrl).then((res) => res.arrayBuffer());

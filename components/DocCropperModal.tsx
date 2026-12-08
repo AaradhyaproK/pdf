@@ -499,32 +499,36 @@ export function DocCropperModal({
                 onClick={() => handleNudge(0, -3)}
                 className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-indigo-100 text-slate-800 cursor-pointer"
                 title="Nudge Up"
+                aria-label="Nudge crop frame up"
               >
-                <ArrowUp className="w-3.5 h-3.5" />
+                <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
               <button
                 type="button"
                 onClick={() => handleNudge(0, 3)}
                 className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-indigo-100 text-slate-800 cursor-pointer"
                 title="Nudge Down"
+                aria-label="Nudge crop frame down"
               >
-                <ArrowDown className="w-3.5 h-3.5" />
+                <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
               <button
                 type="button"
                 onClick={() => handleNudge(-3, 0)}
                 className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-indigo-100 text-slate-800 cursor-pointer"
                 title="Nudge Left"
+                aria-label="Nudge crop frame left"
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
+                <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
               <button
                 type="button"
                 onClick={() => handleNudge(3, 0)}
                 className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-indigo-100 text-slate-800 cursor-pointer"
                 title="Nudge Right"
+                aria-label="Nudge crop frame right"
               >
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
 
@@ -534,18 +538,19 @@ export function DocCropperModal({
               onClick={handleCenterBox}
               className="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-800 font-extrabold text-xs flex items-center gap-1 shadow-2xs cursor-pointer"
             >
-              <Target className="w-3.5 h-3.5 text-indigo-600" />
+              <Target className="w-3.5 h-3.5 text-indigo-600" aria-hidden="true" />
               <span>Center Head</span>
             </button>
 
             {/* Zoom Box In/Out */}
             <div className="flex items-center gap-1 bg-white border border-slate-200 p-1 rounded-xl shadow-2xs font-extrabold text-xs">
-              <span className="text-[10px] text-slate-500 px-1">Zoom:</span>
+              <span className="text-[10px] text-slate-600 px-1">Zoom:</span>
               <button
                 type="button"
                 onClick={() => handleZoomBox(0.9)}
                 className="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-black cursor-pointer"
                 title="Zoom In"
+                aria-label="Zoom crop frame in"
               >
                 +
               </button>
@@ -554,6 +559,7 @@ export function DocCropperModal({
                 onClick={() => handleZoomBox(1.1)}
                 className="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-black cursor-pointer"
                 title="Zoom Out"
+                aria-label="Zoom crop frame out"
               >
                 -
               </button>

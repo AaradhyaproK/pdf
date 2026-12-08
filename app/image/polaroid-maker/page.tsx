@@ -2,7 +2,6 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
-import { PDFDocument, rgb } from 'pdf-lib';
 import { toast } from 'sonner';
 import {
   Camera,
@@ -664,6 +663,7 @@ export default function PolaroidMakerPage() {
       const pngBytes = await fetch(pngDataUrl).then((res) => res.arrayBuffer());
 
       // Create PDF Document (ISO A4: 595.28 x 841.89 pt)
+      const { PDFDocument, rgb } = await import('pdf-lib');
       const pdfDoc = await PDFDocument.create();
       const page = pdfDoc.addPage([595.28, 841.89]);
       const pngImage = await pdfDoc.embedPng(pngBytes);

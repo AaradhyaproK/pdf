@@ -2,7 +2,6 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
-import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import { toast } from 'sonner';
 import { triggerBrowserDownload } from '@/lib/download-helper';
 import {
@@ -1092,6 +1091,7 @@ export default function PDFEditPage() {
     toast.info('Rendering and compiling edited PDF...');
 
     try {
+      const { PDFDocument, rgb, StandardFonts } = await import('pdf-lib');
       const fileBytes = await file.arrayBuffer();
       const pdfDocLib = await PDFDocument.load(fileBytes);
 

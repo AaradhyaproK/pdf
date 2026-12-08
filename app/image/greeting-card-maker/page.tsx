@@ -2,7 +2,6 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
-import { PDFDocument, rgb } from 'pdf-lib';
 import { toast } from 'sonner';
 import {
   Heart,
@@ -1072,6 +1071,7 @@ export default function GreetingCardMakerPage() {
     setIsProcessing(true);
 
     try {
+      const { PDFDocument, rgb } = await import('pdf-lib');
       const pdfDoc = await PDFDocument.create();
 
       const isLandscape = previewView === 'sheet' || previewView === 'inside' || format === 'bifold';

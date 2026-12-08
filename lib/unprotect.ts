@@ -1,5 +1,3 @@
-import { PDFDocument } from 'pdf-lib';
-
 /**
  * Unlocks and decrypts a password-protected or permissions-restricted PDF.
  *
@@ -14,6 +12,7 @@ import { PDFDocument } from 'pdf-lib';
  * and runs natively in all browsers without requiring crossOriginIsolated headers.
  */
 export async function unprotectPDF(file: File, password?: string): Promise<Uint8Array> {
+  const { PDFDocument } = await import('pdf-lib');
   const arrayBuffer = await file.arrayBuffer();
 
   // Step 1: Fast Path — Try direct pdf-lib load

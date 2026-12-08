@@ -2,7 +2,6 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
-import { PDFDocument, PageSizes } from 'pdf-lib';
 import { toast } from 'sonner';
 import { triggerBrowserDownload } from '@/lib/download-helper';
 import {
@@ -284,6 +283,7 @@ export default function PicsToPDFPage() {
           }
         } catch {
           try {
+            const { PDFDocument } = await import('pdf-lib');
             const pdfDoc = await PDFDocument.load(await f.arrayBuffer(), { ignoreEncryption: true });
             const totalP = pdfDoc.getPageCount();
             for (let pIdx = 0; pIdx < totalP; pIdx++) {
@@ -520,6 +520,7 @@ export default function PicsToPDFPage() {
     toast.info('Generating PDF document...');
 
     try {
+      const { PDFDocument, PageSizes } = await import('pdf-lib');
       const outPdfDoc = await PDFDocument.create();
 
       for (let i = 0; i < items.length; i++) {
@@ -892,6 +893,15 @@ export default function PicsToPDFPage() {
                     >
                       {/* Image Preview Container */}
                       <div
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`Preview ${item.name}`}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            openPreview(index);
+                          }
+                        }}
                         onClick={() => openPreview(index)}
                         className="relative w-full h-32 sm:h-36 bg-slate-50 rounded-xl overflow-hidden flex items-center justify-center cursor-pointer group/prev"
                       >

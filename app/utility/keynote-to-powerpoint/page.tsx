@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import JSZip from 'jszip';
-import { PDFDocument } from 'pdf-lib';
 import { toast } from 'sonner';
 import {
   Presentation,
@@ -92,6 +91,7 @@ export default function KeynoteToPowerPointPage() {
 
       // If no native Preview.pdf was bundled, assemble one from extracted slide images
       if (!foundPdf && extractedImages.length > 0) {
+        const { PDFDocument } = await import('pdf-lib');
         const pdfDoc = await PDFDocument.create();
         for (const slide of extractedImages) {
           const imgBytes = await fetch(slide.dataUrl).then((res) => res.arrayBuffer());

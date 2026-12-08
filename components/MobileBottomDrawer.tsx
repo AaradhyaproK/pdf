@@ -195,8 +195,15 @@ export function MobileBottomDrawer({
       />
 
       <div className="relative liquid-glass-drawer rounded-t-3xl shadow-2xl border-t border-white/60 max-h-[85dvh] h-[75dvh] flex flex-col overflow-hidden animate-in slide-in-from-bottom duration-300 z-10">
-        <div className="pt-3 pb-1 flex justify-center cursor-pointer shrink-0" onClick={onClose}>
-          <div className="w-12 h-1.5 rounded-full bg-slate-300/80 shadow-xs" />
+        <div className="pt-3 pb-1 flex justify-center shrink-0">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close tools drawer"
+            className="p-2 cursor-pointer rounded-full hover:bg-slate-100/70"
+          >
+            <span className="block w-12 h-1.5 rounded-full bg-slate-300/80 shadow-xs" />
+          </button>
         </div>
 
         <div className="px-5 py-3 border-b border-slate-200/60 flex items-center justify-between shrink-0">

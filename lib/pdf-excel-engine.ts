@@ -1,4 +1,3 @@
-import * as XLSX from 'xlsx';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 
 export interface PdfToExcelOptions {
@@ -353,7 +352,8 @@ export async function convertPdfToExcel(
 
   onProgress?.(92, 'Applying cell formulas & formatting...');
 
-  // Build SheetJS Workbook
+  // Lazy-load SheetJS Workbook library only when building spreadsheet
+  const XLSX = await import('xlsx');
   const workbook = XLSX.utils.book_new();
 
   for (const sheetData of finalSheets) {

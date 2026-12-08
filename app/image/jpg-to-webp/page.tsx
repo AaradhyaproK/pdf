@@ -162,6 +162,15 @@ export default function JPGToWebPPage() {
         {/* Upload Zone */}
         {!files.length ? (
           <div
+            role="button"
+            tabIndex={0}
+            aria-label="Upload JPG, JPEG, or PNG images"
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                fileInputRef.current?.click();
+              }
+            }}
             onClick={() => fileInputRef.current?.click()}
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => {
@@ -171,13 +180,13 @@ export default function JPGToWebPPage() {
             className="p-8 sm:p-14 border-2 border-dashed border-emerald-300 hover:border-emerald-500 rounded-3xl bg-emerald-50/20 hover:bg-emerald-50/40 transition-all text-center cursor-pointer space-y-4 group"
           >
             <div className="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-sm group-hover:scale-105 transition-transform">
-              <Upload className="w-8 h-8" />
+              <Upload className="w-8 h-8" aria-hidden="true" />
             </div>
             <div>
               <h2 className="text-lg sm:text-xl font-black text-slate-900">
                 Drag & Drop JPG, JPEG or PNG files here, or click to browse
               </h2>
-              <p className="text-xs sm:text-sm text-slate-500 mt-1">
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
                 Batch convert photos to modern WebP for website speed, mobile apps, and storage savings.
               </p>
             </div>

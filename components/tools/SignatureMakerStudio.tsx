@@ -1587,6 +1587,16 @@ export function SignatureMakerStudio() {
               return (
                 <div
                   key={font.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={isSelected}
+                  aria-label={`Select ${font.name} signature style`}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedFontIndex(idx);
+                    }
+                  }}
                   onClick={() => setSelectedFontIndex(idx)}
                   className={`group relative p-4 sm:p-5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between min-h-[150px] bg-white shadow-2xs hover:shadow-md ${
                     isSelected
@@ -1595,7 +1605,7 @@ export function SignatureMakerStudio() {
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 group-hover:text-blue-600 transition-colors">
+                    <span className="text-[11px] font-black uppercase tracking-wider text-slate-600 group-hover:text-blue-700 transition-colors">
                       {font.name}
                     </span>
                     {isSelected && (

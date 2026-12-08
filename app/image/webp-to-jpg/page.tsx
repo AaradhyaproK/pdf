@@ -156,6 +156,15 @@ export default function WebPToJPGPage() {
         {/* Upload Zone */}
         {!files.length ? (
           <div
+            role="button"
+            tabIndex={0}
+            aria-label="Upload WebP files to convert to JPG"
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                fileInputRef.current?.click();
+              }
+            }}
             onClick={() => fileInputRef.current?.click()}
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => {
@@ -165,14 +174,14 @@ export default function WebPToJPGPage() {
             className="p-8 sm:p-14 border-2 border-dashed border-indigo-300 hover:border-indigo-500 rounded-3xl bg-indigo-50/20 hover:bg-indigo-50/40 transition-all text-center cursor-pointer space-y-4 group"
           >
             <div className="w-16 h-16 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mx-auto shadow-sm group-hover:scale-105 transition-transform">
-              <Upload className="w-8 h-8" />
+              <Upload className="w-8 h-8" aria-hidden="true" />
             </div>
             <div>
               <h2 className="text-lg sm:text-xl font-black text-slate-900">
                 Drag & Drop WebP files here, or click to browse
               </h2>
-              <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                Supports multiple WebP files. No file upload to servers — processed 100% in your browser.
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                Supports multiple WebP files. Processed locally in your browser without file uploads.
               </p>
             </div>
             <input

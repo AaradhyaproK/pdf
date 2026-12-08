@@ -244,6 +244,15 @@ export default function FlagshipStudioPage() {
               return (
                 <div
                   key={tool.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={isSelected}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedToolId(tool.id);
+                    }
+                  }}
                   onClick={() => setSelectedToolId(tool.id)}
                   className={`p-5 rounded-3xl border transition-all cursor-pointer flex flex-col justify-between group relative ${
                     isSelected

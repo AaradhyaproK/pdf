@@ -20,14 +20,14 @@ export function HomepageFAQAccordion({ faqs }: { faqs: FAQItem[] }) {
       <div className="p-4 sm:p-10 bg-white border border-slate-200/90 rounded-2xl sm:rounded-3xl space-y-4 sm:space-y-6 shadow-2xs">
         <div className="flex items-center gap-3 pb-3 sm:pb-4 border-b border-slate-100">
           <div className="p-2 sm:p-3 rounded-2xl bg-rose-50 text-rose-600 border border-rose-100 shrink-0">
-            <HelpCircle className="w-5 h-5 sm:w-6 sm:h-6" />
+            <HelpCircle className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
           </div>
           <div>
             <h2 className="text-lg sm:text-2xl font-black text-slate-900 leading-tight">
               Frequently Asked Questions
             </h2>
-            <p className="text-[11px] sm:text-xs text-slate-500 font-medium">
-              Everything you need to know about FileZenith privacy, zero-server architecture, and limits.
+            <p className="text-[11px] sm:text-xs text-slate-600 font-medium">
+              Everything you need to know about FileZenith browser-local processing, privacy, and limits.
             </p>
           </div>
         </div>
@@ -37,17 +37,22 @@ export function HomepageFAQAccordion({ faqs }: { faqs: FAQItem[] }) {
             const isOpen = openIndex === idx;
             return (
               <div key={idx} className={`fz-faq-item ${isOpen ? 'open' : ''}`}>
-                <button onClick={() => toggleFaq(idx)} className="fz-faq-btn">
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => toggleFaq(idx)}
+                  className="fz-faq-btn"
+                >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className={`text-xs sm:text-sm font-black shrink-0 ${isOpen ? 'text-rose-600' : 'text-slate-400'}`}>
+                    <span className={`text-xs sm:text-sm font-black shrink-0 ${isOpen ? 'text-rose-700' : 'text-slate-600'}`}>
                       Q{idx + 1}.
                     </span>
-                    <h3 className="text-xs sm:text-base font-extrabold text-slate-900 leading-snug">{faq.q}</h3>
+                    <span className="text-xs sm:text-base font-extrabold text-slate-900 leading-snug text-left">{faq.q}</span>
                   </div>
                   <div className={`p-1.5 rounded-full shrink-0 transition-transform ${
-                    isOpen ? 'rotate-180 bg-rose-100 text-rose-700' : 'bg-slate-200/70 text-slate-500'
+                    isOpen ? 'rotate-180 bg-rose-100 text-rose-700' : 'bg-slate-200/70 text-slate-600'
                   }`}>
-                    <ChevronDown className="w-4 h-4" />
+                    <ChevronDown className="w-4 h-4" aria-hidden="true" />
                   </div>
                 </button>
 

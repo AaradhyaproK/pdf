@@ -2,7 +2,6 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
-import { PDFDocument } from 'pdf-lib';
 import { renderPDFPagesToImages } from '@/lib/pdf-engine';
 import { toast } from 'sonner';
 import {
@@ -177,6 +176,7 @@ export default function RedactPDFPage() {
     setIsExporting(true);
 
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const pdfDoc = await PDFDocument.create();
 
       // For every page, render canvas with redactions burned in

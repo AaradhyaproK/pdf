@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
-import { PDFDocument, rgb, StandardFonts, PDFPage, PDFFont } from 'pdf-lib';
+import type { PDFPage, PDFFont, RGB } from 'pdf-lib';
 import { toast } from 'sonner';
 import {
   Calendar,
@@ -183,11 +183,13 @@ export default function HabitTrackerPlannerPage() {
     font: PDFFont,
     boldFont: PDFFont,
     italicFont: PDFFont,
+    rgbFn: (r: number, g: number, b: number) => RGB,
     pageNumberStr?: string
   ) => {
     const margin = 36; // 0.5 in / 12.7 mm safe print margins
     const contentWidth = pageWidth - margin * 2;
     const activeTheme = THEME_CONFIG[theme];
+    const rgb = rgbFn;
 
     const primaryColor = rgb(...activeTheme.rgbPrimary);
     const accentColor = rgb(...activeTheme.rgbAccent);
@@ -580,6 +582,7 @@ export default function HabitTrackerPlannerPage() {
   const handleGeneratePdf = async () => {
     setIsGenerating(true);
     try {
+      const { PDFDocument, rgb, StandardFonts } = await import('pdf-lib');
       const pdfDoc = await PDFDocument.create();
 
       // ISO A4: 595.28 x 841.89 pt | US Letter: 612 x 792 pt
@@ -608,6 +611,7 @@ export default function HabitTrackerPlannerPage() {
             font,
             boldFont,
             italicFont,
+            rgb,
             `Page ${m + 1} of 12 (${monthName})`
           );
         }
@@ -625,7 +629,8 @@ export default function HabitTrackerPlannerPage() {
           daysInMonth,
           font,
           boldFont,
-          italicFont
+          italicFont,
+          rgb
         );
       }
 

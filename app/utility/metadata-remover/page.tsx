@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
-import { PDFDocument } from 'pdf-lib';
 import { toast } from 'sonner';
 import {
   ShieldCheck,
@@ -76,6 +75,7 @@ export default function MetadataRemoverPage() {
 
     try {
       if (metaResult.fileType === 'pdf') {
+        const { PDFDocument } = await import('pdf-lib');
         const arrayBuffer = await file.arrayBuffer();
         const pdfDoc = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
 

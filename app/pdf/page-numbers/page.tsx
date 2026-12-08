@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import { FileUploader, FileItem } from '@/components/FileUploader';
 import { renderPDFPagesToImages } from '@/lib/pdf-engine';
-import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
+import type { RGB } from 'pdf-lib';
 import {
   FileText,
   Download,
@@ -121,11 +121,11 @@ export default function PDFPageNumbersPage() {
     }
   };
 
-  const getRGBColor = (hex: string) => {
+  const getRGBColor = (hex: string, rgbFn: (r: number, g: number, b: number) => RGB) => {
     const r = parseInt(hex.slice(1, 3), 16) / 255;
     const g = parseInt(hex.slice(3, 5), 16) / 255;
     const b = parseInt(hex.slice(5, 7), 16) / 255;
-    return rgb(r, g, b);
+    return rgbFn(r, g, b);
   };
 
   const handleProcess = async () => {
@@ -142,6 +142,7 @@ export default function PDFPageNumbersPage() {
       const arrayBuffer = await file.arrayBuffer();
       setProgressPercent(30);
 
+      const { PDFDocument, rgb, StandardFonts } = await import('pdf-lib');
       const pdfDoc = await PDFDocument.load(arrayBuffer);
       const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
       const totalPages = pdfDoc.getPageCount();
@@ -183,7 +184,7 @@ export default function PDFPageNumbersPage() {
           y,
           size: fontSize,
           font,
-          color: getRGBColor(textColor),
+          color: getRGBColor(textColor, rgb),
         });
 
         setProgressPercent(30 + Math.round(((i + 1) / totalPages) * 60));
@@ -392,6 +393,15 @@ export default function PDFPageNumbersPage() {
 
                     {/* Page Thumbnail Image (Clickable) */}
                     <div
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Zoom preview of page ${p.pageNumber}`}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setPreviewPageIndex(idx);
+                        }
+                      }}
                       onClick={() => setPreviewPageIndex(idx)}
                       className="relative w-full aspect-[1/1.3] bg-white rounded-xl overflow-hidden mt-2 flex items-center justify-center border border-slate-200/80 cursor-pointer group-hover:border-rose-400 transition-colors shadow-2xs"
                     >

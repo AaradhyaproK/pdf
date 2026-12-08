@@ -42,7 +42,6 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { triggerBrowserDownload } from '@/lib/download-helper';
-import { PDFDocument } from 'pdf-lib';
 
 // Starter Templates for instant high-value conversion
 const STARTER_TEMPLATES = {
@@ -761,6 +760,7 @@ export function HtmlToPdfStudio() {
 
             URL.revokeObjectURL(svgUrl);
 
+            const { PDFDocument } = await import('pdf-lib');
             const pdfDoc = await PDFDocument.create();
             const totalPages = Math.max(1, Math.ceil(scrollHeight / targetPageHeightPx));
 
@@ -1298,16 +1298,25 @@ export function HtmlToPdfStudio() {
                   className="hidden"
                 />
                 <div
+                  role="button"
+                  tabIndex={0}
+                  aria-label="Upload HTML file"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      fileInputRef.current?.click();
+                    }
+                  }}
                   onClick={() => fileInputRef.current?.click()}
                   className="border-2 border-dashed border-slate-300 hover:border-blue-500 bg-slate-50 hover:bg-blue-50/50 rounded-2xl p-8 cursor-pointer transition flex flex-col items-center justify-center group"
                 >
                   <div className="w-14 h-14 rounded-2xl bg-white shadow-xs border border-slate-200 flex items-center justify-center text-blue-600 mb-4 group-hover:scale-105 transition">
-                    <FileCode className="w-7 h-7" />
+                    <FileCode className="w-7 h-7" aria-hidden="true" />
                   </div>
                   <h3 className="font-bold text-slate-800 text-base mb-1">
                     Upload HTML Document
                   </h3>
-                  <p className="text-xs text-slate-500 max-w-sm mb-4">
+                  <p className="text-xs text-slate-600 max-w-sm mb-4">
                     Drag and drop your <code className="text-blue-600 font-semibold">.html</code>, <code className="text-blue-600 font-semibold">.htm</code>, or text file here, or click to browse.
                   </p>
                   <span className="px-4 py-2 bg-blue-600 group-hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-xs transition">

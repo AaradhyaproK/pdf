@@ -217,6 +217,15 @@ export function PDFPageGridList({
 
                 {/* Page Thumbnail Image Viewport Container */}
                 <div
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Preview page ${p.pageNumber}`}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setViewerModalIndex(idx);
+                    }
+                  }}
                   onClick={() => setViewerModalIndex(idx)}
                   className="relative w-full h-44 sm:h-56 flex items-center justify-center overflow-hidden rounded-xl bg-slate-50 p-1.5 border border-slate-200/80 cursor-pointer group-hover:border-indigo-200 transition-colors my-1"
                 >
@@ -247,10 +256,11 @@ export function PDFPageGridList({
                       type="button"
                       onClick={() => onMovePage(idx, 'left')}
                       disabled={idx === 0}
-                      className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-20 transition-all cursor-pointer"
+                      className="p-1.5 rounded-lg text-slate-600 hover:bg-slate-100 disabled:opacity-20 transition-all cursor-pointer"
                       title="Move Left"
+                      aria-label={`Move page ${p.pageNumber} left`}
                     >
-                      <ArrowLeft className="w-3.5 h-3.5" />
+                      <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                   )}
 
@@ -258,10 +268,11 @@ export function PDFPageGridList({
                     <button
                       type="button"
                       onClick={() => onRotatePage(idx)}
-                      className="px-2 py-1 rounded-lg text-indigo-600 hover:bg-indigo-50 font-extrabold flex items-center gap-1 transition-all cursor-pointer"
+                      className="px-2 py-1 rounded-lg text-indigo-700 hover:bg-indigo-50 font-extrabold flex items-center gap-1 transition-all cursor-pointer"
                       title="Rotate 90° Clockwise"
+                      aria-label={`Rotate page ${p.pageNumber} 90 degrees clockwise`}
                     >
-                      <RotateCw className="w-3 h-3" />
+                      <RotateCw className="w-3 h-3" aria-hidden="true" />
                       <span>{rot}°</span>
                     </button>
                   )}
@@ -271,8 +282,9 @@ export function PDFPageGridList({
                       onClick={() => setViewerModalIndex(idx)}
                       className="p-1.5 rounded-lg text-slate-600 hover:bg-slate-100 transition-all cursor-pointer"
                       title="Zoom Full Page"
+                      aria-label={`Zoom full page ${p.pageNumber}`}
                     >
-                      <Eye className="w-3.5 h-3.5 text-indigo-600" />
+                      <Eye className="w-3.5 h-3.5 text-indigo-600" aria-hidden="true" />
                     </button>
                   )}
 
@@ -282,8 +294,9 @@ export function PDFPageGridList({
                       onClick={() => onDeletePage(idx)}
                       className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 transition-all cursor-pointer"
                       title="Delete Page"
+                      aria-label={`Delete page ${p.pageNumber}`}
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                   )}
 
@@ -292,10 +305,11 @@ export function PDFPageGridList({
                       type="button"
                       onClick={() => onMovePage(idx, 'right')}
                       disabled={idx === pages.length - 1}
-                      className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-20 transition-all cursor-pointer"
+                      className="p-1.5 rounded-lg text-slate-600 hover:bg-slate-100 disabled:opacity-20 transition-all cursor-pointer"
                       title="Move Right"
+                      aria-label={`Move page ${p.pageNumber} right`}
                     >
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                   )}
                 </div>
@@ -321,19 +335,30 @@ export function PDFPageGridList({
                   {selectable && onToggleSelectPage && (
                     <button
                       type="button"
+                      aria-label={`Select page ${p.pageNumber}`}
+                      aria-pressed={isSelected}
                       onClick={() => onToggleSelectPage(p.pageNumber)}
                       className="cursor-pointer shrink-0"
                     >
                       {isSelected ? (
-                        <CheckCircle2 className="w-5 h-5 text-indigo-600 fill-indigo-50" />
+                        <CheckCircle2 className="w-5 h-5 text-indigo-600 fill-indigo-50" aria-hidden="true" />
                       ) : (
-                        <Square className="w-5 h-5 text-slate-300 hover:text-indigo-500" />
+                        <Square className="w-5 h-5 text-slate-400 hover:text-indigo-500" aria-hidden="true" />
                       )}
                     </button>
                   )}
 
                   {/* Row Thumbnail */}
                   <div
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Preview page ${p.pageNumber}`}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setViewerModalIndex(idx);
+                      }
+                    }}
                     onClick={() => setViewerModalIndex(idx)}
                     className="w-12 h-16 rounded-lg bg-slate-50 border border-slate-200 overflow-hidden flex items-center justify-center p-0.5 cursor-pointer shrink-0 hover:border-indigo-400"
                   >
@@ -349,12 +374,12 @@ export function PDFPageGridList({
                     <h4 className="text-xs font-black text-slate-900 flex items-center gap-2">
                       <span>Page {p.pageNumber}</span>
                       {rot > 0 && (
-                        <span className="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-1.5 py-0.2 rounded border border-indigo-100">
+                        <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-1.5 py-0.2 rounded border border-indigo-100">
                           {rot}° Rotated
                         </span>
                       )}
                     </h4>
-                    <p className="text-[10px] text-slate-400 font-semibold truncate">
+                    <p className="text-[10px] text-slate-600 font-semibold truncate">
                       Document Page #{p.pageNumber}
                     </p>
                   </div>

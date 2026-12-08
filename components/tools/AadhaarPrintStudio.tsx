@@ -22,7 +22,7 @@ import {
   X,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { PDFDocument, PDFImage, rgb } from 'pdf-lib';
+import type { PDFDocument, PDFImage } from 'pdf-lib';
 import { trackEvent } from '@/lib/analytics';
 import { triggerBrowserDownload } from '@/lib/download-helper';
 
@@ -789,6 +789,7 @@ export function AadhaarPrintStudio() {
     const toastId = toast.loading('Generating print-ready PDF...');
 
     try {
+      const { PDFDocument, rgb } = await import('pdf-lib');
       const pdfDoc = await PDFDocument.create();
 
       // A4 in PDF points: 595.28 x 841.89 points

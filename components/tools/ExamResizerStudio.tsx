@@ -433,18 +433,24 @@ export function ExamResizerStudio({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Dropzone 1: Photo / Signature */}
           <div className="space-y-2">
-            <label className="block text-xs font-black uppercase text-slate-700">
+            <span className="block text-xs font-black uppercase text-slate-700">
               {isJoinerMode ? '1. Upload Photo' : isSignature ? 'Upload Signature Image' : 'Upload Candidate Photograph'}
-            </label>
+            </span>
             <label
               tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  e.currentTarget.querySelector('input')?.click();
+                }
+              }}
               className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-indigo-200 hover:border-indigo-500 bg-slate-50 hover:bg-indigo-50/40 rounded-2xl cursor-pointer transition-all group min-h-[160px] focus:outline-none focus:ring-2 focus:ring-indigo-500"
             >
-              <Upload className="w-8 h-8 text-indigo-500 group-hover:scale-110 transition-transform mb-2" />
+              <Upload className="w-8 h-8 text-indigo-600 group-hover:scale-110 transition-transform mb-2" aria-hidden="true" />
               <span className="text-xs font-extrabold text-slate-800 text-center">
                 {photoFile ? photoFile.name : 'Click or Drag & Drop File'}
               </span>
-              <span className="text-[10px] text-slate-400 mt-1">JPG, PNG, WEBP accepted (Max 25MB)</span>
+              <span className="text-[10px] text-slate-600 mt-1">JPG, PNG, WEBP accepted (Max 25MB)</span>
               <input
                 type="file"
                 accept="image/*"
@@ -457,18 +463,24 @@ export function ExamResizerStudio({
           {/* Dropzone 2: Signature (Joiner Mode Only) */}
           {isJoinerMode && (
             <div className="space-y-2">
-              <label className="block text-xs font-black uppercase text-slate-700">
+              <span className="block text-xs font-black uppercase text-slate-700">
                 2. Upload Signature
-              </label>
+              </span>
               <label
                 tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    e.currentTarget.querySelector('input')?.click();
+                  }
+                }}
                 className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-indigo-200 hover:border-indigo-500 bg-slate-50 hover:bg-indigo-50/40 rounded-2xl cursor-pointer transition-all group min-h-[160px] focus:outline-none focus:ring-2 focus:ring-indigo-500"
               >
-                <Upload className="w-8 h-8 text-indigo-500 group-hover:scale-110 transition-transform mb-2" />
+                <Upload className="w-8 h-8 text-indigo-600 group-hover:scale-110 transition-transform mb-2" aria-hidden="true" />
                 <span className="text-xs font-extrabold text-slate-800 text-center">
                   {signatureFile ? signatureFile.name : 'Click or Drag & Drop Signature'}
                 </span>
-                <span className="text-[10px] text-slate-400 mt-1">JPG, PNG accepted</span>
+                <span className="text-[10px] text-slate-600 mt-1">JPG, PNG accepted</span>
                 <input
                   type="file"
                   accept="image/*"
@@ -568,20 +580,23 @@ export function ExamResizerStudio({
 
       {/* Output Side-by-Side Preview & Download Card (Day-mode clean styling) */}
       {photoFile && outputUrl && (
-        <div className="bg-white text-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-md space-y-6 animate-in zoom-in-95 duration-200">
+        <div
+          aria-live="polite"
+          className="bg-white text-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-md space-y-6 animate-in zoom-in-95 duration-200"
+        >
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div className="space-y-0.5">
               <span className="text-xs font-black uppercase text-emerald-700 flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-emerald-600" /> Output Ready for Official Portal
+                <Sparkles className="w-4 h-4 text-emerald-600" aria-hidden="true" /> Output Ready for Official Portal
               </span>
-              <p className="text-xs text-slate-500 font-medium">
+              <p className="text-xs text-slate-600 font-medium">
                 Dimensions: {outputDimensions.width} × {outputDimensions.height} px
               </p>
             </div>
 
             <div className="flex items-center gap-3">
               <div className="text-right">
-                <span className="text-xs text-slate-400 block font-medium">Original: {originalSizeKB} KB</span>
+                <span className="text-xs text-slate-600 block font-medium">Original: {originalSizeKB} KB</span>
                 <span className="text-sm font-black text-emerald-700 block">
                   Compressed: {outputKB} KB
                 </span>

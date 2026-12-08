@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
-import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import { toast } from 'sonner';
 import {
   Receipt,
@@ -108,6 +107,7 @@ export default function InvoiceGeneratorPage() {
   const handleGeneratePDF = async () => {
     setIsGenerating(true);
     try {
+      const { PDFDocument, rgb, StandardFonts } = await import('pdf-lib');
       const pdfDoc = await PDFDocument.create();
       const page = pdfDoc.addPage([595.28, 841.89]); // Standard A4 (pt)
       const fontRegular = await pdfDoc.embedFont(StandardFonts.Helvetica);

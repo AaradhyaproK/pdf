@@ -1,5 +1,4 @@
 import imageCompression from 'browser-image-compression';
-import { PDFDocument } from 'pdf-lib';
 
 export interface PassportPreset {
   name: string;
@@ -334,6 +333,7 @@ export async function imagesToPDF(
   pageSize: 'a4' | 'letter' = 'a4',
   margin: number = 20
 ): Promise<Uint8Array> {
+  const { PDFDocument } = await import('pdf-lib');
   const pdfDoc = await PDFDocument.create();
 
   let pageW = pageSize === 'a4' ? 595.28 : 612;
