@@ -754,7 +754,7 @@ export default function HabitTrackerPlannerPage() {
                 <div>
                   <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
                     <span>Full Year {year} (All 12 Months Pack)</span>
-                    <span className="text-[10px] text-amber-600 font-extrabold">★ Popular</span>
+                    <span className="text-[10px] text-amber-700 font-extrabold">12-Month Pack</span>
                   </div>
                   <div className="text-[10px] text-slate-500">Complete Jan–Dec calendar bundle in 1 master PDF</div>
                 </div>

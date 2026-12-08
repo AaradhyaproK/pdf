@@ -18,9 +18,9 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'About Us — Founder, Team & Mission',
+  title: 'About FileZenith — Mission, Architecture & Team | FileZenith',
   description:
-    'Meet the team behind FileZenith. Built by Aaradhya Pathak at Snab in Nashik, India. Learn how our zero-server WebAssembly architecture protects your document privacy.',
+    'Meet Aaradhya Pathak and Snab Innovations behind FileZenith in Nashik, India. Learn how browser-local processing protects document privacy without server queues.',
   alternates: {
     canonical: 'https://www.filezenith.com/about',
   },
@@ -32,7 +32,7 @@ export default function AboutPage() {
     '@type': 'AboutPage',
     name: 'About FileZenith',
     description:
-      'FileZenith is a free, 100% private in-browser document and image processing studio engineered by Snab.',
+      'FileZenith is a free browser-first document, PDF, image, and utility platform engineered by Snab Innovations.',
     url: 'https://www.filezenith.com/about',
     mainEntity: {
       '@type': 'Organization',
@@ -54,7 +54,7 @@ export default function AboutPage() {
       },
       parentOrganization: {
         '@type': 'Organization',
-        name: 'Snab',
+        name: 'Snab Innovations',
         url: 'https://www.snab.co.in',
         address: {
           '@type': 'PostalAddress',
@@ -82,7 +82,7 @@ export default function AboutPage() {
           <span>Our Vision & Human Accountability</span>
         </div>
         <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-          Engineering the Zero-Server Document Revolution
+          Building Fast, Browser-First Document &amp; Utility Tools
         </h1>
         <p className="text-sm sm:text-base text-slate-600 font-medium leading-relaxed max-w-2xl mx-auto">
           FileZenith was founded to solve a massive industry flaw: uploading confidential contracts, medical records, marksheets, and identity photos to unknown remote cloud servers just to compress a file or convert an image.
@@ -199,21 +199,24 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
           <div className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200/90 shadow-2xs space-y-3">
             <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center font-bold shrink-0">
-              <ShieldCheck className="w-5 h-5" />
+              <ShieldCheck className="w-5 h-5" aria-hidden="true" />
             </div>
-            <h3 className="text-base font-black text-slate-900">100% Zero-Server Privacy</h3>
+            <h3 className="text-base font-black text-slate-900">Privacy-First Local Architecture</h3>
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
-              Every document compression, format conversion, and encryption algorithm runs purely inside your browser sandbox via WebAssembly. Zero bytes of your files are ever transmitted to our servers.
+              Core PDF compression, image conversion, and document editors run directly in your browser using JavaScript, Canvas, and WebAssembly where supported, without uploading files to FileZenith storage servers. Network helpers are disclosed on{' '}
+              <Link href="/data-processing" className="text-indigo-700 font-bold hover:underline">
+                Data Processing
+              </Link>.
             </p>
           </div>
 
           <div className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200/90 shadow-2xs space-y-3">
             <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center font-bold shrink-0">
-              <Zap className="w-5 h-5" />
+              <Zap className="w-5 h-5" aria-hidden="true" />
             </div>
-            <h3 className="text-base font-black text-slate-900">Zero Artificial Limits</h3>
+            <h3 className="text-base font-black text-slate-900">No Paywalls or Watermarks</h3>
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
-              We reject the predatory model of limiting users to 2 files per day before demanding credit card subscriptions. FileZenith is built to be genuinely unlimited, free, and watermark-free.
+              We do not lock core conversions behind daily file paywalls or brand outputs with watermarks. Practical limits apply only to device browser memory and built-in stability caps (such as 25 MB / 4096px guards on exam resizers).
             </p>
           </div>
 
@@ -276,7 +279,7 @@ export default function AboutPage() {
           Snab Software Engineering Studio
         </h2>
         <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-medium">
-          FileZenith is proudly engineered and operated under <strong>Snab</strong>, an independent digital software studio dedicated to building high-performance, privacy-centric web applications.
+          FileZenith is developed and operated under <strong>Snab Innovations</strong>, an independent software studio focused on fast, browser-first utility web applications.
         </p>
         <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-300 font-semibold border-t border-slate-800">
           <div className="flex items-center gap-2.5">

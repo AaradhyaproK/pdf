@@ -401,7 +401,7 @@ export async function imagesToPDF(
         };
         img.onerror = () => {
           URL.revokeObjectURL(url);
-          reject(new Error(`Failed to process image: ${file.name}`));
+          reject(new Error('Failed to process image file.'));
         };
         img.src = url;
       });

@@ -330,10 +330,10 @@ export default function VisaPhotoMakerPage() {
           <ShieldCheck className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
           <div className="text-xs text-indigo-950 space-y-1">
             <p className="font-bold">
-              Guaranteed Embassy Biometric Sizing (ICAO &amp; US State Dept Standards)
+              Standardized Embassy &amp; ICAO Preset Proportions
             </p>
             <p className="text-indigo-800 leading-relaxed">
-              Standardized pixel dimensions, strict millimeter proportions, and head-to-chin oval guides ensure your photo passes automated biometric visa checks without rejection.
+              Calibrated pixel dimensions, aspect ratios, and head-to-chin oval guides help format your photo to published visa specifications. Always verify the latest country portal rules before uploading.
             </p>
           </div>
         </div>

@@ -48,12 +48,23 @@ export const metadata: Metadata = {
     siteName: 'FileZenith',
     locale: 'en_IN',
     type: 'website',
+    images: [
+      {
+        url: 'https://www.filezenith.com/api/og?title=Affiliate+Disclosure&category=Transparency',
+        width: 1200,
+        height: 630,
+        alt: 'FileZenith Affiliate Disclosure and Commercial Transparency',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Affiliate Disclosure & Commercial Transparency — FileZenith',
     description:
       'Transparent disclosure of affiliate relationships, evaluation standards, and editorial independence on FileZenith.',
+    images: [
+      'https://www.filezenith.com/api/og?title=Affiliate+Disclosure&category=Transparency',
+    ],
   },
 };
 
@@ -201,16 +212,16 @@ export default function AffiliateDisclosurePage() {
             </ul>
           </section>
 
-          {/* Section 4: 100% In-Browser Privacy Guarantee */}
+          {/* Section 4: Browser-First File Handling & Script Isolation */}
           <section className="space-y-3">
-            <h2 className="text-xl font-black text-slate-900">4. Zero File Transmission &amp; Privacy Guarantee</h2>
+            <h2 className="text-xl font-black text-slate-900">4. Browser-First File Handling &amp; Partner Isolation</h2>
             <div className="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 space-y-2 text-xs text-slate-700">
               <div className="flex items-center gap-2 font-black text-emerald-900 text-sm">
                 <ShieldCheck className="h-4.5 w-4.5 text-emerald-600" />
-                <span>Zero Server Upload Architecture</span>
+                <span>How Files Are Handled</span>
               </div>
               <p className="leading-relaxed font-medium">
-                Affiliate partnerships and advertising scripts have zero access to your uploaded files, PDFs, photos, or calculator inputs. All document operations execute strictly in your client-side browser sandbox (WASM/RAM). Your sensitive files are never transmitted to FileZenith, Snab Innovations, or any third-party commercial partner.
+                Affiliate partners have no access to the files, PDFs, or images you open inside FileZenith tools. Standard PDF, image, and utility workflows process documents directly in your browser without uploading files to FileZenith servers, while tools that need optional URL fetching or server helpers note that behavior explicitly on the tool page and in our <a href="/data-processing" className="text-indigo-600 underline hover:text-indigo-700">Data Processing documentation</a>.
               </p>
             </div>
           </section>

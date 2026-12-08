@@ -74,7 +74,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: 'https://www.filezenith.com/api/og?title=PAN%20Card%20Photo%20%26%20Signature%20Resizer&category=Govt%20ID%20Tools&desc=Exact%20213x213px%20photo%2C%20444x205px%20signature%20%40%20300%20DPI%2C%20under%2050KB.%20NSDL%20%26%20UTIITSL%20compliant.&badge=300%20DPI%20Guaranteed',
+        url: 'https://www.filezenith.com/api/og?title=PAN%20Card%20Photo%20%26%20Signature%20Resizer&category=Govt%20ID%20Tools&desc=Exact%20213x213px%20photo%2C%20444x205px%20signature%20at%20300%20DPI%20under%2050KB.%20For%20NSDL%20%26%20UTIITSL%20specs.&badge=300%20DPI%20Preset',
         width: 1200,
         height: 630,
         alt: 'PAN Card Photo and Signature Resizer Online Free',
@@ -86,7 +86,7 @@ export const metadata: Metadata = {
     title: 'PAN Card Photo Resizer — 213x213 px, 300 DPI',
     description:
       'Resize photo and signature for NSDL & UTIITSL PAN cards. Exact 213x213 and 444x205 pixels at 300 DPI under 50KB with real JFIF header injection.',
-    images: ['https://www.filezenith.com/api/og?title=PAN%20Card%20Photo%20%26%20Signature%20Resizer&category=Govt%20ID%20Tools&desc=Exact%20213x213px%20photo%2C%20444x205px%20signature%20%40%20300%20DPI%2C%20under%2050KB.&badge=300%20DPI%20Guaranteed'],
+    images: ['https://www.filezenith.com/api/og?title=PAN%20Card%20Photo%20%26%20Signature%20Resizer&category=Govt%20ID%20Tools&desc=Exact%20213x213px%20photo%2C%20444x205px%20signature%20at%20300%20DPI%20under%2050KB.&badge=300%20DPI%20Preset'],
   },
 };
 
@@ -104,7 +104,7 @@ const OFFICIAL_FAQS = [
   {
     question: 'Why does the NSDL / UTIITSL portal show "Invalid DPI" or "Upload Failed"?',
     answer:
-      'Most online photo resizers and smartphone photo editors export images at standard 72 DPI or 96 DPI screen resolution, leaving out the JFIF density markers. Government verification scripts on NSDL and UTIITSL examine the binary JPEG header (APP0 JFIF segment). If the XDensity and YDensity fields do not equal 300 DPI, the portal automatically rejects the upload. FileZenith directly injects real 300 DPI binary JFIF headers into every generated photo and signature, guaranteeing instant 100% acceptance.'
+      'Most online photo resizers and smartphone photo editors export images at standard 72 DPI or 96 DPI screen resolution, leaving out the JFIF density markers. Verification checks on NSDL and UTIITSL often inspect the binary JPEG header (APP0 JFIF segment) and reject uploads where XDensity and YDensity are missing or below 300 DPI. FileZenith writes 300 DPI binary JFIF density markers directly into generated JPEG files to match those technical specifications (always review lighting, framing, and the latest portal guidelines before final submission).'
   },
   {
     question: 'How does the "Magic B&W" signature cleanup work?',

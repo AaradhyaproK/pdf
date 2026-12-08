@@ -92,7 +92,7 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> =
         "title": "5. Troubleshooting Edge Cases & Enterprise Security Best Practices",
         "paragraphs": [
           "When working with complex enterprise or legacy PDF files, certain edge cases require attention. Scanned image-only PDFs do not possess native character glyphs; while you can freely whiteout sections and overlay new text blocks, modifying the scanned background itself requires matching the paper texture or background brightness. If your source PDF is protected with an owner permissions password that restricts editing, use our client-side Remove PDF Password tool before loading it into the editor.",
-          "From a security compliance perspective, FileZenith adheres strictly to GDPR Article 25 (Data Protection by Design and by Default) and HIPAA privacy regulations. Because zero bytes of document data or user telemetry are transmitted over the internet, legal counsels, healthcare providers, and financial auditors can edit privileged files with complete regulatory peace of mind and zero data leakage liability."
+          "Because documents are processed inside your browser memory without uploading file contents to FileZenith servers, legal, healthcare, and finance professionals avoid sending sensitive drafts to third-party web servers\u2014subject to their own local endpoint security and internal IT policies."
         ],
         "bullets": [
           "Password Protected PDFs: Unlock permissions restrictions locally using client-side tools before editing.",
@@ -108,7 +108,7 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> =
       },
       {
         "question": "Is it safe to edit confidential legal contracts and tax documents on FileZenith?",
-        "answer": "Yes, 100%. FileZenith operates entirely inside your web browser via client-side WebAssembly and HTML5 Canvas technology. Your PDF file is never uploaded to any remote server or stored in any cloud database, guaranteeing complete privacy and compliance with GDPR and HIPAA mandates."
+        "answer": "FileZenith processes PDF edits directly inside your web browser using JavaScript, client-side PDF libraries, and HTML5 Canvas. Your PDF file is not uploaded to remote FileZenith servers, though your organization remains responsible for device-level security and regulatory requirements."
       },
       {
         "question": "How do I whiteout or erase unwanted text on a PDF document?",
@@ -196,12 +196,12 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> =
         "title": "5. Common Pitfalls & Regulatory Compliance Considerations",
         "paragraphs": [
           "Certain specialized PDF documents require tailored handling. If your PDF contains pre-existing cryptographic digital signatures (such as DocuSign or Adobe Sign certificates), modifying internal binary byte offsets during compression will invalidate the signature hash. In such circumstances, compress the document prior to obtaining final cryptographic execution.",
-          "For institutional submissions across healthcare (HIPAA) and finance (SOX), data sovereignty rules forbid uploading sensitive patient records or audit worksheets to unvetted cloud SaaS providers. FileZenith executes 100% on client silicon, meaning zero bytes of sensitive financial statements or patient charts ever leave your machine, eliminating data breach liabilities entirely."
+          "When workplace policies restrict uploading confidential spreadsheets, medical paperwork, or audit drafts to third-party cloud SaaS websites, running compression locally in your browser keeps source files on your device and avoids remote server retention."
         ],
         "bullets": [
           "Digital Signature Awareness: Compress draft agreements before applying cryptographic DocuSign / Adobe certificates.",
           "Scanned OCR Preservation: Retains underlying invisible hOCR text layers while re-compressing background page scans.",
-          "Regulatory Peace of Mind: Satisfies strict zero-upload mandates for attorneys, CPA accounting firms, and clinics."
+          "Local Data Handling: Avoids remote upload queues while respecting your own internal endpoint policies."
         ]
       }
     ],
@@ -794,7 +794,7 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> =
         "title": "5. Common Merging Pitfalls & Zero-Cloud Security Architecture",
         "paragraphs": [
           "Certain operational caveats should be observed when combining PDF documents. If one of the source PDFs is encrypted with an open password, it cannot be parsed by the page tree builder; unlock the file using our Unlock PDF tool prior to merging. Additionally, if source documents possess conflicting page dimensions (e.g., mixing US Letter and A4 pages), FileZenith retains each page's native MediaBox coordinates, ensuring no content is clipped or artificially distorted.",
-          "Crucially, combining sensitive contracts, bank statements, or medical records on third-party cloud websites poses severe data confidentiality risks. FileZenith executes 100% locally in your browser memory. Your confidential files are never transmitted across the network, stored on remote disks, or accessible to external entities, guaranteeing total adherence to GDPR, CCPA, and enterprise privacy standards."
+          "Crucially, combining sensitive contracts, bank statements, or personal records on third-party cloud websites adds unnecessary server exposure. FileZenith merges documents locally in your browser memory so your PDFs do not traverse remote FileZenith upload servers."
         ],
         "bullets": [
           "Mixed Page Geometry: Retains native A4, Letter, and Legal dimensions without cropping margins.",
@@ -1001,13 +1001,13 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> =
       {
         "title": "5. Common Pitfalls & Client-Side Zero-Cloud Security",
         "paragraphs": [
-          "A common pitfall in document management is relying on cloud-based web tools that upload sensitive confidential files to remote servers for simple page rotation or reordering. Transmitting proprietary contracts, medical records, or tax returns across public networks exposes organizations to serious data breach liabilities and violates privacy regulations like GDPR and HIPAA.",
-          "FileZenith operates on a 100% serverless, client-side architecture. Every thumbnail preview, page rotation, and reordering operation executes purely in your browser's local memory via WebAssembly. Your documents never touch external servers or cloud storage, guaranteeing absolute data sovereignty and complete peace of mind."
+          "A common pitfall in document management is relying on cloud-based web tools that upload sensitive confidential files to remote servers for simple page rotation or reordering. Sending proprietary contracts, tax returns, or records to remote hosts increases third-party data exposure.",
+          "FileZenith runs preview rendering, page rotation, and reordering locally inside your browser memory without uploading your PDFs to FileZenith servers."
         ],
         "bullets": [
-          "Zero Server Upload: Sensitive corporate, medical, and legal records remain strictly on your local machine.",
-          "Instant In-Memory Preview: High-DPI thumbnails render locally in milliseconds without consuming internet bandwidth.",
-          "Compliance Ready: Fulfills enterprise security protocols requiring zero external data transmission."
+          "Local Browser Memory: Private contracts and scanned packets stay inside the browser tab on your device.",
+          "Instant In-Memory Preview: High-DPI thumbnails render locally in milliseconds without uploading source pages.",
+          "Privacy-Friendly Workflow: Avoids external cloud storage queues when working with confidential packets."
         ]
       }
     ],
@@ -1106,7 +1106,7 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> =
         "title": "5. Common Recognition Pitfalls & Absolute Data Privacy",
         "paragraphs": [
           "To maximize OCR recognition accuracy, certain source file guidelines should be observed. Scans below 150 DPI or photos captured in poor lighting with heavy shadows can degrade neural model confidence, causing misread letters (e.g., confusing 'rn' with 'm'). Ensuring flat, well-lit scans significantly improves output quality. Additionally, handwritten notes require specialized cursive models; FileZenith is optimized primarily for printed, typed, and typeset documentation.",
-          "From a regulatory perspective, processing sensitive scanned medical files, legal evidence, or tax forms on cloud OCR APIs presents extreme data breach exposure. FileZenith executes the neural vision model 100% locally in your web browser. Your confidential scans are never transmitted across the internet or stored on third-party servers, guaranteeing total compliance with HIPAA, GDPR, and attorney-client privilege."
+          "Sending scanned receipts, legal evidence, or tax forms to remote cloud OCR APIs introduces third-party server storage exposure. FileZenith runs the client-side Tesseract.js OCR engine inside your web browser memory so document images stay on your device (note that language traineddata models are downloaded from static CDNs on first run)."
         ],
         "bullets": [
           "Resolution Guidelines: Optimal recognition achieved with 200\u2013300 DPI flat scans with even illumination.",
@@ -1360,20 +1360,20 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> =
   },
   "/pdf/protect": {
     "slug": "/pdf/protect",
-    "badge": "ISO 32000 Standard Security Handler",
-    "heading": "In-Depth Technical Guide: Military-Grade PDF Password Protection & AES Encryption",
-    "subheading": "Comprehensive engineering manual detailing Adobe Standard Security Handler, AES-128 / AES-256 cipher streams, User vs Owner passwords, and permissions bitmask flags.",
+    "badge": "ISO 32000 128-bit RC4 Handler",
+    "heading": "Technical Guide: Browser-Local PDF Password Protection (128-bit RC4 Standard Handler)",
+    "subheading": "Overview of PDF Standard Security Handler V2 / R3 password encryption, User vs Owner passwords, and PDF permission flags applied locally in browser memory.",
     "sections": [
       {
-        "title": "1. Cryptographic Architecture: AES-128 / AES-256 & Encryption Dictionaries",
+        "title": "1. PDF Encryption Mechanics: Standard Security Handler (128-bit RC4)",
         "paragraphs": [
-          "Securing confidential PDF documents against unauthorized interception requires standard-compliant cryptographic encryption. Under the ISO 32000 specification, PDF encryption is managed via the /Encrypt dictionary in the document trailer. This dictionary defines the security handler (/Filter /Standard), the algorithm version (/V 4 for AES-128 or /V 5 for AES-256), the revision number (/R 4 or /R 5), and the cryptographic length parameter (/Length).",
-          "FileZenith implements robust client-side AES (Advanced Encryption Standard) encryption using Web Crypto APIs and WebAssembly. When you set a password, our engine executes PBKDF2 or SHA-256 key derivation with random 16-byte cryptographic salts to generate a master encryption key. All indirect binary streams\u2014including text contents, embedded fonts, and raster images\u2014are encrypted in CBC or GCM cipher block chaining mode, rendering the raw PDF binary bytes mathematically unreadable to unauthorized observers without the valid decryption key."
+          "Adding a basic open or permissions password to a PDF relies on the /Encrypt dictionary in the document trailer defined by the PDF specification. FileZenith implements the PDF Standard Security Handler (Version V: 2, Revision R: 3, 128-bit key length) directly in JavaScript inside your browser.",
+          "Using client-side RC4 stream encryption with MD5 key derivation and cryptographic random file IDs from window.crypto.getRandomValues, our engine ciphers indirect PDF object streams locally in browser memory before outputting the locked PDF. For high-sensitivity or modern AES-256 archival requirements, dedicated desktop security tools such as Adobe Acrobat or qpdf are recommended alongside transport security."
         ],
         "bullets": [
-          "AES-128 & AES-256 Standards: Implements FIPS 197 compliant Advanced Encryption Standard for impenetrable document security.",
-          "Stream & String Encryption: Ciphers content streams and strings while leaving structural cross-reference tables uncorrupted.",
-          "Cryptographic Salt Generation: Leverages window.crypto.getRandomValues for cryptographically secure pseudo-random initialization vectors."
+          "128-bit RC4 Standard Handler (V2/R3): Broadly compatible across browser viewers, macOS Preview, Adobe Reader, and mobile viewers.",
+          "Stream Encryption: Ciphers PDF stream payloads locally while keeping cross-reference tables valid.",
+          "Local Key Derivation: Uses browser Web Crypto randomness without sending passwords over the network."
         ]
       },
       {
@@ -1403,15 +1403,15 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> =
         ]
       },
       {
-        "title": "4. Enterprise Compliance: GDPR, HIPAA & Financial Non-Disclosure",
+        "title": "4. Practical Security Considerations & Encryption Scope",
         "paragraphs": [
-          "In healthcare, banking, and corporate law, distributing unencrypted PDF files containing Personally Identifiable Information (PII) violates fundamental regulatory mandates. Under the European General Data Protection Regulation (GDPR Article 32), entities handling personal data must implement appropriate technical measures, including the encryption of personal data.",
-          "Similarly, the Health Insurance Portability and Accountability Act (HIPAA) mandates encryption for electronic Protected Health Information (ePHI) during transit. Distributing password-protected PDFs ensures that even if an email attachment is misdirected or intercepted over public networks, confidential patient charts, bank statements, and executive salary disclosures remain completely protected against unauthorized disclosure."
+          "Basic 128-bit RC4 PDF password protection is convenient for adding an immediate view prompt or restricting casual copy/print actions before sharing routine bills, payslips, or personal statements.",
+          "Because FileZenith does not claim formal GDPR, HIPAA, or enterprise compliance certifications\u2014and because legacy RC4 is weaker than modern AES-256 encryption\u2014organizations subject to strict statutory or healthcare security mandates should use approved enterprise AES-256 tools and organizational compliance workflows."
         ],
         "bullets": [
-          "GDPR Article 32 Compliance: Fulfills data controller obligations to encrypt sensitive consumer personal records.",
-          "HIPAA ePHI Security: Safeguards medical histories and clinical lab dockets against unauthorized electronic access.",
-          "Financial SOX Mandates: Protects quarterly accounting worksheets and audit evidence from corporate espionage."
+          "Local Client Processing: Plaintext PDFs and chosen passwords are never sent to FileZenith servers.",
+          "Algorithm Transparency: Uses PDF Standard V2/R3 128-bit RC4 rather than AES-256.",
+          "Store Passwords Safely: Encrypted files cannot be opened without your chosen User password."
         ]
       },
       {
@@ -1430,7 +1430,7 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> =
     "faqs": [
       {
         "question": "How does FileZenith encrypt my PDF file?",
-        "answer": "FileZenith uses industry-standard 128-bit and 256-bit AES encryption via client-side WebAssembly. It encrypts all content streams and strings inside the PDF, making it impossible to open without the correct password."
+        "answer": "FileZenith applies ISO 32000 Standard Security Handler (V2/R3, 128-bit RC4) stream encryption directly inside your browser in JavaScript, without sending the PDF or password to any server. If you specifically require AES-256 archival encryption, use dedicated desktop software such as Adobe Acrobat or qpdf."
       },
       {
         "question": "Can I prevent people from printing or copying text from my PDF?",
@@ -1472,10 +1472,10 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> =
         "title": "1. Cryptographic Decryption Mechanics & Trailer Reconstruction",
         "paragraphs": [
           "Encrypted PDF documents store content streams in encrypted binary format and restrict operations via security handlers. Removing password protection from a document where you possess authorization involves decrypting all internal streams using the valid decryption key and reconstructing the PDF catalog as an unencrypted document. Under ISO 32000, this requires locating the /Encrypt dictionary in the trailer, parsing the cryptographic key, deciphering each indirect stream, and removing the /Encrypt dictionary from the new file trailer.",
-          "FileZenith's client-side decryption engine performs this transformation entirely within your browser memory. When you provide the valid password (or when removing restrictions from a file with only an owner permissions lock), our WebAssembly routines decrypt all AES/RC4 cipher blocks back to plain streams, recalculate object byte offsets, generate a new unencrypted cross-reference table, and export a permanently unlocked PDF that can be opened and edited without future password prompts."
+          "FileZenith's client-side decryption engine performs this transformation within your browser memory. When you provide a valid User password for encrypted PDFs via PDF.js, or when removing owner permissions flags with pdf-lib, it rebuilds an unencrypted PDF locally without uploading your document."
         ],
         "bullets": [
-          "Stream Decryption: Converts AES-128, AES-256, and legacy RC4 cipher streams back to standard uncompressed or Deflate streams.",
+          "Permission & Stream Unlocking: Strips owner permission flags directly or re-packages password-opened documents via client-side PDF.js.",
           "/Encrypt Dictionary Removal: Excises the encryption metadata pointer cleanly from the document trailer dictionary.",
           "Cross-Reference Recalculation: Synthesizes a new xref table ensuring the unlocked PDF complies with ISO 32000-1 standards."
         ]
@@ -1730,12 +1730,12 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> =
         "title": "5. Zero-Cloud Security & Complete Data Sovereignty",
         "paragraphs": [
           "The core engineering philosophy behind FileZenith Studio is absolute data privacy. Cloud-based software suites routinely require users to create accounts, upload confidential corporate records to remote cloud storage, and accept broad data-processing agreements that permit automated analysis of proprietary content.",
-          "FileZenith Studio operates on a 100% serverless, client-side model. Every document transformation, image cut, and cryptographic operation executes exclusively within your browser's local sandbox memory. Zero bytes of your confidential files are ever uploaded or stored externally, providing absolute compliance with GDPR, HIPAA, and corporate confidentiality standards."
+          "FileZenith Studio processes supported documents locally inside your browser memory so files stay on your device without server upload queues, accounts, or file storage on FileZenith servers."
         ],
         "bullets": [
-          "Zero Server Uploads: All document and image operations execute purely within your local device RAM.",
-          "No Account Required: Enjoy unlimited access to all flagship tools without creating accounts or providing personal info.",
-          "Total Privacy Compliance: Ideal for attorneys, physicians, auditors, and students handling privileged personal data."
+          "Local Processing: Standard PDF and image operations execute inside your device browser RAM.",
+          "No Account Required: Use studio tools without creating accounts or profiles.",
+          "Self-Managed Privacy: You control input and downloaded files directly on your computer or phone."
         ]
       }
     ],
@@ -2027,12 +2027,12 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> =
         "title": "5. Zero Cloud Transmission & Strict Confidentiality Guarantees",
         "paragraphs": [
           "PDF tables routinely contain the most sensitive information an individual or enterprise owns: banking statements, employee salaries, tax filings, confidential audits, and supplier price lists. Uploading these documents to public cloud conversion services exposes confidential financial data to server-side retention, third-party breaches, and automated scraping.",
-          "FileZenith provides an ironclad architectural guarantee: 100% of PDF parsing, OCR, and Excel compilation runs locally inside your client device's browser memory via WebAssembly and HTML5 Canvas. Your documents are never uploaded, stored, or indexed on remote cloud infrastructure, guaranteeing strict compliance with GDPR, HIPAA, and internal corporate data protection policies."
+          "PDF parsing and Excel workbook generation run locally inside your browser memory so confidential financial tables and statements stay on your device rather than passing through remote server conversion queues."
         ],
         "bullets": [
-          "100% Client-Side Architecture: Memory-isolated execution ensures zero network egress of private financial records.",
-          "Regulatory Compliance: Inherently compliant with GDPR, HIPAA, and enterprise privacy standards.",
-          "No Software Installation: Operates natively in modern web browsers across Windows, macOS, Linux, iOS, and Android."
+          "Browser-Local Execution: Coordinates and worksheet export are computed in local RAM.",
+          "Reduced Third-Party Exposure: Keeps financial tables off external FileZenith upload servers.",
+          "No Software Installation: Operates in modern browsers across Windows, macOS, Linux, iOS, and Android."
         ]
       }
     ],
@@ -2288,7 +2288,7 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> =
           "FileZenith's client-side 20KB optimizer uses an adaptive binary search across JPEG quality factor matrices and spatial downscaling to preserve stroke contrast and edge definition while locking output file size safely below the 20KB limit."
         ],
         "bullets": [
-          "Target Sweet Spot: Outputs in the 12KB\u201318KB range, ensuring guaranteed portal acceptance without upload errors.",
+          "Target Sweet Spot: Outputs in the 12KB\u201318KB range to fit strict 20KB portal limits cleanly.",
           "High Stroke Contrast: Binarization and edge preservation keep signature ink lines crisp on plain white backgrounds.",
           "Zero Cloud Risk: Biometric signature data is processed entirely in local browser RAM without external transmission."
         ]
@@ -8810,8 +8810,8 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> =
   },
   "/pdf/mask-aadhaar": {
     "slug": "/pdf/mask-aadhaar",
-    "badge": "UIDAI & RBI Compliance",
-    "heading": "Authoritative Operational Guide: Offline Aadhaar Card Masking & KYC Privacy",
+    "badge": "Local Aadhaar Redaction",
+    "heading": "Practical Guide: Offline Aadhaar Card Masking & KYC Privacy Tips",
     "subheading": "Comprehensive technical guide on masking the first 8 digits of Aadhaar (XXXX-XXXX-1234) for hotels, banks, telecom verification & legal compliance.",
     "sections": [
       {
@@ -8821,7 +8821,7 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> =
           "Masked Aadhaar is the legally prescribed remedy: it conceals the first 8 digits (displaying only as 'XXXX-XXXX-1234') while preserving the final 4 digits, photograph, name, date of birth, and barcode. This satisfies KYC verification protocols without compromising privacy. FileZenith provides an instant, client-side masking tool that processes your Aadhaar card directly on your device with zero cloud transmissions."
         ],
         "bullets": [
-          "Legal Prescript: Strictly compliant with Section 29 of the Aadhaar Act and RBI Master Direction on KYC.",
+          "Privacy Reference: Aligns with public Aadhaar masking guidance (independent utility; verify entity acceptance).",
           "Accepted Everywhere: Legally valid for flight boarding, hotel check-ins, job verification, and SIM activation.",
           "Zero Cloud Exposure: Processes document pixels in local browser RAM without sending identity files over the internet."
         ]
@@ -9153,7 +9153,7 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> =
       },
       {
         "question": "Is FileZenith redaction suitable for court and legal filings?",
-        "answer": "Yes. Our true flattening approach meets court-mandated redaction rules (such as US Federal Rule of Civil Procedure 5.2 and Indian IT Act confidentiality standards) for redacting Social Security numbers, bank accounts, and personal identifiers."
+        "answer": "Always review your redacted PDF and confirm specific court or filing rules before submission. Flattening removes selectable underlying text in redacted regions, though users remain responsible for verifying statutory filing requirements (such as US Federal Rule of Civil Procedure 5.2)."
       },
       {
         "question": "Are my legal contracts or bank statements uploaded to external servers?",
@@ -10005,7 +10005,7 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> =
         "title": "3. ISO 216 A4 & US Letter Physical Vector Typography Calibration",
         "paragraphs": [
           "A major flaw with generic printable PDFs downloaded from internet forums is improper typographic scaling. When templates designed for on-screen RGB monitors are sent to 600 DPI laser or inkjet printers, thin grid lines frequently vanish, fonts pixelate, and border margins fall outside printer printable hardware limits (clip zones), resulting in cut-off days or misaligned columns.",
-          "FileZenith's generator compiles ISO 32000 vector streams mathematically calibrated for standard ISO 216 A4 (210 \u00d7 297 mm) and North American US Letter (8.5 \u00d7 11 in) paper stocks. Grid strokes are defined in exact point units (0.75 pt hairline width) with guaranteed 12.7 mm (0.5 in) safe non-clipping margins. Text strings are rendered using clean vector typography, ensuring laser-crisp edges even when scaled or bound in bullet journal binders."
+          "FileZenith compiles printable ISO 216 A4 (210 \u00d7 297 mm) and US Letter (8.5 \u00d7 11 in) vector PDFs with 0.75 pt grid hairlines and 12.7 mm (0.5 in) margins designed to fit standard printer printable zones."
         ],
         "bullets": [
           "Safe Hardware Margins: 12.7mm border clearance prevents edge-clipping on consumer printers.",

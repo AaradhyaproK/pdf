@@ -848,7 +848,7 @@ export default function PolaroidMakerPage() {
                     <Layout className="w-3.5 h-3.5 text-rose-600" />
                     Select Aesthetic Silhouette (6 Trending Designs)
                   </span>
-                  <span className="text-[10px] text-amber-600 font-extrabold">★ Trending</span>
+                  <span className="text-[10px] text-rose-700 font-extrabold">6 Layouts</span>
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                   {[

@@ -72,8 +72,8 @@ export default function ContactPage() {
         <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
           Contact Support &amp; Developer Team
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed max-w-xl mx-auto">
-          FileZenith is engineered and operated by <strong>Snab Studio</strong>. Have a technical question, preset request, or feedback? We are here to help.
+        <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed max-w-xl mx-auto">
+          FileZenith is engineered and operated by <strong>Snab Innovations</strong> (Snab Studio). Have a technical question, preset request, or feedback? We are here to help.
         </p>
       </section>
 
@@ -88,9 +88,9 @@ export default function ContactPage() {
                 <Building2 className="w-4 h-4 text-indigo-600 shrink-0" />
                 <span>Parent Engineering Studio</span>
               </div>
-              <h2 className="text-xl font-black text-slate-900">Snab Studio</h2>
-              <p className="text-xs text-slate-500 font-medium leading-relaxed">
-                Independent software engineering studio building zero-latency, privacy-first web utilities.
+              <h2 className="text-xl font-black text-slate-900">Snab Innovations</h2>
+              <p className="text-xs text-slate-600 font-medium leading-relaxed">
+                Independent software engineering studio building fast, browser-first web utilities.
               </p>
             </div>
 
@@ -192,10 +192,12 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Privacy Guarantee Footer Note */}
-          <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-emerald-800 font-semibold bg-emerald-50/70 p-3 rounded-2xl border border-emerald-100">
-            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>100% Client-Side Privacy: Your documents never leave your browser memory.</span>
+          {/* Data Notice Footer Note */}
+          <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-emerald-900 font-semibold bg-emerald-50/70 p-3 rounded-2xl border border-emerald-200">
+            <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true" />
+            <span>
+              Support messages submitted below are delivered to our contact endpoint for reply; files in core browser tools are not uploaded to FileZenith storage servers.
+            </span>
           </div>
         </div>
 
@@ -208,7 +210,7 @@ export default function ContactPage() {
               </div>
               <h2 className="text-2xl font-black text-slate-900">Message Sent Successfully!</h2>
               <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto font-medium leading-relaxed">
-                Thank you for contacting FileZenith and Snab Studio. Our developer team will review your message and respond directly to your email shortly.
+                Thank you for contacting FileZenith and Snab Innovations. Our developer team will review your message and respond directly to your email shortly.
               </p>
               <button
                 onClick={() => setSubmitted(false)}
@@ -220,9 +222,9 @@ export default function ContactPage() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1">
-                <h3 className="text-lg font-black text-slate-900">Send Us a Direct Message</h3>
-                <p className="text-xs text-slate-500 font-medium">
-                  Fill out the form below and we will get back to you within 24 hours.
+                <h2 className="text-lg font-black text-slate-900">Send Us a Direct Message</h2>
+                <p className="text-xs text-slate-600 font-medium">
+                  Fill out the form below and we will get back to you within 24–48 hours.
                 </p>
               </div>
 

@@ -226,7 +226,7 @@ export default function CombineMarksheetsPage() {
     <ToolLayout
       slug="/pdf/combine-marksheets"
       title="Combine Marksheets into Single PDF under 500KB (College & Govt Exam Portals)"
-      subtitle="Merge 10th, 12th, Degree marksheets & category certificates into 1 clean PDF under 500KB or 300KB. Guaranteed clear text readability for DU, IIT, NEET, UPSC & State counselling."
+      subtitle="Merge 10th, 12th, Degree marksheets & category certificates into 1 clean PDF under 500KB or 300KB. Tuned for text legibility across DU, IIT, NEET, UPSC & State counselling portals."
       badgeText="College Admission Ready"
     >
       <div className="space-y-6 text-slate-800">

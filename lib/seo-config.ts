@@ -84,7 +84,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
       { feature: 'File Privacy', omnitool: '100% Client-Side (Zero Server)', standardCloud: 'Uploaded to Remote Servers' },
       { feature: 'Processing Speed', omnitool: 'Instant (Browser GPU/CPU)', standardCloud: 'Subject to Network Upload Speeds' },
       { feature: 'File Size Limits', omnitool: 'Unlimited (Browser Memory)', standardCloud: '50MB - 100MB Hard Limit' },
-      { feature: 'Security Guarantee', omnitool: 'GDPR / HIPAA Compliant by Design', standardCloud: 'Third-party Server Risk' }
+      { feature: 'Security Model', omnitool: 'Browser-Local Memory Processing', standardCloud: 'Third-party Server Risk' }
     ]
   },
 
@@ -253,7 +253,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     comparisonTable: [
       { feature: 'Language Support', omnitool: '50+ Global & Indian Languages (Hindi, Marathi, English, etc.)', standardCloud: 'Limited to 3-5 basic Western languages' },
       { feature: 'Data Privacy', omnitool: '100% Client-Side Browser Engine (Zero Server Uploads)', standardCloud: 'Scanned files uploaded to remote servers' },
-      { feature: 'File Security', omnitool: 'GDPR & HIPAA Compliant by Design', standardCloud: 'Third-party cloud storage risks' },
+      { feature: 'File Privacy', omnitool: 'Browser-Local (No File Upload)', standardCloud: 'Third-party cloud storage risks' },
       { feature: 'Cost & Limits', omnitool: '100% Free with Unlimited OCR Scans', standardCloud: 'Requires paid subscriptions for >3 pages' }
     ]
   },
@@ -1254,7 +1254,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
       { question: 'Is there any fee, watermark, or subscription required?', answer: 'None at all. FileZenith is 100% free forever, has zero watermarks, and never asks for an email address or credit card.' }
     ],
     comparisonTable: [
-      { feature: 'Spreadsheet Privacy', omnitool: '100% Local (GDPR / HIPAA Compliant)', standardCloud: 'Cloud Processing' },
+      { feature: 'Spreadsheet Privacy', omnitool: 'Browser-Local Processing', standardCloud: 'Cloud Processing' },
       { feature: 'Windows Compatibility', omnitool: 'Instant Native .xlsx Output', standardCloud: 'Often Requires iCloud Account' },
       { feature: 'Registration / Email', omnitool: 'Zero Signup Needed', standardCloud: 'Requires Account or Email' },
       { feature: 'File Size Restrictions', omnitool: 'Unlimited Local Capacity', standardCloud: 'Strict 10MB Cloud Limits' },
@@ -2912,7 +2912,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     slug: '/pdf/combine-marksheets',
     title: 'Combine Marksheets into Single PDF under 500KB (College & Govt Portals)',
     metaTitle: 'Combine Marksheets into Single PDF under 500KB / 300KB Free',
-    description: 'Merge 10th, 12th, Degree marksheets & category certificates into 1 clean PDF under 500KB or 300KB. Guaranteed clear text readability for DU, IIT, JoSAA, NEET & UPSC.',
+    description: 'Merge 10th, 12th, Degree marksheets & category certificates into 1 clean PDF under 500KB or 300KB. Tuned for text legibility across DU, IIT, JoSAA, NEET & UPSC.',
     keywords: [
       'combine marksheets into single pdf under 500kb',
       'merge marksheets for college admission online',
@@ -3060,7 +3060,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
       { question: 'Can I add a scannable Spotify code or song caption?', answer: 'Yes! Select the Spotify layout mode to display your favorite song title, artist, progress bar, and custom romantic dedication.' },
       { question: 'What vintage analog film filters are included?', answer: 'The studio includes 90s Warm Film, Golden Hour, Romance Blush, and High-Contrast Noir black-and-white filters.' },
       { question: 'Is this Polaroid maker really free without watermarks?', answer: 'Yes! Unlike commercial photo apps that charge per download or stamp branding on the white frame, FileZenith is 100% free with zero watermarks forever.' },
-      { question: 'Can I use this for scrapbooking, bullet journals, and wall collages?', answer: 'Absolutely! Thousands of creators use our tool to make DIY aesthetic photo walls, fairy-light clip displays, anniversary scrapbooks, and gift box cards.' },
+      { question: 'Can I use this for scrapbooking, bullet journals, and wall collages?', answer: 'Yes. Creators use this layout mode to print DIY photo walls, fairy-light clip displays, anniversary scrapbooks, and gift box cards.' },
       { question: 'Does it support iPhone HEIC and smartphone photos?', answer: 'Yes, it natively supports Apple HEIC, JPG, PNG, and WebP photos directly from any smartphone, tablet, or desktop browser.' }
     ],
     comparisonTable: [

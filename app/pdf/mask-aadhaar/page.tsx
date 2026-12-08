@@ -686,7 +686,7 @@ export default function MaskAadhaarPage() {
       slug="/pdf/mask-aadhaar"
       title="Mask Aadhaar Card Online (Hide First 8 Digits Offline)"
       subtitle="Safely mask the first 8 digits of your Aadhaar card into XXXX-XXXX-1234. Drag, rotate and adjust proper solid blackout with zero server uploads."
-      badgeText="UIDAI & RBI Compliant"
+      badgeText="Local Pixel Masking"
     >
       <div className="space-y-6 text-slate-800">
         {/* Trust Banner */}
@@ -694,11 +694,10 @@ export default function MaskAadhaarPage() {
           <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
           <div className="text-xs text-emerald-950 space-y-1">
             <p className="font-bold">
-              100% Zero-Server Privacy Guarantee (UIDAI Circular Compliant)
+              Local Browser Redaction (Not Affiliated with UIDAI)
             </p>
             <p className="text-emerald-800 leading-relaxed">
-              Your Aadhaar is processed entirely inside your local browser memory via WebAssembly.
-              Zero bytes ever travel over the internet, keeping your identity 100% confidential.
+              Your Aadhaar document is processed inside your browser memory so your PDF and numbers stay on your device during masking. Always review the exported file before sharing, and use official UIDAI masked e-Aadhaar downloads where required.
             </p>
           </div>
         </div>
@@ -1109,18 +1108,18 @@ export default function MaskAadhaarPage() {
           previewUrl={maskedPreviewUrl}
           fileType="pdf"
           title="Your Masked Aadhaar is Ready"
-          subtitle="Proper solid pitch black redaction applied. 100% compliant with RBI & UIDAI rules with zero cloud uploads."
+          subtitle="Solid black pixel redaction applied locally in browser memory. Review the masked output before sharing."
           onReset={() => {
             setFile(null);
             setDownloadPdfUrl(null);
             setDownloadJpgUrl(null);
           }}
         />
-        {/* UIDAI Compliance Notice */}
+        {/* Independent Notice */}
         <div className="p-4 rounded-2xl bg-slate-100/90 border border-slate-200/90 text-[11px] text-slate-600 leading-relaxed space-y-1">
-          <p className="font-bold text-slate-800">UIDAI Compliance &amp; Privacy Notice</p>
+          <p className="font-bold text-slate-800">Independent Masking &amp; Privacy Notice</p>
           <p>
-            FileZenith is an independent browser-based privacy utility and is not affiliated with UIDAI or the Government of India. In accordance with UIDAI and RBI guidelines, masking the first 8 digits of your Aadhaar number is a recommended security measure before sharing identity documents with non-banking entities.
+            FileZenith is an independent browser-based privacy utility and is not affiliated with UIDAI, the RBI, or the Government of India. UIDAI advises masking the first 8 digits of Aadhaar where allowed, and official masked e-Aadhaar PDFs can also be downloaded directly from <a href="https://myaadhaar.uidai.gov.in" target="_blank" rel="noopener noreferrer" className="underline text-slate-800">myaadhaar.uidai.gov.in</a>.
           </p>
         </div>
       </div>

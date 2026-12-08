@@ -51,12 +51,23 @@ export const metadata: Metadata = {
     siteName: 'FileZenith',
     locale: 'en_IN',
     type: 'website',
+    images: [
+      {
+        url: 'https://www.filezenith.com/api/og?title=Editorial+Policy+%26+Standards&category=Trust+%26+Standards',
+        width: 1200,
+        height: 630,
+        alt: 'FileZenith Editorial Policy and Research Standards',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Editorial Policy & Research Standards — FileZenith',
     description:
       'Research standards, calculation testing, and editorial integrity protocols at FileZenith.',
+    images: [
+      'https://www.filezenith.com/api/og?title=Editorial+Policy+%26+Standards&category=Trust+%26+Standards',
+    ],
   },
 };
 

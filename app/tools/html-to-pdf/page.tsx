@@ -71,13 +71,13 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'HTML & URL to PDF Converter — Free, No Watermark',
     description:
-      'Convert live website URLs, raw HTML code, or local .html files into professional vector PDFs directly in your browser. Complete styling control, zero server uploads, 100% free.',
+      'Convert raw HTML code, local .html files, or fetched website URLs into printable vector PDFs directly in your browser. Local HTML processing, no watermarks, free to use.',
     url: 'https://www.filezenith.com/tools/html-to-pdf',
     siteName: 'FileZenith',
     type: 'website',
     images: [
       {
-        url: 'https://www.filezenith.com/api/og?title=HTML%20%26%20URL%20to%20PDF%20Converter&category=Developer%20%26%20Office%20Tools&desc=Convert%20webpage%20URLs%2C%20HTML%20code%20and%20files%20into%20crisp%20vector%20PDFs.%20100%25%20private%20in-browser%20processing.&badge=Instant%20%26%20No%20Watermark',
+        url: 'https://www.filezenith.com/api/og?title=HTML%20%26%20URL%20to%20PDF%20Converter&category=Developer%20%26%20Office%20Tools&desc=Convert%20HTML%20code%2C%20local%20files%20%26%20URLs%20into%20crisp%20PDFs%20in%20your%20browser.&badge=No%20Watermark',
         width: 1200,
         height: 630,
         alt: 'HTML and URL to PDF Converter Online Free',
@@ -86,10 +86,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'HTML & URL to PDF Converter — Free & 100% Private',
+    title: 'HTML & URL to PDF Converter — Free, No Watermark',
     description:
-      'Convert website links, HTML code, and files into crisp vector PDFs directly in your browser. 100% private, zero server uploads.',
-    images: ['https://www.filezenith.com/api/og?title=HTML%20%26%20URL%20to%20PDF%20Converter&category=Developer%20%26%20Office%20Tools&desc=Convert%20webpage%20URLs%2C%20HTML%20code%20and%20files%20into%20crisp%20vector%20PDFs.&badge=100%25%20Free%20%26%20Private'],
+      'Convert HTML code and local .html files into PDFs locally in your browser, or fetch public URLs when needed. Free with no watermarks.',
+    images: ['https://www.filezenith.com/api/og?title=HTML%20%26%20URL%20to%20PDF%20Converter&category=Developer%20%26%20Office%20Tools&desc=Convert%20HTML%20code%2C%20local%20files%20%26%20URLs%20into%20crisp%20PDFs.&badge=Free%20No%20Watermark'],
   },
 };
 
@@ -143,15 +143,15 @@ export default function HtmlToPdfPage() {
     applicationCategory: 'UtilityApplication',
     operatingSystem: 'All (Web Browser)',
     description:
-      'Free client-side HTML and Webpage URL to PDF converter. Convert live website links, HTML files, web code, and CSS into crisp vector A4 and Letter PDF documents with zero server uploads.',
+      'Convert raw HTML code, local .html files, or fetched public website URLs into formatted A4 and Letter PDF documents in your browser without watermarks.',
     offers: {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
     },
     featureList: [
-      'Fetch and convert live website URLs into PDF',
-      '100% Client-Side In-Browser Rendering',
+      'Fetch and convert public website URLs (uses temporary URL fetch helper)',
+      'In-browser rendering for raw HTML code and local .html files',
       'Dual Input: Live Code Editor & .HTML File Drag-and-Drop',
       'Real-Time Live Sheet Preview with Exact Aspect Ratios',
       'A4, US Letter, Legal, A3, and A5 Paper Formats',
@@ -291,7 +291,7 @@ export default function HtmlToPdfPage() {
           </h1>
 
           <p className="text-sm sm:text-base text-slate-700 max-w-3xl leading-relaxed">
-            Convert any <strong>website URL link</strong>, <strong>raw HTML code</strong>, or <strong>local .html file</strong> into crisp, publication-ready PDF documents. Features 1-click web page fetching, real-time split-screen paper preview, custom margins, CSS backgrounds, and professional invoice/report templates. <strong>100% private, zero server uploads, and no watermarks.</strong>
+            Convert <strong>raw HTML code</strong>, <strong>local .html files</strong>, or <strong>public website URLs</strong> into clean printable PDF documents. Raw HTML and local files render in your browser without uploading document code, while fetching an external URL uses FileZenith&apos;s temporary server fetch proxy to retrieve that page&apos;s HTML (see <a href="/data-processing" className="text-indigo-700 underline hover:text-indigo-800">Data Processing</a>).
           </p>
         </div>
 

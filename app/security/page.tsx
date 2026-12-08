@@ -26,90 +26,90 @@ export const metadata: Metadata = {
 const SECURITY_PILLARS = [
   {
     icon: ServerOff,
-    title: 'Zero Cloud Server Uploads',
-    badge: 'Direct Client Processing',
+    title: 'Local Processing Without File Storage',
+    badge: 'No File Uploads to Storage',
     badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
     iconBg: 'bg-emerald-50 text-emerald-600 border-emerald-100',
     accentBorder: 'border-emerald-200/80',
     description:
-      'Your PDF is processed directly in your browser, helping keep your document processing private. Files stay inside your device memory and are never uploaded over the internet.',
+      'Core PDF, image, exam-photo, and utility tools run locally inside your browser where supported. Files stay on your device without being uploaded to FileZenith storage buckets.',
   },
   {
     icon: EyeOff,
-    title: 'No Data Logging or Storage',
-    badge: '100% Confidential',
+    title: 'No Document Content Logging',
+    badge: 'Privacy-Sensitive Design',
     badgeColor: 'bg-indigo-100 text-indigo-800 border-indigo-200',
     iconBg: 'bg-indigo-50 text-indigo-600 border-indigo-100',
     accentBorder: 'border-indigo-200/80',
     description:
-      'We do not inspect, index, or log your document content. Contracts, bank statements, tax forms, and passport scans remain 100% strictly yours.',
+      'FileZenith never logs uploaded filenames, extracted PDF text, or document payloads to analytics. Optional analytics tracks only broad usage events.',
   },
   {
     icon: RefreshCw,
-    title: 'Automatic Local Memory Cleanup',
-    badge: 'Instant RAM Clearance',
+    title: 'Session-Scoped Memory Cleanup',
+    badge: 'Clears on Reset / Tab Close',
     badgeColor: 'bg-rose-100 text-rose-800 border-rose-200',
     iconBg: 'bg-rose-50 text-rose-600 border-rose-100',
     accentBorder: 'border-rose-200/80',
     description:
-      'All temporary memory allocations are instantly cleared when your file conversion finishes or when you close your web browser tab.',
+      'Temporary TypedArrays, Canvas surfaces, and Object URLs live in active tab RAM and are released when you reset a tool or close the browser tab.',
   },
   {
     icon: Zap,
-    title: 'Offline Browser Capability',
-    badge: 'No Wi-Fi Required',
+    title: 'Transparent Network Boundaries',
+    badge: 'Documented Per Tool',
     badgeColor: 'bg-amber-100 text-amber-900 border-amber-200',
     iconBg: 'bg-amber-50 text-amber-600 border-amber-100',
     accentBorder: 'border-amber-200/80',
     description:
-      'Once loaded, FileZenith operates even without an active internet connection. Work on sensitive files in airplane mode with full security.',
+      'Features requiring public URL retrieval or CDN model weights (HTML URL fetch, YouTube lookups, OCR/BG removal models) are clearly labeled and disclosed on our Data Processing page.',
   },
 ];
 
 const COMPARISON_ITEMS = [
   {
-    feature: 'File Transfer Location',
-    filezenith: 'Stays 100% on your local device RAM',
-    traditional: 'Uploaded over HTTP/HTTPS to remote cloud servers',
+    feature: 'Document Processing Location',
+    filezenith: 'Processed locally inside your browser where supported',
+    traditional: 'Uploaded over HTTPS to remote cloud conversion servers',
   },
   {
-    feature: 'Server Storage Risk',
-    filezenith: 'Zero server storage (No servers exist to hack)',
-    traditional: 'Files stored temporarily on third-party cloud disks',
+    feature: 'Server Storage Retention',
+    filezenith: 'Zero FileZenith file storage servers',
+    traditional: 'Files stored temporarily on third-party server disks',
   },
   {
-    feature: 'Third-Party Data Access',
-    filezenith: 'No third party or employee can ever see your file',
-    traditional: 'Remote server admins & cloud providers could access files',
+    feature: 'Network Exceptions',
+    filezenith: 'Documented clearly for URL/YouTube lookups & CDN AI/OCR packs',
+    traditional: 'All files pass through central server APIs',
   },
   {
     feature: 'Processing Speed',
-    filezenith: 'Instantaneous local execution with zero network latency',
-    traditional: 'Slowed down by file upload & download network queues',
+    filezenith: 'Runs directly in your browser without file upload queues',
+    traditional: 'Depends on upload/download bandwidth & server queues',
   },
   {
-    feature: 'Offline Capability',
-    filezenith: 'Works 100% offline without cellular data or Wi-Fi',
-    traditional: 'Fails completely without active internet connection',
+    feature: 'Account Requirement',
+    filezenith: 'No login, no registration, no watermarks',
+    traditional: 'Often gated by login, credits, or watermarks',
   },
 ];
 
 const SECURITY_FAQS = [
   {
-    q: 'What does "100% Secure Serverless" mean for my PDF files?',
-    a: 'It means your PDF is processed directly in your browser, helping keep your document processing private. Unlike traditional cloud converters that receive your file on a remote server, FileZenith runs all file processing algorithms inside your web browser locally. No copy of your document is ever sent across the web or saved on external servers.',
+    q: 'What does browser-local processing mean for my PDF and image files?',
+    a: 'It means core PDF, image, exam-photo, and utility tools process your selected files directly in your web browser memory without uploading them to FileZenith storage servers. Network-assisted URL utilities and CDN model loads are itemized on /data-processing.',
   },
   {
-    q: 'Can FileZenith employees or third parties view my uploaded documents?',
-    a: 'No. Because your documents are never uploaded to any server, it is physically impossible for us or anyone else to view, copy, or read your files.',
+    q: 'Can FileZenith staff view PDFs or photos processed in local tools?',
+    a: 'No. Because files processed in local browser tools are never uploaded to FileZenith servers, our team has no access to those files or their contents.',
   },
   {
-    q: 'Is FileZenith safe for sensitive legal contracts, medical reports, and tax documents?',
-    a: 'Yes! FileZenith is designed specifically for security-conscious professionals, healthcare workers, accountants, and students. Since your confidential files never leave your computer or phone, you retain 100% data custody and compliance.',
+    q: 'Is FileZenith suitable for sensitive business, academic, or personal documents?',
+    a: 'FileZenith is designed for privacy-sensitive workflows where avoiding third-party file uploads matters. Please note we do not make formal regulatory compliance attestations such as HIPAA or SOC 2 certifications, and password protection uses standard 128-bit RC4 PDF encryption.',
   },
   {
-    q: 'Do I need an account or subscription to access serverless file tools?',
-    a: 'No sign-up or registration is required. All 100+ PDF, image, and utility tools on FileZenith are 100% free with unlimited usage.',
+    q: 'Do I need an account or subscription to access FileZenith tools?',
+    a: 'No login or subscription is required across all core FileZenith tools.',
   },
 ];
 
@@ -118,15 +118,15 @@ export default function SecurityPage() {
     <div className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-12 space-y-8 sm:space-y-12 text-slate-700">
       {/* Hero Banner */}
       <section className="space-y-4 p-6 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-xs text-center max-w-4xl mx-auto">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-black border border-emerald-200/80">
-          <ShieldCheck className="w-4 h-4 text-emerald-600" />
-          <span>100% Secure Serverless Architecture</span>
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-black border border-emerald-200/80">
+          <ShieldCheck className="w-4 h-4 text-emerald-700" aria-hidden="true" />
+          <span>Browser-Local Security Architecture</span>
         </div>
         <h1 className="text-2xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-          How FileZenith Keeps Your Documents <span className="text-emerald-600">100% Private</span>
+          How FileZenith Protects <span className="text-emerald-700">Privacy-Sensitive Workflows</span>
         </h1>
         <p className="text-sm sm:text-lg text-slate-600 font-semibold leading-relaxed max-w-2xl mx-auto">
-          Your PDF is processed directly in your browser, helping keep your document processing private. Zero server uploads, zero privacy risk.
+          Files are processed locally in your browser where supported, with zero file uploads to FileZenith storage servers and explicit disclosures for URL-fetch helpers.
         </p>
         <div className="pt-2 flex flex-wrap items-center justify-center gap-3 text-xs font-bold">
           <span className="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
@@ -145,10 +145,14 @@ export default function SecurityPage() {
       <section className="space-y-4">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <h2 className="text-xl sm:text-3xl font-black text-slate-900">
-            4 Core Security Guarantees
+            4 Core Security Principles
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 font-medium">
-            Engineered from the ground up to protect your confidential files.
+          <p className="text-xs sm:text-sm text-slate-600 font-medium">
+            Built around browser-local computation and transparent network boundaries. See{' '}
+            <Link href="/data-processing" className="text-indigo-700 font-bold hover:underline">
+              Data Processing Transparency
+            </Link>{' '}
+            for exact tool behavior.
           </p>
         </div>
 
@@ -212,18 +216,18 @@ export default function SecurityPage() {
             </ol>
           </div>
 
-          {/* FileZenith Serverless Flow */}
+          {/* FileZenith Local Flow */}
           <div className="p-5 rounded-2xl bg-emerald-950/40 border border-emerald-800/50 space-y-3">
             <h3 className="text-sm font-black text-emerald-300 uppercase tracking-wide flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
-              FileZenith 100% Serverless
+              FileZenith Local Tool Flow
             </h3>
             <ol className="text-xs text-emerald-200/90 space-y-2 font-medium list-decimal list-inside">
               <li>You select your file in your web browser.</li>
-              <li>Your PDF is processed directly in your browser locally.</li>
-              <li>Zero bytes are transmitted to any external server.</li>
-              <li>Instant file output without waiting for upload/download.</li>
-              <li>Local RAM is automatically cleared immediately upon completion.</li>
+              <li>Core document &amp; image tools process your file locally in browser memory.</li>
+              <li>Your document files are not uploaded to FileZenith storage servers.</li>
+              <li>Save output directly to your device without server queue delays.</li>
+              <li>Temporary session RAM and Object URLs release when you reset or close the tab.</li>
             </ol>
           </div>
         </div>

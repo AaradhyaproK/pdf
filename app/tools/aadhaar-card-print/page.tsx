@@ -182,7 +182,7 @@ export default function AadhaarCardPrintPage() {
         <div className="p-4 sm:p-5 rounded-3xl bg-amber-50/90 border border-amber-200 text-amber-950 space-y-2 text-xs print:hidden shadow-xs">
           <div className="flex items-center gap-2 font-black uppercase tracking-wider text-amber-900">
             <ShieldCheck className="w-4 h-4 text-amber-700 shrink-0" />
-            <span>Official UIDAI Compliance &amp; Legal Notice</span>
+            <span>Independent Formatting &amp; Printing Notice</span>
           </div>
           <p className="leading-relaxed font-medium text-amber-900">
             <strong>Disclaimer:</strong> FileZenith is an independent educational client-side document formatting tool and is <strong>NOT</strong> affiliated with, authorized, associated, or endorsed by the Unique Identification Authority of India (UIDAI) or the Government of India. FileZenith does not issue, verify, or produce official Aadhaar cards.
@@ -292,11 +292,11 @@ export default function AadhaarCardPrintPage() {
               <div className="flex items-center gap-3">
                 <ShieldCheck className="w-6 h-6 text-emerald-700 shrink-0" />
                 <h3 className="text-base font-black text-emerald-950">
-                  100% Client-Side Privacy Guarantee for Indian Citizens
+                  Browser-Local Document Formatting Privacy
                 </h3>
               </div>
               <p className="text-xs font-medium text-emerald-900 leading-relaxed">
-                We value your privacy and UIDAI compliance. FileZenith does not transmit, store, or log your Aadhaar numbers, demographic data, or PDF passwords. All image decoding and PDF rendering take place in sandbox memory directly inside your web browser.
+                FileZenith processes this tool directly inside your browser so your Aadhaar numbers, demographic details, and e-Aadhaar PDF password stay on your device during scaling and print layout. Please remember that FileZenith is an independent utility and is not affiliated with UIDAI.
               </p>
             </section>
 

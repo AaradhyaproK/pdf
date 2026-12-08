@@ -106,9 +106,9 @@ const SIGNATURE_FAQS = [
       'A transparent PNG has an alpha channel (zero background color). When you paste or insert a transparent signature over an agreement in Microsoft Word, Google Docs, or Adobe Acrobat PDF, the signature overlays cleanly across signature lines, watermarks, or colored document backgrounds without creating an ugly opaque white box.'
   },
   {
-    question: 'Are digital signatures created on FileZenith legally valid for contracts and forms?',
+    question: 'Are handwritten image signatures created on FileZenith suitable for forms and PDFs?',
     answer:
-      'Yes. In the United States (under the ESIGN Act and UETA), the European Union (eIDAS Regulation), the United Kingdom, and India (under the Information Technology Act, 2000), electronic signatures are recognized as legally binding for commercial agreements, employment offers, non-disclosure agreements (NDAs), invoices, and general contracts provided both parties intend to sign.'
+      'Yes, drawn or typed PNG/JPG signatures are widely used on job portals, exam forms, consent letters, invoices, and basic commercial documents. However, FileZenith outputs visual signature image/SVG files rather than cryptographic digital signature certificates (such as India Aadhaar eSign / CCA DSC or third-party e-signature audit-trail envelopes). Check whether your recipient requires a simple visual image signature or a certified cryptographic e-signature.'
   },
   {
     question: 'Can I generate a signature for government job portals (SSC, UPSC, IBPS, PAN Card)?',

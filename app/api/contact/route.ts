@@ -97,13 +97,8 @@ export async function POST(request: Request) {
   const webhookUrl = process.env.CONTACT_WEBHOOK_URL;
 
   if (!webhookUrl) {
-    // No delivery channel configured. Be explicit rather than silently
-    // dropping the message.
-    console.error('[contact] CONTACT_WEBHOOK_URL is not configured. Message not delivered.', {
-      name,
-      email,
-      subject,
-    });
+    // No delivery channel configured. Avoid logging submitter PII to server logs.
+    console.error('[contact] CONTACT_WEBHOOK_URL is not configured. Submission could not be delivered.');
     return NextResponse.json(
       {
         error:

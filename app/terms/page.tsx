@@ -3,10 +3,33 @@ import Link from 'next/link';
 import { FileText, ShieldAlert, CheckCircle, Scale } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service',
-  description: 'Review the Terms of Service and usage conditions for FileZenith online PDF and image processing tools.',
+  title: 'Terms of Service & Usage Rules | FileZenith',
+  description:
+    'Review the Terms of Service, acceptable use rules, browser-local processing boundaries, warranties, and contact info for FileZenith free online tools.',
   alternates: {
     canonical: 'https://www.filezenith.com/terms',
+  },
+  openGraph: {
+    title: 'Terms of Service & Usage Rules | FileZenith',
+    description:
+      'Usage conditions, processing boundaries, warranties, and legal disclosures for FileZenith.',
+    url: 'https://www.filezenith.com/terms',
+    siteName: 'FileZenith',
+    type: 'website',
+    images: [
+      {
+        url: 'https://www.filezenith.com/api/og?title=Terms%20of%20Service&category=Legal&badge=FileZenith',
+        width: 1200,
+        height: 630,
+        alt: 'FileZenith Terms of Service',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Terms of Service & Usage Rules | FileZenith',
+    description: 'Usage conditions and legal disclosures for FileZenith.',
+    images: ['https://www.filezenith.com/api/og?title=Terms%20of%20Service&category=Legal&badge=FileZenith'],
   },
 };
 
@@ -37,9 +60,13 @@ export default function TermsPage() {
 
       {/* Section 2: Services Provided */}
       <section className="space-y-3">
-        <h2 className="text-xl font-extrabold text-slate-900">2. Service Description & Client-Side Execution</h2>
+        <h2 className="text-xl font-extrabold text-slate-900">2. Service Description &amp; Local Browser Execution</h2>
         <p className="text-sm text-slate-600 leading-relaxed">
-          FileZenith provides online file processing utilities including PDF editing, PDF compression, image format conversion, background removal, and quick developer utilities. Your PDF is processed directly in your browser, helping keep your document processing private. FileZenith does not upload, inspect, or store your documents on remote servers.
+          FileZenith provides browser-based utilities for PDF editing, compression, image format conversion, exam-photo resizing, and daily calculations. Core tools process files locally inside your browser where supported without storing files on FileZenith servers. Tools that use external CDNs or URL-fetch helpers are documented on our{' '}
+          <Link href="/data-processing" className="text-indigo-700 hover:underline font-semibold">
+            Data Processing page
+          </Link>
+          .
         </p>
       </section>
 
@@ -91,7 +118,7 @@ export default function TermsPage() {
       <section className="space-y-3 border-t border-slate-200 pt-6">
         <h2 className="text-xl font-extrabold text-slate-900">7. Contact Information</h2>
         <p className="text-sm text-slate-600 leading-relaxed">
-          FileZenith is a product by <strong>Snab</strong> (Nashik, Maharashtra, India 422005). Questions regarding these Terms of Service should be directed to us via our <Link href="/contact" className="text-indigo-600 hover:underline font-semibold">Contact Page</Link>, or via email at <a href="mailto:contact@filezenith.com" className="text-indigo-600 hover:underline font-semibold">contact@filezenith.com</a>.
+          FileZenith is operated by <strong>Snab Innovations</strong> (Nashik, Maharashtra, India 422005). Questions regarding these Terms of Service should be directed via our <Link href="/contact" className="text-indigo-700 hover:underline font-semibold">Contact Page</Link>, or by email at <a href="mailto:contact@filezenith.com" className="text-indigo-700 hover:underline font-semibold">contact@filezenith.com</a>.
         </p>
       </section>
     </div>

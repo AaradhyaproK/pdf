@@ -13,11 +13,36 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy',
+  title: 'Privacy Policy & Data Handling | FileZenith',
   description:
-    'Learn about FileZenith privacy practices, 100% client-side zero-server file processing, cookie policies, Google AdSense and Google Analytics disclosures, and how to control your data.',
+    'Read FileZenith’s privacy policy: how local in-browser file tools work, exceptions for URL/CDN helpers, cookies, AdSense, analytics, and consent controls.',
   alternates: {
     canonical: 'https://www.filezenith.com/privacy',
+  },
+  openGraph: {
+    title: 'Privacy Policy & Data Handling | FileZenith',
+    description:
+      'Browser-local processing policy, cookies, consent settings, and third-party disclosures for FileZenith.',
+    url: 'https://www.filezenith.com/privacy',
+    siteName: 'FileZenith',
+    type: 'website',
+    images: [
+      {
+        url: 'https://www.filezenith.com/api/og?title=Privacy%20Policy%20%26%20Data%20Handling&category=Trust%20%26%20Privacy&badge=FileZenith',
+        width: 1200,
+        height: 630,
+        alt: 'FileZenith Privacy Policy',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Privacy Policy & Data Handling | FileZenith',
+    description:
+      'How FileZenith handles browser-local file tools, URL/CDN helper exceptions, analytics, and ad consent.',
+    images: [
+      'https://www.filezenith.com/api/og?title=Privacy%20Policy%20%26%20Data%20Handling&category=Trust%20%26%20Privacy&badge=FileZenith',
+    ],
   },
 };
 
@@ -26,15 +51,15 @@ export default function PrivacyPolicyPage() {
     <div className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-12 space-y-6 sm:space-y-10 text-slate-700">
       {/* Header Banner */}
       <div className="space-y-3 p-5 sm:p-8 rounded-3xl bg-white border border-slate-200/90 shadow-2xs text-center max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-black border border-emerald-200/80">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-          <span>100% Client-Side Privacy Guaranteed</span>
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-black border border-emerald-200/80">
+          <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+          <span>Privacy-First In-Browser Processing</span>
         </div>
         <h1 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
           Privacy Policy
         </h1>
-        <p className="text-xs text-slate-500 font-medium">
-          Last Updated: November 11, 2026 | Effective Date: Immediately
+        <p className="text-xs text-slate-600 font-medium">
+          Last Updated: December 8, 2026 | Effective Date: Immediately
         </p>
       </div>
 
@@ -42,13 +67,15 @@ export default function PrivacyPolicyPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
         <div className="p-4 sm:p-5 rounded-2xl bg-emerald-50/70 border border-emerald-100 shadow-2xs space-y-2">
           <div className="flex items-center gap-2 text-emerald-950 font-black text-xs sm:text-sm">
-            <ServerOff className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>Zero Server File Uploads</span>
+            <ServerOff className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
+            <span>No Document Storage Servers</span>
           </div>
           <p className="text-xs text-slate-600 leading-relaxed font-medium">
-            All PDF, image, and document conversions happen 100% inside your web browser. Your files
-            are never uploaded to any cloud server or stored anywhere. The only data that leaves your
-            device is the URL of a webpage you explicitly ask us to convert to PDF.
+            Core PDF, image, exam-photo, and utility tools process files locally in your browser where supported without uploading documents to FileZenith storage servers. Specific URL-fetch and CDN model exceptions are documented on our{' '}
+            <Link href="/data-processing" className="text-indigo-700 font-semibold hover:underline">
+              Data Processing page
+            </Link>
+            .
           </p>
         </div>
 
@@ -78,39 +105,34 @@ export default function PrivacyPolicyPage() {
           when you visit our website and use our suite of online PDF, image, and utility tools.
         </p>
         <p className="text-sm text-slate-600 leading-relaxed">
-          This document is designed to comply with the Google AdSense programme requirements for
-          publishers, the EU General Data Protection Regulation (GDPR), the ePrivacy Directive, and
-          the California Consumer Privacy Act (CCPA/CPRA).
+          This Privacy Policy explains what information is processed locally on your device, when network helpers or third-party scripts run, and how consent and cookie preferences work when using FileZenith. Note that FileZenith is an independent web utility platform designed for privacy-sensitive workflows, without formal third-party compliance audits or certifications.
         </p>
       </section>
 
       {/* Section 2: Browser-Native Computation & Document Security */}
       <section className="space-y-3">
         <h2 className="text-xl font-extrabold text-slate-900">
-          2. Browser-Native Client-Side Processing (Zero Server Upload)
+          2. Local In-Browser Processing &amp; Network Exceptions
         </h2>
         <p className="text-sm text-slate-600 leading-relaxed">
-          FileZenith is engineered as a serverless client-side web application. When you select,
-          compress, edit, convert, or process PDF documents or image files on our platform:
+          Most FileZenith file converters, compressors, editors, and calculators run locally in your web browser without sending document files to FileZenith storage servers:
         </p>
         <ul className="list-disc list-inside text-sm text-slate-600 space-y-1.5 pl-2">
           <li>
-            <strong>No File Transfers:</strong> Your PDF is processed directly in your browser,
-            helping keep your document processing private.
+            <strong>Local Browser Execution:</strong> Core PDF, image, exam-photo, and calculator tools process inputs inside browser RAM where supported. Your documents are not stored on FileZenith servers.
           </li>
           <li>
-            <strong>No Cloud Storage:</strong> Your documents are never uploaded to, transmitted
-            across, or saved on remote web servers.
+            <strong>On-Demand CDN Assets:</strong> Selecting client-side OCR (<code>/pdf/ocr</code>), AI background removal (<code>/image/remove-background</code>), or cursive fonts in Signature Maker fetches model/runtime or font files from third-party CDNs (<code>cdn.jsdelivr.net</code>, <code>staticimgly.com</code>, or Google Fonts) while document pixels remain local.
           </li>
           <li>
-            <strong>Immediate Clearance:</strong> All temporary browser memory allocation for file
-            processing is immediately freed once you complete your task or close the browser tab.
+            <strong>Tab Close &amp; Memory Limits:</strong> Temporary browser memory, Canvas buffers, and generated Object URLs remain only in your active page session and are released when you reset the tool or close the browser tab.
           </li>
           <li>
-            <strong>Limited Exceptions:</strong> Two optional tools operate with server assistance.
-            The &ldquo;HTML to PDF&rdquo; tool can fetch a webpage URL you provide in order to render
-            it, and the &ldquo;YouTube Thumbnail&rdquo; tool can retrieve a publicly available
-            thumbnail image on request. Neither accepts or stores personal files or accounts.
+            <strong>Network-Assisted Helpers:</strong> Optional features requiring cross-origin fetches — Live URL lookup in HTML-to-PDF (<code>/api/fetch-url</code>), YouTube thumbnail/tag lookups (<code>/api/download-image</code>, <code>youtube.com/oembed</code>, <code>noembed.com</code>), and support submissions (<code>/api/contact</code>) — transmit only the URL or form fields you enter. Review our{' '}
+            <Link href="/data-processing" className="text-indigo-700 font-semibold hover:underline">
+              Data Processing Architecture
+            </Link>{' '}
+            for a tool-by-tool breakdown.
           </li>
         </ul>
       </section>
@@ -253,10 +275,7 @@ export default function PrivacyPolicyPage() {
           <span>5. Consent Management &amp; European Regulations</span>
         </h2>
         <p className="text-sm text-slate-600 leading-relaxed">
-          For visitors in the European Economic Area (EEA), the United Kingdom, and Switzerland, we
-          rely on Google&apos;s certified consent management platform (Google Funding Choices / User
-          Consent Management) to ask for permission before any personalised advertising or
-          analytics cookies are stored.
+          FileZenith provides an in-app Cookie &amp; Consent banner supporting Google Consent Mode v2 so visitors can accept or decline optional analytics and advertising storage before granting consent.
         </p>
         <ul className="list-disc list-inside text-sm text-slate-600 space-y-2 pl-2">
           <li>
