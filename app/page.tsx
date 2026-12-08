@@ -30,7 +30,7 @@ const HOMEPAGE_FAQS = [
   },
   {
     q: 'Are my uploaded files or documents saved on any server?',
-    a: "Never. FileZenith operates on a strict 100% Zero-Server architecture. Your PDF is processed directly in your browser, helping keep your document processing private.",
+    a: 'No. Core PDF, image, and utility tools process files directly inside your browser where supported, with zero file uploads to FileZenith storage servers. Certain URL-fetch or third-party AI model helpers are documented separately on our Privacy and Data Processing pages.',
   },
   {
     q: 'Does FileZenith work on mobile devices and tablets?',
@@ -69,6 +69,15 @@ export const metadata: Metadata = {
 };
 
 const JSON_LD_SCHEMAS = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'FileZenith',
+    url: 'https://www.filezenith.com',
+    logo: 'https://www.filezenith.com/icon-512x512.png',
+    description: 'Free browser-based PDF, image, exam form, and utility tools with local processing where supported.',
+    sameAs: ['https://www.instagram.com/file_zenith/'],
+  },
   {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',

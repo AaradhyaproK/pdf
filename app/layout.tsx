@@ -58,11 +58,12 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/filezenith-logo.png', sizes: 'any', type: 'image/png' },
+      { url: '/icon-192x192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512x512.png', sizes: '512x512', type: 'image/png' },
     ],
     shortcut: '/filezenith-logo.png',
     apple: [
-      { url: '/filezenith-logo.png', sizes: '180x180', type: 'image/png' },
+      { url: '/icon-192x192.png', sizes: '192x192', type: 'image/png' },
     ],
   },
   openGraph: {
@@ -87,9 +88,13 @@ export const metadata: Metadata = {
     description: 'All-in-one private online file studio. 100+ tools. Zero server upload.',
     images: ['https://www.filezenith.com/filezenith-og.png'],
   },
-  verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '',
-  },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
   other: {
     'google-adsense-account': ADSENSE_PUBLISHER_ID,
   },

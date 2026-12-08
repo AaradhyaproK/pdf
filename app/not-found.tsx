@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Home, Search, FileText, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Home, FileText, ShieldCheck } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: '404 — Page Not Found',
@@ -43,9 +43,9 @@ export default function NotFound() {
           </Link>
         </div>
 
-        <div className="pt-4 border-t border-slate-100 flex items-center justify-center gap-2 text-xs text-slate-400 font-medium">
-          <ShieldCheck className="w-4 h-4 text-emerald-600" />
-          <span>100% Client-Side Private • FileZenith</span>
+        <div className="pt-4 border-t border-slate-100 flex items-center justify-center gap-2 text-xs text-slate-600 font-medium">
+          <ShieldCheck className="w-4 h-4 text-emerald-600" aria-hidden="true" />
+          <span>Privacy-First In-Browser Tools • FileZenith</span>
         </div>
       </div>
     </div>

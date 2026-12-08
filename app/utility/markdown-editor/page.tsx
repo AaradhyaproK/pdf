@@ -105,8 +105,8 @@ console.log("Markdown Live Editor Studio");
       .replace(/>/g, '&gt;')
       // Code blocks
       .replace(/```(\w*)\n([\s\S]*?)```/gim, (match, lang, code) => {
-        return `<div className="my-3 rounded-2xl bg-slate-900 text-slate-100 p-4 font-mono text-xs overflow-x-auto border border-slate-800 shadow-md">
-          <div className="text-[10px] font-black uppercase text-slate-500 pb-2 mb-2 border-b border-slate-800 flex justify-between">
+        return `<div class="my-3 rounded-2xl bg-slate-900 text-slate-100 p-4 font-mono text-xs overflow-x-auto border border-slate-800 shadow-md">
+          <div class="text-[10px] font-black uppercase text-slate-400 pb-2 mb-2 border-b border-slate-800 flex justify-between">
             <span>${lang || 'CODE'}</span>
             <span>UTF-8</span>
           </div>
@@ -118,33 +118,33 @@ console.log("Markdown Live Editor Studio");
         const cols = content.split('|').map((c: string) => c.trim());
         const isHeader = match.includes('---') || match.includes(':---');
         if (isHeader) return '';
-        const cells = cols.map((cell: string) => `<td className="p-2.5 border border-slate-200">${cell}</td>`).join('');
-        return `<tr className="hover:bg-slate-50/80">${cells}</tr>`;
+        const cells = cols.map((cell: string) => `<td class="p-2.5 border border-slate-200">${cell}</td>`).join('');
+        return `<tr class="hover:bg-slate-50/80">${cells}</tr>`;
       })
-      // Headings
-      .replace(/^#### (.*$)/gim, '<h4 className="text-sm font-black text-slate-900 mt-3 mb-1">$1</h4>')
-      .replace(/^### (.*$)/gim, '<h3 className="text-base font-black text-slate-900 mt-4 mb-1.5 flex items-center gap-1.5"><span className="w-1.5 h-4 bg-rose-500 rounded-full inline-block"></span>$1</h3>')
-      .replace(/^## (.*$)/gim, '<h2 className="text-lg font-black text-slate-900 mt-5 mb-2 border-b border-slate-200 pb-1.5">$1</h2>')
-      .replace(/^# (.*$)/gim, '<h1 className="text-2xl font-black text-slate-900 mt-6 mb-3 border-b-2 border-rose-500 pb-2">$1</h1>')
+      // Headings (rendered as H2-H4 inside the tool preview so page retains strictly one H1)
+      .replace(/^#### (.*$)/gim, '<h4 class="text-sm font-black text-slate-900 mt-3 mb-1">$1</h4>')
+      .replace(/^### (.*$)/gim, '<h3 class="text-base font-black text-slate-900 mt-4 mb-1.5 flex items-center gap-1.5"><span class="w-1.5 h-4 bg-rose-500 rounded-full inline-block"></span>$1</h3>')
+      .replace(/^## (.*$)/gim, '<h2 class="text-lg font-black text-slate-900 mt-5 mb-2 border-b border-slate-200 pb-1.5">$1</h2>')
+      .replace(/^# (.*$)/gim, '<h2 class="text-2xl font-black text-slate-900 mt-6 mb-3 border-b-2 border-rose-500 pb-2">$1</h2>')
       // Blockquotes
-      .replace(/^\> (.*$)/gim, '<blockquote className="border-l-4 border-rose-500 pl-3.5 py-1.5 my-3 text-slate-600 italic font-medium bg-rose-50/50 rounded-r-2xl">$1</blockquote>')
+      .replace(/^\> (.*$)/gim, '<blockquote class="border-l-4 border-rose-500 pl-3.5 py-1.5 my-3 text-slate-600 italic font-medium bg-rose-50/50 rounded-r-2xl">$1</blockquote>')
       // Formatting
-      .replace(/\*\*(.*?)\*\*/gim, '<strong className="font-black text-slate-900">$1</strong>')
-      .replace(/~~(.*?)~~/gim, '<del className="line-through text-slate-400">$1</del>')
-      .replace(/\*(.*?)\*/gim, '<em className="italic">$1</em>')
+      .replace(/\*\*(.*?)\*\*/gim, '<strong class="font-black text-slate-900">$1</strong>')
+      .replace(/~~(.*?)~~/gim, '<del class="line-through text-slate-500">$1</del>')
+      .replace(/\*(.*?)\*/gim, '<em class="italic">$1</em>')
       // Checkboxes & Task lists
-      .replace(/^\- \[x\] (.*$)/gim, '<div className="flex items-center gap-2 my-1 text-slate-800 font-medium"><input type="checkbox" checked disabled className="w-4 h-4 accent-rose-600 rounded" /> <span className="line-through text-slate-400">$1</span></div>')
-      .replace(/^\- \[ \] (.*$)/gim, '<div className="flex items-center gap-2 my-1 text-slate-800 font-medium"><input type="checkbox" disabled className="w-4 h-4 rounded" /> <span>$1</span></div>')
+      .replace(/^\- \[x\] (.*$)/gim, '<div class="flex items-center gap-2 my-1 text-slate-800 font-medium"><input type="checkbox" checked disabled class="w-4 h-4 accent-rose-600 rounded" /> <span class="line-through text-slate-500">$1</span></div>')
+      .replace(/^\- \[ \] (.*$)/gim, '<div class="flex items-center gap-2 my-1 text-slate-800 font-medium"><input type="checkbox" disabled class="w-4 h-4 rounded" /> <span>$1</span></div>')
       // Lists
-      .replace(/^\- (.*$)/gim, '<li className="ml-4 list-disc text-slate-700 font-medium my-0.5">$1</li>')
-      .replace(/^\d+\. (.*$)/gim, '<li className="ml-4 list-decimal text-slate-700 font-medium my-0.5">$1</li>')
+      .replace(/^\- (.*$)/gim, '<li class="ml-4 list-disc text-slate-700 font-medium my-0.5">$1</li>')
+      .replace(/^\d+\. (.*$)/gim, '<li class="ml-4 list-decimal text-slate-700 font-medium my-0.5">$1</li>')
       // Links & Images
-      .replace(/!\[(.*?)\]\((.*?)\)/gim, '<img alt="$1" src="$2" className="max-h-72 rounded-2xl shadow-md my-3 border border-slate-200" />')
-      .replace(/\[(.*?)\]\((.*?)\)/gim, '<a href="$2" target="_blank" rel="noopener" className="text-rose-600 font-bold hover:underline">$1</a>')
+      .replace(/!\[(.*?)\]\((.*?)\)/gim, '<img alt="$1" src="$2" class="max-h-72 rounded-2xl shadow-md my-3 border border-slate-200" />')
+      .replace(/\[(.*?)\]\((.*?)\)/gim, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-rose-600 font-bold hover:underline">$1</a>')
       // Inline Code
-      .replace(/`([^`]+)`/gim, '<code className="bg-slate-100 px-1.5 py-0.5 rounded-md text-xs font-mono text-rose-600 border border-slate-200 font-semibold">$1</code>')
+      .replace(/`([^`]+)`/gim, '<code class="bg-slate-100 px-1.5 py-0.5 rounded-md text-xs font-mono text-rose-600 border border-slate-200 font-semibold">$1</code>')
       // Horizontal Rule
-      .replace(/^---$/gim, '<hr className="my-6 border-t border-slate-200" />')
+      .replace(/^---$/gim, '<hr class="my-6 border-t border-slate-200" />')
       // Linebreaks
       .replace(/\n/g, '<br />');
 

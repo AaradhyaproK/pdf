@@ -3414,45 +3414,15 @@ export function generateToolSchemas(slug: string) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.filezenith.com';
   const pageUrl = `${siteUrl}${slug}`;
 
-  const orgSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    'name': 'FileZenith',
-    'url': siteUrl,
-    'logo': `${siteUrl}/filezenith-logo.png`,
-    'description': 'Free online PDF, image and utility tools. Private in-browser processing for documents and media.',
-    'parentOrganization': {
-      '@type': 'Organization',
-      'name': 'SNAB Innovations / Aurea',
-      'url': 'https://snab.co.in'
-    },
-    'sameAs': [
-      'https://twitter.com/filezenith',
-      'https://www.linkedin.com/company/snab-innovations',
-      'https://github.com/snab-innovations'
-    ]
+  const categoryHubMap: Record<string, { path: string; name: string }> = {
+    pdf: { path: '/pdf-tools', name: 'PDF Tools' },
+    image: { path: '/image-tools', name: 'Image Tools' },
+    utility: { path: '/utility-tools', name: 'Utility Tools' },
+    social: { path: '/social-tools', name: 'Social Tools' },
   };
-
-  const webSiteSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    'name': 'FileZenith',
-    'url': siteUrl,
-    'description': 'Free online PDF, image and utility tools. Private in-browser processing for documents and media.',
-    'publisher': {
-      '@type': 'Organization',
-      'name': 'SNAB Innovations / Aurea',
-      'url': 'https://snab.co.in'
-    },
-    'potentialAction': {
-      '@type': 'SearchAction',
-      'target': {
-        '@type': 'EntryPoint',
-        'urlTemplate': `${siteUrl}/studio?q={search_term_string}`
-      },
-      'query-input': 'required name=search_term_string'
-    }
-  };
+  const hubInfo = slug.startsWith('/tools/')
+    ? { path: '/govt-job-tools', name: 'Government Job Tools' }
+    : categoryHubMap[tool.category] || { path: '/utility-tools', name: 'Utility Tools' };
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -3467,8 +3437,8 @@ export function generateToolSchemas(slug: string) {
       {
         '@type': 'ListItem',
         'position': 2,
-        'name': tool.category === 'pdf' ? 'PDF Tools' : tool.category === 'image' ? 'Image Tools' : 'Utility Tools',
-        'item': `${siteUrl}/${tool.category}`
+        'name': hubInfo.name,
+        'item': `${siteUrl}${hubInfo.path}`
       },
       {
         '@type': 'ListItem',
@@ -3515,19 +3485,23 @@ export function generateToolSchemas(slug: string) {
   };
 
   const completeFaqs = getCompleteToolFaqs(tool);
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    'mainEntity': completeFaqs.map(faq => ({
-      '@type': 'Question',
-      'name': faq.question,
-      'acceptedAnswer': {
-        '@type': 'Answer',
-        'text': faq.answer
+  const faqSchema = completeFaqs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        'mainEntity': completeFaqs.map(faq => ({
+          '@type': 'Question',
+          'name': faq.question,
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': faq.answer
+          }
+        }))
       }
-    }))
-  };
+    : null;
 
-  return [orgSchema, webSiteSchema, breadcrumbSchema, webAppSchema, howToSchema, faqSchema];
+  return faqSchema
+    ? [breadcrumbSchema, webAppSchema, howToSchema, faqSchema]
+    : [breadcrumbSchema, webAppSchema, howToSchema];
 }
 

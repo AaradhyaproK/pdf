@@ -4,5 +4,11 @@
 /blog/*.webp
   Cache-Control: public, max-age=31536000, immutable
 
-/*.webp
+/bging*.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/bg-*.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/icon-*.png
   Cache-Control: public, max-age=31536000, immutable

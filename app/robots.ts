@@ -12,13 +12,13 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
       },
       {
-        userAgent: 'Googlebot',
+        userAgent: ['Googlebot', 'Bingbot'],
         allow: ['/', '/api/og'],
         disallow: '/api/',
       },
       {
         userAgent: ['GPTBot', 'ClaudeBot', 'PerplexityBot'],
-        allow: ['/llms.txt', '/llms-full.txt', '/llm.txt', '/api/og'],
+        allow: ['/llms.txt', '/llms-full.txt', '/api/og'],
         disallow: '/api/',
       },
       {

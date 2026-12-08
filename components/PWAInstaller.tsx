@@ -104,30 +104,32 @@ export function PWAInstaller() {
   if (isInstalled || !showInstallBanner) return null;
 
   return (
-    <div className="fixed bottom-16 left-4 right-4 sm:bottom-4 sm:left-auto sm:right-4 z-50 sm:max-w-sm bg-slate-900 text-white p-4.5 rounded-3xl shadow-2xl border border-slate-800 space-y-3 animate-in slide-in-from-bottom duration-300">
+    <div className="fixed bottom-24 left-4 right-4 sm:bottom-4 sm:left-auto sm:right-4 z-50 sm:max-w-sm bg-slate-900 text-white p-4.5 rounded-3xl shadow-2xl border border-slate-800 space-y-3 animate-in slide-in-from-bottom duration-300">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl bg-indigo-600 flex items-center justify-center text-white shrink-0 shadow-md">
-            <Smartphone className="w-5 h-5" />
+            <Smartphone className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
             <h4 className="text-xs font-black text-white flex items-center gap-1.5">
-              <span>Install FileZenith Mobile App</span>
-              <span className="text-[9px] bg-indigo-500/30 text-indigo-300 px-1.5 py-0.5 rounded font-extrabold">100% Offline</span>
+              <span>Install FileZenith App</span>
+              <span className="text-[9px] bg-indigo-500/30 text-indigo-200 px-1.5 py-0.5 rounded font-extrabold">Web App</span>
             </h4>
             <p className="text-[11px] text-slate-300 font-medium mt-0.5">
               {isIOS
-                ? 'Install on iPhone / iPad for instant offline PDF & photo editing.'
-                : 'Install web app to use all 100+ PDF & image tools offline anytime.'}
+                ? 'Add FileZenith to your iPhone / iPad Home Screen for fast access to browser tools.'
+                : 'Install FileZenith for quick Home Screen access to cached browser-based tools.'}
             </p>
           </div>
         </div>
         <button
+          type="button"
           onClick={handleDismiss}
-          className="text-slate-400 hover:text-white p-1 rounded-lg transition-colors"
+          className="text-slate-300 hover:text-white p-1 rounded-lg transition-colors cursor-pointer"
+          aria-label="Dismiss install banner"
           title="Dismiss"
         >
-          <X className="w-4 h-4" />
+          <X className="w-4 h-4" aria-hidden="true" />
         </button>
       </div>
 

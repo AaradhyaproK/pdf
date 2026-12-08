@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { ToolLayout } from '@/components/ToolLayout';
 import { toast } from 'sonner';
@@ -60,6 +60,14 @@ export const MASTER_TOOLS = [
 export default function FlagshipStudioPage() {
   const [activeCategory, setActiveCategory] = useState<'all' | 'pdf' | 'image'>('all');
   const [searchQuery, setSearchQuery] = useState('');
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const q = new URLSearchParams(window.location.search).get('q')?.trim();
+    if (q) {
+      queueMicrotask(() => setSearchQuery(q));
+    }
+  }, []);
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   const [selectedToolId, setSelectedToolId] = useState<string>('compress-pdf');
   const [isProcessing, setIsProcessing] = useState<boolean>(false);

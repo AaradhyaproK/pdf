@@ -327,7 +327,7 @@ function CategoryDeepDiveGuide({
             For more than a decade, online file converters, PDF editors, image optimizers, and calculator suites operated on a legacy cloud-centric architecture. Users were compelled to upload confidential bank statements, tax records, biometric identity cards, and personal photographs to remote third-party web servers. On those remote servers, third-party software converted or processed the documents before returning a temporary download link. This model created severe vulnerabilities: confidential files lingered in temporary server caches, data was vulnerable to man-in-the-middle interception, and commercial platforms frequently monetized user data or subjected visitors to strict daily quotas and aggressive subscription paywalls.
           </p>
           <p>
-            FileZenith was engineered from the ground up to obsolete this privacy compromise. Powered by cutting-edge WebAssembly (Wasm), modern HTML5 Canvas, Web Workers, and the Web Cryptography API, every tool in our <strong>{categoryName}</strong> suite executes directly inside your web browser sandbox. Zero bytes of your files or personal records are ever transmitted over the internet or saved to remote databases. Your computer or mobile device processor executes all mathematical operations locally. This client-side architecture guarantees absolute data privacy, meets GDPR and HIPAA compliance standards by design, and eliminates upload queue bottlenecks.
+            FileZenith is designed for privacy-sensitive workflows. Powered by browser WebAssembly (Wasm), HTML5 Canvas, and Web APIs where supported, core tools in our <strong>{categoryName}</strong> suite process your documents locally in your web browser without uploading document files to FileZenith storage servers. Your computer or mobile device executes local conversions directly, avoiding server upload queues.
           </p>
         </div>
 
@@ -383,7 +383,7 @@ function CategoryDeepDiveGuide({
             </div>
           </div>
           <p className="pt-1">
-            Every tool in this category is pre-calibrated to output files matching these exact specifications, eliminating trial-and-error rejections and ensuring 100% submission success on your first attempt.
+            Each sizing preset helps prepare files to match typical guidelines, though file requirements can change. Confirm the latest dimensions, format, and size limits on the official application portal before uploading.
           </p>
         </div>
 
@@ -491,21 +491,7 @@ export function CategoryHubPage({
     ],
   };
 
-  // 3. FAQPage Schema
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: category.faqs.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer,
-      },
-    })),
-  };
-
-  // 4. SoftwareApplication Schema
+  // 3. SoftwareApplication Schema (FAQPage is emitted once inside CategoryFaqSection for exact activeFaqs parity)
   const softwareAppSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
@@ -738,7 +724,7 @@ export function CategoryHubPage({
 
   return (
     <main className="min-h-screen bg-slate-50/70 text-slate-900">
-      {/* Inject Structured Data Schemas */}
+      {/* Inject Structured Data Schemas (single FAQPage emitted inside CategoryFaqSection) */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
@@ -746,10 +732,6 @@ export function CategoryHubPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <script
         type="application/ld+json"
@@ -763,6 +745,8 @@ export function CategoryHubPage({
           <img
             src={hubBgImage}
             alt={`${category.h1} Studio`}
+            width={1200}
+            height={675}
             className="w-full h-full object-cover object-center scale-[1.02] transform-gpu"
           />
           {/* Precision Center-Vignette: Keeps center text razor-sharp while showcasing colorful 3D file icons on flanks */}
@@ -905,13 +889,13 @@ export function CategoryHubPage({
                 </div>
                 <div>
                   <h2 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
-                    Most Popular &amp; Recommended Tools
+                    Most Popular Workflow Tools
                   </h2>
-                  <p className="text-xs text-slate-500 font-medium">Top tools chosen by users every day</p>
+                  <p className="text-xs text-slate-600 font-medium">Frequently used tools for common file and document tasks</p>
                 </div>
               </div>
-              <span className="text-[10px] font-black text-amber-700 uppercase tracking-wider bg-amber-50 px-3 py-1 rounded-full border border-amber-200 shadow-2xs">
-                ★ Top Rated
+              <span className="text-[10px] font-black text-amber-800 uppercase tracking-wider bg-amber-50 px-3 py-1 rounded-full border border-amber-200 shadow-2xs">
+                Popular Tasks
               </span>
             </div>
 

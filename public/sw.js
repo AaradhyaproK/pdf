@@ -1,66 +1,77 @@
-// FileZenith Offline PWA Cache Engine
-const CACHE_NAME = 'filezenith-v2';
+// FileZenith PWA Cache Engine (Static App Shell + Hashed Next Assets)
+const CACHE_NAME = 'filezenith-v3';
 const PRECACHE_ASSETS = [
   '/',
-  '/studio',
   '/manifest.json',
+  '/icon-192x192.png',
+  '/icon-512x512.png',
   '/filezenith-logo.png',
-  '/pdf/compress',
-  '/pdf/edit',
-  '/image/pics-to-pdf',
-  '/image/passport-maker',
-  '/image/remove-background',
 ];
 
-// Install Event - Pre-cache shell assets
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(PRECACHE_ASSETS);
-    }).then(() => self.skipWaiting())
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll(PRECACHE_ASSETS))
+      .then(() => self.skipWaiting())
   );
 });
 
-// Activate Event - Clean up old caches
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cache) => {
-          if (cache !== CACHE_NAME) {
-            return caches.delete(cache);
-          }
-        })
-      );
-    }).then(() => self.clients.claim())
+    caches
+      .keys()
+      .then((cacheNames) =>
+        Promise.all(
+          cacheNames.map((cache) => (cache !== CACHE_NAME ? caches.delete(cache) : undefined))
+        )
+      )
+      .then(() => self.clients.claim())
   );
 });
 
-// Fetch Event - Stale-while-revalidate for static assets, network-first for pages
 self.addEventListener('fetch', (event) => {
   const request = event.request;
-
-  // Ignore non-GET requests, API, admin, and Next.js static/HMR assets
   const url = new URL(request.url);
+
+  // Only cache same-origin GET requests; never intercept APIs, admin, or dev HMR streams.
   if (
     request.method !== 'GET' ||
+    url.origin !== self.location.origin ||
     url.pathname.startsWith('/api/') ||
     url.pathname.startsWith('/admin/') ||
-    url.pathname.startsWith('/_next/') ||
-    url.pathname.includes('webpack') ||
-    url.pathname.includes('turbopack') ||
-    url.pathname.includes('hot-reloader')
+    url.pathname.includes('hot-reloader') ||
+    url.pathname.includes('webpack-hmr')
   ) {
     return;
   }
 
-  // Network-first strategy for HTML pages, fallback to cache
-  if (request.headers.get('accept')?.includes('text/html')) {
+  // Immutable hashed /_next/static/* assets: cache-first so visited local tools hydrate offline.
+  if (url.pathname.startsWith('/_next/static/')) {
+    event.respondWith(
+      caches.match(request).then((cachedResponse) => {
+        if (cachedResponse) return cachedResponse;
+        return fetch(request).then((networkResponse) => {
+          if (networkResponse && networkResponse.ok && networkResponse.type === 'basic') {
+            const responseClone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone));
+          }
+          return networkResponse;
+        });
+      })
+    );
+    return;
+  }
+
+  // Network-first for HTML navigations; only cache HTTP 200 responses.
+  if (request.mode === 'navigate' || request.headers.get('accept')?.includes('text/html')) {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const responseClone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone));
+          if (response && response.ok && response.type === 'basic') {
+            const responseClone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone));
+          }
           return response;
         })
         .catch(() => caches.match(request).then((res) => res || caches.match('/')))
@@ -68,19 +79,19 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first strategy for static assets (images, fonts, scripts, WASM)
+  // Stale-while-revalidate for same-origin static files (images, fonts, scripts).
   event.respondWith(
     caches.match(request).then((cachedResponse) => {
-      if (cachedResponse) {
-        return cachedResponse;
-      }
-      return fetch(request).then((networkResponse) => {
-        if (networkResponse && networkResponse.status === 200) {
-          const responseClone = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone));
-        }
-        return networkResponse;
-      });
+      const fetchPromise = fetch(request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.ok && networkResponse.type === 'basic') {
+            const responseClone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone));
+          }
+          return networkResponse;
+        })
+        .catch(() => cachedResponse);
+      return cachedResponse || fetchPromise;
     })
   );
 });
