@@ -288,7 +288,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
 
   '/pdf/protect': {
     slug: '/pdf/protect',
-    title: 'Password Protect PDF Free Online — Encrypt PDF with 128-Bit AES',
+    title: 'Password Protect PDF Free Online — Encrypt PDF with 128-Bit RC4',
     metaTitle: 'Password Protect PDF Free Online — 128-Bit Encryption (Safe)',
     description: 'Password protect PDF free online in browser. Encrypt PDF files with 128-bit security 100% privately with zero server uploads. Protect your PDF now!',
     keywords: [
@@ -303,7 +303,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     howToSteps: [
       { title: 'Upload PDF Document', text: 'Select or drag and drop the PDF file you wish to secure with password encryption.' },
       { title: 'Enter Strong Password', text: 'Type your secure password and set custom permissions (disable printing, copying text, or editing).' },
-      { title: 'Encrypt & Download PDF', text: 'Click Protect PDF to apply client-side AES encryption and download your secure PDF file.' }
+      { title: 'Encrypt & Download PDF', text: 'Click Protect PDF to apply client-side 128-bit RC4 encryption and download your secure PDF file.' }
     ],
     faqs: [
       { question: 'How do I password protect a PDF file for free online?', answer: 'Simply upload your PDF to FileZenith’s Password Protect PDF tool, enter your desired password, set restriction permissions, and click Protect PDF to download your encrypted file.' },

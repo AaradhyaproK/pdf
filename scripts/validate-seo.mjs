@@ -348,7 +348,22 @@ export function validateBuiltSite({ root = ROOT } = {}) {
     errors.push('app/api/contact/route.ts logs potentially sensitive contact payload fields');
   }
 
-  // 9. Ensure sitemap contains no redirected routes or hash fragments
+  // 9. Ensure sitemap contains no redirected routes, hash fragments, or invalid XML entities
+  const builtSitemapPath = path.join(root, '.next', 'server', 'app', 'sitemap.xml.body');
+  if (fs.existsSync(builtSitemapPath)) {
+    const rawXml = fs.readFileSync(builtSitemapPath, 'utf8');
+    const lines = rawXml.split(/\r?\n/);
+    for (let idx = 0; idx < lines.length; idx++) {
+      const m = lines[idx].match(/&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)/);
+      if (m) {
+        errors.push(`sitemap.xml contains unescaped '&' at line ${idx + 1}, col ${(m.index ?? 0) + 1}`);
+        break;
+      }
+    }
+    if (!rawXml.includes('<urlset ') || !rawXml.trim().endsWith('</urlset>')) {
+      errors.push('sitemap.xml is missing valid <urlset> root element');
+    }
+  }
   const sitemapPaths = extractSitemapPaths(root);
   for (const p of sitemapPaths) {
     if (p.includes('#')) {

@@ -8,6 +8,16 @@ import { getAllPosts } from '@/lib/blog';
 
 const FALLBACK_DATE = new Date('2026-12-08T00:00:00.000Z');
 
+// Next.js injects URL and <image:loc> strings directly into XML templates without escaping '&'
+function escapeXmlUrl(url: string): string {
+  return url
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
 function getFileMtime(relPath: string, fallback = FALLBACK_DATE): Date {
   try {
     const abs = path.join(/*turbopackIgnore: true*/ process.cwd(), relPath);
@@ -157,5 +167,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  return Array.from(routeMap.values());
+  return Array.from(routeMap.values()).map((entry) => ({
+    ...entry,
+    url: escapeXmlUrl(entry.url),
+    images: entry.images?.map((img) => escapeXmlUrl(img)),
+  }));
 }
