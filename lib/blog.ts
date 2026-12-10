@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import readingTime from 'reading-time';
+import bundledPosts from './blog-data.generated.json';
 
 export interface BlogFaq {
   q: string;
@@ -146,24 +147,47 @@ export function extractFaqsFromContent(content: string): BlogFaq[] {
   return faqs;
 }
 
-// Get static MDX posts from filesystem
+function getBundledPosts(): BlogPost[] {
+  return bundledPosts as BlogPost[];
+}
+
+function hasFilesystemBlogDir(): boolean {
+  try {
+    return fs.existsSync(BLOG_DIRECTORY);
+  } catch {
+    return false;
+  }
+}
+
+// Get static MDX posts from filesystem when available (Node dev/build), falling back to build-time JSON bundle on Workers/Edge runtimes
 export function getAllPosts(): BlogPost[] {
-  if (!fs.existsSync(BLOG_DIRECTORY)) {
-    return [];
+  if (!hasFilesystemBlogDir()) {
+    return getBundledPosts();
   }
 
-  const fileNames = fs.readdirSync(BLOG_DIRECTORY);
-  const mdxFiles = fileNames.filter((fileName) => fileName.endsWith('.mdx'));
+  try {
+    const fileNames = fs.readdirSync(BLOG_DIRECTORY);
+    const mdxFiles = fileNames.filter((fileName) => fileName.endsWith('.mdx'));
+    if (mdxFiles.length === 0) {
+      return getBundledPosts();
+    }
 
-  const posts = mdxFiles
-    .map((fileName) => {
-      const slug = fileName.replace(/\.mdx$/, '');
-      return getPostBySlug(slug);
-    })
-    .filter((post): post is BlogPost => post !== null);
+    const posts = mdxFiles
+      .map((fileName) => {
+        const slug = fileName.replace(/\.mdx$/, '');
+        return getPostBySlug(slug);
+      })
+      .filter((post): post is BlogPost => post !== null);
 
-  // Sort descending by date
-  return posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    if (posts.length === 0) {
+      return getBundledPosts();
+    }
+
+    // Sort descending by date
+    return posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  } catch {
+    return getBundledPosts();
+  }
 }
 
 // Lightweight list summary without heavy full MDX content for index & homepage cards
@@ -175,7 +199,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
   try {
     const fullPath = path.join(BLOG_DIRECTORY, `${slug}.mdx`);
     if (!fs.existsSync(fullPath)) {
-      return null;
+      return getBundledPosts().find((p) => p.slug === slug) ?? null;
     }
 
     const fileContents = fs.readFileSync(fullPath, 'utf8');
@@ -200,6 +224,8 @@ export function getPostBySlug(slug: string): BlogPost | null {
       faqs,
     };
   } catch (error) {
+    const fallback = getBundledPosts().find((p) => p.slug === slug);
+    if (fallback) return fallback;
     console.error(`Error reading blog post ${slug}:`, error);
     return null;
   }

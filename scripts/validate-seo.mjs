@@ -374,6 +374,32 @@ export function validateBuiltSite({ root = ROOT } = {}) {
     }
   }
 
+  // 10. Ensure blog bundle JSON stays in sync with content/blog/*.mdx for Cloudflare Workers runtime
+  const blogDir = path.join(root, 'content', 'blog');
+  const bundledBlogPath = path.join(root, 'lib', 'blog-data.generated.json');
+  const mdxCount = fs.existsSync(blogDir)
+    ? fs.readdirSync(blogDir).filter((f) => f.endsWith('.mdx')).length
+    : 0;
+  if (!fs.existsSync(bundledBlogPath)) {
+    errors.push('Missing lib/blog-data.generated.json. Run `node scripts/generate-blog-data.mjs`.');
+  } else {
+    try {
+      const bundled = JSON.parse(fs.readFileSync(bundledBlogPath, 'utf8'));
+      if (!Array.isArray(bundled) || bundled.length !== mdxCount) {
+        errors.push(`lib/blog-data.generated.json has ${Array.isArray(bundled) ? bundled.length : 0} posts !== ${mdxCount} MDX files`);
+      }
+    } catch (err) {
+      errors.push(`Invalid JSON in lib/blog-data.generated.json (${err.message})`);
+    }
+  }
+  const builtBlogIndex = path.join(htmlDir, 'blog.html');
+  if (fs.existsSync(builtBlogIndex)) {
+    const blogHtml = fs.readFileSync(builtBlogIndex, 'utf8');
+    if (blogHtml.includes('0+ Verified Tutorials') || !blogHtml.includes(`${mdxCount}+`)) {
+      errors.push(`/blog rendered empty or mismatched post count instead of ${mdxCount}+`);
+    }
+  }
+
   return {
     errors,
     warnings,
