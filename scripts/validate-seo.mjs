@@ -395,7 +395,8 @@ export function validateBuiltSite({ root = ROOT } = {}) {
   const builtBlogIndex = path.join(htmlDir, 'blog.html');
   if (fs.existsSync(builtBlogIndex)) {
     const blogHtml = fs.readFileSync(builtBlogIndex, 'utf8');
-    if (blogHtml.includes('0+ Verified Tutorials') || !blogHtml.includes(`${mdxCount}+`)) {
+    const plainBlog = stripHtmlTags(blogHtml.replace(/<!--[\s\S]*?-->/g, ''));
+    if (plainBlog.includes('0+ Verified Tutorials') || !plainBlog.includes(`${mdxCount}+`)) {
       errors.push(`/blog rendered empty or mismatched post count instead of ${mdxCount}+`);
     }
   }
