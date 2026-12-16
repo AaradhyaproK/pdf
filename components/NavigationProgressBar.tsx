@@ -69,7 +69,7 @@ export function NavigationProgressBar() {
       aria-hidden="true"
     >
       <div
-        className="h-full bg-gradient-to-r from-indigo-500 via-indigo-600 to-indigo-400 transition-all duration-150 ease-out shadow-[0_0_10px_rgba(99,102,241,0.7)]"
+        className="h-full bg-[#c93b35] transition-all duration-150 ease-out"
         style={{ width: `${progress}%`, opacity: visible ? 1 : 0 }}
       />
     </div>

@@ -113,17 +113,16 @@ export function MobileBottomNav() {
             <span className="text-[9px] mt-0.5 z-10 tracking-tight font-medium">PDF</span>
           </button>
 
-          {/* 3. Create PDF (Center Highlighted Transparent Liquid Glass Orb) */}
+          {/* 3. Create PDF (Monochrome Center CTA per Design.md) */}
           <Link
             prefetch={false}
             href="/image/pics-to-pdf"
-            className="relative flex flex-col items-center justify-center -mt-5 active:scale-90 transition-transform duration-150 group"
+            className="relative flex flex-col items-center justify-center -mt-4 active:scale-95 transition-transform duration-150 group"
           >
-            <div className="w-12 h-12 rounded-full liquid-orb-glow flex items-center justify-center relative group-hover:scale-105 transition-transform">
-              <div className="absolute top-1 left-2.5 w-3.5 h-1.5 rounded-full bg-white/80 blur-[0.5px]" />
-              <FilePlus className="w-5 h-5 text-slate-800 drop-shadow-xs" />
+            <div className="w-11 h-11 rounded-full bg-[#242322] text-white flex items-center justify-center shadow-[0_4px_12px_rgba(36,35,34,0.2)]">
+              <FilePlus className="w-5 h-5 text-white" />
             </div>
-            <span className="text-[9px] font-extrabold text-slate-800 mt-1 tracking-tight">Create PDF</span>
+            <span className="text-[10px] font-medium text-[#242322] mt-1 tracking-tight">Create PDF</span>
           </Link>
 
           {/* 4. Image Studio Sheet Trigger */}

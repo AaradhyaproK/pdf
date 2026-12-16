@@ -1653,102 +1653,101 @@ export function LandingToolGrid() {
       {/* Search Input & Horizontal Swipeable Category Pills Bar */}
       <div className="space-y-4 sm:space-y-6">
 
-        {/* Compact App Search Input */}
-        <div className="relative max-w-2xl mx-auto shadow-md rounded-full">
-          <div className="absolute inset-y-0 left-0 pl-4 sm:pl-5 flex items-center pointer-events-none text-slate-400">
-            <Search className="w-4 h-4 sm:w-5 sm:h-5 text-rose-500" />
+        {/* Clean Text Input (Tailscale crisp 44px height, 6px radius, warm hairline border) */}
+        <div className="relative max-w-2xl mx-auto">
+          <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#5c5955]">
+            <Search className="w-4 h-4 text-[#5c5955]" aria-hidden="true" />
           </div>
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search tool (e.g. Merge, Compress 200KB, PNG to JPG)..."
-            className="w-full pl-10 sm:pl-13 pr-10 sm:pr-12 py-3 sm:py-4 bg-white border border-slate-300 sm:border-2 sm:border-slate-200 rounded-full text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm font-semibold focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 transition-all shadow-inner"
+            aria-label="Search tools directory"
+            className="w-full h-11 pl-10 pr-10 bg-white border border-[#e6e3dd] rounded-[6px] text-[#242322] placeholder:text-[#5c5955] text-sm font-medium focus:outline-none focus:border-[#242322] transition-colors"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
+              className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#5c5955] hover:text-[#242322] transition-colors cursor-pointer"
               aria-label="Clear search"
             >
-              <X className="w-4 h-4 sm:w-5 sm:h-5" />
+              <X className="w-4 h-4" />
             </button>
           )}
         </div>
 
-        {/* 1-Thumb Touch Swipeable Category Pills */}
-        <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-2 scrollbar-none flex-nowrap sm:flex-wrap sm:justify-center sm:overflow-visible px-1">
-          {[
-            { id: 'all', label: 'All Tools', count: categoryCounts.all },
-            { id: 'exam', label: 'Exam & Govt Forms', count: categoryCounts.exam },
-            { id: 'organize', label: 'Merge & Organize', count: categoryCounts.organize },
-            { id: 'compress', label: 'Compress & Optimize', count: categoryCounts.compress },
-            { id: 'convert-to', label: 'Convert to PDF', count: categoryCounts['convert-to'] },
-            { id: 'convert-from', label: 'Convert from PDF', count: categoryCounts['convert-from'] },
-            { id: 'edit-security', label: 'Edit & Security', count: categoryCounts['edit-security'] },
-            { id: 'image', label: 'Image Studio', count: categoryCounts.image },
-            { id: 'utility', label: 'Daily Utilities', count: categoryCounts.utility },
-            { id: 'social', label: 'Social & Chat Tools', count: categoryCounts.social },
-          ].map((pill) => {
-            const isActive = activeFilter === pill.id;
-            return (
-              <button
-                key={pill.id}
-                onClick={() => setActiveFilter(pill.id as CategoryFilter)}
-                className={`fz-pill ${isActive ? 'active' : ''}`}
-              >
-                <span>{pill.label}</span>
-                <span
-                  className={`px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-black ${
-                    isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
-                  }`}
+        {/* Signature Cal.com nav-pill-group Filter Bar */}
+        <div className="flex justify-center px-1">
+          <div className="fz-pill-group inline-flex flex-wrap items-center justify-center gap-1 rounded-[16px] max-w-full">
+            {[
+              { id: 'all', label: 'All Tools', count: categoryCounts.all },
+              { id: 'exam', label: 'Exam & Govt Forms', count: categoryCounts.exam },
+              { id: 'organize', label: 'Merge & Organize', count: categoryCounts.organize },
+              { id: 'compress', label: 'Compress & Optimize', count: categoryCounts.compress },
+              { id: 'convert-to', label: 'Convert to PDF', count: categoryCounts['convert-to'] },
+              { id: 'convert-from', label: 'Convert from PDF', count: categoryCounts['convert-from'] },
+              { id: 'edit-security', label: 'Edit & Security', count: categoryCounts['edit-security'] },
+              { id: 'image', label: 'Image Studio', count: categoryCounts.image },
+              { id: 'utility', label: 'Daily Utilities', count: categoryCounts.utility },
+              { id: 'social', label: 'Social & Chat Tools', count: categoryCounts.social },
+            ].map((pill) => {
+              const isActive = activeFilter === pill.id;
+              return (
+                <button
+                  key={pill.id}
+                  onClick={() => setActiveFilter(pill.id as CategoryFilter)}
+                  className={`fz-pill ${isActive ? 'active' : ''}`}
                 >
-                  {pill.count}
-                </span>
-              </button>
-            );
-          })}
+                  <span>{pill.label}</span>
+                  <span className="px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-[#f5f5f5] text-[#4b5563]">
+                    {pill.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Category Hubs Shortcut Links */}
-        <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2">
-          <span className="text-[10px] uppercase tracking-wider text-slate-600 font-extrabold flex items-center gap-1">
-            <Layers className="w-3 h-3 text-slate-500" />
-            Topical Category Hubs:
+        <div className="pt-1 flex flex-col sm:flex-row items-center justify-center gap-2">
+          <span className="text-[11px] uppercase tracking-wider text-[#4b5563] font-semibold flex items-center gap-1">
+            <Layers className="w-3 h-3 text-[#4b5563]" aria-hidden="true" />
+            Category Hubs:
           </span>
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full no-scrollbar flex-wrap justify-center px-1">
-            <Link href="/image-tools" prefetch={false} className="group fz-hub-pill">
-              <ImageIcon className="w-3.5 h-3.5 text-sky-600 group-hover:text-white" />
+            <Link href="/image-tools" prefetch={false} className="fz-hub-pill">
+              <ImageIcon className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Image Tools</span>
             </Link>
-            <Link href="/pdf-tools" prefetch={false} className="group fz-hub-pill">
-              <FileText className="w-3.5 h-3.5 text-rose-600 group-hover:text-white" />
+            <Link href="/pdf-tools" prefetch={false} className="fz-hub-pill">
+              <FileText className="w-3.5 h-3.5" aria-hidden="true" />
               <span>PDF Tools</span>
             </Link>
-            <Link href="/utility-tools" prefetch={false} className="group fz-hub-pill">
-              <Calculator className="w-3.5 h-3.5 text-emerald-600 group-hover:text-white" />
+            <Link href="/utility-tools" prefetch={false} className="fz-hub-pill">
+              <Calculator className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Daily Utilities</span>
             </Link>
-            <Link href="/calculators" prefetch={false} className="group fz-hub-pill">
-              <Calculator className="w-3.5 h-3.5 text-emerald-600 group-hover:text-white" />
+            <Link href="/calculators" prefetch={false} className="fz-hub-pill">
+              <Calculator className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Calculators</span>
             </Link>
-            <Link href="/private-file-tools" prefetch={false} className="group fz-hub-pill">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 group-hover:text-white" />
+            <Link href="/private-file-tools" prefetch={false} className="fz-hub-pill">
+              <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Private File Tools</span>
             </Link>
-            <Link href="/govt-job-tools" prefetch={false} className="group fz-hub-pill">
-              <UserCheck className="w-3.5 h-3.5 text-rose-600 group-hover:text-white" />
-              <span>Govt Job & ID Tools</span>
+            <Link href="/govt-job-tools" prefetch={false} className="fz-hub-pill">
+              <UserCheck className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Govt Job &amp; ID Tools</span>
             </Link>
-            <Link href="/csc-cyber-cafe-tools" prefetch={false} className="group fz-hub-pill bg-amber-50 text-amber-900 hover:bg-amber-600 border-amber-300/80 font-extrabold">
-              <Printer className="w-3.5 h-3.5 text-amber-600 group-hover:text-white" />
+            <Link href="/csc-cyber-cafe-tools" prefetch={false} className="fz-hub-pill">
+              <Printer className="w-3.5 h-3.5" aria-hidden="true" />
               <span>CSC &amp; Cyber Cafe Tools</span>
             </Link>
-            <Link href="/hi" prefetch={false} className="group fz-hub-pill bg-indigo-50 text-indigo-800 hover:bg-indigo-600 border-indigo-200 font-extrabold">
+            <Link href="/hi" prefetch={false} className="fz-hub-pill">
               <span>हिंदी टूल्स (Hindi)</span>
             </Link>
-            <Link href="/mr" prefetch={false} className="group fz-hub-pill bg-orange-50 text-orange-800 hover:bg-orange-600 border-orange-200 font-extrabold">
+            <Link href="/mr" prefetch={false} className="fz-hub-pill">
               <span>मराठी टूल्स (Marathi)</span>
             </Link>
           </div>
@@ -1756,10 +1755,9 @@ export function LandingToolGrid() {
       </div>
 
       {/* Grid Results Title Header */}
-      <div className="flex items-center justify-between border-b border-slate-200 pb-2.5 pt-1 px-1">
-        <div className="flex items-center gap-2">
-          <div className="w-2.5 h-2.5 rounded-full bg-rose-600 animate-pulse" />
-          <h2 className="text-base sm:text-2xl font-black text-slate-900 tracking-tight">
+      <div className="flex items-center justify-between border-b border-[#e5e7eb] pb-3 pt-1 px-1">
+        <div className="flex items-center gap-2.5">
+          <h2 className="fz-display text-xl sm:text-3xl text-[#111111]">
             {activeFilter === 'all'
               ? 'Every Tool At Your Fingertips'
               : activeFilter === 'organize'
@@ -1779,7 +1777,7 @@ export function LandingToolGrid() {
               : 'Daily Utilities'}
           </h2>
         </div>
-        <span className="text-[10px] sm:text-xs font-extrabold text-slate-500 bg-white px-2.5 py-1 rounded-full border border-slate-200">
+        <span className="text-xs font-medium text-[#4b5563] bg-[#f5f5f5] px-3 py-1 rounded-full border border-[#e5e7eb]">
           {filteredTools.length} Tools
         </span>
       </div>
@@ -1889,12 +1887,12 @@ export function LandingToolGrid() {
         </div>
       ) : (
         /* Empty State */
-        <div className="text-center py-12 px-4 bg-white rounded-2xl border border-slate-200 space-y-3">
-          <div className="w-12 h-12 rounded-full bg-rose-50 text-rose-500 flex items-center justify-center mx-auto">
-            <Search className="w-6 h-6" />
+        <div className="text-center py-12 px-4 bg-[#f5f4f1] rounded-[14px] border border-[#e6e3dd] space-y-3">
+          <div className="w-11 h-11 rounded-full bg-white border border-[#e6e3dd] text-[#242322] flex items-center justify-center mx-auto">
+            <Search className="w-5 h-5" />
           </div>
-          <h3 className="text-base font-black text-slate-900">No tools found matching &quot;{searchQuery}&quot;</h3>
-          <p className="text-xs text-slate-500 max-w-md mx-auto font-medium">
+          <h3 className="text-base font-medium text-[#242322]">No tools found matching &quot;{searchQuery}&quot;</h3>
+          <p className="text-sm text-[#474542] max-w-md mx-auto">
             Try searching for &quot;merge&quot;, &quot;compress&quot;, &quot;png&quot;, or click reset.
           </p>
           <button
@@ -1902,7 +1900,7 @@ export function LandingToolGrid() {
               setSearchQuery('');
               setActiveFilter('all');
             }}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-rose-600 text-white rounded-xl text-xs font-bold hover:bg-rose-700 transition-colors shadow-md cursor-pointer"
+            className="fz-btn-primary"
           >
             <X className="w-4 h-4" />
             Reset All Filters

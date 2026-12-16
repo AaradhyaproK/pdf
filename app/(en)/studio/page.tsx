@@ -142,35 +142,33 @@ export default function FlagshipStudioPage() {
     >
       <div className="max-w-6xl mx-auto space-y-10">
         {/* Master Banner & Quick Workspace */}
-        <div className="bg-gradient-to-br from-indigo-900 via-slate-900 to-slate-950 p-8 sm:p-12 rounded-3xl text-white shadow-xl space-y-8 relative overflow-hidden">
-          <div className="absolute -right-12 -top-12 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="space-y-3 relative z-10">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 font-extrabold text-xs border border-indigo-500/30">
-              <Sparkles className="w-3.5 h-3.5" /> Flagship All-in-One Master Workspace
+        <div className="bg-white p-8 sm:p-12 rounded-[16px] text-[#242322] border border-[#e6e3dd] space-y-8">
+          <div className="space-y-3">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-[#f5f4f1] text-[#242322] font-mono font-semibold text-xs border border-[#e6e3dd]">
+              <Sparkles className="w-3.5 h-3.5 text-[#c93b35]" /> Flagship All-in-One Master Workspace
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
-              One Single Page. All 100+ Tools At A Glance.
+            <h2 className="fz-display text-2xl sm:text-4xl text-[#242322]">
+              One Single Page. All Tools At A Glance.
             </h2>
-            <p className="text-slate-300 text-xs sm:text-sm max-w-2xl">
+            <p className="text-[#474542] text-xs sm:text-sm max-w-2xl leading-relaxed">
               Upload any document or image once and execute PDF compression, editing, OCR, format conversions, passport photos, and background removal seamlessly.
             </p>
           </div>
 
           {/* Master Drag & Drop File Upload */}
-          <div className="bg-white/10 backdrop-blur-md p-6 sm:p-8 rounded-2xl border border-white/20 text-center space-y-4 relative z-10">
-            <div className="w-14 h-14 rounded-2xl bg-indigo-600/80 text-white flex items-center justify-center mx-auto shadow-md">
-              <Upload className="w-7 h-7" />
+          <div className="bg-[#faf9f7] p-6 sm:p-8 rounded-[12px] border border-dashed border-[#d6d3ce] text-center space-y-4">
+            <div className="w-12 h-12 rounded-[8px] bg-[#242322] text-white flex items-center justify-center mx-auto">
+              <Upload className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-white">Upload PDFs or Images into Master Studio</h3>
-              <p className="text-xs text-slate-300 mt-1">
+              <h3 className="text-lg font-semibold text-[#242322]">Upload PDFs or Images into Master Studio</h3>
+              <p className="text-xs text-[#5c5955] mt-1">
                 Supports PDF, JPG, PNG, WebP, HEIC files. 100% private client-side processing.
               </p>
             </div>
 
-            <label className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-slate-900 font-black text-sm shadow-lg transition-all cursor-pointer">
-              <Upload className="w-4 h-4 text-indigo-600" />
+            <label className="fz-btn-primary px-6 py-3.5 text-sm cursor-pointer">
+              <Upload className="w-4 h-4 text-white" />
               <span>Upload Files to Master Studio</span>
               <input
                 type="file"
@@ -182,10 +180,10 @@ export default function FlagshipStudioPage() {
             </label>
 
             {uploadedFiles.length > 0 && (
-              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold text-indigo-200">
+              <div className="pt-4 border-t border-[#e6e3dd] flex flex-wrap items-center justify-center gap-2 text-xs font-semibold text-[#242322]">
                 <span>Loaded ({uploadedFiles.length} files):</span>
                 {uploadedFiles.map((f, i) => (
-                  <span key={i} className="bg-white/20 text-white px-2.5 py-1 rounded-lg text-[11px] truncate max-w-[150px]">
+                  <span key={i} className="bg-white border border-[#e6e3dd] text-[#242322] px-2.5 py-1 rounded-[6px] text-[11px] truncate max-w-[150px]">
                     {f.name}
                   </span>
                 ))}
@@ -196,29 +194,23 @@ export default function FlagshipStudioPage() {
 
         {/* Tools Catalog Bar & Search (All 20 Tools at a Glance) */}
         <div className="space-y-6">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
-            <div className="flex items-center gap-2 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-5 rounded-[14px] border border-[#e6e3dd]">
+            <div className="fz-pill-group">
               <button
                 onClick={() => setActiveCategory('all')}
-                className={`px-4 py-2 rounded-xl text-xs font-black transition-all ${
-                  activeCategory === 'all' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'
-                }`}
+                className={`fz-pill ${activeCategory === 'all' ? 'active' : ''}`}
               >
                 All Tools ({MASTER_TOOLS.length})
               </button>
               <button
                 onClick={() => setActiveCategory('pdf')}
-                className={`px-4 py-2 rounded-xl text-xs font-black transition-all ${
-                  activeCategory === 'pdf' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'
-                }`}
+                className={`fz-pill ${activeCategory === 'pdf' ? 'active' : ''}`}
               >
                 PDF Tools (10)
               </button>
               <button
                 onClick={() => setActiveCategory('image')}
-                className={`px-4 py-2 rounded-xl text-xs font-black transition-all ${
-                  activeCategory === 'image' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'
-                }`}
+                className={`fz-pill ${activeCategory === 'image' ? 'active' : ''}`}
               >
                 Image Tools (10)
               </button>
@@ -227,10 +219,10 @@ export default function FlagshipStudioPage() {
             <div className="w-full sm:w-72">
               <input
                 type="text"
-                placeholder="Search all 20 tools..."
+                placeholder="Search tools..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-slate-50 border border-slate-300 rounded-2xl px-4 py-2.5 text-xs font-bold text-slate-900 focus:ring-2 focus:ring-indigo-500"
+                className="w-full bg-[#faf9f7] border border-[#e6e3dd] rounded-[8px] px-4 py-2.5 text-xs font-medium text-[#242322] placeholder:text-[#5c5955] focus:outline-none focus:bg-white focus:border-[#242322]"
               />
             </div>
           </div>
@@ -254,19 +246,19 @@ export default function FlagshipStudioPage() {
                     }
                   }}
                   onClick={() => setSelectedToolId(tool.id)}
-                  className={`p-5 rounded-3xl border transition-all cursor-pointer flex flex-col justify-between group relative ${
+                  className={`p-5 rounded-[14px] border transition-all cursor-pointer flex flex-col justify-between group relative ${
                     isSelected
-                      ? 'border-2 border-indigo-600 bg-indigo-50/40 shadow-md scale-[1.02]'
-                      : 'bg-white border-slate-200 hover:border-slate-300 hover:shadow-sm'
+                      ? 'border-2 border-[#c93b35] bg-[#f5f4f1]'
+                      : 'bg-white border-[#e6e3dd] hover:border-[#242322]'
                   }`}
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <div
-                        className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-colors ${
-                          tool.category === 'pdf'
-                            ? 'bg-rose-100 text-rose-600 group-hover:bg-rose-600 group-hover:text-white'
-                            : 'bg-indigo-100 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white'
+                        className={`w-10 h-10 rounded-[8px] flex items-center justify-center border transition-colors ${
+                          isSelected
+                            ? 'bg-[#c93b35] text-white border-[#c93b35]'
+                            : 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd] group-hover:bg-[#242322] group-hover:text-white group-hover:border-[#242322]'
                         }`}
                       >
                         <Icon className="w-5 h-5" />
@@ -276,8 +268,8 @@ export default function FlagshipStudioPage() {
                         const isRecommended = isPicsToPdfQuery(searchQuery) && (tool.id === 'pics-to-pdf' || tool.id === 'to-pdf');
                         const badgeText = isRecommended ? 'Recommended' : tool.badge;
                         return badgeText ? (
-                          <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
-                            isRecommended ? 'bg-emerald-500 text-white animate-pulse' : 'bg-slate-100 text-slate-700'
+                          <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-[6px] border ${
+                            isRecommended ? 'bg-[#c93b35] text-white border-[#c93b35]' : 'bg-[#f5f4f1] text-[#474542] border-[#e6e3dd]'
                           }`}>
                             {badgeText}
                           </span>
@@ -286,14 +278,14 @@ export default function FlagshipStudioPage() {
                     </div>
 
                     <div>
-                      <h4 className="text-sm font-black text-slate-900 group-hover:text-indigo-600 transition-colors">
+                      <h4 className="text-sm font-semibold text-[#242322]">
                         {tool.name}
                       </h4>
-                      <p className="text-xs text-slate-500 mt-1 line-clamp-2">{tool.desc}</p>
+                      <p className="text-xs text-[#474542] mt-1 line-clamp-2">{tool.desc}</p>
                     </div>
                   </div>
 
-                  <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-indigo-600">
+                  <div className="pt-4 mt-4 border-t border-[#e6e3dd] flex items-center justify-between text-xs font-semibold text-[#242322]">
                     <span>{isSelected ? 'Selected in Master Studio' : 'Open Tool'}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </div>
@@ -304,18 +296,18 @@ export default function FlagshipStudioPage() {
         </div>
 
         {/* Selected Tool Direct Action Bar */}
-        <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+        <div className="bg-white p-6 rounded-[14px] border border-[#e6e3dd] space-y-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse" />
-              <h3 className="text-base font-black text-slate-900">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#15803d]" />
+              <h3 className="text-base font-semibold text-[#242322]">
                 Active Master Tool: {MASTER_TOOLS.find((t) => t.id === selectedToolId)?.name}
               </h3>
             </div>
 
             <Link
               href={MASTER_TOOLS.find((t) => t.id === selectedToolId)?.slug || '/pdf/compress'}
-              className="text-xs font-extrabold text-indigo-600 hover:underline flex items-center gap-1"
+              className="text-xs font-semibold text-[#242322] hover:underline underline-offset-4 flex items-center gap-1"
             >
               <span>Go to Full Page Tool</span> <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -324,17 +316,17 @@ export default function FlagshipStudioPage() {
           <button
             onClick={handleQuickExecute}
             disabled={isProcessing}
-            className="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+            className="fz-btn-primary w-full py-4 text-sm cursor-pointer disabled:opacity-50"
           >
             {isProcessing ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Zap className="w-4 h-4" />}
             <span>Execute {MASTER_TOOLS.find((t) => t.id === selectedToolId)?.name} Now</span>
           </button>
 
           {outputUrl && (
-            <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-4">
+            <div className="p-5 rounded-[14px] bg-[#f5f4f1] border border-[#e6e3dd] flex items-center justify-between gap-4">
               <div className="space-y-0.5">
-                <p className="text-xs font-extrabold text-emerald-900">🎉 Result Processed in Master Studio!</p>
-                <p className="text-[11px] text-emerald-700 font-medium">Your processed file is ready for download.</p>
+                <p className="text-xs font-semibold text-[#242322]">Result Processed in Master Studio!</p>
+                <p className="text-[11px] text-[#5c5955] font-medium">Your processed file is ready for download.</p>
               </div>
               <button
                 type="button"
@@ -344,7 +336,7 @@ export default function FlagshipStudioPage() {
                     triggerBrowserDownload(outputUrl, `filezenith-studio-result.${ext}`);
                   }
                 }}
-                className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-sm flex items-center gap-1.5 cursor-pointer"
+                className="fz-btn-primary px-5 py-2.5 text-xs flex items-center gap-1.5 cursor-pointer"
               >
                 <Download className="w-4 h-4" /> Download Result
               </button>

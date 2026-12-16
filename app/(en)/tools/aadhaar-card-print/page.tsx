@@ -139,7 +139,7 @@ export default function AadhaarCardPrintPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50/50 py-8 sm:py-12 text-slate-900 print:bg-white print:p-0 print:m-0 print:min-h-0">
+    <main className="min-h-screen bg-[#faf9f7] py-8 sm:py-12 text-[#242322] print:bg-white print:p-0 print:m-0 print:min-h-0">
       {/* Inject JSON-LD Schemas */}
       <script
         type="application/ld+json"
@@ -156,46 +156,47 @@ export default function AadhaarCardPrintPage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8 print:p-0 print:m-0 print:max-w-none print:space-y-0">
         {/* Breadcrumb */}
-        <nav className="flex items-center text-xs font-bold text-slate-500 gap-1.5 overflow-x-auto whitespace-nowrap print:hidden">
-          <Link href="/" className="hover:text-indigo-600 transition-colors">
+        <nav aria-label="Breadcrumb" className="flex items-center text-xs font-medium text-[#5c5955] gap-1.5 overflow-x-auto whitespace-nowrap print:hidden">
+          <Link href="/" className="hover:text-[#242322] transition-colors">
             Home
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-          <Link href="/govt-job-tools" className="hover:text-indigo-600 transition-colors">
+          <ChevronRight className="w-3.5 h-3.5 text-[#5c5955]" />
+          <Link href="/govt-job-tools" className="hover:text-[#242322] transition-colors">
             Govt Job Tools
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-          <span className="text-slate-900 font-extrabold truncate">Aadhaar Card Print Tool</span>
+          <ChevronRight className="w-3.5 h-3.5 text-[#5c5955]" />
+          <span className="text-[#242322] font-semibold truncate">Aadhaar Card Print Tool</span>
         </nav>
 
         {/* Hero Header */}
         <header className="space-y-3 print:hidden">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-black uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[8px] bg-white border border-[#e6e3dd] text-[#242322] text-xs font-semibold">
+            <Sparkles className="w-3.5 h-3.5 text-[#c93b35]" />
             <span>Exact ISO CR80 Dimensions: 8.56 cm × 5.40 cm (3.37 × 2.125 Inches)</span>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl font-black text-slate-950 tracking-tight leading-tight">
+          <span className="fz-eyebrow block">ID-1 Precision Print Layout</span>
+          <h1 className="fz-display text-2xl sm:text-4xl text-[#242322]">
             Aadhaar Card Print Size &amp; e-Aadhaar PDF Cropper
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-600 font-medium max-w-3xl leading-relaxed">
-            Format your official e-Aadhaar PDF onto standard A4 paper or PVC card with exact official dimensions: <strong>8.56 cm × 5.40 cm</strong> (85.6 × 54.0 mm / 3.37 × 2.125 inches). 100% private in-browser document scaling with zero server uploads.
+          <p className="text-sm sm:text-base text-[#474542] max-w-3xl leading-relaxed">
+            Format your official e-Aadhaar PDF onto standard A4 paper or PVC card with exact official dimensions: <strong className="text-[#242322]">8.56 cm × 5.40 cm</strong> (85.6 × 54.0 mm / 3.37 × 2.125 inches). 100% private in-browser document scaling with zero server uploads.
           </p>
         </header>
 
         {/* UIDAI Compliance & Legal Disclaimer Notice */}
-        <div className="p-4 sm:p-5 rounded-3xl bg-amber-50/90 border border-amber-200 text-amber-950 space-y-2 text-xs print:hidden shadow-xs">
-          <div className="flex items-center gap-2 font-black uppercase tracking-wider text-amber-900">
-            <ShieldCheck className="w-4 h-4 text-amber-700 shrink-0" />
+        <div className="p-4 sm:p-5 rounded-[14px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#474542] space-y-2 text-xs print:hidden">
+          <div className="flex items-center gap-2 font-mono font-semibold uppercase tracking-wider text-[#242322]">
+            <ShieldCheck className="w-4 h-4 text-[#b45309] shrink-0" />
             <span>Independent Formatting &amp; Printing Notice</span>
           </div>
-          <p className="leading-relaxed font-medium text-amber-900">
-            <strong>Disclaimer:</strong> FileZenith is an independent educational client-side document formatting tool and is <strong>NOT</strong> affiliated with, authorized, associated, or endorsed by the Unique Identification Authority of India (UIDAI) or the Government of India. FileZenith does not issue, verify, or produce official Aadhaar cards.
+          <p className="leading-relaxed text-[#474542]">
+            <strong className="text-[#242322]">Disclaimer:</strong> FileZenith is an independent educational client-side document formatting tool and is <strong className="text-[#242322]">NOT</strong> affiliated with, authorized, associated, or endorsed by the Unique Identification Authority of India (UIDAI) or the Government of India. FileZenith does not issue, verify, or produce official Aadhaar cards.
           </p>
-          <p className="leading-relaxed text-amber-800">
+          <p className="leading-relaxed text-[#474542]">
             Under UIDAI regulations, unofficial PVC Aadhaar cards printed from open markets without authorized security holograms are not recommended. Genuine, tamper-proof PVC Aadhaar cards can be ordered directly from the official UIDAI portal at{' '}
-            <a href="https://myaadhaar.uidai.gov.in" target="_blank" rel="noopener noreferrer" className="font-bold underline text-amber-950 hover:text-indigo-600">
+            <a href="https://myaadhaar.uidai.gov.in" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4 text-[#242322]">
               myaadhaar.uidai.gov.in
             </a>
             . This tool is provided solely for personal offline A4 document scaling and paper printing assistance.
@@ -210,64 +211,64 @@ export default function AadhaarCardPrintPage() {
             <AadhaarPrintStudio />
 
             {/* Standard ID-1 Physical Dimensions Table */}
-            <section className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6 print:hidden">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h2 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
-                  <Printer className="w-5 h-5 text-rose-600" />
-                  Standard Aadhaar Card Dimensions & Printing Specifications
+            <section className="bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] space-y-6 print:hidden">
+              <div className="flex items-center justify-between border-b border-[#e6e3dd] pb-3">
+                <h2 className="fz-display text-base sm:text-lg text-[#242322] flex items-center gap-2">
+                  <Printer className="w-5 h-5 text-[#c93b35]" />
+                  Standard Aadhaar Card Dimensions &amp; Printing Specifications
                 </h2>
-                <span className="text-[10px] font-bold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full border border-slate-200">
+                <span className="text-[11px] font-mono font-semibold bg-[#f5f4f1] text-[#474542] px-2.5 py-1 rounded-full border border-[#e6e3dd]">
                   ISO/IEC 7810 ID-1
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
-                  <span className="font-extrabold text-slate-500 uppercase tracking-wider">Card Width</span>
-                  <p className="text-lg font-black text-slate-900">85.60 mm (3.37 in)</p>
-                  <p className="text-slate-500">Standard wallet card size matching bank debit & credit cards.</p>
+                <div className="p-4 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] space-y-1.5">
+                  <span className="font-mono font-semibold text-[#5c5955] uppercase tracking-wider">Card Width</span>
+                  <p className="text-lg font-semibold text-[#242322]">85.60 mm (3.37 in)</p>
+                  <p className="text-[#5c5955]">Standard wallet card size matching bank debit &amp; credit cards.</p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
-                  <span className="font-extrabold text-slate-500 uppercase tracking-wider">Card Height</span>
-                  <p className="text-lg font-black text-slate-900">53.98 mm (2.125 in)</p>
-                  <p className="text-slate-500">Exact physical size for standard 65×95mm lamination film pouches.</p>
+                <div className="p-4 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] space-y-1.5">
+                  <span className="font-mono font-semibold text-[#5c5955] uppercase tracking-wider">Card Height</span>
+                  <p className="text-lg font-semibold text-[#242322]">53.98 mm (2.125 in)</p>
+                  <p className="text-[#5c5955]">Exact physical size for standard 65×95mm lamination film pouches.</p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
-                  <span className="font-extrabold text-slate-500 uppercase tracking-wider">Resolution</span>
-                  <p className="text-lg font-black text-slate-900">300 DPI High-Res</p>
-                  <p className="text-slate-500">Crystal sharp QR codes, biometric photo portrait, and address text.</p>
+                <div className="p-4 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] space-y-1.5">
+                  <span className="font-mono font-semibold text-[#5c5955] uppercase tracking-wider">Resolution</span>
+                  <p className="text-lg font-semibold text-[#242322]">300 DPI High-Res</p>
+                  <p className="text-[#5c5955]">Crystal sharp QR codes, biometric photo portrait, and address text.</p>
                 </div>
               </div>
 
               {/* Paper & Compatibility Guide */}
               <div className="space-y-3 pt-2">
-                <h3 className="text-xs font-black uppercase text-slate-900 tracking-wider">
-                  Paper Types & Printer Compatibility
+                <h3 className="text-xs font-mono font-semibold uppercase text-[#242322] tracking-wider">
+                  Paper Types &amp; Printer Compatibility
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
-                    <span className="font-bold text-slate-800 flex items-center gap-1.5">
-                      <FileText className="w-3.5 h-3.5 text-indigo-600" /> A4 Bond (75-80 GSM)
+                  <div className="p-3 rounded-[10px] bg-[#faf9f7] border border-[#e6e3dd] space-y-1">
+                    <span className="font-semibold text-[#242322] flex items-center gap-1.5">
+                      <FileText className="w-3.5 h-3.5 text-[#242322]" /> A4 Bond (75-80 GSM)
                     </span>
-                    <p className="text-slate-500 text-[11px] leading-relaxed">
+                    <p className="text-[#5c5955] text-[11px] leading-relaxed">
                       Best for document submission, self-attested photocopies, and office verifications.
                     </p>
                   </div>
-                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
-                    <span className="font-bold text-slate-800 flex items-center gap-1.5">
-                      <CreditCard className="w-3.5 h-3.5 text-rose-600" /> Glossy Photo (200+ GSM)
+                  <div className="p-3 rounded-[10px] bg-[#faf9f7] border border-[#e6e3dd] space-y-1">
+                    <span className="font-semibold text-[#242322] flex items-center gap-1.5">
+                      <CreditCard className="w-3.5 h-3.5 text-[#c93b35]" /> Glossy Photo (200+ GSM)
                     </span>
-                    <p className="text-slate-500 text-[11px] leading-relaxed">
-                      Ideal for wallet card lamination. Fold front & back and slip into standard pouch.
+                    <p className="text-[#5c5955] text-[11px] leading-relaxed">
+                      Ideal for wallet card lamination. Fold front &amp; back and slip into standard pouch.
                     </p>
                   </div>
-                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
-                    <span className="font-bold text-slate-800 flex items-center gap-1.5">
-                      <Layers className="w-3.5 h-3.5 text-emerald-600" /> PVC Card Tray (CR80)
+                  <div className="p-3 rounded-[10px] bg-[#faf9f7] border border-[#e6e3dd] space-y-1">
+                    <span className="font-semibold text-[#242322] flex items-center gap-1.5">
+                      <Layers className="w-3.5 h-3.5 text-[#15803d]" /> PVC Card Tray (CR80)
                     </span>
-                    <p className="text-slate-500 text-[11px] leading-relaxed">
+                    <p className="text-[#5c5955] text-[11px] leading-relaxed">
                       For dedicated Epson / Canon inkjet ID card trays (L805, G570, etc.).
                     </p>
                   </div>
@@ -275,33 +276,33 @@ export default function AadhaarCardPrintPage() {
               </div>
 
               {/* 3 Step Guide */}
-              <div className="space-y-3 pt-4 border-t border-slate-100">
-                <h3 className="text-xs font-black uppercase text-slate-900 tracking-wider">
+              <div className="space-y-3 pt-4 border-t border-[#e6e3dd]">
+                <h3 className="text-xs font-mono font-semibold uppercase text-[#242322] tracking-wider">
                   How to Format and Print Your Aadhaar Card in 3 Steps
                 </h3>
-                <ol className="list-decimal pl-5 space-y-2 text-xs font-medium text-slate-700 leading-relaxed">
+                <ol className="list-decimal pl-5 space-y-2 text-xs font-medium text-[#474542] leading-relaxed">
                   <li>
-                    <strong>Upload Document:</strong> Select your downloaded e-Aadhaar PDF or upload scanned photos of the front and back of your card.
+                    <strong className="text-[#242322]">Upload Document:</strong> Select your downloaded e-Aadhaar PDF or upload scanned photos of the front and back of your card.
                   </li>
                   <li>
-                    <strong>Unlock if Password Protected:</strong> Enter the first 4 letters of your name in CAPITAL followed by your birth year (e.g. <code className="bg-slate-100 px-1 py-0.5 rounded font-mono">ANIL1995</code>).
+                    <strong className="text-[#242322]">Unlock if Password Protected:</strong> Enter the first 4 letters of your name in CAPITAL followed by your birth year (e.g. <code className="bg-[#f5f4f1] px-1 py-0.5 rounded font-mono text-[#242322]">ANIL1995</code>).
                   </li>
                   <li>
-                    <strong>Choose Sheet & Print:</strong> Select your preferred paper layout (A4 Sheet, 4×6 Photo Paper, or PVC) and click <em>Print Now</em> or <em>Download Print-Ready PDF</em>.
+                    <strong className="text-[#242322]">Choose Sheet &amp; Print:</strong> Select your preferred paper layout (A4 Sheet, 4×6 Photo Paper, or PVC) and click <em>Print Now</em> or <em>Download Print-Ready PDF</em>.
                   </li>
                 </ol>
               </div>
             </section>
 
             {/* Privacy Guarantee Card */}
-            <section className="bg-emerald-50/70 border border-emerald-200 p-6 sm:p-8 rounded-3xl space-y-3 print:hidden">
+            <section className="bg-[#f5f4f1] border border-[#e6e3dd] p-6 sm:p-8 rounded-[14px] space-y-3 print:hidden">
               <div className="flex items-center gap-3">
-                <ShieldCheck className="w-6 h-6 text-emerald-700 shrink-0" />
-                <h3 className="text-base font-black text-emerald-950">
+                <ShieldCheck className="w-6 h-6 text-[#15803d] shrink-0" />
+                <h3 className="text-base font-semibold text-[#242322]">
                   Browser-Local Document Formatting Privacy
                 </h3>
               </div>
-              <p className="text-xs font-medium text-emerald-900 leading-relaxed">
+              <p className="text-xs font-medium text-[#474542] leading-relaxed">
                 FileZenith processes this tool directly inside your browser so your Aadhaar numbers, demographic details, and e-Aadhaar PDF password stay on your device during scaling and print layout. Please remember that FileZenith is an independent utility and is not affiliated with UIDAI.
               </p>
             </section>
@@ -310,16 +311,16 @@ export default function AadhaarCardPrintPage() {
             {TOOL_DEEP_DIVES['/tools/aadhaar-card-print'] && (() => {
               const deepDive = TOOL_DEEP_DIVES['/tools/aadhaar-card-print'];
               return (
-                <section className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6 text-slate-700 print:hidden">
-                  <div className="border-b border-slate-100 pb-4 space-y-1">
-                    <div className="flex items-center gap-2 text-rose-600 text-xs font-black uppercase tracking-wider">
+                <section className="bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] space-y-6 text-[#474542] print:hidden">
+                  <div className="border-b border-[#e6e3dd] pb-4 space-y-1">
+                    <div className="flex items-center gap-2 fz-eyebrow">
                       <BookOpen className="w-4 h-4 shrink-0" />
                       <span>{deepDive.badge}</span>
                     </div>
-                    <h2 className="text-lg sm:text-2xl font-black text-slate-900 leading-snug">
+                    <h2 className="fz-display text-lg sm:text-2xl text-[#242322] leading-snug">
                       {deepDive.heading}
                     </h2>
-                    <p className="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#5c5955] font-medium leading-relaxed">
                       {deepDive.subheading}
                     </p>
                   </div>
@@ -327,19 +328,19 @@ export default function AadhaarCardPrintPage() {
                   <div className="space-y-6 text-xs sm:text-sm leading-relaxed font-medium">
                     {deepDive.sections.map((sec, sIdx) => (
                       <div key={sIdx} className="space-y-2.5">
-                        <h3 className="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
-                          <span className="w-6 h-6 rounded-lg bg-rose-50 text-rose-600 font-black text-xs flex items-center justify-center shrink-0">
+                        <h3 className="text-sm sm:text-base font-semibold text-[#242322] flex items-center gap-2">
+                          <span className="w-6 h-6 rounded-[6px] bg-[#242322] text-white font-semibold text-xs flex items-center justify-center shrink-0">
                             {sIdx + 1}
                           </span>
                           <span>{sec.title}</span>
                         </h3>
                         {sec.paragraphs.map((p, pIdx) => (
-                          <p key={pIdx} className="text-slate-600 leading-relaxed">
+                          <p key={pIdx} className="text-[#474542] leading-relaxed">
                             {p}
                           </p>
                         ))}
                         {sec.bullets && sec.bullets.length > 0 && (
-                          <ul className="list-disc pl-5 space-y-1.5 text-slate-600">
+                          <ul className="list-disc pl-5 space-y-1.5 text-[#474542]">
                             {sec.bullets.map((b, bIdx) => (
                               <li key={bIdx} className="leading-relaxed">
                                 {b}
@@ -355,10 +356,10 @@ export default function AadhaarCardPrintPage() {
             })()}
 
             {/* Frequently Asked Questions */}
-            <section className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
-              <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-                <HelpCircle className="w-5 h-5 text-rose-600" />
-                <h2 className="text-base sm:text-lg font-black text-slate-900">
+            <section className="bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] space-y-6">
+              <div className="flex items-center gap-2 border-b border-[#e6e3dd] pb-3">
+                <HelpCircle className="w-5 h-5 text-[#242322]" />
+                <h2 className="fz-display text-base sm:text-lg text-[#242322]">
                   Frequently Asked Questions (FAQ)
                 </h2>
               </div>
@@ -367,15 +368,15 @@ export default function AadhaarCardPrintPage() {
                 {faqSchema.mainEntity.map((item, idx) => (
                   <details
                     key={idx}
-                    className="group border border-slate-200 rounded-2xl p-4 cursor-pointer transition-all bg-slate-50/50 hover:bg-slate-50"
+                    className="group border border-[#e6e3dd] rounded-[12px] p-4 cursor-pointer transition-all bg-[#faf9f7] hover:bg-[#f5f4f1]"
                   >
-                    <summary className="font-extrabold text-xs sm:text-sm text-slate-900 flex justify-between items-center select-none">
+                    <summary className="font-semibold text-xs sm:text-sm text-[#242322] flex justify-between items-center select-none">
                       <span>{item.name}</span>
-                      <span className="text-rose-600 font-bold group-open:rotate-180 transition-transform">
+                      <span className="text-[#242322] font-bold group-open:rotate-180 transition-transform">
                         ▼
                       </span>
                     </summary>
-                    <p className="text-xs text-slate-600 font-medium leading-relaxed mt-2 pt-2 border-t border-slate-200/60">
+                    <p className="text-xs text-[#474542] font-medium leading-relaxed mt-2 pt-2 border-t border-[#e6e3dd]">
                       {item.acceptedAnswer.text}
                     </p>
                   </details>
@@ -384,52 +385,52 @@ export default function AadhaarCardPrintPage() {
             </section>
 
             {/* High-Traffic Goldmine Search Keywords & Printing Guide Section */}
-            <section className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-5">
-              <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-                <Sparkles className="w-5 h-5 text-rose-600" />
-                <h2 className="text-base sm:text-lg font-black text-slate-900">
-                  Popular e-Aadhaar Print & PVC Card Search Queries
+            <section className="bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] space-y-5">
+              <div className="flex items-center gap-2 border-b border-[#e6e3dd] pb-3">
+                <Sparkles className="w-5 h-5 text-[#c93b35]" />
+                <h2 className="fz-display text-base sm:text-lg text-[#242322]">
+                  Popular e-Aadhaar Print &amp; PVC Card Search Queries
                 </h2>
               </div>
 
               <div className="space-y-4">
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+                <p className="text-xs sm:text-sm text-[#474542] leading-relaxed font-medium">
                   FileZenith’s Aadhaar print studio replaces complex Photoshop actions and manual Microsoft Word cropping for cyber cafes, CSC digital seva kendras, and citizens across India:
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                  <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
-                    <span className="font-extrabold text-slate-900 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-rose-600" /> Standard Lamination Sheet
+                  <div className="p-3.5 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] space-y-1">
+                    <span className="font-semibold text-[#242322] flex items-center gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" /> Standard Lamination Sheet
                     </span>
-                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                    <p className="text-[11px] text-[#5c5955] leading-relaxed">
                       Pre-aligned Front and Back cards with cutting guidelines ready for standard 65×95 mm (125 to 250 micron) hot thermal lamination pouches.
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
-                    <span className="font-extrabold text-slate-900 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-rose-600" /> Direct PVC Card Trays (CR80)
+                  <div className="p-3.5 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] space-y-1">
+                    <span className="font-semibold text-[#242322] flex items-center gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" /> Direct PVC Card Trays (CR80)
                     </span>
-                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                    <p className="text-[11px] text-[#5c5955] leading-relaxed">
                       Formatted to exact physical dimensions (85.60 mm × 53.98 mm) for Epson L805, Canon G570, and PVC tray printers.
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
-                    <span className="font-extrabold text-slate-900 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-rose-600" /> Cyber Cafe Batch Printing
+                  <div className="p-3.5 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] space-y-1">
+                    <span className="font-semibold text-[#242322] flex items-center gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" /> Cyber Cafe Batch Printing
                     </span>
-                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                    <p className="text-[11px] text-[#5c5955] leading-relaxed">
                       Print 5 duplicate cards on a single A4 photo sheet to maximize paper economy and reduce per-card printing costs.
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
-                    <span className="font-extrabold text-slate-900 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-rose-600" /> 100% In-Browser Privacy
+                  <div className="p-3.5 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] space-y-1">
+                    <span className="font-semibold text-[#242322] flex items-center gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" /> 100% In-Browser Privacy
                     </span>
-                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                    <p className="text-[11px] text-[#5c5955] leading-relaxed">
                       Zero server uploads. Your e-Aadhaar PDF password, Aadhaar number, and biometric data never leave your browser memory.
                     </p>
                   </div>
@@ -437,7 +438,7 @@ export default function AadhaarCardPrintPage() {
 
                 {/* Search Keywords Tags Matrix */}
                 <div className="pt-2">
-                  <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 block mb-2">
+                  <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#5c5955] block mb-2">
                     High Search Volume Queries:
                   </span>
                   <div className="flex flex-wrap gap-1.5">
@@ -462,7 +463,7 @@ export default function AadhaarCardPrintPage() {
                     ].map((kw, i) => (
                       <span
                         key={i}
-                        className="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200/80 text-[10px] font-bold text-slate-600 hover:text-rose-600 transition-colors"
+                        className="px-2.5 py-1 rounded-full bg-[#f5f4f1] border border-[#e6e3dd] text-[10px] font-medium text-[#474542]"
                       >
                         {kw}
                       </span>
@@ -473,12 +474,12 @@ export default function AadhaarCardPrintPage() {
             </section>
 
             {/* Related Tools Section */}
-            <section className="space-y-4 pt-4 border-t border-slate-200">
+            <section className="space-y-4 pt-4 border-t border-[#e6e3dd]">
               <div className="flex items-center justify-between">
-                <h2 className="text-base sm:text-lg font-black text-slate-900">
-                  Related Govt Exam & Utility Tools
+                <h2 className="fz-display text-base sm:text-lg text-[#242322]">
+                  Related Govt Exam &amp; Utility Tools
                 </h2>
-                <Link href="/govt-job-tools" className="text-xs font-bold text-rose-600 hover:text-rose-700">
+                <Link href="/govt-job-tools" className="text-xs font-semibold text-[#242322] hover:underline">
                   View All Govt Tools →
                 </Link>
               </div>
@@ -503,18 +504,18 @@ export default function AadhaarCardPrintPage() {
                   <Link
                     key={idx}
                     href={rel.slug}
-                    className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-rose-500 shadow-xs hover:shadow-md transition-all group space-y-2 flex flex-col justify-between"
+                    className="p-5 rounded-[14px] bg-white border border-[#e6e3dd] hover:border-[#242322] hover:shadow-[0_6px_18px_rgba(36,35,34,0.06)] transition-all group space-y-2 flex flex-col justify-between"
                   >
                     <div className="space-y-1">
-                      <h3 className="font-extrabold text-xs sm:text-sm text-slate-900 group-hover:text-rose-600 transition-colors flex items-center justify-between">
+                      <h3 className="font-semibold text-xs sm:text-sm text-[#242322] flex items-center justify-between">
                         <span>{rel.name}</span>
-                        <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-rose-600 group-hover:translate-x-1 transition-all" />
+                        <ArrowRight className="w-4 h-4 text-[#5c5955] group-hover:text-[#242322] group-hover:translate-x-1 transition-all" />
                       </h3>
-                      <p className="text-[11px] text-slate-500 font-medium leading-snug">
+                      <p className="text-[11px] text-[#474542] leading-snug">
                         {rel.desc}
                       </p>
                     </div>
-                    <span className="text-[10px] font-black text-rose-600 uppercase tracking-wider">
+                    <span className="text-[11px] font-semibold text-[#242322] uppercase tracking-wider">
                       Open Tool →
                     </span>
                   </Link>
@@ -526,66 +527,66 @@ export default function AadhaarCardPrintPage() {
           {/* Sticky Sidebar Column (4 Cols) */}
           <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-20 print:hidden">
             {/* Quick ID-1 Specification Cheat Sheet */}
-            <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
-              <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-                <Info className="w-4 h-4 text-rose-600" />
-                <h3 className="text-xs font-black uppercase tracking-wider text-slate-900">
+            <div className="bg-white p-6 rounded-[14px] border border-[#e6e3dd] space-y-4">
+              <div className="flex items-center gap-2 border-b border-[#e6e3dd] pb-3">
+                <Info className="w-4 h-4 text-[#242322]" />
+                <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#242322]">
                   ID-1 Print Cheat Sheet
                 </h3>
               </div>
 
               <div className="space-y-2.5 text-xs">
-                <div className="flex justify-between py-1 border-b border-slate-100">
-                  <span className="text-slate-500 font-medium">Standard Card Width</span>
-                  <span className="font-bold text-slate-900">85.60 mm</span>
+                <div className="flex justify-between py-1 border-b border-[#e6e3dd]">
+                  <span className="text-[#5c5955] font-medium">Standard Card Width</span>
+                  <span className="font-semibold text-[#242322]">85.60 mm</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-slate-100">
-                  <span className="text-slate-500 font-medium">Standard Card Height</span>
-                  <span className="font-bold text-slate-900">53.98 mm</span>
+                <div className="flex justify-between py-1 border-b border-[#e6e3dd]">
+                  <span className="text-[#5c5955] font-medium">Standard Card Height</span>
+                  <span className="font-semibold text-[#242322]">53.98 mm</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-slate-100">
-                  <span className="text-slate-500 font-medium">Print Resolution</span>
-                  <span className="font-bold text-slate-900">300 DPI Vector</span>
+                <div className="flex justify-between py-1 border-b border-[#e6e3dd]">
+                  <span className="text-[#5c5955] font-medium">Print Resolution</span>
+                  <span className="font-semibold text-[#242322]">300 DPI Vector</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-slate-100">
-                  <span className="text-slate-500 font-medium">Printer Scaling</span>
-                  <span className="font-black text-rose-600">100% (Actual Size)</span>
+                <div className="flex justify-between py-1 border-b border-[#e6e3dd]">
+                  <span className="text-[#5c5955] font-medium">Printer Scaling</span>
+                  <span className="font-semibold text-[#242322]">100% (Actual Size)</span>
                 </div>
                 <div className="flex justify-between py-1">
-                  <span className="text-slate-500 font-medium">Lamination Pouch</span>
-                  <span className="font-bold text-slate-900">65 × 95 mm (125 Mic)</span>
+                  <span className="text-[#5c5955] font-medium">Lamination Pouch</span>
+                  <span className="font-semibold text-[#242322]">65 × 95 mm (125 Mic)</span>
                 </div>
               </div>
             </div>
 
             {/* Cyber Cafe Quick Steps Card */}
-            <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3">
-              <h3 className="text-xs font-black uppercase tracking-wider text-slate-900">
+            <div className="bg-white p-6 rounded-[14px] border border-[#e6e3dd] space-y-3">
+              <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#242322]">
                 Cyber Cafe Tips
               </h3>
-              <ul className="space-y-2 text-xs text-slate-600">
+              <ul className="space-y-2 text-xs text-[#474542]">
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>Choose <strong>5 Copies Batch</strong> on A4 to minimize paper wastage.</span>
+                  <CheckCircle2 className="w-4 h-4 text-[#15803d] shrink-0 mt-0.5" />
+                  <span>Choose <strong className="text-[#242322]">5 Copies Batch</strong> on A4 to minimize paper wastage.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#15803d] shrink-0 mt-0.5" />
                   <span>Use scissors guide border for clean, straight rotary paper cutting.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>Set printer quality to <strong>High / Photo Quality</strong> for crisp QR scanning.</span>
+                  <CheckCircle2 className="w-4 h-4 text-[#15803d] shrink-0 mt-0.5" />
+                  <span>Set printer quality to <strong className="text-[#242322]">High / Photo Quality</strong> for crisp QR scanning.</span>
                 </li>
               </ul>
             </div>
 
             {/* 100% In-Browser Privacy Trust Notice */}
-            <div className="p-5 rounded-3xl bg-emerald-50/70 border border-emerald-200 text-emerald-950 space-y-2">
-              <div className="flex items-center gap-2 font-black text-xs uppercase tracking-wider text-emerald-800">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+            <div className="p-5 rounded-[14px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322] space-y-2">
+              <div className="flex items-center gap-2 font-mono font-semibold text-xs uppercase tracking-wider text-[#242322]">
+                <ShieldCheck className="w-4 h-4 text-[#15803d]" />
                 <span>Zero Server Upload</span>
               </div>
-              <p className="text-[11px] font-medium text-emerald-900 leading-relaxed">
+              <p className="text-[11px] text-[#474542] leading-relaxed">
                 All decryption, card auto-cropping, and high-res layout generation occur strictly within your browser. FileZenith does not upload, store, or log Aadhaar numbers.
               </p>
             </div>

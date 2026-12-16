@@ -305,36 +305,36 @@ export default function ResizeImagePage() {
               {/* Resizing Mode Selector */}
               <div className="space-y-2">
                 <label className="text-xs font-black uppercase tracking-wider text-slate-900 block">Choose Resize Mode:</label>
-                <div className="grid grid-cols-3 gap-1.5 sm:gap-2 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
+                <div className="grid grid-cols-3 gap-1.5 sm:gap-2 bg-[#f5f4f1] p-1.5 rounded-[10px] border border-[#e6e3dd]">
                   <button
                     onClick={() => setResizeMode('pixels')}
-                    className={`py-2.5 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1 cursor-pointer ${
-                      resizeMode === 'pixels' ? 'bg-white text-indigo-900 shadow-sm border border-slate-200/80' : 'text-slate-600 hover:text-slate-900'
+                    className={`py-2.5 rounded-[7px] text-xs font-medium transition-colors flex items-center justify-center gap-1 cursor-pointer ${
+                      resizeMode === 'pixels' ? 'bg-white text-[#242322] border border-[#e6e3dd]' : 'text-[#474542] hover:text-[#242322]'
                     }`}
                   >
-                    <Sliders className="w-3.5 h-3.5 text-indigo-600" />
+                    <Sliders className="w-3.5 h-3.5 text-[#b8322c]" />
                     <span className="hidden sm:inline">Exact Pixels (px)</span>
                     <span className="sm:hidden">Pixels</span>
                   </button>
 
                   <button
                     onClick={() => setResizeMode('percentage')}
-                    className={`py-2.5 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1 cursor-pointer ${
-                      resizeMode === 'percentage' ? 'bg-white text-indigo-900 shadow-sm border border-slate-200/80' : 'text-slate-600 hover:text-slate-900'
+                    className={`py-2.5 rounded-[7px] text-xs font-medium transition-colors flex items-center justify-center gap-1 cursor-pointer ${
+                      resizeMode === 'percentage' ? 'bg-white text-[#242322] border border-[#e6e3dd]' : 'text-[#474542] hover:text-[#242322]'
                     }`}
                   >
-                    <Percent className="w-3.5 h-3.5 text-indigo-600" />
+                    <Percent className="w-3.5 h-3.5 text-[#b8322c]" />
                     <span className="hidden sm:inline">Percentage (%)</span>
                     <span className="sm:hidden">% Scale</span>
                   </button>
 
                   <button
                     onClick={() => setResizeMode('preset')}
-                    className={`py-2.5 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1 cursor-pointer ${
-                      resizeMode === 'preset' ? 'bg-white text-indigo-900 shadow-sm border border-slate-200/80' : 'text-slate-600 hover:text-slate-900'
+                    className={`py-2.5 rounded-[7px] text-xs font-medium transition-colors flex items-center justify-center gap-1 cursor-pointer ${
+                      resizeMode === 'preset' ? 'bg-white text-[#242322] border border-[#e6e3dd]' : 'text-[#474542] hover:text-[#242322]'
                     }`}
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#b8322c]" />
                     <span className="hidden sm:inline">Social Presets</span>
                     <span className="sm:hidden">Presets</span>
                   </button>
@@ -342,18 +342,18 @@ export default function ResizeImagePage() {
               </div>
 
               {/* Mode Controls */}
-              <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-4">
+              <div className="bg-[#f5f4f1] p-4 sm:p-5 rounded-[12px] border border-[#e6e3dd] space-y-4">
                 {/* 1. Pixels Mode */}
                 {resizeMode === 'pixels' && (
                   <div className="space-y-4">
                     <div className="flex items-center gap-2 sm:gap-3">
                       <div className="flex-1 space-y-1">
-                        <label className="text-xs font-bold text-slate-700 block">Width (px):</label>
+                        <label className="text-xs font-medium text-[#474542] block">Width (px):</label>
                         <input
                           type="number"
                           value={width}
                           onChange={(e) => handleWidthChange(Number(e.target.value))}
-                          className="w-full bg-white border border-slate-300 rounded-xl px-3 sm:px-4 py-2.5 text-xs font-bold text-slate-900 focus:ring-2 focus:ring-indigo-500 shadow-2xs"
+                          className="w-full bg-white border border-[#e6e3dd] rounded-[8px] px-3 sm:px-4 py-2.5 text-xs font-mono font-medium text-[#242322] focus:border-[#242322] focus:outline-none"
                         />
                       </div>
 
@@ -361,10 +361,10 @@ export default function ResizeImagePage() {
                       <button
                         type="button"
                         onClick={() => setLockAspect(!lockAspect)}
-                        className={`p-3 rounded-2xl border mt-5 transition-all flex items-center justify-center shrink-0 cursor-pointer ${
+                        className={`p-3 rounded-[10px] border mt-5 transition-colors flex items-center justify-center shrink-0 cursor-pointer ${
                           lockAspect
-                            ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm'
-                            : 'bg-white border-slate-300 text-slate-400 hover:text-slate-700'
+                            ? 'bg-[#242322] border-[#242322] text-white'
+                            : 'bg-white border-[#e6e3dd] text-[#5c5955] hover:text-[#242322]'
                         }`}
                         title={lockAspect ? 'Aspect Ratio Locked (Width auto-aligns Height)' : 'Aspect Ratio Unlocked'}
                       >
@@ -372,20 +372,20 @@ export default function ResizeImagePage() {
                       </button>
 
                       <div className="flex-1 space-y-1">
-                        <label className="text-xs font-bold text-slate-700 block">Height (px):</label>
+                        <label className="text-xs font-medium text-[#474542] block">Height (px):</label>
                         <input
                           type="number"
                           value={height}
                           onChange={(e) => handleHeightChange(Number(e.target.value))}
-                          className="w-full bg-white border border-slate-300 rounded-xl px-3 sm:px-4 py-2.5 text-xs font-bold text-slate-900 focus:ring-2 focus:ring-indigo-500 shadow-2xs"
+                          className="w-full bg-white border border-[#e6e3dd] rounded-[8px] px-3 sm:px-4 py-2.5 text-xs font-mono font-medium text-[#242322] focus:border-[#242322] focus:outline-none"
                         />
                       </div>
                     </div>
 
-                    <p className="text-[11px] font-semibold text-slate-500 text-center">
+                    <p className="text-[11px] font-medium text-[#5c5955] text-center">
                       {lockAspect
-                        ? '🔗 Aspect Ratio Locked: Changing width automatically updates height proportionally.'
-                        : '🔓 Aspect Ratio Unlocked: Width and height can be scaled independently.'}
+                        ? 'Aspect Ratio Locked: Changing width automatically updates height proportionally.'
+                        : 'Aspect Ratio Unlocked: Width and height can be scaled independently.'}
                     </p>
                   </div>
                 )}
@@ -393,9 +393,9 @@ export default function ResizeImagePage() {
                 {/* 2. Percentage Mode */}
                 {resizeMode === 'percentage' && (
                   <div className="space-y-4">
-                    <div className="flex items-center justify-between text-xs font-black text-slate-900">
+                    <div className="flex items-center justify-between text-xs font-medium text-[#242322]">
                       <span>Scale Percentage:</span>
-                      <span className="text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-100 font-extrabold">
+                      <span className="text-[#b8322c] bg-[#fdf2f2] px-2.5 py-1 rounded-[6px] border border-[#f5d0ce] font-mono">
                         {percentage}%
                       </span>
                     </div>
@@ -407,7 +407,7 @@ export default function ResizeImagePage() {
                       step="5"
                       value={percentage}
                       onChange={(e) => setPercentage(Number(e.target.value))}
-                      className="w-full accent-indigo-600 cursor-pointer h-2 bg-slate-200 rounded-lg"
+                      className="w-full accent-[#c93b35] cursor-pointer h-2 bg-[#e6e3dd] rounded-lg"
                     />
 
                     {/* Quick Percentage Presets */}
@@ -416,10 +416,10 @@ export default function ResizeImagePage() {
                         <button
                           key={pct}
                           onClick={() => setPercentage(pct)}
-                          className={`px-3 py-1.5 rounded-xl border text-xs font-black transition-all cursor-pointer ${
+                          className={`px-3 py-1.5 rounded-[7px] border text-xs font-mono transition-colors cursor-pointer ${
                             percentage === pct
-                              ? 'bg-indigo-600 border-indigo-700 text-white shadow-xs'
-                              : 'bg-white border-slate-200 text-slate-800 hover:bg-slate-100'
+                              ? 'bg-[#242322] border-[#242322] text-white'
+                              : 'bg-white border-[#e6e3dd] text-[#242322] hover:bg-[#faf9f7]'
                           }`}
                         >
                           {pct}%
@@ -436,29 +436,29 @@ export default function ResizeImagePage() {
                       <button
                         key={preset.id}
                         onClick={() => setSelectedPreset(preset)}
-                        className={`p-3 rounded-2xl border text-left transition-all flex items-center justify-between cursor-pointer ${
+                        className={`p-3 rounded-[10px] border text-left transition-colors flex items-center justify-between cursor-pointer ${
                           selectedPreset.id === preset.id
-                            ? 'border-indigo-600 bg-indigo-50 text-indigo-950 font-black shadow-2xs'
-                            : 'border-slate-200 bg-white hover:bg-slate-100 text-slate-800'
+                            ? 'border-[#242322] bg-white text-[#242322] font-semibold'
+                            : 'border-[#e6e3dd] bg-white hover:bg-[#faf9f7] text-[#474542]'
                         }`}
                       >
                         <div>
-                          <div className="text-xs font-extrabold">{preset.name}</div>
-                          <div className="text-[10px] text-slate-500 font-semibold">{preset.label}</div>
+                          <div className="text-xs font-semibold text-[#242322]">{preset.name}</div>
+                          <div className="text-[10px] text-[#5c5955] font-mono">{preset.label}</div>
                         </div>
-                        {selectedPreset.id === preset.id && <Check className="w-4 h-4 text-indigo-600" />}
+                        {selectedPreset.id === preset.id && <Check className="w-4 h-4 text-[#b8322c]" />}
                       </button>
                     ))}
                   </div>
                 )}
 
                 {/* Output Format Selector */}
-                <div className="pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-slate-700">Export Format:</span>
+                <div className="pt-3 border-t border-[#e6e3dd] flex items-center justify-between gap-2">
+                  <span className="text-xs font-medium text-[#474542]">Export Format:</span>
                   <select
                     value={outputFormat}
                     onChange={(e) => setOutputFormat(e.target.value as any)}
-                    className="bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-extrabold text-slate-900 focus:ring-2 focus:ring-indigo-500 shadow-2xs cursor-pointer"
+                    className="bg-white border border-[#e6e3dd] rounded-[8px] px-3 py-1.5 text-xs font-medium text-[#242322] focus:border-[#242322] cursor-pointer"
                   >
                     <option value="original">Keep Original Format</option>
                     <option value="image/jpeg">JPG / JPEG</option>
@@ -472,18 +472,18 @@ export default function ResizeImagePage() {
               <button
                 onClick={handleBatchResize}
                 disabled={isProcessing || loadingFiles}
-                className="w-full py-3.5 sm:py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold text-xs sm:text-base shadow-md transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                className="w-full py-3.5 sm:py-4 fz-btn-primary text-xs sm:text-base disabled:opacity-50"
               >
-                {isProcessing ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4 text-indigo-200" />}
+                {isProcessing ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4 text-[#c93b35]" />}
                 <span>Resize {items.length} Image(s) Now</span>
               </button>
             </div>
 
             {/* Batch Image Cards List */}
-            <div className="bg-white p-4 sm:p-6 rounded-3xl border border-slate-200 shadow-md space-y-4 text-slate-900">
+            <div className="bg-white p-4 sm:p-6 rounded-[14px] border border-[#e6e3dd] space-y-4 text-[#242322]">
               <div className="flex items-center justify-between">
-                <h4 className="text-xs font-black uppercase text-slate-700">Image Batch Queue ({items.length} Files)</h4>
-                <label className="text-xs text-indigo-600 font-extrabold hover:underline cursor-pointer">
+                <h4 className="text-xs font-mono uppercase text-[#474542]">Image Batch Queue ({items.length} Files)</h4>
+                <label className="text-xs text-[#b8322c] font-medium hover:underline cursor-pointer">
                   + Add More Images
                   <input
                     type="file"
@@ -537,7 +537,7 @@ export default function ResizeImagePage() {
                               triggerBrowserDownload(item.resizedUrl, `resized-${item.name}`);
                             }
                           }}
-                          className="text-xs font-black text-indigo-600 hover:underline flex items-center gap-1 cursor-pointer"
+                          className="text-xs font-medium text-[#b8322c] hover:underline flex items-center gap-1 cursor-pointer"
                         >
                           <Download className="w-3.5 h-3.5" /> Download
                         </button>
@@ -616,9 +616,9 @@ export default function ResizeImagePage() {
             <button
               onClick={handleBatchResize}
               disabled={isProcessing || loadingFiles}
-              className="px-3.5 py-2 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs flex items-center gap-1.5 shrink-0 shadow-md cursor-pointer whitespace-nowrap"
+              className="fz-btn-primary text-xs shrink-0 whitespace-nowrap"
             >
-              {isProcessing ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-indigo-200" />}
+              {isProcessing ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-[#c93b35]" />}
               <span>Resize</span>
             </button>
           )}

@@ -98,20 +98,20 @@ export default function PDFToImagePage() {
               selectable={false}
             />
 
-            <div className="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div className="space-y-4 pt-4 border-t border-[#e6e3dd]">
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                  <FileImage className="w-4 h-4 text-indigo-500" />
+                <label className="text-xs font-mono uppercase tracking-wider text-[#5c5955] flex items-center gap-1.5">
+                  <FileImage className="w-4 h-4 text-[#b8322c]" />
                   Select Output Format
                 </label>
                 <div className="grid grid-cols-2 gap-3">
                   <button
                     type="button"
                     onClick={() => setFormat('png')}
-                    className={`p-3 rounded-2xl border font-bold text-sm transition-all ${
+                    className={`p-3 rounded-[10px] border font-medium text-sm transition-colors cursor-pointer ${
                       format === 'png'
-                        ? 'border-indigo-600 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400'
-                        : 'border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                        ? 'border-[#242322] bg-[#f5f4f1] text-[#242322]'
+                        : 'border-[#e6e3dd] text-[#474542] hover:border-[#242322]'
                     }`}
                   >
                     PNG (High Quality)
@@ -119,10 +119,10 @@ export default function PDFToImagePage() {
                   <button
                     type="button"
                     onClick={() => setFormat('jpeg')}
-                    className={`p-3 rounded-2xl border font-bold text-sm transition-all ${
+                    className={`p-3 rounded-[10px] border font-medium text-sm transition-colors cursor-pointer ${
                       format === 'jpeg'
-                        ? 'border-indigo-600 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400'
-                        : 'border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                        ? 'border-[#242322] bg-[#f5f4f1] text-[#242322]'
+                        : 'border-[#e6e3dd] text-[#474542] hover:border-[#242322]'
                     }`}
                   >
                     JPG (Compact Size)
@@ -133,7 +133,7 @@ export default function PDFToImagePage() {
               <button
                 onClick={handleConvert}
                 disabled={isProcessing}
-                className="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-base shadow-lg transition-all cursor-pointer"
+                className="w-full py-4 fz-btn-primary text-base"
               >
                 {isProcessing ? 'Processing PDF Pages...' : `Convert ${renderedImages.length} Pages to ${format.toUpperCase()}`}
               </button>

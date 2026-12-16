@@ -110,7 +110,7 @@ export default function BlogIndexPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50/70 pb-28 sm:pb-24">
+    <main className="min-h-screen bg-[#faf9f7] pb-28 sm:pb-24 text-[#242322]">
       {/* Inject Structured Data Schemas */}
       <script
         type="application/ld+json"
@@ -121,65 +121,42 @@ export default function BlogIndexPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      {/* Authority Hero Banner Section (Full width matching Landing Page) */}
-      <section className="block relative overflow-hidden pt-10 sm:pt-16 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 border-b border-slate-200/80 bg-slate-50">
-        {/* 3D Floating Ecosystem Background Artwork */}
-        <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
-          <img
-            src="/bg-blog.webp"
-            srcSet="/bg-blog-800w.webp 800w, /bg-blog.webp 1200w"
-            sizes="(max-width: 768px) 100vw, 1200px"
-            alt="FileZenith Knowledge & Guides Hub"
-            width={1200}
-            height={675}
-            loading="eager"
-            fetchPriority="high"
-            decoding="sync"
-            className="w-full h-full object-cover object-center scale-[1.02] transform-gpu"
-          />
-          {/* Precision Center-Vignette: Keeps center text razor-sharp while showcasing colorful 3D books and document icons on flanks */}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(255,255,255,0.75)_0%,_rgba(255,255,255,0.40)_50%,_rgba(255,255,255,0.15)_100%)]" />
-          {/* Seamless bottom fade transition into the page canvas */}
-          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-50 via-slate-50/50 to-transparent" />
-        </div>
-
-        <div className="max-w-4xl mx-auto text-center space-y-4 sm:space-y-6 relative z-10">
-          {/* Trust Badges Bar on Top of Main Title */}
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs font-bold text-slate-700">
-            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 shadow-2xs">
-              <BookOpen className="w-3.5 h-3.5 text-indigo-600" />
+      {/* Clean White-Canvas Editorial Header (Design.md) */}
+      <section className="bg-[#faf9f7] pt-10 sm:pt-16 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-8 border-b border-[#e6e3dd]">
+        <div className="max-w-7xl mx-auto text-center space-y-4 sm:space-y-5">
+          <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-[#242322]">
+            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#e6e3dd]">
+              <BookOpen className="w-3.5 h-3.5 text-[#242322]" aria-hidden="true" />
               FileZenith Knowledge Hub
             </span>
-            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-2xs">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f5f4f1] border border-[#e6e3dd]">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#10b981]" aria-hidden="true" />
               100% Free • Practical Guides
             </span>
-            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200 shadow-2xs">
-              <ShieldCheck className="w-3.5 h-3.5 text-rose-600" />
+            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#e6e3dd]">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#242322]" aria-hidden="true" />
               Zero Cloud Server Uploads
             </span>
           </div>
 
-          {/* High-Contrast Bold Headline */}
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-tight">
+          <span className="fz-eyebrow block">Editorial Knowledge Hub</span>
+          <h1 className="fz-display text-3xl sm:text-5xl lg:text-6xl text-[#242322] leading-[1.08]">
             Guides, Tutorials &amp; Practical File Tips
           </h1>
 
-          {/* Crisp Subtitle */}
-          <p className="text-sm sm:text-base lg:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed font-medium">
+          <p className="text-sm sm:text-base lg:text-lg text-[#374151] max-w-2xl mx-auto leading-relaxed">
             Explore comprehensive step-by-step guides on exam photo resizing, signature cleanup, 20KB &amp; 50KB compression, PDF workflows, and privacy-first web tools.
           </p>
 
-          {/* Centered Trust Highlights Badges Strip */}
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs font-bold text-slate-700">
-            <span className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-slate-200 shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-amber-500" /> {posts.length}+ Verified Tutorials
+          <div className="pt-1 flex flex-wrap items-center justify-center gap-2.5 text-xs font-medium text-[#4b5563]">
+            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#e6e3dd]">
+              <Sparkles className="w-3.5 h-3.5 text-[#242322]" aria-hidden="true" /> {posts.length}+ Verified Tutorials
             </span>
-            <span className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-slate-200 shadow-2xs">
-              <Lock className="w-3.5 h-3.5 text-indigo-600" /> 100% Client-Side Privacy
+            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#e6e3dd]">
+              <Lock className="w-3.5 h-3.5 text-[#242322]" aria-hidden="true" /> 100% Client-Side Privacy
             </span>
-            <span className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-slate-200 shadow-2xs">
-              <Zap className="w-3.5 h-3.5 text-emerald-600" /> Free Forever
+            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#e6e3dd]">
+              <Zap className="w-3.5 h-3.5 text-[#242322]" aria-hidden="true" /> Free Forever
             </span>
           </div>
         </div>
@@ -187,99 +164,94 @@ export default function BlogIndexPage() {
 
       {/* Main Content Body */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        {/* Top Header Leaderboard Ad Slot */}
         <LazyAdSlot slotType="header-leaderboard" />
 
-        {/* Main 2-Column Grid: Articles + Sidebar */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Main Filterable Articles Column (8 cols) */}
+          {/* Main Filterable Articles Column */}
           <div className="lg:col-span-8">
             <BlogFilterableList initialPosts={posts} />
           </div>
 
-          {/* Sticky Sidebar Column (4 cols) */}
+          {/* Sticky Sidebar Column */}
           <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-20 self-start">
-            {/* Quick Navigation: Exam & ID Tools */}
-            <div className="bg-white border border-slate-200/90 rounded-3xl p-6 shadow-2xs space-y-4">
-              <div className="flex items-center gap-2 text-slate-900 font-extrabold text-sm border-b border-slate-100 pb-3">
-                <Sparkles className="w-4.5 h-4.5 text-amber-500" />
-                <span>Govt Exam & ID Tools</span>
+            <div className="bg-white border border-[#e6e3dd] rounded-[14px] p-6 space-y-4">
+              <div className="flex items-center gap-2 text-[#242322] font-mono font-semibold text-xs uppercase tracking-wider border-b border-[#e6e3dd] pb-3">
+                <Sparkles className="w-4 h-4 text-[#242322]" aria-hidden="true" />
+                <span>Govt Exam &amp; ID Tools</span>
               </div>
-              <ul className="space-y-2 text-xs font-bold text-slate-700">
+              <ul className="space-y-2 text-xs font-medium text-[#242322]">
                 <li>
-                  <Link href="/tools/ssc-photo-resizer" className="p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-between border border-slate-200/80 transition-colors group">
+                  <Link href="/tools/ssc-photo-resizer" className="p-3 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] flex items-center justify-between border border-[#e6e3dd] hover:border-[#242322] transition-colors group">
                     <span>SSC Photo Resizer (20-50KB)</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#242322] transition-colors" />
                   </Link>
                 </li>
                 <li>
-                  <Link href="/tools/signature-resizer-10-to-20kb" className="p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-between border border-slate-200/80 transition-colors group">
+                  <Link href="/tools/signature-resizer-10-to-20kb" className="p-3 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] flex items-center justify-between border border-[#e6e3dd] hover:border-[#242322] transition-colors group">
                     <span>Signature Resizer (10-20KB)</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#242322] transition-colors" />
                   </Link>
                 </li>
                 <li>
-                  <Link href="/tools/upsc-photo-resizer" className="p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-between border border-slate-200/80 transition-colors group">
+                  <Link href="/tools/upsc-photo-resizer" className="p-3 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] flex items-center justify-between border border-[#e6e3dd] hover:border-[#242322] transition-colors group">
                     <span>UPSC OTR Photo Resizer</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#242322] transition-colors" />
                   </Link>
                 </li>
                 <li>
-                  <Link href="/tools/aadhaar-card-print" className="p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-between border border-slate-200/80 transition-colors group">
+                  <Link href="/tools/aadhaar-card-print" className="p-3 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] flex items-center justify-between border border-[#e6e3dd] hover:border-[#242322] transition-colors group">
                     <span>Aadhaar Card Print Tool</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#242322] transition-colors" />
                   </Link>
                 </li>
                 <li>
-                  <Link href="/image/compress-to-20kb" className="p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-between border border-slate-200/80 transition-colors group">
+                  <Link href="/image/compress-to-20kb" className="p-3 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] flex items-center justify-between border border-[#e6e3dd] hover:border-[#242322] transition-colors group">
                     <span>Compress Image to 20KB</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#242322] transition-colors" />
                   </Link>
                 </li>
                 <li>
-                  <Link href="/image/compress-to-50kb" className="p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-between border border-slate-200/80 transition-colors group">
+                  <Link href="/image/compress-to-50kb" className="p-3 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] flex items-center justify-between border border-[#e6e3dd] hover:border-[#242322] transition-colors group">
                     <span>Compress Image to 50KB</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#242322] transition-colors" />
                   </Link>
                 </li>
               </ul>
             </div>
 
-            {/* Popular PDF Tools Navigation */}
-            <div className="bg-white border border-slate-200/90 rounded-3xl p-6 shadow-2xs space-y-4">
-              <div className="flex items-center gap-2.5 text-slate-900 font-extrabold text-sm border-b border-slate-100 pb-3">
-                <Wrench className="w-4.5 h-4.5 text-indigo-600" />
+            <div className="bg-[#f5f4f1] border border-[#e6e3dd] rounded-[14px] p-6 space-y-4">
+              <div className="flex items-center gap-2 text-[#242322] font-mono font-semibold text-xs uppercase tracking-wider border-b border-[#e6e3dd] pb-3">
+                <Wrench className="w-4 h-4 text-[#242322]" aria-hidden="true" />
                 <span>Popular FileZenith Tools</span>
               </div>
-              <ul className="space-y-2 text-xs font-bold text-slate-700">
+              <ul className="space-y-2 text-xs font-medium text-[#242322]">
                 <li>
-                  <Link href="/pdf/compress" className="p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-between border border-slate-200/80 transition-colors group">
+                  <Link href="/pdf/compress" className="p-3 rounded-[8px] bg-white hover:bg-[#faf9f7] flex items-center justify-between border border-[#e6e3dd] hover:border-[#242322] transition-colors group">
                     <span>Compress PDF Online</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#242322] transition-colors" />
                   </Link>
                 </li>
                 <li>
-                  <Link href="/pdf/merge" className="p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-between border border-slate-200/80 transition-colors group">
+                  <Link href="/pdf/merge" className="p-3 rounded-[8px] bg-white hover:bg-[#faf9f7] flex items-center justify-between border border-[#e6e3dd] hover:border-[#242322] transition-colors group">
                     <span>Merge PDF Files</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#242322] transition-colors" />
                   </Link>
                 </li>
                 <li>
-                  <Link href="/image/pics-to-pdf" className="p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-between border border-slate-200/80 transition-colors group">
+                  <Link href="/image/pics-to-pdf" className="p-3 rounded-[8px] bg-white hover:bg-[#faf9f7] flex items-center justify-between border border-[#e6e3dd] hover:border-[#242322] transition-colors group">
                     <span>Pics to PDF Converter</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#242322] transition-colors" />
                   </Link>
                 </li>
                 <li>
-                  <Link href="/image/png-to-jpg" className="p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-between border border-slate-200/80 transition-colors group">
+                  <Link href="/image/png-to-jpg" className="p-3 rounded-[8px] bg-white hover:bg-[#faf9f7] flex items-center justify-between border border-[#e6e3dd] hover:border-[#242322] transition-colors group">
                     <span>PNG to JPG Converter</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#242322] transition-colors" />
                   </Link>
                 </li>
               </ul>
             </div>
 
-            {/* Sidebar Banner Ad Slot */}
             <div className="w-full">
               <LazyAdSlot slotType="sticky-sidebar" />
             </div>

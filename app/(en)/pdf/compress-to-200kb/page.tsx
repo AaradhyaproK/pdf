@@ -115,13 +115,13 @@ export default function CompressPDFTo200KBPage() {
         {files.length > 0 && (
           <div className="space-y-4 pt-2">
             {/* Target Control Box */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-4">
+            <div className="p-4 sm:p-5 rounded-[12px] bg-white border border-[#e6e3dd] space-y-4">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-black uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-                  <Target className="w-4 h-4 text-indigo-600 shrink-0" />
+                <label className="text-xs font-mono uppercase tracking-wider text-[#474542] flex items-center gap-1.5">
+                  <Target className="w-4 h-4 text-[#b8322c] shrink-0" />
                   Target File Size Option
                 </label>
-                <span className="text-[10px] text-indigo-700 bg-indigo-50 border border-indigo-200/60 px-2.5 py-1 rounded-md font-extrabold uppercase tracking-wide">
+                <span className="text-[10px] font-mono text-[#b8322c] bg-[#fdf2f2] border border-[#f5d0ce] px-2.5 py-1 rounded-[6px] font-semibold uppercase tracking-wide">
                   Target: {targetVal} {targetUnit}
                 </span>
               </div>
@@ -129,7 +129,7 @@ export default function CompressPDFTo200KBPage() {
               <div className="space-y-4">
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                   <div className="flex-1 space-y-1">
-                    <label className="text-[11px] font-bold text-slate-600 uppercase tracking-wider">
+                    <label className="text-[11px] font-mono text-[#5c5955] uppercase tracking-wider">
                       Enter Desired Max Size
                     </label>
                     <div className="relative">
@@ -139,17 +139,17 @@ export default function CompressPDFTo200KBPage() {
                         max="50000"
                         value={targetVal}
                         onChange={(e) => setTargetVal(Number(e.target.value))}
-                        className="w-full pl-3.5 pr-20 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20 text-slate-900 font-black text-sm outline-hidden transition-all bg-slate-50/50 focus:bg-white"
+                        className="w-full pl-3.5 pr-20 py-2.5 rounded-[8px] border border-[#e6e3dd] focus:border-[#242322] focus:ring-2 focus:ring-[#242322]/15 text-[#242322] font-mono font-semibold text-sm outline-hidden transition-all bg-[#faf9f7] focus:bg-white"
                         placeholder="e.g. 200"
                       />
-                      <div className="absolute right-1.5 top-1.5 bottom-1.5 flex items-center bg-slate-200/70 rounded-lg p-0.5">
+                      <div className="absolute right-1.5 top-1.5 bottom-1.5 flex items-center bg-[#f5f4f1] border border-[#e6e3dd] rounded-[6px] p-0.5">
                         <button
                           type="button"
                           onClick={() => setTargetUnit('KB')}
-                          className={`px-2.5 py-1 rounded-md text-[10px] font-black transition-all cursor-pointer ${
+                          className={`px-2.5 py-1 rounded-[5px] text-[10px] font-mono font-semibold transition-all cursor-pointer ${
                             targetUnit === 'KB'
-                              ? 'bg-indigo-600 text-white shadow-xs'
-                              : 'text-slate-600 hover:text-slate-900'
+                              ? 'bg-[#242322] text-white'
+                              : 'text-[#5c5955] hover:text-[#242322]'
                           }`}
                         >
                           KB
@@ -157,10 +157,10 @@ export default function CompressPDFTo200KBPage() {
                         <button
                           type="button"
                           onClick={() => setTargetUnit('MB')}
-                          className={`px-2.5 py-1 rounded-md text-[10px] font-black transition-all cursor-pointer ${
+                          className={`px-2.5 py-1 rounded-[5px] text-[10px] font-mono font-semibold transition-all cursor-pointer ${
                             targetUnit === 'MB'
-                              ? 'bg-indigo-600 text-white shadow-xs'
-                              : 'text-slate-600 hover:text-slate-900'
+                              ? 'bg-[#242322] text-white'
+                              : 'text-[#5c5955] hover:text-[#242322]'
                           }`}
                         >
                           MB
@@ -171,7 +171,7 @@ export default function CompressPDFTo200KBPage() {
 
                   {/* Quick Targets Pills */}
                   <div className="space-y-1">
-                    <label className="text-[11px] font-bold text-slate-600 uppercase tracking-wider">
+                    <label className="text-[11px] font-mono text-[#5c5955] uppercase tracking-wider">
                       Quick Targets
                     </label>
                     <div className="flex flex-wrap items-center gap-1.5">
@@ -189,10 +189,10 @@ export default function CompressPDFTo200KBPage() {
                             setTargetVal(item.val);
                             setTargetUnit(item.unit as 'KB' | 'MB');
                           }}
-                          className={`px-2.5 py-1.5 rounded-lg text-xs font-extrabold border transition-all cursor-pointer ${
+                          className={`px-2.5 py-1.5 rounded-[7px] text-xs font-mono font-medium border transition-all cursor-pointer ${
                             targetVal === item.val && targetUnit === item.unit
-                              ? 'border-indigo-600 bg-indigo-50 text-indigo-900 shadow-2xs'
-                              : 'border-slate-200 bg-white hover:border-slate-300 text-slate-700'
+                              ? 'border-[#242322] bg-[#242322] text-white'
+                              : 'border-[#e6e3dd] bg-white hover:border-[#242322] text-[#242322]'
                           }`}
                         >
                           {item.val} {item.unit}
@@ -204,19 +204,19 @@ export default function CompressPDFTo200KBPage() {
 
                 {/* Estimated Output Size Indicator */}
                 {getTargetEstimatedSize() && (
-                  <div className="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-100 flex items-center justify-between gap-3 text-indigo-950">
+                  <div className="p-3.5 rounded-[10px] bg-[#f5f4f1] border border-[#e6e3dd] flex items-center justify-between gap-3 text-[#242322]">
                     <div className="flex items-center gap-2">
-                      <Info className="w-4 h-4 text-indigo-600 shrink-0" />
+                      <Info className="w-4 h-4 text-[#b8322c] shrink-0" />
                       <div>
-                        <p className="text-xs font-bold text-slate-800">
-                          Estimated PDF Size: <span className="font-black text-indigo-700">{getTargetEstimatedSize()?.estText}</span>
+                        <p className="text-xs font-medium text-[#242322]">
+                          Estimated PDF Size: <span className="font-mono font-semibold text-[#b8322c]">{getTargetEstimatedSize()?.estText}</span>
                         </p>
-                        <p className="text-[10px] text-slate-500 font-medium">
+                        <p className="text-[10px] text-[#5c5955]">
                           Original file size is {formatBytes(files[0].file.size)}
                         </p>
                       </div>
                     </div>
-                    <span className="text-[10px] font-black bg-indigo-600 text-white px-2 py-0.5 rounded-md shadow-2xs shrink-0">
+                    <span className="text-[10px] font-mono bg-[#c93b35] text-white px-2 py-0.5 rounded-[5px] shrink-0">
                       {getTargetEstimatedSize()?.reductionPct} Reduction
                     </span>
                   </div>
@@ -228,7 +228,7 @@ export default function CompressPDFTo200KBPage() {
             <button
               onClick={handleCompress}
               disabled={isProcessing}
-              className="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-extrabold text-sm sm:text-base shadow-xl shadow-indigo-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
+              className="w-full py-4 fz-btn-primary text-sm sm:text-base flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {isProcessing ? (
                 <>

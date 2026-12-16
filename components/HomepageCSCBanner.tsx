@@ -55,88 +55,78 @@ export function HomepageCSCBanner() {
   return (
     <section
       aria-label="CSC & Cyber Cafe Fast Toolkit Spotlight"
-      className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6"
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16"
     >
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-indigo-500/10 border-2 border-amber-300/80 p-5 sm:p-8 lg:p-10 shadow-lg shadow-amber-500/5">
-        {/* Ambient background glow accents */}
-        <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-amber-400/20 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-indigo-500/15 blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 space-y-6">
-          {/* Header Row */}
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-amber-700 text-white shadow-xs">
-                  <Printer className="w-3.5 h-3.5" />
-                  CSC VLE &amp; Cyber Cafe Workstation
-                </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-emerald-800 border border-emerald-300/80 shadow-2xs">
-                  <ShieldCheck className="w-3 h-3 text-emerald-600" />
-                  100% Private In-Browser
-                </span>
-              </div>
-
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-slate-900 tracking-tight leading-snug">
-                Fast Daily Toolkit for <span className="text-amber-800">CSC Centers</span>, <span className="text-indigo-900">Jan Seva Kendras</span> &amp; Cyber Cafes
-              </h2>
-
-              <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
-                Crop e-Aadhaar for 1-click A4 &amp; PVC card printing, resize PAN photos to exact 213×213 px, merge customer marksheets strictly under 500KB, and clean signatures to 10–20KB without Photoshop.
-              </p>
-            </div>
-
-            <div className="shrink-0 flex sm:flex-col items-center sm:items-end justify-between gap-2">
-              <Link
-                href="/csc-cyber-cafe-tools"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-amber-600 hover:bg-amber-700 active:scale-95 text-white font-black text-xs sm:text-sm shadow-md shadow-amber-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer group"
-              >
-                <span>Open CSC &amp; Cafe Hub</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <span className="text-[10px] text-slate-500 font-semibold text-right">
-                12+ Pre-Calibrated Sarkari Presets
+      <div className="rounded-[16px] bg-[#faf9f7] border border-[#e6e3dd] p-6 sm:p-10 space-y-6">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+          <div className="space-y-2.5 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="fz-eyebrow">CSC VLE &amp; Cyber Cafe Suite</span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[6px] text-[11px] font-medium bg-white text-[#242322] border border-[#e6e3dd]">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#047857]" aria-hidden="true" />
+                100% Private In-Browser
               </span>
             </div>
+
+            <h2 className="fz-display text-2xl sm:text-4xl text-[#242322] leading-[1.15]">
+              Fast Daily Toolkit for CSC Centers, Jan Seva Kendras &amp; Cyber Cafes
+            </h2>
+
+            <p className="text-sm sm:text-base text-[#474542] leading-relaxed">
+              Crop e-Aadhaar for 1-click A4 &amp; PVC card printing, resize PAN photos to exact 213×213 px, merge customer marksheets strictly under 500KB, and clean signatures to 10–20KB without Photoshop.
+            </p>
           </div>
 
-          {/* Quick-Access Tools Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-2">
-            {QUICK_TOOLS.map((tool) => {
-              const Icon = tool.icon;
-              return (
-                <a key={tool.slug} href={tool.slug} className="group/item fz-csc-tile cursor-pointer active:scale-95">
-                  <div className="flex items-center justify-between">
-                    <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center group-hover/item:bg-amber-600 group-hover/item:text-white transition-colors shrink-0">
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <span className="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200">
-                      {tool.badge}
-                    </span>
+          <div className="shrink-0 flex sm:flex-col items-center sm:items-end justify-between gap-2">
+            <Link
+              href="/csc-cyber-cafe-tools"
+              className="fz-btn-primary w-full sm:w-auto"
+            >
+              <span>Open CSC &amp; Cafe Hub</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+            <span className="text-xs text-[#5c5955] font-medium text-right">
+              12+ Pre-Calibrated Sarkari Presets
+            </span>
+          </div>
+        </div>
+
+        {/* Quick-Access White Hairline Product Cards */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-2">
+          {QUICK_TOOLS.map((tool) => {
+            const Icon = tool.icon;
+            return (
+              <Link key={tool.slug} href={tool.slug} prefetch={false} className="group/item fz-csc-tile">
+                <div className="flex items-center justify-between">
+                  <div className="w-8 h-8 rounded-[6px] bg-[#faf9f7] border border-[#e6e3dd] text-[#242322] flex items-center justify-center group-hover/item:bg-[#242322] group-hover/item:text-white transition-colors shrink-0">
+                    <Icon className="w-4 h-4" aria-hidden="true" />
                   </div>
-                  <h3 className="text-xs font-bold text-slate-900 group-hover/item:text-amber-800 transition-colors line-clamp-2 leading-tight">
-                    {tool.name}
-                  </h3>
-                </a>
-              );
-            })}
-          </div>
+                  <span className="text-[11px] font-mono px-2 py-0.5 rounded-[6px] bg-[#faf9f7] text-[#474542] border border-[#e6e3dd]">
+                    {tool.badge}
+                  </span>
+                </div>
+                <h3 className="text-[13px] font-semibold text-[#242322] line-clamp-2 leading-snug">
+                  {tool.name}
+                </h3>
+              </Link>
+            );
+          })}
+        </div>
 
-          {/* Trust Guarantee Highlights */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-amber-200/80 text-[11px] sm:text-xs font-semibold text-slate-600">
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-              <span>Zero Customer Data Stored or Uploaded</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-              <span>Instant Local Canvas (No Photoshop Action Needed)</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-              <span>100% Free for Shop Owners &amp; Students</span>
-            </span>
-          </div>
+        {/* Trust Guarantee Highlights */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#e6e3dd] text-xs font-medium text-[#474542]">
+          <span className="flex items-center gap-1.5">
+            <CheckCircle2 className="w-4 h-4 text-[#047857] shrink-0" aria-hidden="true" />
+            <span>Zero Customer Data Stored or Uploaded</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <CheckCircle2 className="w-4 h-4 text-[#047857] shrink-0" aria-hidden="true" />
+            <span>Instant Local Canvas (No Photoshop Action Needed)</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <CheckCircle2 className="w-4 h-4 text-[#047857] shrink-0" aria-hidden="true" />
+            <span>100% Free for Shop Owners &amp; Students</span>
+          </span>
         </div>
       </div>
     </section>

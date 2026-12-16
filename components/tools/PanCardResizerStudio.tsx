@@ -637,15 +637,15 @@ export function PanCardResizerStudio() {
   return (
     <div className="space-y-6 sm:space-y-8">
       {/* Preset & Tabs Bar */}
-      <div className="p-2 sm:p-2.5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs flex flex-wrap items-center justify-between gap-2">
+      <div className="p-2 sm:p-2.5 rounded-[12px] bg-white border border-[#e6e3dd] flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar">
           <button
             type="button"
             onClick={() => setActiveTab('photo')}
-            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center gap-1.5 cursor-pointer ${
+            className={`px-3.5 py-2 rounded-[8px] text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5 cursor-pointer shrink-0 ${
               activeTab === 'photo'
-                ? 'bg-amber-600 text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                ? 'bg-[#242322] text-white'
+                : 'text-[#474542] hover:text-[#242322] hover:bg-[#f5f4f1]'
             }`}
           >
             <UserCheck className="w-4 h-4" />
@@ -655,10 +655,10 @@ export function PanCardResizerStudio() {
           <button
             type="button"
             onClick={() => setActiveTab('signature')}
-            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center gap-1.5 cursor-pointer ${
+            className={`px-3.5 py-2 rounded-[8px] text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5 cursor-pointer shrink-0 ${
               activeTab === 'signature'
-                ? 'bg-amber-600 text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                ? 'bg-[#242322] text-white'
+                : 'text-[#474542] hover:text-[#242322] hover:bg-[#f5f4f1]'
             }`}
           >
             <Stamp className="w-4 h-4" />
@@ -668,10 +668,10 @@ export function PanCardResizerStudio() {
           <button
             type="button"
             onClick={() => setActiveTab('dual')}
-            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center gap-1.5 cursor-pointer ${
+            className={`px-3.5 py-2 rounded-[8px] text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5 cursor-pointer shrink-0 ${
               activeTab === 'dual'
-                ? 'bg-amber-600 text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                ? 'bg-[#242322] text-white'
+                : 'text-[#474542] hover:text-[#242322] hover:bg-[#f5f4f1]'
             }`}
           >
             <Layers className="w-4 h-4" />
@@ -681,10 +681,10 @@ export function PanCardResizerStudio() {
           <button
             type="button"
             onClick={() => setActiveTab('pdf')}
-            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center gap-1.5 cursor-pointer ${
+            className={`px-3.5 py-2 rounded-[8px] text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5 cursor-pointer shrink-0 ${
               activeTab === 'pdf'
-                ? 'bg-amber-600 text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                ? 'bg-[#242322] text-white'
+                : 'text-[#474542] hover:text-[#242322] hover:bg-[#f5f4f1]'
             }`}
           >
             <FileText className="w-4 h-4" />
@@ -694,13 +694,13 @@ export function PanCardResizerStudio() {
 
         {/* Portal Standard Selector & Global Reset Button */}
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 bg-slate-100/90 p-1 rounded-xl text-[11px] font-bold text-slate-700">
-            <span className="text-[10px] text-slate-400 font-extrabold uppercase px-1.5">Portal:</span>
+          <div className="flex items-center gap-1.5 bg-[#f5f4f1] border border-[#e6e3dd] p-1 rounded-[8px] text-[11px] font-medium text-[#474542]">
+            <span className="text-[10px] text-[#5c5955] font-mono uppercase px-1.5">Portal:</span>
             <button
               type="button"
               onClick={() => setPortalPreset('nsdl')}
-              className={`px-2 py-0.5 rounded-lg transition-all ${
-                portalPreset === 'nsdl' ? 'bg-white text-amber-900 font-black shadow-2xs' : 'text-slate-600'
+              className={`px-2 py-0.5 rounded-[5px] transition-colors cursor-pointer ${
+                portalPreset === 'nsdl' ? 'bg-[#242322] text-white font-medium' : 'text-[#474542] hover:text-[#242322]'
               }`}
             >
               NSDL Protean
@@ -708,8 +708,8 @@ export function PanCardResizerStudio() {
             <button
               type="button"
               onClick={() => setPortalPreset('utiitsl')}
-              className={`px-2 py-0.5 rounded-lg transition-all ${
-                portalPreset === 'utiitsl' ? 'bg-white text-amber-900 font-black shadow-2xs' : 'text-slate-600'
+              className={`px-2 py-0.5 rounded-[5px] transition-colors cursor-pointer ${
+                portalPreset === 'utiitsl' ? 'bg-[#242322] text-white font-medium' : 'text-[#474542] hover:text-[#242322]'
               }`}
             >
               UTIITSL
@@ -720,10 +720,10 @@ export function PanCardResizerStudio() {
             <button
               type="button"
               onClick={resetAll}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition-all cursor-pointer shadow-2xs active:scale-95"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-xs font-medium bg-[#fdf2f2] hover:bg-[#fbe5e4] text-[#b8322c] border border-[#f5d0ce] transition-colors cursor-pointer"
               title="Clear all uploaded files to start a fresh customer application"
             >
-              <RotateCcw className="w-3.5 h-3.5 text-rose-600" />
+              <RotateCcw className="w-3.5 h-3.5 text-[#b8322c]" />
               <span>Reset All Files</span>
             </button>
           )}
@@ -734,14 +734,14 @@ export function PanCardResizerStudio() {
       {/* TAB 1: PHOTO RESIZER (213 x 213 px, 300 DPI, <50KB)                        */}
       {/* ========================================================================= */}
       {(activeTab === 'photo' || activeTab === 'dual') && (
-        <div className="p-4 sm:p-7 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div className="p-4 sm:p-7 rounded-[14px] bg-white border border-[#e6e3dd] space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#e6e3dd] pb-3">
             <div>
               <div className="flex items-center gap-2">
-                <span className="p-1.5 rounded-lg bg-amber-100 text-amber-800">
+                <span className="p-1.5 rounded-[7px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#b8322c]">
                   <UserCheck className="w-4 h-4" />
                 </span>
-                <h3 className="text-base sm:text-lg font-black text-slate-900">
+                <h3 className="text-base sm:text-lg font-medium text-[#242322]">
                   PAN Card Photograph Cropper &amp; Resizer
                 </h3>
               </div>
@@ -813,18 +813,18 @@ export function PanCardResizerStudio() {
                   photoInputRef.current?.click();
                 }
               }}
-              className={`flex flex-col items-center justify-center p-8 sm:p-12 border-2 border-dashed rounded-3xl transition-all cursor-pointer group text-center space-y-3 ${
+              className={`flex flex-col items-center justify-center p-8 sm:p-12 border-2 border-dashed rounded-[14px] transition-all cursor-pointer group text-center space-y-3 ${
                 isDragOverPhoto
-                  ? 'border-amber-600 bg-amber-100/70 scale-[1.01] ring-4 ring-amber-500/10 shadow-md'
-                  : 'border-amber-300 hover:border-amber-500 bg-amber-50/30 hover:bg-amber-50/70'
+                  ? 'border-[#c93b35] bg-[#fdf2f2] scale-[1.01]'
+                  : 'border-[#d6d2ca] hover:border-[#242322] bg-[#faf9f7] hover:bg-[#f5f4f1]'
               }`}
             >
-              <div className="w-14 h-14 rounded-2xl bg-amber-100 group-hover:bg-amber-200 text-amber-700 flex items-center justify-center shadow-xs transition-colors">
+              <div className="w-14 h-14 rounded-[12px] bg-white border border-[#e6e3dd] text-[#b8322c] flex items-center justify-center transition-colors">
                 <UploadCloud className="w-7 h-7" />
               </div>
               <div>
-                <p className="text-sm font-black text-slate-900">Upload Candidate Passport Photo</p>
-                <p className="text-xs text-slate-500 font-medium mt-0.5">Drag &amp; drop or click to browse &bull; Supports JPG, PNG, WebP or phone photos</p>
+                <p className="text-sm font-medium text-[#242322]">Upload Candidate Passport Photo</p>
+                <p className="text-xs text-[#5c5955] mt-0.5">Drag &amp; drop or click to browse &bull; Supports JPG, PNG, WebP or phone photos</p>
               </div>
               <button
                 type="button"
@@ -832,7 +832,7 @@ export function PanCardResizerStudio() {
                   e.stopPropagation();
                   photoInputRef.current?.click();
                 }}
-                className="px-4 py-2 rounded-xl bg-amber-600 group-hover:bg-amber-700 text-white font-extrabold text-xs shadow-xs transition-all cursor-pointer flex items-center gap-1.5"
+                className="fz-btn-primary text-xs"
               >
                 <FileUp className="w-4 h-4" />
                 <span>Select Photo File</span>
@@ -929,7 +929,7 @@ export function PanCardResizerStudio() {
                       onClick={() => setPhotoState((p) => ({ ...p, rotation: (p.rotation + 90) % 360 }))}
                       className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700 flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs active:scale-95"
                     >
-                      <RotateCw className="w-3.5 h-3.5 text-indigo-600" />
+                      <RotateCw className="w-3.5 h-3.5 text-[#242322]" />
                       <span>Rotate 90°</span>
                     </button>
 
@@ -990,7 +990,7 @@ export function PanCardResizerStudio() {
                   {/* Target KB slider */}
                   <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between gap-3">
                     <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                      <Sliders className="w-3.5 h-3.5 text-indigo-600" />
+                      <Sliders className="w-3.5 h-3.5 text-[#b8322c]" />
                       Target KB: <strong className="text-amber-900">{photoTargetKB} KB</strong>
                     </span>
                     <input
@@ -1116,18 +1116,18 @@ export function PanCardResizerStudio() {
                   sigInputRef.current?.click();
                 }
               }}
-              className={`flex flex-col items-center justify-center p-8 sm:p-12 border-2 border-dashed rounded-3xl transition-all cursor-pointer group text-center space-y-3 ${
+              className={`flex flex-col items-center justify-center p-8 sm:p-12 border-2 border-dashed rounded-[14px] transition-all cursor-pointer group text-center space-y-3 ${
                 isDragOverSig
-                  ? 'border-amber-600 bg-amber-100/70 scale-[1.01] ring-4 ring-amber-500/10 shadow-md'
-                  : 'border-amber-300 hover:border-amber-500 bg-amber-50/30 hover:bg-amber-50/70'
+                  ? 'border-[#c93b35] bg-[#fdf2f2] scale-[1.01]'
+                  : 'border-[#d6d2ca] hover:border-[#242322] bg-[#faf9f7] hover:bg-[#f5f4f1]'
               }`}
             >
-              <div className="w-14 h-14 rounded-2xl bg-amber-100 group-hover:bg-amber-200 text-amber-700 flex items-center justify-center shadow-xs transition-colors">
+              <div className="w-14 h-14 rounded-[12px] bg-white border border-[#e6e3dd] text-[#b8322c] flex items-center justify-center transition-colors">
                 <UploadCloud className="w-7 h-7" />
               </div>
               <div>
-                <p className="text-sm font-black text-slate-900">Upload Phone Photo of Signature on Paper</p>
-                <p className="text-xs text-slate-500 font-medium mt-0.5">Drag &amp; drop or click to browse &bull; Paper shadows and yellow light converted to pure white</p>
+                <p className="text-sm font-medium text-[#242322]">Upload Phone Photo of Signature on Paper</p>
+                <p className="text-xs text-[#5c5955] mt-0.5">Drag &amp; drop or click to browse &bull; Paper shadows and yellow light converted to pure white</p>
               </div>
               <button
                 type="button"
@@ -1135,7 +1135,7 @@ export function PanCardResizerStudio() {
                   e.stopPropagation();
                   sigInputRef.current?.click();
                 }}
-                className="px-4 py-2 rounded-xl bg-amber-600 group-hover:bg-amber-700 text-white font-extrabold text-xs shadow-xs transition-all cursor-pointer flex items-center gap-1.5"
+                className="fz-btn-primary text-xs"
               >
                 <FileUp className="w-4 h-4" />
                 <span>Select Signature File</span>
@@ -1220,7 +1220,7 @@ export function PanCardResizerStudio() {
                       onClick={() => setSigState((s) => ({ ...s, rotation: (s.rotation + 90) % 360 }))}
                       className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700 flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs active:scale-95"
                     >
-                      <RotateCw className="w-3.5 h-3.5 text-indigo-600" />
+                      <RotateCw className="w-3.5 h-3.5 text-[#242322]" />
                       <span>Rotate 90°</span>
                     </button>
 
@@ -1268,7 +1268,7 @@ export function PanCardResizerStudio() {
                   {/* Target KB slider */}
                   <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between gap-3">
                     <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                      <Sliders className="w-3.5 h-3.5 text-indigo-600" />
+                      <Sliders className="w-3.5 h-3.5 text-[#b8322c]" />
                       Target KB: <strong className="text-amber-900">{sigTargetKB} KB</strong>
                     </span>
                     <input
@@ -1445,7 +1445,7 @@ export function PanCardResizerStudio() {
                   e.stopPropagation();
                   pdfInputRef.current?.click();
                 }}
-                className="px-4 py-2 rounded-xl bg-amber-600 group-hover:bg-amber-700 text-white font-extrabold text-xs shadow-xs transition-all cursor-pointer flex items-center gap-1.5"
+                className="fz-btn-primary text-xs"
               >
                 <FileUp className="w-4 h-4" />
                 <span>Select PDF File</span>
@@ -1455,7 +1455,7 @@ export function PanCardResizerStudio() {
             <div className="space-y-4">
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-xs">
+                  <div className="w-10 h-10 rounded-[10px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#b8322c] flex items-center justify-center font-mono text-xs">
                     PDF
                   </div>
                   <div>

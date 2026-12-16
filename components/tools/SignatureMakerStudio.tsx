@@ -1279,15 +1279,15 @@ export function SignatureMakerStudio() {
       {/* ========================================================================= */}
       {/* TOP CREATION MODE TABS (Clean Mobile-First Touch Bar)                      */}
       {/* ========================================================================= */}
-      <div className="p-1 sm:p-1.5 bg-slate-200/80 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-inner">
+      <div className="p-1 sm:p-1.5 bg-[#f5f4f1] border border-[#e6e3dd] rounded-[12px] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div className="grid grid-cols-3 sm:flex sm:items-center gap-1">
           <button
             type="button"
             onClick={() => setActiveTab('draw')}
-            className={`px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+            className={`px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-[8px] text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
               activeTab === 'draw'
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100'
+                ? 'bg-[#242322] text-white'
+                : 'text-[#474542] hover:text-[#242322] hover:bg-white'
             }`}
           >
             <PenTool className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
@@ -1297,10 +1297,10 @@ export function SignatureMakerStudio() {
           <button
             type="button"
             onClick={() => setActiveTab('type')}
-            className={`px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+            className={`px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-[8px] text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
               activeTab === 'type'
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100'
+                ? 'bg-[#242322] text-white'
+                : 'text-[#474542] hover:text-[#242322] hover:bg-white'
             }`}
           >
             <Type className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
@@ -1310,10 +1310,10 @@ export function SignatureMakerStudio() {
           <button
             type="button"
             onClick={() => setActiveTab('upload')}
-            className={`px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+            className={`px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-[8px] text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
               activeTab === 'upload'
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100'
+                ? 'bg-[#242322] text-white'
+                : 'text-[#474542] hover:text-[#242322] hover:bg-white'
             }`}
           >
             <UploadCloud className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
@@ -1429,17 +1429,17 @@ export function SignatureMakerStudio() {
                           setPenStyle(st);
                           setPenWidth(cfg.defaultWidth);
                         }}
-                        className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold capitalize transition-all cursor-pointer shrink-0 ${
+                        className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-[7px] text-xs font-medium capitalize transition-all cursor-pointer shrink-0 ${
                           isActive
-                            ? 'bg-blue-600 text-white shadow-xs'
-                            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                            ? 'bg-[#242322] text-white'
+                            : 'text-[#474542] hover:text-[#242322] hover:bg-[#f5f4f1]'
                         }`}
                         title={cfg.description}
                       >
-                        <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-slate-500'}`} />
+                        <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-[#5c5955]'}`} />
                         <span>{cfg.name}</span>
                         {isActive && (
-                          <span className="hidden md:inline-block text-[9px] px-1.5 py-0.5 rounded-full bg-blue-500 text-white font-extrabold ml-0.5">
+                          <span className="hidden md:inline-block text-[9px] px-1.5 py-0.5 rounded-[4px] bg-[#c93b35] text-white font-mono ml-0.5">
                             {cfg.badge}
                           </span>
                         )}
@@ -1598,18 +1598,18 @@ export function SignatureMakerStudio() {
                     }
                   }}
                   onClick={() => setSelectedFontIndex(idx)}
-                  className={`group relative p-4 sm:p-5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between min-h-[150px] bg-white shadow-2xs hover:shadow-md ${
+                  className={`group relative p-4 sm:p-5 rounded-[12px] border-2 transition-all cursor-pointer flex flex-col justify-between min-h-[150px] bg-white ${
                     isSelected
-                      ? 'border-blue-600 bg-blue-50/20 ring-2 ring-blue-500/20'
-                      : 'border-slate-200/90 hover:border-blue-300'
+                      ? 'border-[#c93b35] bg-[#faf9f7]'
+                      : 'border-[#e6e3dd] hover:border-[#242322]'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-black uppercase tracking-wider text-slate-600 group-hover:text-blue-700 transition-colors">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#5c5955] group-hover:text-[#242322] transition-colors">
                       {font.name}
                     </span>
                     {isSelected && (
-                      <span className="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-xs">
+                      <span className="w-5 h-5 rounded-full bg-[#c93b35] text-white flex items-center justify-center">
                         <Check className="w-3 h-3 stroke-[3]" />
                       </span>
                     )}
@@ -1664,20 +1664,20 @@ export function SignatureMakerStudio() {
               onDragOver={handleDragOver}
               onDragLeave={handleDragLeave}
               onDrop={handleDrop}
-              className={`flex flex-col items-center justify-center p-8 sm:p-14 border-2 border-dashed rounded-3xl transition-all cursor-pointer group text-center space-y-4 select-none ${
+              className={`flex flex-col items-center justify-center p-8 sm:p-14 border-2 border-dashed rounded-[14px] transition-all cursor-pointer group text-center space-y-4 select-none ${
                 isDraggingOver
-                  ? 'border-blue-600 bg-blue-100/70 scale-[1.01]'
-                  : 'border-blue-300 hover:border-blue-500 bg-blue-50/30 hover:bg-blue-50/60'
+                  ? 'border-[#c93b35] bg-[#fdf2f2] scale-[1.01]'
+                  : 'border-[#d6d2ca] hover:border-[#242322] bg-[#faf9f7] hover:bg-[#f5f4f1]'
               }`}
             >
-              <div className="w-16 h-16 rounded-2xl bg-blue-100 group-hover:bg-blue-200 text-blue-700 flex items-center justify-center shadow-xs transition-transform group-hover:scale-105">
+              <div className="w-16 h-16 rounded-[12px] bg-white border border-[#e6e3dd] text-[#b8322c] flex items-center justify-center transition-transform group-hover:scale-105">
                 <UploadCloud className="w-8 h-8" />
               </div>
               <div className="space-y-1 max-w-md">
-                <p className="text-base sm:text-lg font-black text-slate-900">
+                <p className="text-base sm:text-lg font-medium text-[#242322]">
                   Upload Photo of Hand-Signed Signature on Paper
                 </p>
-                <p className="text-xs text-slate-500 font-medium leading-relaxed">
+                <p className="text-xs text-[#474542] leading-relaxed">
                   Takes any phone camera snapshot or scan and automatically wipes away desk shadows, yellowing, and grey paper tint.
                 </p>
               </div>
@@ -1688,7 +1688,7 @@ export function SignatureMakerStudio() {
                     e.stopPropagation();
                     uploadInputRef.current?.click();
                   }}
-                  className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-black text-xs shadow-md hover:shadow-lg transition-all cursor-pointer pointer-events-auto"
+                  className="fz-btn-primary text-xs pointer-events-auto"
                 >
                   Select Photo File
                 </button>
@@ -1858,10 +1858,10 @@ export function SignatureMakerStudio() {
                         key={preset.val}
                         type="button"
                         onClick={() => setBwThreshold(preset.val)}
-                        className={`px-2.5 py-1 rounded-lg text-[10px] font-black transition-all cursor-pointer border ${
+                        className={`px-2.5 py-1 rounded-[6px] text-[10px] font-mono transition-all cursor-pointer border ${
                           bwThreshold === preset.val
-                            ? 'bg-blue-600 text-white border-blue-600 shadow-2xs'
-                            : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200'
+                            ? 'bg-[#242322] text-white border-[#242322]'
+                            : 'bg-white hover:bg-[#f5f4f1] text-[#474542] border-[#e6e3dd]'
                         }`}
                       >
                         {preset.label}
@@ -1878,19 +1878,19 @@ export function SignatureMakerStudio() {
       {/* ========================================================================= */}
       {/* EXPORT SECTION (Redesigned Clean App UI matching FileZenith design system)  */}
       {/* ========================================================================= */}
-      <div className="p-5 sm:p-7 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+      <div className="p-5 sm:p-7 rounded-[14px] bg-white border border-[#e6e3dd] space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#e6e3dd] pb-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-blue-100 text-blue-900 border border-blue-200">
-                <Sparkles className="w-3 h-3 text-blue-700" />
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[6px] text-[10px] font-mono uppercase tracking-wider bg-[#fdf2f2] text-[#b8322c] border border-[#f5d0ce]">
+                <Sparkles className="w-3 h-3 text-[#b8322c]" />
                 Zero Watermarks &bull; 100% Free
               </span>
             </div>
-            <h3 className="text-lg sm:text-2xl font-black text-slate-900 tracking-tight mt-1">
+            <h3 className="fz-display text-lg sm:text-2xl text-[#242322] mt-1.5">
               Export Your Signature in Any Format
             </h3>
-            <p className="text-xs text-slate-500 font-medium">
+            <p className="text-xs text-[#474542]">
               Click any format below to download immediately with automatic format calibration.
             </p>
           </div>
@@ -1899,16 +1899,16 @@ export function SignatureMakerStudio() {
           <button
             type="button"
             onClick={handleCopyToClipboard}
-            className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 font-bold text-xs border border-slate-200/90 transition-all cursor-pointer shadow-2xs self-start sm:self-auto"
+            className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-[8px] bg-[#f5f4f1] hover:bg-[#e6e3dd] active:scale-95 text-[#242322] font-medium text-xs border border-[#e6e3dd] transition-all cursor-pointer self-start sm:self-auto"
           >
             {isCopied ? (
               <>
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                <span className="text-emerald-700 font-black">Copied!</span>
+                <CheckCircle2 className="w-4 h-4 text-[#15803d]" />
+                <span className="text-[#15803d] font-semibold">Copied!</span>
               </>
             ) : (
               <>
-                <Copy className="w-4 h-4 text-blue-600" />
+                <Copy className="w-4 h-4 text-[#b8322c]" />
                 <span>Copy to Clipboard</span>
               </>
             )}
@@ -1918,20 +1918,20 @@ export function SignatureMakerStudio() {
         {/* 4 Clean Action Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Card 1: Transparent PNG */}
-          <div className="bg-slate-50/70 hover:bg-white border border-slate-200 hover:border-blue-400 rounded-2xl p-4 sm:p-5 transition-all shadow-2xs hover:shadow-sm flex flex-col justify-between space-y-4">
+          <div className="bg-[#faf9f7] hover:bg-white border border-[#e6e3dd] hover:border-[#242322] rounded-[12px] p-4 sm:p-5 transition-all flex flex-col justify-between space-y-4">
             <div className="space-y-1.5">
-              <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-blue-100 text-blue-900 border border-blue-200">
+              <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-[5px] bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd]">
                 Transparent PNG
               </span>
-              <h4 className="font-bold text-slate-900 text-sm sm:text-base">Word &amp; PDF Signatures</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <h4 className="font-medium text-[#242322] text-sm sm:text-base">Word &amp; PDF Signatures</h4>
+              <p className="text-xs text-[#474542] leading-relaxed">
                 Lossless alpha channel. Sign PDFs, Word files, Google Docs &amp; Invoices with zero white box behind.
               </p>
             </div>
             <button
               type="button"
               onClick={handleDownloadTransparentPng}
-              className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-black text-xs shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-2.5 fz-btn-primary text-xs"
             >
               <Download className="w-4 h-4" />
               <span>Download PNG</span>
@@ -2072,7 +2072,7 @@ export function SignatureMakerStudio() {
                 <Link
                   href="/pdf/edit"
                   onClick={() => setSuccessModal((prev) => ({ ...prev, isOpen: false }))}
-                  className="w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-black text-sm shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3.5 fz-btn-primary text-sm flex items-center justify-center gap-2"
                 >
                   <PenTool className="w-4 h-4" />
                   <span>Insert Signature onto PDF Document &rarr;</span>

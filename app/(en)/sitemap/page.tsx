@@ -108,9 +108,9 @@ export default function HtmlSitemapPage() {
   const posts = getAllPostSummaries();
 
   const renderGroup = (title: string, items: Array<{ href: string; label: string }>) => (
-    <section className="p-5 rounded-2xl bg-white border border-slate-200 space-y-3">
-      <h2 className="text-base sm:text-lg font-black text-slate-900 border-b border-slate-100 pb-2">
-        {title} <span className="text-xs font-bold text-slate-500">({items.length})</span>
+    <section className="p-5 sm:p-6 rounded-[14px] bg-white border border-[#e6e3dd] space-y-3">
+      <h2 className="fz-display text-base sm:text-lg text-[#242322] border-b border-[#e6e3dd] pb-2">
+        {title} <span className="text-xs font-medium text-[#5c5955]">({items.length})</span>
       </h2>
       <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs sm:text-sm">
         {items.map((item) => {
@@ -120,11 +120,11 @@ export default function HtmlSitemapPage() {
               <Link
                 href={item.href}
                 prefetch={false}
-                className="text-indigo-700 hover:underline font-semibold flex items-center justify-between gap-2 py-1"
+                className="text-[#242322] hover:underline font-medium flex items-center justify-between gap-2 py-1"
               >
                 <span className="truncate">{item.label}</span>
                 {item.href.startsWith('/pdf') || item.href.startsWith('/image') || item.href.startsWith('/tools') || item.href.startsWith('/social') ? (
-                  <span className="text-[10px] font-bold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded shrink-0">
+                  <span className="text-[10px] font-mono font-semibold text-[#474542] bg-[#f5f4f1] border border-[#e6e3dd] px-1.5 py-0.5 rounded-[6px] shrink-0">
                     {profile.mode === 'local' ? 'Local' : profile.mode === 'local-with-cdn-assets' ? 'Local+CDN' : 'Network'}
                   </span>
                 ) : null}
@@ -137,26 +137,27 @@ export default function HtmlSitemapPage() {
   );
 
   return (
-    <main className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-12 space-y-6 text-slate-700">
+    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6 text-[#474542]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }} />
 
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-bold text-slate-600">
-        <Link href="/" className="hover:text-indigo-700 transition-colors">Home</Link>
-        <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
-        <span className="text-slate-900">HTML Sitemap</span>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-medium text-[#5c5955]">
+        <Link href="/" className="hover:text-[#242322] transition-colors">Home</Link>
+        <ChevronRight className="w-3.5 h-3.5 text-[#5c5955]" aria-hidden="true" />
+        <span className="text-[#242322] font-semibold">HTML Sitemap</span>
       </nav>
 
-      <header className="p-5 sm:p-8 rounded-3xl bg-white border border-slate-200 space-y-2">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-black border border-indigo-200">
-          <FolderTree className="w-3.5 h-3.5 text-indigo-600" aria-hidden="true" />
+      <header className="p-6 sm:p-8 rounded-[16px] bg-white border border-[#e6e3dd] space-y-3">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-[#f5f4f1] text-[#242322] text-xs font-semibold border border-[#e6e3dd]">
+          <FolderTree className="w-3.5 h-3.5 text-[#242322]" aria-hidden="true" />
           <span>Complete Site Directory</span>
         </div>
-        <h1 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+        <span className="fz-eyebrow block">Crawlable Index</span>
+        <h1 className="fz-display text-2xl sm:text-4xl text-[#242322]">
           FileZenith HTML Sitemap &amp; Tool Directory
         </h1>
-        <p className="text-sm text-slate-600 font-medium leading-relaxed">
+        <p className="text-sm text-[#474542] leading-relaxed">
           Browse every canonical tool, category hub, exam preset, guide, and transparency policy page on FileZenith, or inspect our machine-readable{' '}
-          <a href="/sitemap.xml" className="text-indigo-700 font-bold underline">XML Sitemap</a>.
+          <a href="/sitemap.xml" className="text-[#242322] font-semibold underline underline-offset-4">XML Sitemap</a>.
         </p>
       </header>
 

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { PrivacyBadge } from '@/components/PrivacyBadge';
 import { LazyAdSlot } from '@/components/LazyAdSlot';
 import { LandingToolGrid } from '@/components/LandingToolGrid';
+import { HomepageHeroShowcase } from '@/components/HomepageHeroShowcase';
 import { HomepageCSCBanner } from '@/components/HomepageCSCBanner';
 import { HomepageTrustSection } from '@/components/HomepageTrustSection';
 import { HomepageFAQAccordion } from '@/components/HomepageFAQAccordion';
@@ -10,9 +10,8 @@ import { HomepageKnowledgeHub } from '@/components/HomepageKnowledgeHub';
 import {
   CheckCircle2,
   ShieldCheck,
+  ArrowRight,
   Lock,
-  Star,
-  Sparkles,
 } from 'lucide-react';
 
 const HOMEPAGE_FAQS = [
@@ -114,7 +113,7 @@ const JSON_LD_SCHEMAS = [
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-slate-50/70">
+    <main className="min-h-screen bg-[#faf9f7] text-[#242322]">
       {/* Inject Structured Data Schemas */}
       {JSON_LD_SCHEMAS.map((schema, idx) => (
         <script
@@ -124,96 +123,92 @@ export default function HomePage() {
         />
       ))}
 
-      {/* Authority Hero Banner Section (Visible on Mobile & Desktop for SEO & User Trust) */}
-      <section className="block relative overflow-hidden pt-10 sm:pt-16 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 border-b border-slate-200/80 bg-slate-50">
-        {/* 3D Floating Ecosystem Background Artwork */}
-        <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
-          <img
-            src="/bging.webp"
-            srcSet="/bging-800w.webp 800w, /bging.webp 1200w"
-            sizes="(max-width: 768px) 100vw, 1200px"
-            alt="FileZenith In-Browser File Studio"
-            width={1200}
-            height={675}
-            loading="eager"
-            fetchPriority="high"
-            decoding="sync"
-            className="w-full h-full object-cover object-center scale-[1.02] transform-gpu"
-          />
-          {/* Precision Center-Vignette: Keeps center text razor-sharp while showcasing colorful 3D file icons on flanks */}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(255,255,255,0.75)_0%,_rgba(255,255,255,0.40)_50%,_rgba(255,255,255,0.15)_100%)]" />
-          {/* Seamless bottom fade transition into the page canvas */}
-          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white via-white/50 to-transparent" />
-        </div>
-
-        <div className="max-w-4xl mx-auto text-center space-y-4 sm:space-y-6 relative z-10">
-          {/* Trust Badges Bar on Top of Main Title */}
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs font-bold text-slate-700">
-            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-2xs">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-              100% Free • Unlimited Usage
-            </span>
-            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 shadow-2xs">
-              <Lock className="w-3.5 h-3.5 text-indigo-600" />
-              No Sign-Up Required
-            </span>
-            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200 shadow-2xs">
-              <ShieldCheck className="w-3.5 h-3.5 text-rose-600" />
-              Private In-Browser Processing
-            </span>
-          </div>
-
-          {/* High-Contrast Bold Headline */}
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-tight">
-            Every tool you need to work with <span className="text-rose-600">PDFs</span> & <span className="text-sky-600">Images</span>, in one place
+      {/* Tailscale Centered Hero Section on Warm Stone Alabaster Canvas */}
+      <section className="bg-[#faf9f7] pt-10 sm:pt-16 pb-2 px-4 sm:px-6 lg:px-8 text-center">
+        <div className="max-w-4xl mx-auto space-y-5">
+          <h1 className="fz-display text-[36px] sm:text-[52px] lg:text-[60px] text-[#242322] leading-[1.06] tracking-[-0.03em]">
+            Every PDF &amp; photo tool, kept off the cloud.
           </h1>
 
-          {/* Crisp Subtitle */}
-          <p className="text-sm sm:text-base lg:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed font-medium">
-            100% FREE! Merge, split, compress, convert, edit, protect, and OCR your files. Your PDF is processed directly in your browser, helping keep your document processing private.
+          <p className="text-base sm:text-lg text-[#5c5955] max-w-2xl mx-auto leading-relaxed">
+            A browser-native document studio that replaces risky server uploads. Compress under 100KB or 200KB, format exam &amp; PAN photos, merge PDFs, and unlock user files right on your device.
           </p>
 
-          {/* Product Hunt Community Link (no external image blocking on hero) */}
-          <div className="pt-2 flex items-center justify-center">
-            <a
-              href="https://www.producthunt.com/products/filezenith/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-filezenith"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 hover:bg-orange-50 text-orange-800 border border-orange-200 text-xs font-extrabold shadow-2xs transition-colors"
-            >
-              <span>Rated on Product Hunt — Leave a Review →</span>
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
+            <a href="#tools" className="fz-btn-primary">
+              <span>Explore all tools</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
+            <Link
+              prefetch={false}
+              href="/pdf/compress-to-200kb"
+              className="text-sm font-medium text-[#242322] underline underline-offset-4 decoration-[#d6d2ca] hover:decoration-[#242322] py-2"
+            >
+              Compress PDF to 200KB
+            </Link>
+            <Link
+              prefetch={false}
+              href="/govt-job-tools"
+              className="text-sm font-medium text-[#242322] underline underline-offset-4 decoration-[#d6d2ca] hover:decoration-[#242322] py-2"
+            >
+              Exam Photo Presets
+            </Link>
+          </div>
+
+          <div className="pt-1 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] font-medium text-[#5c5955]">
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-[#242322]" aria-hidden="true" />
+              100% Free &amp; Unlimited
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Lock className="w-4 h-4 text-[#242322]" aria-hidden="true" />
+              No Sign-Up Required
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="w-4 h-4 text-[#242322]" aria-hidden="true" />
+              Also in{' '}
+              <Link prefetch={false} href="/hi" className="text-[#242322] underline underline-offset-2">
+                हिंदी
+              </Link>{' '}
+              &amp;{' '}
+              <Link prefetch={false} href="/mr" className="text-[#242322] underline underline-offset-2">
+                मराठी
+              </Link>
+            </span>
           </div>
         </div>
       </section>
 
+      {/* Interactive Tailscale 5-Tab Feature Switcher + Showcase Card */}
+      <HomepageHeroShowcase />
+
       {/* Leaderboard Ad Slot */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2 sm:py-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
         <LazyAdSlot slotType="header-leaderboard" />
       </div>
 
-      {/* All Tools Showcase Section with Search & Category Filters (Immediate Focus on Mobile) */}
-      <section className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-6">
+      {/* All Tools Showcase Section with Search & Category Filters */}
+      <section id="tools" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         <LandingToolGrid />
       </section>
 
-      {/* CSC & Cyber Cafe Fast Daily Toolkit Spotlight Banner (Positioned right above Trust Section) */}
-      <div className="cv-auto">
+      {/* CSC & Cyber Cafe Fast Daily Toolkit Spotlight Band (Pure White Contrast Band) */}
+      <div className="bg-white border-y border-[#e6e3dd]">
         <HomepageCSCBanner />
       </div>
 
-      {/* Mobile App-Centric High-Trust Features Grid Section */}
-      <div className="cv-auto">
+      {/* Warm Stone Feature Trust Section */}
+      <div className="bg-[#faf9f7]">
         <HomepageTrustSection />
       </div>
 
-      {/* Comprehensive Editorial Knowledge Base & Guides Hub (All 41 Guides Indexed) */}
-      <div className="cv-auto">
+      {/* White Guides Hub */}
+      <div className="bg-white border-y border-[#e6e3dd]">
         <HomepageKnowledgeHub />
       </div>
 
-      {/* Interactive Mobile-Optimized FAQ Accordion Section */}
-      <div className="cv-auto">
+      {/* Warm Stone FAQ Accordion */}
+      <div className="bg-[#faf9f7]">
         <HomepageFAQAccordion faqs={HOMEPAGE_FAQS} />
       </div>
     </main>

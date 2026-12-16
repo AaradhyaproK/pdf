@@ -12,42 +12,42 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="min-h-[70vh] flex items-center justify-center px-4 py-12">
-      <div className="max-w-xl w-full text-center space-y-6 p-8 rounded-3xl bg-white border border-slate-200/90 shadow-xl">
-        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-50 text-rose-600 text-xs font-black border border-rose-200">
+    <main className="min-h-[70vh] bg-[#faf9f7] flex items-center justify-center px-4 py-12 text-[#242322]">
+      <div className="max-w-xl w-full text-center space-y-6 p-8 rounded-[16px] bg-white border border-[#e6e3dd]">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-[#f5f4f1] text-[#242322] text-xs font-mono font-semibold border border-[#e6e3dd]">
           <span>Error 404 • Page Not Found</span>
         </div>
 
-        <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
+        <h1 className="fz-display text-3xl sm:text-5xl text-[#242322]">
           Lost in Space?
         </h1>
 
-        <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+        <p className="text-sm text-[#474542] max-w-md mx-auto leading-relaxed">
           The page or tool you are looking for may have been moved, updated, or retired. Explore our 100% free, private PDF and image tools below.
         </p>
 
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
             href="/"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-md transition-all active:scale-95"
+            className="fz-btn-primary w-full sm:w-auto px-6 py-3 text-sm"
           >
             <Home className="w-4 h-4" />
             <span>Back to Home</span>
           </Link>
           <Link
             href="/pdf-tools"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition-all"
+            className="fz-btn-secondary w-full sm:w-auto px-6 py-3 text-sm"
           >
-            <FileText className="w-4 h-4 text-indigo-600" />
+            <FileText className="w-4 h-4 text-[#242322]" />
             <span>Browse PDF Tools</span>
           </Link>
         </div>
 
-        <div className="pt-4 border-t border-slate-100 flex items-center justify-center gap-2 text-xs text-slate-600 font-medium">
-          <ShieldCheck className="w-4 h-4 text-emerald-600" aria-hidden="true" />
+        <div className="pt-4 border-t border-[#e6e3dd] flex items-center justify-center gap-2 text-xs text-[#5c5955] font-medium">
+          <ShieldCheck className="w-4 h-4 text-[#15803d]" aria-hidden="true" />
           <span>Privacy-First In-Browser Tools • FileZenith</span>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

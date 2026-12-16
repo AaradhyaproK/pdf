@@ -393,20 +393,20 @@ export function ExamResizerStudio({
   };
 
   return (
-    <div className="w-full space-y-6 text-slate-900">
+    <div className="w-full space-y-6 text-[#242322]">
       {/* Studio Header Card */}
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-md space-y-6">
+      <div className="bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] space-y-6">
         {/* Verification Specs Header Badge */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
-          <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-100 font-extrabold text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#e6e3dd]">
+          <div className="flex items-center gap-2.5">
+            <span className="px-2.5 py-1 rounded-[6px] bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd] font-mono text-xs">
               {portalName}
             </span>
-            <span className="text-xs font-bold text-slate-500">Official Upload Preset</span>
+            <span className="text-xs font-medium text-[#5c5955]">Official Upload Preset</span>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-black text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+          <div className="flex items-center gap-2 text-xs font-mono font-medium text-[#15803d] bg-[#f0fdf4] border border-[#bbf7d0] px-3 py-1 rounded-[6px]">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" />
             <span>
               Target: ≤ {targetKB} KB {minKB ? `(Min ${minKB} KB)` : ''}
             </span>
@@ -414,8 +414,8 @@ export function ExamResizerStudio({
         </div>
 
         {/* 100% In-Browser Privacy Trust Notice */}
-        <div className="flex items-center gap-2.5 p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-100 text-xs font-bold text-indigo-900">
-          <ShieldCheck className="w-4 h-4 text-indigo-600 shrink-0" />
+        <div className="flex items-center gap-2.5 p-3.5 rounded-[10px] bg-[#f5f4f1] border border-[#e6e3dd] text-xs font-medium text-[#242322]">
+          <ShieldCheck className="w-4 h-4 text-[#15803d] shrink-0" />
           <span>
             Your images are processed locally in your browser and are not uploaded to our servers.
           </span>
@@ -423,8 +423,8 @@ export function ExamResizerStudio({
 
         {/* Error Alert Message */}
         {errorMessage && (
-          <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+          <div className="p-4 rounded-[10px] bg-[#fdf2f2] border border-[#f5d0ce] text-[#b8322c] text-xs font-medium flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 text-[#b8322c] shrink-0" />
             <span>{errorMessage}</span>
           </div>
         )}
@@ -433,7 +433,7 @@ export function ExamResizerStudio({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Dropzone 1: Photo / Signature */}
           <div className="space-y-2">
-            <span className="block text-xs font-black uppercase text-slate-700">
+            <span className="block text-[11px] font-mono uppercase tracking-wider text-[#474542]">
               {isJoinerMode ? '1. Upload Photo' : isSignature ? 'Upload Signature Image' : 'Upload Candidate Photograph'}
             </span>
             <label
@@ -444,13 +444,13 @@ export function ExamResizerStudio({
                   e.currentTarget.querySelector('input')?.click();
                 }
               }}
-              className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-indigo-200 hover:border-indigo-500 bg-slate-50 hover:bg-indigo-50/40 rounded-2xl cursor-pointer transition-all group min-h-[160px] focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-[#d6d2ca] hover:border-[#242322] bg-[#faf9f7] hover:bg-[#f5f4f1] rounded-[12px] cursor-pointer transition-all group min-h-[160px] focus:outline-none focus:ring-2 focus:ring-[#242322]"
             >
-              <Upload className="w-8 h-8 text-indigo-600 group-hover:scale-110 transition-transform mb-2" aria-hidden="true" />
-              <span className="text-xs font-extrabold text-slate-800 text-center">
+              <Upload className="w-8 h-8 text-[#b8322c] group-hover:scale-110 transition-transform mb-2" aria-hidden="true" />
+              <span className="text-xs font-medium text-[#242322] text-center">
                 {photoFile ? photoFile.name : 'Click or Drag & Drop File'}
               </span>
-              <span className="text-[10px] text-slate-600 mt-1">JPG, PNG, WEBP accepted (Max 25MB)</span>
+              <span className="text-[10px] text-[#5c5955] mt-1 font-mono">JPG, PNG, WEBP accepted (Max 25MB)</span>
               <input
                 type="file"
                 accept="image/*"
@@ -463,7 +463,7 @@ export function ExamResizerStudio({
           {/* Dropzone 2: Signature (Joiner Mode Only) */}
           {isJoinerMode && (
             <div className="space-y-2">
-              <span className="block text-xs font-black uppercase text-slate-700">
+              <span className="block text-[11px] font-mono uppercase tracking-wider text-[#474542]">
                 2. Upload Signature
               </span>
               <label
@@ -474,13 +474,13 @@ export function ExamResizerStudio({
                     e.currentTarget.querySelector('input')?.click();
                   }
                 }}
-                className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-indigo-200 hover:border-indigo-500 bg-slate-50 hover:bg-indigo-50/40 rounded-2xl cursor-pointer transition-all group min-h-[160px] focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-[#d6d2ca] hover:border-[#242322] bg-[#faf9f7] hover:bg-[#f5f4f1] rounded-[12px] cursor-pointer transition-all group min-h-[160px] focus:outline-none focus:ring-2 focus:ring-[#242322]"
               >
-                <Upload className="w-8 h-8 text-indigo-600 group-hover:scale-110 transition-transform mb-2" aria-hidden="true" />
-                <span className="text-xs font-extrabold text-slate-800 text-center">
+                <Upload className="w-8 h-8 text-[#b8322c] group-hover:scale-110 transition-transform mb-2" aria-hidden="true" />
+                <span className="text-xs font-medium text-[#242322] text-center">
                   {signatureFile ? signatureFile.name : 'Click or Drag & Drop Signature'}
                 </span>
-                <span className="text-[10px] text-slate-600 mt-1">JPG, PNG accepted</span>
+                <span className="text-[10px] text-[#5c5955] mt-1 font-mono">JPG, PNG accepted</span>
                 <input
                   type="file"
                   accept="image/*"
@@ -494,13 +494,13 @@ export function ExamResizerStudio({
 
         {/* Interactive Controls & Modifiers */}
         {photoFile && (
-          <div className="space-y-4 pt-4 border-t border-slate-100 animate-in fade-in duration-200">
+          <div className="space-y-4 pt-4 border-t border-[#e6e3dd] animate-in fade-in duration-200">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
               {/* Target KB Slider */}
               <div className="space-y-1 sm:col-span-1">
-                <div className="flex justify-between font-bold text-slate-700">
+                <div className="flex justify-between font-medium text-[#474542]">
                   <label htmlFor="kbSlider">File Size Limit:</label>
-                  <span className="text-indigo-600 font-black">{targetKB} KB</span>
+                  <span className="text-[#b8322c] font-mono font-semibold">{targetKB} KB</span>
                 </div>
                 <input
                   id="kbSlider"
@@ -509,7 +509,7 @@ export function ExamResizerStudio({
                   max={maxKB || 300}
                   value={targetKB}
                   onChange={(e) => setTargetKB(Number(e.target.value))}
-                  className="w-full accent-indigo-600 cursor-pointer h-11 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full accent-[#c93b35] cursor-pointer h-11 focus:outline-none focus:ring-2 focus:ring-[#242322]"
                 />
               </div>
 
@@ -520,9 +520,9 @@ export function ExamResizerStudio({
                   id="magicBW"
                   checked={magicBW}
                   onChange={(e) => setMagicBW(e.target.checked)}
-                  className="w-5 h-5 text-indigo-600 rounded cursor-pointer focus:ring-2 focus:ring-indigo-500"
+                  className="w-5 h-5 accent-[#242322] rounded cursor-pointer focus:ring-2 focus:ring-[#242322]"
                 />
-                <label htmlFor="magicBW" className="font-extrabold text-slate-800 cursor-pointer select-none">
+                <label htmlFor="magicBW" className="font-medium text-[#242322] cursor-pointer select-none">
                   Magic B&W Signature Cleanup
                 </label>
               </div>
@@ -535,9 +535,9 @@ export function ExamResizerStudio({
                     id="enableStamp"
                     checked={enableNameDateStamp}
                     onChange={(e) => setEnableNameDateStamp(e.target.checked)}
-                    className="w-5 h-5 text-indigo-600 rounded cursor-pointer focus:ring-2 focus:ring-indigo-500"
+                    className="w-5 h-5 accent-[#242322] rounded cursor-pointer focus:ring-2 focus:ring-[#242322]"
                   />
-                  <label htmlFor="enableStamp" className="font-extrabold text-slate-800 cursor-pointer select-none">
+                  <label htmlFor="enableStamp" className="font-medium text-[#242322] cursor-pointer select-none">
                     Print Name & Date Bar
                   </label>
                 </div>
@@ -546,9 +546,9 @@ export function ExamResizerStudio({
 
             {/* Candidate Name & Date Input Fields */}
             {enableNameDateStamp && allowNameDate && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 bg-indigo-50/50 p-4 rounded-2xl border border-indigo-100">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#f5f4f1] p-4 rounded-[12px] border border-[#e6e3dd]">
                 <div>
-                  <label htmlFor="candName" className="block text-[10px] font-bold text-slate-500 uppercase mb-1">
+                  <label htmlFor="candName" className="block text-[10px] font-mono text-[#5c5955] uppercase mb-1">
                     Candidate Full Name
                   </label>
                   <input
@@ -557,11 +557,11 @@ export function ExamResizerStudio({
                     value={candidateName}
                     onChange={(e) => setCandidateName(e.target.value)}
                     placeholder="e.g. RAHUL KUMAR"
-                    className="w-full p-3 rounded-xl border border-slate-300 bg-white font-bold text-xs text-slate-900 focus:ring-2 focus:ring-indigo-500"
+                    className="w-full p-3 rounded-[8px] border border-[#e6e3dd] bg-white font-medium text-xs text-[#242322] focus:border-[#242322] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label htmlFor="candDate" className="block text-[10px] font-bold text-slate-500 uppercase mb-1">
+                  <label htmlFor="candDate" className="block text-[10px] font-mono text-[#5c5955] uppercase mb-1">
                     Date of Photo (DOP)
                   </label>
                   <input
@@ -569,7 +569,7 @@ export function ExamResizerStudio({
                     type="date"
                     value={candidateDate}
                     onChange={(e) => setCandidateDate(e.target.value)}
-                    className="w-full p-3 rounded-xl border border-slate-300 bg-white font-bold text-xs text-slate-900 focus:ring-2 focus:ring-indigo-500"
+                    className="w-full p-3 rounded-[8px] border border-[#e6e3dd] bg-white font-medium text-xs text-[#242322] focus:border-[#242322] focus:outline-none"
                   />
                 </div>
               </div>
@@ -578,59 +578,59 @@ export function ExamResizerStudio({
         )}
       </div>
 
-      {/* Output Side-by-Side Preview & Download Card (Day-mode clean styling) */}
+      {/* Output Side-by-Side Preview & Download Card */}
       {photoFile && outputUrl && (
         <div
           aria-live="polite"
-          className="bg-white text-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-md space-y-6 animate-in zoom-in-95 duration-200"
+          className="bg-white text-[#242322] p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] space-y-6 animate-in zoom-in-95 duration-200"
         >
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e6e3dd] pb-4">
             <div className="space-y-0.5">
-              <span className="text-xs font-black uppercase text-emerald-700 flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-emerald-600" aria-hidden="true" /> Output Ready for Official Portal
+              <span className="text-xs font-mono uppercase text-[#15803d] flex items-center gap-1.5">
+                <Sparkles className="w-4 h-4 text-[#15803d]" aria-hidden="true" /> Output Ready for Official Portal
               </span>
-              <p className="text-xs text-slate-600 font-medium">
+              <p className="text-xs text-[#474542] font-mono">
                 Dimensions: {outputDimensions.width} × {outputDimensions.height} px
               </p>
             </div>
 
             <div className="flex items-center gap-3">
               <div className="text-right">
-                <span className="text-xs text-slate-600 block font-medium">Original: {originalSizeKB} KB</span>
-                <span className="text-sm font-black text-emerald-700 block">
+                <span className="text-xs text-[#5c5955] block font-mono">Original: {originalSizeKB} KB</span>
+                <span className="text-sm font-mono font-semibold text-[#15803d] block">
                   Compressed: {outputKB} KB
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Center Canvas Graphic Preview (Clean light surface) */}
-          <div className="flex justify-center p-6 bg-slate-50/80 rounded-2xl border border-slate-200/80 min-h-[220px] items-center relative">
+          {/* Center Canvas Graphic Preview */}
+          <div className="flex justify-center p-6 bg-[#faf9f7] rounded-[12px] border border-[#e6e3dd] min-h-[220px] items-center relative">
             {isProcessing ? (
-              <div className="flex flex-col items-center gap-2 text-indigo-600 py-8">
-                <RefreshCw className="w-6 h-6 animate-spin" />
-                <span className="text-xs font-bold">Compressing Image to Specification...</span>
+              <div className="flex flex-col items-center gap-2 text-[#242322] py-8">
+                <RefreshCw className="w-6 h-6 animate-spin text-[#b8322c]" />
+                <span className="text-xs font-medium">Compressing Image to Specification...</span>
               </div>
             ) : (
               <img
                 src={outputUrl}
                 alt="Processed Exam Output"
-                className="max-h-[300px] object-contain rounded-xl shadow-md border border-slate-200 bg-white"
+                className="max-h-[300px] object-contain rounded-[8px] border border-[#e6e3dd] bg-white"
               />
             )}
           </div>
 
           {/* Download Action Bar */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-            <div className="flex items-center gap-2 text-xs font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 rounded-xl">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            <div className="flex items-center gap-2 text-xs font-medium text-[#15803d] bg-[#f0fdf4] border border-[#bbf7d0] px-3.5 py-2.5 rounded-[8px]">
+              <CheckCircle2 className="w-4 h-4 text-[#15803d]" />
               <span>{outputKB <= targetKB ? 'Verified Under KB Limit' : 'Optimized Best Quality'}</span>
             </div>
 
             <button
               type="button"
               onClick={handleDownload}
-              className="w-full sm:w-auto min-h-[48px] px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20 transition-all cursor-pointer focus:ring-2 focus:ring-indigo-500"
+              className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 fz-btn-primary text-sm flex items-center justify-center gap-2"
             >
               <Download className="w-4 h-4 text-white" />
               <span>Download filezenith-{slug}.jpg</span>

@@ -67,11 +67,11 @@ const mdxCustomComponents = {
       .replace(/[^\w\s-]/g, '')
       .replace(/\s+/g, '-');
     return (
-      <h2 id={id} className="scroll-mt-24 group flex items-center justify-between border-b border-slate-100 pb-2" {...props}>
+      <h2 id={id} className="scroll-mt-24 group flex items-center justify-between border-b border-[#e6e3dd] pb-2" {...props}>
         <span>{children}</span>
         <a
           href={`#${id}`}
-          className="opacity-0 group-hover:opacity-100 text-indigo-400 hover:text-indigo-600 transition-opacity text-sm ml-2 font-normal"
+          className="opacity-0 group-hover:opacity-100 text-[#5c5955] hover:text-[#242322] transition-opacity text-sm ml-2 font-normal"
           aria-label="Direct section link"
         >
           #
@@ -93,24 +93,24 @@ const mdxCustomComponents = {
     );
   },
   table: ({ children, ...props }: React.ComponentPropsWithoutRef<'table'>) => (
-    <div className="w-full my-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+    <div className="w-full my-6 overflow-x-auto rounded-[12px] border border-[#e6e3dd] bg-white">
       <table className="w-full border-collapse text-left text-xs sm:text-sm my-0" {...props}>
         {children}
       </table>
     </div>
   ),
   thead: ({ children, ...props }: React.ComponentPropsWithoutRef<'thead'>) => (
-    <thead className="bg-slate-50 border-b border-slate-200 text-slate-900 uppercase text-[11px] font-black tracking-wider" {...props}>
+    <thead className="bg-[#f5f4f1] border-b border-[#e6e3dd] text-[#242322] uppercase text-[11px] font-semibold tracking-wider" {...props}>
       {children}
     </thead>
   ),
   tbody: ({ children, ...props }: React.ComponentPropsWithoutRef<'tbody'>) => (
-    <tbody className="divide-y divide-slate-100 text-slate-700 font-medium" {...props}>
+    <tbody className="divide-y divide-[#e6e3dd] text-[#474542] font-normal" {...props}>
       {children}
     </tbody>
   ),
   tr: ({ children, ...props }: React.ComponentPropsWithoutRef<'tr'>) => (
-    <tr className="hover:bg-slate-50/80 transition-colors" {...props}>
+    <tr className="hover:bg-[#faf9f7] transition-colors" {...props}>
       {children}
     </tr>
   ),
@@ -124,12 +124,12 @@ const mdxCustomComponents = {
     <strong {...props}>{renderWithSystemRupee(children)}</strong>
   ),
   th: ({ children, ...props }: React.ComponentPropsWithoutRef<'th'>) => (
-    <th className="py-3.5 px-4 font-black text-slate-900 whitespace-nowrap" {...props}>
+    <th className="py-3.5 px-4 font-semibold text-[#242322] whitespace-nowrap" {...props}>
       {renderWithSystemRupee(children)}
     </th>
   ),
   td: ({ children, ...props }: React.ComponentPropsWithoutRef<'td'>) => (
-    <td className="py-3.5 px-4 leading-relaxed whitespace-normal align-top text-slate-700" {...props}>
+    <td className="py-3.5 px-4 leading-relaxed whitespace-normal align-top text-[#374151]" {...props}>
       {renderWithSystemRupee(children)}
     </td>
   ),
@@ -141,7 +141,7 @@ const mdxCustomComponents = {
       height={675}
       loading="lazy"
       decoding="async"
-      className="w-full h-auto rounded-3xl my-6"
+      className="w-full h-auto rounded-[12px] border border-[#e6e3dd] my-6"
       {...props}
     />
   ),
@@ -324,7 +324,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const headings = extractHeadings(post.content);
 
   return (
-    <main className="min-h-screen bg-slate-50/70 pt-4 sm:pt-6 pb-28 sm:pb-20 px-3 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-[#faf9f7] pt-4 sm:pt-6 pb-28 sm:pb-20 px-4 sm:px-6 lg:px-8 text-[#242322]">
       {/* Inject Structured Data Schemas */}
       <script
         type="application/ld+json"
@@ -343,12 +343,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Breadcrumb Navigation */}
-        <nav className="flex items-center gap-2 text-xs font-bold text-slate-600 overflow-x-auto py-1">
-          <Link prefetch={false} href="/" className="hover:text-indigo-600 transition-colors">Home</Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-          <Link prefetch={false} href="/blog" className="hover:text-indigo-600 transition-colors">Blog</Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-          <span className="text-slate-900 font-extrabold truncate max-w-xs">{post.title}</span>
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-medium text-[#4b5563] overflow-x-auto py-1">
+          <Link prefetch={false} href="/" className="hover:text-[#242322] transition-colors">Home</Link>
+          <ChevronRight className="w-3.5 h-3.5 text-[#6b7280] shrink-0" aria-hidden="true" />
+          <Link prefetch={false} href="/blog" className="hover:text-[#242322] transition-colors">Blog</Link>
+          <ChevronRight className="w-3.5 h-3.5 text-[#6b7280] shrink-0" aria-hidden="true" />
+          <span className="text-[#242322] font-semibold truncate max-w-xs">{post.title}</span>
         </nav>
 
         {/* Main 2-Column Grid Layout */}
@@ -356,28 +356,28 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           {/* Main Article Content Column (8 cols) */}
           <div className="lg:col-span-8 space-y-6 min-w-0">
             {/* Primary Above-the-Fold Header (H1 First) */}
-            <header className="bg-white p-5 sm:p-8 rounded-3xl border border-slate-200/90 shadow-2xs space-y-3.5">
-              <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-slate-600">
+            <header className="bg-white p-5 sm:p-8 rounded-[14px] border border-[#e6e3dd] space-y-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-medium text-[#374151]">
                 <div className="flex items-center gap-2">
-                  <span className="flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-slate-100 text-slate-800">
-                    <Calendar className="w-3.5 h-3.5 text-slate-600" />
+                  <span className="flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#474542]">
+                    <Calendar className="w-3.5 h-3.5 text-[#4b5563]" aria-hidden="true" />
                     {post.date}
                   </span>
-                  <span className="flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200">
-                    <Clock className="w-3.5 h-3.5 text-indigo-600" />
+                  <span className="flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322]">
+                    <Clock className="w-3.5 h-3.5 text-[#242322]" aria-hidden="true" />
                     {post.readingTime}
                   </span>
                 </div>
               </div>
 
-              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-snug sm:leading-tight">
+              <h1 className="fz-display text-2xl sm:text-4xl lg:text-[2.75rem] text-[#242322] leading-[1.15]">
                 {post.title}
               </h1>
             </header>
 
             {/* Optimized Hero Banner Cover Image (First Element After H1 for Instant LCP) */}
             {post.image && (
-              <div className="relative w-full h-56 sm:h-96 rounded-3xl overflow-hidden shadow-sm border border-slate-200/80 bg-slate-900">
+              <div className="relative w-full h-56 sm:h-96 rounded-[14px] overflow-hidden border border-[#e6e3dd] bg-[#f5f4f1]">
                 <img
                   src={post.image}
                   srcSet={post.mobileImage ? `${post.mobileImage} 800w, ${post.image} 1200w` : undefined}
@@ -394,8 +394,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             )}
 
             {/* Intro Summary, Author Byline & Tags (Moved Below Hero) */}
-            <div className="bg-white p-5 sm:p-8 rounded-3xl border border-slate-200/90 shadow-2xs space-y-5">
-              <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-semibold">
+            <div className="bg-white p-5 sm:p-8 rounded-[14px] border border-[#e6e3dd] space-y-5">
+              <p className="text-base sm:text-lg text-[#4b5563] leading-relaxed font-medium">
                 {post.description}
               </p>
 
@@ -403,13 +403,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <AuthorBio post={post} />
 
               {post.tags.length > 0 && (
-                <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100">
+                <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[#e6e3dd]">
                   {post.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200/80"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#474542] bg-[#f5f4f1] px-3 py-1 rounded-[8px] border border-[#e6e3dd]"
                     >
-                      <Tag className="w-3 h-3 text-indigo-500" />
+                      <Tag className="w-3 h-3 text-[#4b5563]" aria-hidden="true" />
                       {tag}
                     </span>
                   ))}
@@ -418,17 +418,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </div>
 
             {/* Author Attribution & Research Context */}
-            <div className="p-4 sm:p-5 rounded-3xl bg-slate-50 border border-slate-200/90 shadow-2xs space-y-2.5">
+            <div className="p-4 sm:p-5 rounded-[14px] bg-[#f5f4f1] border border-[#e6e3dd] space-y-2.5">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 border border-indigo-200 flex items-center justify-center shrink-0 shadow-2xs">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-600" />
+                <div className="w-8 h-8 rounded-[8px] bg-white text-[#242322] border border-[#e6e3dd] flex items-center justify-center shrink-0">
+                  <CheckCircle2 className="w-4 h-4 text-[#15803d]" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="text-xs sm:text-sm font-black text-slate-900">Written by Aaradhya Pathak</p>
-                  <p className="text-[10px] sm:text-[11px] text-slate-500 font-medium">Founder, Snab Innovations · Researched against official portal guidelines</p>
+                  <p className="text-xs sm:text-sm font-semibold text-[#242322]">Written by Aaradhya Pathak</p>
+                  <p className="text-[11px] text-[#4b5563] font-medium">Founder, Snab Innovations · Researched against official portal guidelines</p>
                 </div>
               </div>
-              <p className="text-xs text-slate-600 leading-relaxed font-medium">
+              <p className="text-xs text-[#4b5563] leading-relaxed font-medium">
                 Dimensions, file size rules, and accepted formats are verified against official portal notices. Tools on FileZenith process files directly inside your browser memory for complete privacy.
               </p>
             </div>
@@ -446,43 +446,43 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
             {/* Contextual Interactive Tool Callout CTA Card */}
             {post.tool && (
-              <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white shadow-md border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-5">
+              <div className="p-6 sm:p-8 rounded-[14px] bg-[#f5f4f1] border border-[#e6e3dd] flex flex-col sm:flex-row items-center justify-between gap-5">
                 <div className="space-y-2 text-center sm:text-left">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-amber-300 text-xs font-extrabold">
-                    <Sparkles className="w-3.5 h-3.5" />
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-white border border-[#e6e3dd] text-[#242322] text-xs font-semibold">
+                    <Sparkles className="w-3.5 h-3.5 text-[#242322]" aria-hidden="true" />
                     <span>Instant Online Engine</span>
                   </div>
-                  <h2 className="text-xl font-black text-white">Use Tool Directly in Browser</h2>
-                  <p className="text-xs text-slate-300 font-medium">
+                  <h2 className="fz-display text-xl sm:text-2xl text-[#242322]">Use Tool Directly in Browser</h2>
+                  <p className="text-xs sm:text-sm text-[#4b5563]">
                     Your files never leave your browser. 100% free, zero login required.
                   </p>
                 </div>
 
                 <Link
                   href={post.tool}
-                  className="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs sm:text-sm shadow-md transition-all flex items-center gap-2 shrink-0 group active:scale-95"
+                  className="fz-btn-primary px-6 py-3 text-xs sm:text-sm shrink-0 group"
                 >
                   <span>Launch Tool Now</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                 </Link>
               </div>
             )}
 
             {/* Table of Contents / Quick Jump Sitelinks */}
             {headings.length > 0 && (
-              <nav aria-label="Table of Contents" className="p-5 sm:p-6 rounded-3xl bg-indigo-50/70 border border-indigo-100 shadow-2xs space-y-3">
-                <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-900">
-                  <ListOrdered className="w-4 h-4 text-indigo-600" />
+              <nav aria-label="Table of Contents" className="p-5 sm:p-6 rounded-[14px] bg-[#faf9f7] border border-[#e6e3dd] space-y-3">
+                <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[#242322]">
+                  <ListOrdered className="w-4 h-4 text-[#242322]" aria-hidden="true" />
                   <span>Table of Contents (Jump to Section)</span>
                 </div>
-                <ol className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-bold text-slate-700">
+                <ol className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-semibold text-[#242322]">
                   {headings.map((h, idx) => (
                     <li key={h.id}>
                       <a
                         href={`#${h.id}`}
-                        className="p-2.5 rounded-xl bg-white hover:bg-indigo-600 hover:text-white border border-slate-200/70 transition-all flex items-center gap-2 group shadow-2xs"
+                        className="p-2.5 rounded-[8px] bg-white hover:bg-[#242322] hover:text-white border border-[#e6e3dd] transition-colors flex items-center gap-2 group"
                       >
-                        <span className="w-5 h-5 rounded-lg bg-indigo-100 group-hover:bg-indigo-500 group-hover:text-white text-indigo-700 flex items-center justify-center text-[10px] shrink-0 font-extrabold">
+                        <span className="w-5 h-5 rounded-[6px] bg-[#f5f4f1] group-hover:bg-white/15 group-hover:text-white text-[#242322] flex items-center justify-center text-[10px] shrink-0 font-bold">
                           {idx + 1}
                         </span>
                         <span className="truncate">{h.text}</span>
@@ -494,8 +494,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             )}
 
             {/* Main MDX Content Renderer with Custom Anchor Components */}
-            <div className="bg-white p-6 sm:p-12 rounded-3xl border border-slate-200/90 shadow-2xs">
-              <div className="prose prose-lg prose-slate max-w-none text-slate-800 prose-headings:text-slate-900 prose-headings:font-black prose-headings:tracking-tight prose-p:text-slate-700 prose-p:leading-relaxed prose-p:font-medium prose-li:text-slate-700 prose-strong:text-slate-900 prose-strong:font-black prose-code:text-indigo-600 prose-code:bg-indigo-50 prose-code:px-2 prose-code:py-1 prose-code:rounded-lg prose-code:before:content-none prose-code:after:content-none prose-a:text-indigo-600 prose-a:font-extrabold hover:prose-a:text-indigo-700 prose-img:rounded-3xl prose-hr:border-slate-200">
+            <div className="bg-white p-6 sm:p-12 rounded-[14px] border border-[#e6e3dd]">
+              <div className="prose prose-lg prose-slate max-w-none text-[#474542] prose-headings:text-[#242322] prose-headings:font-semibold prose-headings:tracking-tight prose-p:text-[#474542] prose-p:leading-relaxed prose-li:text-[#474542] prose-strong:text-[#242322] prose-strong:font-semibold prose-code:text-[#242322] prose-code:bg-[#f5f4f1] prose-code:px-2 prose-code:py-0.5 prose-code:rounded-[6px] prose-code:before:content-none prose-code:after:content-none prose-a:text-[#242322] prose-a:font-semibold prose-a:underline prose-a:underline-offset-4 prose-a:decoration-[#d6d3ce] hover:prose-a:decoration-[#242322] prose-img:rounded-[12px] prose-hr:border-[#e6e3dd]">
                 <MDXRemote
                   source={post.content}
                   components={mdxCustomComponents}
@@ -528,17 +528,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-20 self-start">
             {/* Quick Navigation: Table of Contents in Sidebar */}
             {headings.length > 0 && (
-              <div className="bg-white border border-slate-200/90 rounded-3xl p-5 shadow-2xs space-y-3">
-                <div className="flex items-center gap-2 text-slate-900 font-extrabold text-xs uppercase tracking-wider border-b border-slate-100 pb-2.5">
-                  <ListOrdered className="w-4 h-4 text-indigo-600" />
+              <div className="bg-white border border-[#e6e3dd] rounded-[14px] p-5 space-y-3">
+                <div className="flex items-center gap-2 text-[#242322] font-mono font-semibold text-xs uppercase tracking-wider border-b border-[#e6e3dd] pb-2.5">
+                  <ListOrdered className="w-4 h-4 text-[#242322]" aria-hidden="true" />
                   <span>On This Page</span>
                 </div>
-                <ul className="space-y-1.5 text-xs font-semibold text-slate-600">
+                <ul className="space-y-1 text-xs font-medium text-[#4b5563]">
                   {headings.map((h) => (
                     <li key={h.id}>
                       <a
                         href={`#${h.id}`}
-                        className="block py-1 px-2.5 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition-colors truncate"
+                        className="block py-1.5 px-2.5 rounded-[8px] hover:bg-[#f5f4f1] hover:text-[#242322] transition-colors truncate"
                       >
                         {h.text}
                       </a>
@@ -549,34 +549,34 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             )}
 
             {/* Popular Tools Quick Navigation Card */}
-            <div className="bg-white border border-slate-200/90 rounded-3xl p-6 shadow-2xs space-y-4">
-              <div className="flex items-center gap-2.5 text-slate-900 font-extrabold text-sm border-b border-slate-100 pb-3">
-                <BookOpen className="w-4.5 h-4.5 text-indigo-600" />
+            <div className="bg-white border border-[#e6e3dd] rounded-[14px] p-6 space-y-4">
+              <div className="flex items-center gap-2.5 text-[#242322] font-mono font-semibold text-xs uppercase tracking-wider border-b border-[#e6e3dd] pb-3">
+                <BookOpen className="w-4 h-4 text-[#242322]" aria-hidden="true" />
                 <span>Explore Popular File Tools</span>
               </div>
-              <ul className="space-y-2.5 text-xs font-bold text-slate-700">
+              <ul className="space-y-2.5 text-xs font-semibold text-[#242322]">
                 <li>
-                  <Link prefetch={false} href="/pdf/compress" className="p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-between border border-slate-200/80 transition-colors group">
+                  <Link prefetch={false} href="/pdf/compress" className="p-3 rounded-[8px] bg-[#faf9f7] hover:bg-white hover:border-[#242322] flex items-center justify-between border border-[#e6e3dd] transition-colors group">
                     <span>Compress PDF Online</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#242322] group-hover:translate-x-0.5 transition-all" aria-hidden="true" />
                   </Link>
                 </li>
                 <li>
-                  <Link prefetch={false} href="/pdf/merge" className="p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-between border border-slate-200/80 transition-colors group">
+                  <Link prefetch={false} href="/pdf/merge" className="p-3 rounded-[8px] bg-[#faf9f7] hover:bg-white hover:border-[#242322] flex items-center justify-between border border-[#e6e3dd] transition-colors group">
                     <span>Merge PDF Files</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#242322] group-hover:translate-x-0.5 transition-all" aria-hidden="true" />
                   </Link>
                 </li>
                 <li>
-                  <Link prefetch={false} href="/image/pics-to-pdf" className="p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-between border border-slate-200/80 transition-colors group">
+                  <Link prefetch={false} href="/image/pics-to-pdf" className="p-3 rounded-[8px] bg-[#faf9f7] hover:bg-white hover:border-[#242322] flex items-center justify-between border border-[#e6e3dd] transition-colors group">
                     <span>Pics to PDF Converter</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#242322] group-hover:translate-x-0.5 transition-all" aria-hidden="true" />
                   </Link>
                 </li>
                 <li>
-                  <Link prefetch={false} href="/image/png-to-jpg" className="p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-between border border-slate-200/80 transition-colors group">
+                  <Link prefetch={false} href="/image/png-to-jpg" className="p-3 rounded-[8px] bg-[#faf9f7] hover:bg-white hover:border-[#242322] flex items-center justify-between border border-[#e6e3dd] transition-colors group">
                     <span>PNG to JPG Converter</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#242322] group-hover:translate-x-0.5 transition-all" aria-hidden="true" />
                   </Link>
                 </li>
               </ul>

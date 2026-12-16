@@ -115,27 +115,28 @@ const SECURITY_FAQS = [
 
 export default function SecurityPage() {
   return (
-    <main className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-12 space-y-8 sm:space-y-12 text-slate-700">
+    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 sm:space-y-12 text-[#474542]">
       {/* Hero Banner */}
-      <section className="space-y-4 p-6 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-xs text-center max-w-4xl mx-auto">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-black border border-emerald-200/80">
-          <ShieldCheck className="w-4 h-4 text-emerald-700" aria-hidden="true" />
+      <section className="space-y-4 p-6 sm:p-10 rounded-[16px] bg-white border border-[#e6e3dd] text-center max-w-4xl mx-auto">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-[#f5f4f1] text-[#242322] text-xs font-semibold border border-[#e6e3dd]">
+          <ShieldCheck className="w-4 h-4 text-[#15803d]" aria-hidden="true" />
           <span>Browser-Local Security Architecture</span>
         </div>
-        <h1 className="text-2xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-          How FileZenith Protects <span className="text-emerald-700">Privacy-Sensitive Workflows</span>
+        <span className="fz-eyebrow block">Zero Cloud Storage</span>
+        <h1 className="fz-display text-2xl sm:text-5xl text-[#242322]">
+          How FileZenith Protects Privacy-Sensitive Workflows
         </h1>
-        <p className="text-sm sm:text-lg text-slate-600 font-semibold leading-relaxed max-w-2xl mx-auto">
+        <p className="text-sm sm:text-lg text-[#474542] leading-relaxed max-w-2xl mx-auto">
           Files are processed locally in your browser where supported, with zero file uploads to FileZenith storage servers and explicit disclosures for URL-fetch helpers.
         </p>
-        <div className="pt-2 flex flex-wrap items-center justify-center gap-3 text-xs font-bold">
-          <span className="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+        <div className="pt-2 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold">
+          <span className="px-3 py-1.5 rounded-[8px] bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd]">
             In-Browser File Execution
           </span>
-          <span className="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+          <span className="px-3 py-1.5 rounded-[8px] bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd]">
             No Registration Needed
           </span>
-          <span className="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+          <span className="px-3 py-1.5 rounded-[8px] bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd]">
             Client-Side Browser Execution
           </span>
         </div>
@@ -144,12 +145,12 @@ export default function SecurityPage() {
       {/* Security Pillars Grid */}
       <section className="space-y-4">
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <h2 className="text-xl sm:text-3xl font-black text-slate-900">
+          <h2 className="fz-display text-xl sm:text-3xl text-[#242322]">
             4 Core Security Principles
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 font-medium">
+          <p className="text-xs sm:text-sm text-[#5c5955]">
             Built around browser-local computation and transparent network boundaries. See{' '}
-            <Link href="/data-processing" className="text-indigo-700 font-bold hover:underline">
+            <Link href="/data-processing" className="text-[#242322] font-semibold underline underline-offset-4">
               Data Processing Transparency
             </Link>{' '}
             for exact tool behavior.
@@ -162,20 +163,20 @@ export default function SecurityPage() {
             return (
               <div
                 key={idx}
-                className={`p-6 rounded-3xl bg-white border ${pillar.accentBorder} shadow-2xs hover:shadow-md transition-all space-y-3`}
+                className="p-6 rounded-[14px] bg-white border border-[#e6e3dd] space-y-3"
               >
                 <div className="flex items-center justify-between">
-                  <div className={`p-3 rounded-2xl border ${pillar.iconBg}`}>
-                    <Icon className="w-6 h-6" />
+                  <div className="p-2.5 rounded-[8px] bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd]">
+                    <Icon className="w-5 h-5" />
                   </div>
-                  <span className={`text-[10px] font-black px-2.5 py-1 rounded-full border ${pillar.badgeColor}`}>
+                  <span className="text-[11px] font-semibold px-2.5 py-1 rounded-[8px] bg-[#f5f4f1] text-[#474542] border border-[#e6e3dd]">
                     {pillar.badge}
                   </span>
                 </div>
-                <h3 className="text-lg font-black text-slate-900 leading-snug">
+                <h3 className="text-lg font-semibold text-[#242322] leading-snug">
                   {pillar.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+                <p className="text-xs sm:text-sm text-[#474542] leading-relaxed">
                   {pillar.description}
                 </p>
               </div>
@@ -185,16 +186,16 @@ export default function SecurityPage() {
       </section>
 
       {/* How It Works Visual Flow */}
-      <section className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-10 space-y-6 shadow-xl border border-slate-800">
-        <div className="flex items-center gap-2 text-xs font-black text-emerald-400 uppercase tracking-wider bg-emerald-500/20 px-3 py-1 rounded-full w-fit border border-emerald-500/30">
-          <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+      <section className="bg-[#f5f4f1] rounded-[16px] p-6 sm:p-10 space-y-6 border border-[#e6e3dd]">
+        <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#242322] uppercase tracking-wider bg-white px-3 py-1 rounded-[8px] border border-[#e6e3dd]">
+          <Sparkles className="w-3.5 h-3.5 text-[#c93b35]" />
           <span>Serverless Workflow</span>
         </div>
         <div className="space-y-2">
-          <h2 className="text-xl sm:text-3xl font-black text-white tracking-tight">
+          <h2 className="fz-display text-xl sm:text-3xl text-[#242322]">
             Traditional Cloud Upload vs. FileZenith Serverless
           </h2>
-          <p className="text-xs sm:text-sm text-slate-300 font-medium max-w-2xl">
+          <p className="text-xs sm:text-sm text-[#474542] max-w-2xl">
             See how your document is handled differently on FileZenith compared to typical cloud-based converters.
           </p>
         </div>
@@ -202,13 +203,13 @@ export default function SecurityPage() {
         {/* Comparison Steps */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
           {/* Cloud Upload Flow */}
-          <div className="p-5 rounded-2xl bg-rose-950/40 border border-rose-800/50 space-y-3">
-            <h3 className="text-sm font-black text-rose-300 uppercase tracking-wide flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>
+          <div className="p-5 rounded-[14px] bg-white border border-[#e6e3dd] space-y-3">
+            <h3 className="text-sm font-semibold text-[#242322] uppercase tracking-wide flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#c93b35] inline-block"></span>
               Traditional Cloud Converters
             </h3>
-            <ol className="text-xs text-rose-200/90 space-y-2 font-medium list-decimal list-inside">
-              <li>You drag & drop your document onto the website.</li>
+            <ol className="text-xs sm:text-sm text-[#474542] space-y-2 list-decimal list-inside">
+              <li>You drag &amp; drop your document onto the website.</li>
               <li>Your file is uploaded over the internet to a cloud server.</li>
               <li>The remote server processes your document on disk.</li>
               <li>You wait to download the converted file back to your PC.</li>
@@ -217,12 +218,12 @@ export default function SecurityPage() {
           </div>
 
           {/* FileZenith Local Flow */}
-          <div className="p-5 rounded-2xl bg-emerald-950/40 border border-emerald-800/50 space-y-3">
-            <h3 className="text-sm font-black text-emerald-300 uppercase tracking-wide flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
+          <div className="p-5 rounded-[14px] bg-white border border-[#242322] space-y-3">
+            <h3 className="text-sm font-semibold text-[#242322] uppercase tracking-wide flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#15803d] inline-block"></span>
               FileZenith Local Tool Flow
             </h3>
-            <ol className="text-xs text-emerald-200/90 space-y-2 font-medium list-decimal list-inside">
+            <ol className="text-xs sm:text-sm text-[#474542] space-y-2 list-decimal list-inside">
               <li>You select your file in your web browser.</li>
               <li>Core document &amp; image tools process your file locally in browser memory.</li>
               <li>Your document files are not uploaded to FileZenith storage servers.</li>
@@ -236,32 +237,32 @@ export default function SecurityPage() {
       {/* Security Comparison Table */}
       <section className="space-y-4">
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <h2 className="text-xl sm:text-3xl font-black text-slate-900">
+          <h2 className="fz-display text-xl sm:text-3xl text-[#242322]">
             Detailed Security Breakdown
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 font-medium">
+          <p className="text-xs sm:text-sm text-[#5c5955]">
             Comparing serverless browser-direct processing against legacy cloud PDF converters.
           </p>
         </div>
 
-        <div className="overflow-x-auto rounded-3xl border border-slate-200 bg-white shadow-2xs">
+        <div className="overflow-x-auto rounded-[14px] border border-[#e6e3dd] bg-white">
           <table className="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50">
-                <th className="p-4 font-black text-slate-900">Security Requirement</th>
-                <th className="p-4 font-black text-emerald-700 bg-emerald-50/40 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <tr className="border-b border-[#e6e3dd] bg-[#f5f4f1]">
+                <th className="p-4 font-semibold text-[#242322]">Security Requirement</th>
+                <th className="p-4 font-semibold text-[#242322] flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#15803d] shrink-0" />
                   FileZenith Serverless
                 </th>
-                <th className="p-4 font-bold text-slate-500">Standard Cloud Tools</th>
+                <th className="p-4 font-semibold text-[#5c5955]">Standard Cloud Tools</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#e6e3dd]">
               {COMPARISON_ITEMS.map((item, idx) => (
-                <tr key={idx} className="hover:bg-slate-50/60">
-                  <td className="p-4 font-extrabold text-slate-900">{item.feature}</td>
-                  <td className="p-4 font-bold text-emerald-800 bg-emerald-50/20">{item.filezenith}</td>
-                  <td className="p-4 text-slate-500 font-medium">{item.traditional}</td>
+                <tr key={idx} className="hover:bg-[#faf9f7]">
+                  <td className="p-4 font-semibold text-[#242322]">{item.feature}</td>
+                  <td className="p-4 font-medium text-[#242322]">{item.filezenith}</td>
+                  <td className="p-4 text-[#5c5955]">{item.traditional}</td>
                 </tr>
               ))}
             </tbody>
@@ -272,10 +273,10 @@ export default function SecurityPage() {
       {/* Security FAQs */}
       <section className="space-y-6">
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <h2 className="text-xl sm:text-3xl font-black text-slate-900">
-            Security & Privacy FAQs
+          <h2 className="fz-display text-xl sm:text-3xl text-[#242322]">
+            Security &amp; Privacy FAQs
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 font-medium">
+          <p className="text-xs sm:text-sm text-[#5c5955]">
             Common questions about our 100% serverless browser processing.
           </p>
         </div>
@@ -284,13 +285,13 @@ export default function SecurityPage() {
           {SECURITY_FAQS.map((faq, idx) => (
             <div
               key={idx}
-              className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-2"
+              className="p-5 rounded-[14px] bg-white border border-[#e6e3dd] space-y-2"
             >
-              <h3 className="text-sm sm:text-base font-extrabold text-slate-900 flex items-start gap-2">
-                <HelpCircle className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
+              <h3 className="text-sm sm:text-base font-semibold text-[#242322] flex items-start gap-2">
+                <HelpCircle className="w-5 h-5 text-[#242322] shrink-0 mt-0.5" />
                 <span>{faq.q}</span>
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium pl-7">
+              <p className="text-xs sm:text-sm text-[#474542] leading-relaxed pl-7">
                 {faq.a}
               </p>
             </div>
@@ -299,16 +300,16 @@ export default function SecurityPage() {
       </section>
 
       {/* Bottom CTA Box */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-indigo-50/70 border border-indigo-100 text-center space-y-4 shadow-2xs">
-        <h3 className="text-lg sm:text-2xl font-black text-slate-900">
+      <div className="p-6 sm:p-8 rounded-[14px] bg-[#f5f4f1] border border-[#e6e3dd] text-center space-y-4">
+        <h3 className="fz-display text-lg sm:text-2xl text-[#242322]">
           Ready to experience 100% private document processing?
         </h3>
-        <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto font-medium">
-          Your PDF is processed directly in your browser, helping keep your document processing private. Try all 100+ free tools now.
+        <p className="text-xs sm:text-sm text-[#474542] max-w-md mx-auto">
+          Your PDF is processed directly in your browser, helping keep your document processing private. Try all tools now.
         </p>
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition-all active:scale-95"
+          className="fz-btn-primary px-6 py-3 text-xs sm:text-sm"
         >
           <span>Explore All Studio Tools</span>
           <ArrowRight className="w-4 h-4" />

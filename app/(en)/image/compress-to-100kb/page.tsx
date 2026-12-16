@@ -52,7 +52,7 @@ export default function CompressImageTo100KBPage() {
           <button
             onClick={handleCompress}
             disabled={isProcessing}
-            className="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-base shadow-lg transition-all"
+            className="w-full py-4 fz-btn-primary text-base"
           >
             {isProcessing ? 'Optimizing under 100KB...' : 'Compress to < 100KB'}
           </button>

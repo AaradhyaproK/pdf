@@ -7,10 +7,10 @@ import { DeferredThirdPartyScripts } from '@/components/DeferredThirdPartyScript
 import { ADSENSE_PUBLISHER_ID } from '@/lib/ads-config';
 import { CONSENT_DEFAULT_SNIPPET } from '@/lib/consent';
 
-const inter = Inter({ subsets: ['latin'], display: 'swap' });
+const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
 
 export const viewport: Viewport = {
-  themeColor: '#ea580c',
+  themeColor: '#faf9f7',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -53,7 +53,7 @@ export default function MarathiRootLayout({ children }: { children: React.ReactN
         />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body className={`${inter.className} min-h-full flex flex-col bg-slate-50/70 text-slate-900 antialiased`}>
+      <body className={`${inter.className} ${inter.variable} min-h-full flex flex-col bg-[#faf9f7] text-[#242322] antialiased`}>
         <RegionalNavbar locale="mr" />
         <div className="flex-1">{children}</div>
         <RegionalFooter locale="mr" />

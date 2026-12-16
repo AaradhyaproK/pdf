@@ -310,17 +310,17 @@ export default function PassportMakerPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Live Interactive Studio Canvas (Left Column) */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-md space-y-4 text-slate-900">
+              <div className="bg-white p-5 rounded-[14px] border border-[#e6e3dd] space-y-4 text-[#242322]">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-black text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                    <Eye className="w-4 h-4 text-indigo-600" /> Live Passport Preview
+                  <span className="text-xs font-mono text-[#242322] uppercase tracking-wider flex items-center gap-1.5">
+                    <Eye className="w-4 h-4 text-[#b8322c]" /> Live Passport Preview
                   </span>
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setIsCropperOpen(true)}
-                      className="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-extrabold text-xs border border-indigo-200 flex items-center gap-1 transition-all cursor-pointer"
+                      className="px-3 py-1.5 rounded-[7px] bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] font-medium text-xs border border-[#e6e3dd] flex items-center gap-1 transition-colors cursor-pointer"
                     >
-                      <Crop className="w-3.5 h-3.5" /> Crop Photo
+                      <Crop className="w-3.5 h-3.5 text-[#b8322c]" /> Crop Photo
                     </button>
                     <label className="text-[11px] font-bold text-slate-500 hover:text-slate-900 cursor-pointer">
                       Change
@@ -384,16 +384,16 @@ export default function PassportMakerPage() {
                 </div>
 
                 {/* Crop, Zoom & Face Alignment Pad Directly Below Image Preview */}
-                <div className="space-y-4 pt-3 border-t border-slate-200">
+                <div className="space-y-4 pt-3 border-t border-[#e6e3dd]">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-black uppercase text-slate-900 flex items-center gap-1.5">
-                      <Sliders className="w-4 h-4 text-indigo-600" />
+                    <label className="text-xs font-mono uppercase text-[#242322] flex items-center gap-1.5">
+                      <Sliders className="w-4 h-4 text-[#b8322c]" />
                       <span>Crop, Zoom & Face Alignment Pad</span>
                     </label>
 
                     <button
                       onClick={() => setIsCropperOpen(true)}
-                      className="px-3 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs shadow-xs flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-1.5 rounded-[7px] bg-[#242322] hover:bg-[#141413] text-white font-medium text-xs flex items-center gap-1 cursor-pointer"
                     >
                       <Crop className="w-3.5 h-3.5" />
                       <span>Crop Edges</span>
@@ -401,18 +401,18 @@ export default function PassportMakerPage() {
                   </div>
 
                   {/* Nudge Direction Pad & Zoom Buttons */}
-                  <div className="space-y-3 bg-slate-50 p-3.5 sm:p-4 rounded-2xl border border-slate-200">
+                  <div className="space-y-3 bg-[#f5f4f1] p-3.5 sm:p-4 rounded-[12px] border border-[#e6e3dd]">
                     {/* Directional Nudge Controller */}
                     <div className="space-y-2">
-                      <span className="text-xs font-black text-slate-700 block">Nudge & Position Head:</span>
+                      <span className="text-xs font-medium text-[#242322] block">Nudge & Position Head:</span>
                       <div className="flex items-center gap-3">
                         {/* 4-Way D-Pad */}
-                        <div className="grid grid-cols-3 gap-1 w-24 h-24 sm:w-28 sm:h-28 bg-white p-1 rounded-2xl border border-slate-200 shadow-2xs items-center justify-center shrink-0">
+                        <div className="grid grid-cols-3 gap-1 w-24 h-24 sm:w-28 sm:h-28 bg-white p-1 rounded-[10px] border border-[#e6e3dd] items-center justify-center shrink-0">
                           <div />
                           <button
                             type="button"
                             onClick={() => setPanY(panY - 10)}
-                            className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-indigo-100 text-slate-800 flex items-center justify-center cursor-pointer"
+                            className="p-1.5 rounded-[6px] bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] flex items-center justify-center cursor-pointer"
                             title="Nudge Up"
                           >
                             <ArrowUp className="w-4 h-4" />
@@ -422,7 +422,7 @@ export default function PassportMakerPage() {
                           <button
                             type="button"
                             onClick={() => setPanX(panX - 10)}
-                            className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-indigo-100 text-slate-800 flex items-center justify-center cursor-pointer"
+                            className="p-1.5 rounded-[6px] bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] flex items-center justify-center cursor-pointer"
                             title="Nudge Left"
                           >
                             <ArrowLeft className="w-4 h-4" />
@@ -433,7 +433,7 @@ export default function PassportMakerPage() {
                               setPanX(0);
                               setPanY(0);
                             }}
-                            className="p-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-extrabold text-[10px] flex items-center justify-center cursor-pointer"
+                            className="p-1.5 rounded-[6px] bg-[#fdf2f2] hover:bg-[#fbe5e4] text-[#b8322c] font-semibold text-[10px] flex items-center justify-center cursor-pointer"
                             title="Center Face"
                           >
                             <Target className="w-4 h-4" />
@@ -441,7 +441,7 @@ export default function PassportMakerPage() {
                           <button
                             type="button"
                             onClick={() => setPanX(panX + 10)}
-                            className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-indigo-100 text-slate-800 flex items-center justify-center cursor-pointer"
+                            className="p-1.5 rounded-[6px] bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] flex items-center justify-center cursor-pointer"
                             title="Nudge Right"
                           >
                             <ArrowRight className="w-4 h-4" />
@@ -451,7 +451,7 @@ export default function PassportMakerPage() {
                           <button
                             type="button"
                             onClick={() => setPanY(panY + 10)}
-                            className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-indigo-100 text-slate-800 flex items-center justify-center cursor-pointer"
+                            className="p-1.5 rounded-[6px] bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] flex items-center justify-center cursor-pointer"
                             title="Nudge Down"
                           >
                             <ArrowDown className="w-4 h-4" />
@@ -467,15 +467,15 @@ export default function PassportMakerPage() {
                               setPanY(0);
                               setZoom(100);
                             }}
-                            className="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-800 font-extrabold shadow-2xs block cursor-pointer"
+                            className="px-3 py-1.5 rounded-[8px] bg-white border border-[#e6e3dd] hover:bg-[#faf9f7] text-[#242322] font-medium block cursor-pointer"
                           >
                             Center Head
                           </button>
                           <button
                             type="button"
                             onClick={() => setFlipX(!flipX)}
-                            className={`px-3 py-1.5 rounded-xl border text-xs font-extrabold flex items-center gap-1 cursor-pointer ${
-                              flipX ? 'bg-indigo-50 border-indigo-300 text-indigo-700' : 'bg-white border-slate-200 text-slate-800'
+                            className={`px-3 py-1.5 rounded-[8px] border text-xs font-medium flex items-center gap-1 cursor-pointer ${
+                              flipX ? 'bg-[#242322] border-[#242322] text-white' : 'bg-white border-[#e6e3dd] text-[#242322]'
                             }`}
                           >
                             <FlipHorizontal className="w-3.5 h-3.5" /> Flip Mirror
@@ -537,16 +537,16 @@ export default function PassportMakerPage() {
 
             {/* Studio Control Tabs & Settings (Right Column) */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-md space-y-6 text-slate-900">
+              <div className="bg-white p-6 rounded-[14px] border border-[#e6e3dd] space-y-6 text-[#242322]">
                 {/* 1. Country & Specification Preset */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-black uppercase text-slate-900 flex items-center gap-1.5">
-                      <UserCheck className="w-4 h-4 text-indigo-600" /> 1. Country Passport Standard
+                    <label className="text-xs font-mono uppercase text-[#242322] flex items-center gap-1.5">
+                      <UserCheck className="w-4 h-4 text-[#b8322c]" /> 1. Country Passport Standard
                     </label>
                     <button
                       onClick={() => setIsCustom(!isCustom)}
-                      className="text-xs text-indigo-600 font-extrabold hover:underline cursor-pointer"
+                      className="text-xs text-[#b8322c] font-medium hover:underline cursor-pointer"
                     >
                       {isCustom ? 'Choose Country Presets' : '+ Custom Size (mm)'}
                     </button>
@@ -561,17 +561,17 @@ export default function PassportMakerPage() {
                             setSelectedPreset(preset);
                             setIsCustom(false);
                           }}
-                          className={`p-3 rounded-2xl border text-left transition-all flex items-start justify-between cursor-pointer ${
+                          className={`p-3 rounded-[10px] border text-left transition-colors flex items-start justify-between cursor-pointer ${
                             selectedPreset.id === preset.id && !isCustom
-                              ? 'border-indigo-600 bg-indigo-50 text-indigo-950 font-black shadow-2xs'
-                              : 'border-slate-200 bg-slate-50/70 hover:bg-slate-100 text-slate-800'
+                              ? 'border-[#242322] bg-[#f5f4f1] text-[#242322] font-semibold'
+                              : 'border-[#e6e3dd] bg-white hover:bg-[#faf9f7] text-[#474542]'
                           }`}
                         >
                           <div>
-                            <div className="text-xs font-extrabold">{preset.name}</div>
-                            <div className="text-[10px] text-slate-500 font-semibold">{preset.label}</div>
+                            <div className="text-xs font-semibold text-[#242322]">{preset.name}</div>
+                            <div className="text-[10px] text-[#5c5955] font-mono">{preset.label}</div>
                           </div>
-                          {selectedPreset.id === preset.id && !isCustom && <Check className="w-4 h-4 text-indigo-600 mt-0.5" />}
+                          {selectedPreset.id === preset.id && !isCustom && <Check className="w-4 h-4 text-[#b8322c] mt-0.5" />}
                         </button>
                       ))}
                     </div>
@@ -600,22 +600,22 @@ export default function PassportMakerPage() {
                 </div>
 
                 {/* 2. Studio Background & Lighting */}
-                <div className="space-y-4 pt-4 border-t border-slate-200">
-                  <label className="text-xs font-black uppercase text-slate-900 flex items-center gap-1.5">
-                    <Palette className="w-4 h-4 text-indigo-600" /> 2. Studio Background & Lighting
+                <div className="space-y-4 pt-4 border-t border-[#e6e3dd]">
+                  <label className="text-xs font-mono uppercase text-[#242322] flex items-center gap-1.5">
+                    <Palette className="w-4 h-4 text-[#b8322c]" /> 2. Studio Background & Lighting
                   </label>
 
                   <div className="space-y-2">
-                    <span className="text-xs font-bold text-slate-700 block">Studio Background Color:</span>
+                    <span className="text-xs font-medium text-[#474542] block">Studio Background Color:</span>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                       {BACKGROUND_COLORS.map((bg) => (
                         <button
                           key={bg.id}
                           onClick={() => setBgColor(bg.value)}
-                          className={`p-2.5 rounded-xl border text-left transition-all flex items-center gap-2 cursor-pointer ${
+                          className={`p-2.5 rounded-[8px] border text-left transition-colors flex items-center gap-2 cursor-pointer ${
                             bgColor === bg.value
-                              ? 'border-indigo-600 bg-indigo-50 font-black text-indigo-950 shadow-2xs'
-                              : 'border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700'
+                              ? 'border-[#242322] bg-[#f5f4f1] font-semibold text-[#242322]'
+                              : 'border-[#e6e3dd] bg-white hover:bg-[#faf9f7] text-[#474542]'
                           }`}
                         >
                           <span
@@ -641,12 +641,12 @@ export default function PassportMakerPage() {
                         max="150"
                         value={brightness}
                         onChange={(e) => setBrightness(Number(e.target.value))}
-                        className="w-full accent-indigo-600"
+                        className="w-full accent-[#c93b35]"
                       />
                     </div>
 
                     <div className="space-y-1">
-                      <div className="flex justify-between text-xs font-bold text-slate-700">
+                      <div className="flex justify-between text-xs font-medium text-[#474542]">
                         <span>Contrast ({contrast}%):</span>
                       </div>
                       <input
@@ -655,27 +655,27 @@ export default function PassportMakerPage() {
                         max="150"
                         value={contrast}
                         onChange={(e) => setContrast(Number(e.target.value))}
-                        className="w-full accent-indigo-600"
+                        className="w-full accent-[#c93b35]"
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* 3. Multiple Print Sheet Options */}
-                <div className="space-y-4 pt-4 border-t border-slate-200">
-                  <label className="text-xs font-black uppercase text-slate-900 flex items-center gap-1.5">
-                    <Printer className="w-4 h-4 text-indigo-600" /> 3. Print Sheet Layout (Photos Per Page)
+                <div className="space-y-4 pt-4 border-t border-[#e6e3dd]">
+                  <label className="text-xs font-mono uppercase text-[#242322] flex items-center gap-1.5">
+                    <Printer className="w-4 h-4 text-[#b8322c]" /> 3. Print Sheet Layout (Photos Per Page)
                   </label>
 
                   <div className="space-y-2">
-                    <span className="text-xs font-bold text-slate-700 block">Select Paper Size & Photo Count:</span>
+                    <span className="text-xs font-medium text-[#474542] block">Select Paper Size & Photo Count:</span>
                     <select
                       value={selectedSheetLayout.id}
                       onChange={(e) => {
                         const layout = SHEET_LAYOUTS.find((l) => l.id === e.target.value);
                         if (layout) setSelectedSheetLayout(layout);
                       }}
-                      className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs font-extrabold text-slate-900 focus:ring-2 focus:ring-indigo-500 shadow-2xs"
+                      className="w-full bg-[#faf9f7] border border-[#e6e3dd] rounded-[8px] px-3 py-2.5 text-xs font-medium text-[#242322] focus:border-[#242322] focus:outline-none"
                     >
                       {SHEET_LAYOUTS.map((layout) => (
                         <option key={layout.id} value={layout.id}>
@@ -691,9 +691,9 @@ export default function PassportMakerPage() {
                         type="checkbox"
                         checked={drawCutLines}
                         onChange={(e) => setDrawCutLines(e.target.checked)}
-                        className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500"
+                        className="w-4 h-4 rounded accent-[#242322]"
                       />
-                      <span className="font-bold text-slate-700">Draw Scissor Cut Lines around photos</span>
+                      <span className="font-medium text-[#474542]">Draw Scissor Cut Lines around photos</span>
                     </label>
                   </div>
                 </div>
@@ -701,9 +701,9 @@ export default function PassportMakerPage() {
                 <button
                   onClick={handleGeneratePassport}
                   disabled={isGenerating}
-                  className="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3.5 fz-btn-primary text-xs sm:text-sm"
                 >
-                  {isGenerating ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4 text-indigo-200" />}
+                  {isGenerating ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4 text-[#c93b35]" />}
                   <span>Generate Passport Sheet</span>
                 </button>
               </div>

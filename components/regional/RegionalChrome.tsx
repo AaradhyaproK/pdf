@@ -98,37 +98,46 @@ export function RegionalNavbar({ locale }: { locale: RegionalLocale }) {
   const c = COPY[locale];
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-2xs">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+    <header className="sticky top-0 z-40 w-full bg-white border-b border-[#e6e3dd]">
+      <div className="hidden md:block w-full bg-[#242322] text-white border-b border-[#353431]">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8 h-9 flex items-center justify-between gap-4 text-[11px] font-mono uppercase tracking-[0.06em]">
+          <span className="text-[#d6d3ce] truncate">FileZenith Regional Hub • 100% Browser-Local Processing</span>
+          <div className="flex items-center gap-4 text-[#d6d3ce]">
+            <Link href="/data-processing" className="hover:text-white underline underline-offset-4 py-1">Privacy Spec</Link>
+            <Link href="/sitemap" className="hover:text-white py-1">Directory</Link>
+          </div>
+        </div>
+      </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
         <div className="flex items-center gap-3 min-w-0">
           <Link href={c.homeHref} className="flex items-center gap-2 shrink-0">
             <img
               src="/filezenith-logo.png"
               alt="FileZenith Logo"
-              width={32}
-              height={32}
-              className="w-8 h-8 object-contain"
+              width={30}
+              height={30}
+              className="w-7.5 h-7.5 object-contain"
             />
             <div className="flex flex-col">
-              <span className="font-black text-base sm:text-lg tracking-tight text-slate-900 leading-none">
+              <span className="font-semibold text-lg tracking-[-0.03em] text-[#242322] leading-none">
                 FileZenith
               </span>
-              <span className="text-[10px] font-bold text-indigo-700 tracking-wide">
+              <span className="text-[10px] font-medium text-[#5c5955] tracking-wide">
                 {c.tagline}
               </span>
             </div>
           </Link>
 
-          <nav aria-label="Regional navigation" className="hidden lg:flex items-center gap-1 text-xs font-bold text-slate-700 ml-3">
-            <Link href={c.homeHref} className="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-indigo-700 flex items-center gap-1">
-              <Home className="w-3.5 h-3.5 text-slate-600" aria-hidden="true" />
+          <nav aria-label="Regional navigation" className="hidden lg:flex items-center gap-1 text-[13px] font-medium text-[#474542] ml-3">
+            <Link href={c.homeHref} className="px-2.5 py-1.5 rounded-[6px] hover:bg-[#f5f4f1] hover:text-[#242322] transition-colors flex items-center gap-1">
+              <Home className="w-3.5 h-3.5 text-[#5c5955]" aria-hidden="true" />
               <span>{c.homeLabel}</span>
             </Link>
             {c.links.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-indigo-700 transition-colors"
+                className="px-2.5 py-1.5 rounded-[6px] hover:bg-[#f5f4f1] hover:text-[#242322] transition-colors"
               >
                 {item.label}
               </Link>
@@ -136,30 +145,32 @@ export function RegionalNavbar({ locale }: { locale: RegionalLocale }) {
           </nav>
         </div>
 
-        <div className="flex items-center gap-1.5 text-[11px] font-extrabold shrink-0">
-          <Languages className="w-3.5 h-3.5 text-slate-500 hidden sm:block" aria-hidden="true" />
+        <div className="fz-pill-group inline-flex items-center gap-1 rounded-full shrink-0 text-xs font-medium bg-[#faf9f7] border-[#e6e3dd]">
+          <Languages className="w-3.5 h-3.5 text-[#5c5955] hidden sm:block ml-1.5 mr-0.5 shrink-0" aria-hidden="true" />
           <Link
             href="/"
-            className="px-2.5 py-1 rounded-full border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors"
+            className="px-2.5 py-1.5 rounded-full text-[#474542] hover:text-[#242322] transition-colors inline-flex items-center"
           >
             EN
           </Link>
           <Link
             href="/hi"
-            className={`px-2.5 py-1 rounded-full border transition-colors ${
+            aria-current={locale === 'hi' ? 'page' : undefined}
+            className={`px-2.5 py-1.5 rounded-full transition-colors inline-flex items-center ${
               locale === 'hi'
-                ? 'bg-indigo-600 text-white border-indigo-600'
-                : 'border-slate-200 text-slate-700 hover:bg-slate-100'
+                ? 'bg-[#242322] text-white'
+                : 'text-[#474542] hover:text-[#242322]'
             }`}
           >
             हिंदी
           </Link>
           <Link
             href="/mr"
-            className={`px-2.5 py-1 rounded-full border transition-colors ${
+            aria-current={locale === 'mr' ? 'page' : undefined}
+            className={`px-2.5 py-1.5 rounded-full transition-colors inline-flex items-center ${
               locale === 'mr'
-                ? 'bg-orange-700 text-white border-orange-700'
-                : 'border-slate-200 text-slate-700 hover:bg-slate-100'
+                ? 'bg-[#242322] text-white'
+                : 'text-[#474542] hover:text-[#242322]'
             }`}
           >
             मराठी
@@ -174,30 +185,30 @@ export function RegionalFooter({ locale }: { locale: RegionalLocale }) {
   const c = COPY[locale];
 
   return (
-    <footer className="w-full bg-white text-slate-600 border-t border-slate-200/90 pt-10 pb-10 px-4 sm:px-8 mt-auto">
+    <footer className="w-full bg-[#1e1d1c] text-[#d6d3ce] border-t border-[#353431] py-14 px-4 sm:px-8 mt-auto">
       <div className="max-w-7xl mx-auto space-y-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="space-y-3">
             <Link href={c.homeHref} className="flex items-center gap-2 w-fit">
-              <img src="/filezenith-logo.png" alt="FileZenith Logo" width={30} height={30} className="w-7 h-7 object-contain" />
-              <span className="font-black text-lg text-slate-900">FileZenith</span>
+              <img src="/filezenith-logo.png" alt="FileZenith Logo" width={30} height={30} className="w-7 h-7 object-contain bg-white rounded-[6px] p-0.5" />
+              <span className="font-semibold text-lg tracking-[-0.03em] text-white">FileZenith</span>
             </Link>
-            <p className="text-xs text-slate-600 leading-relaxed font-medium">{c.footerIntro}</p>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+            <p className="text-xs text-[#d6d3ce] leading-relaxed font-normal">{c.footerIntro}</p>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[6px] bg-[#292826] border border-[#3f3d3a] text-[#e5e5e5] text-[11px] font-medium">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#34d399]" aria-hidden="true" />
               <span>{c.privacyBadge}</span>
             </span>
           </div>
 
           <div className="space-y-2.5">
-            <h2 className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
-              <FileText className="w-3.5 h-3.5 text-indigo-600" aria-hidden="true" />
+            <h2 className="text-xs font-mono uppercase tracking-wider text-white flex items-center gap-1.5">
+              <FileText className="w-3.5 h-3.5 text-[#d6d3ce]" aria-hidden="true" />
               <span>{c.col1Title}</span>
             </h2>
-            <ul className="space-y-0.5 text-xs font-medium">
+            <ul className="space-y-0.5 text-xs font-normal">
               {c.col1Links.map((lnk) => (
                 <li key={lnk.href}>
-                  <Link href={lnk.href} className="inline-block py-1 text-slate-600 hover:text-indigo-700 hover:underline">
+                  <Link href={lnk.href} className="inline-block py-1.5 text-[#d6d3ce] hover:text-white transition-colors">
                     {lnk.label}
                   </Link>
                 </li>
@@ -206,14 +217,14 @@ export function RegionalFooter({ locale }: { locale: RegionalLocale }) {
           </div>
 
           <div className="space-y-2.5">
-            <h2 className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
-              <Printer className="w-3.5 h-3.5 text-amber-600" aria-hidden="true" />
+            <h2 className="text-xs font-mono uppercase tracking-wider text-white flex items-center gap-1.5">
+              <Printer className="w-3.5 h-3.5 text-[#d6d3ce]" aria-hidden="true" />
               <span>{c.col2Title}</span>
             </h2>
-            <ul className="space-y-0.5 text-xs font-medium">
+            <ul className="space-y-0.5 text-xs font-normal">
               {c.col2Links.map((lnk) => (
                 <li key={lnk.href}>
-                  <Link href={lnk.href} className="inline-block py-1 text-slate-600 hover:text-indigo-700 hover:underline">
+                  <Link href={lnk.href} className="inline-block py-1.5 text-[#d6d3ce] hover:text-white transition-colors">
                     {lnk.label}
                   </Link>
                 </li>
@@ -222,14 +233,14 @@ export function RegionalFooter({ locale }: { locale: RegionalLocale }) {
           </div>
 
           <div className="space-y-2.5">
-            <h2 className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
-              <UserCheck className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+            <h2 className="text-xs font-mono uppercase tracking-wider text-white flex items-center gap-1.5">
+              <UserCheck className="w-3.5 h-3.5 text-[#d6d3ce]" aria-hidden="true" />
               <span>{c.col3Title}</span>
             </h2>
-            <ul className="space-y-0.5 text-xs font-medium">
+            <ul className="space-y-0.5 text-xs font-normal">
               {c.col3Links.map((lnk) => (
                 <li key={lnk.href}>
-                  <Link href={lnk.href} className="inline-block py-1 text-slate-600 hover:text-indigo-700 hover:underline">
+                  <Link href={lnk.href} className="inline-block py-1.5 text-[#d6d3ce] hover:text-white transition-colors">
                     {lnk.label}
                   </Link>
                 </li>
@@ -238,14 +249,14 @@ export function RegionalFooter({ locale }: { locale: RegionalLocale }) {
           </div>
         </div>
 
-        <div className="pt-5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-medium text-slate-600">
+        <div className="pt-6 border-t border-[#353431] flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-medium text-[#d6d3ce]">
           <p>© {new Date().getFullYear()} FileZenith • Snab Innovations, Nashik, Maharashtra, India</p>
           <div className="flex items-center gap-3">
-            <Link href="/" className="inline-block py-1 hover:text-indigo-700">English Edition</Link>
+            <Link href="/" className="inline-block py-1.5 hover:text-white transition-colors">English Edition</Link>
             <span>•</span>
-            <Link href="/hi" className="inline-block py-1 hover:text-indigo-700">हिंदी</Link>
+            <Link href="/hi" className="inline-block py-1.5 hover:text-white transition-colors">हिंदी</Link>
             <span>•</span>
-            <Link href="/mr" className="inline-block py-1 hover:text-indigo-700">मराठी</Link>
+            <Link href="/mr" className="inline-block py-1.5 hover:text-white transition-colors">मराठी</Link>
           </div>
         </div>
       </div>

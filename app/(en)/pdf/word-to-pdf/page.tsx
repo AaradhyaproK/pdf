@@ -107,7 +107,7 @@ export default function WordToPdfPage() {
           <button
             onClick={handleConvert}
             disabled={isProcessing}
-            className="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-black text-sm sm:text-base shadow-xl shadow-indigo-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            className="w-full py-4 fz-btn-primary text-sm sm:text-base disabled:opacity-50"
           >
             {isProcessing ? (
               <>

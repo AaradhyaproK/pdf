@@ -78,7 +78,7 @@ export default function ProtectPDFPage() {
             <div className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200 shadow-md space-y-5 text-slate-900">
               <div className="flex items-center justify-between pb-3 border-b border-slate-200">
                 <div className="flex items-center gap-2">
-                  <span className="p-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600">
+                  <span className="p-2 rounded-[10px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#b8322c]">
                     <Lock className="w-5 h-5" />
                   </span>
                   <div>
@@ -153,7 +153,7 @@ export default function ProtectPDFPage() {
               <button
                 onClick={handleProtect}
                 disabled={isProcessing || !password || password !== confirmPassword}
-                className="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-black text-base shadow-lg shadow-indigo-500/20 disabled:opacity-40 transition-all cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-4 fz-btn-primary text-base disabled:opacity-40"
               >
                 <Lock className="w-5 h-5" />
                 <span>{isProcessing ? 'Encrypting PDF Document...' : 'Encrypt & Protect PDF Now'}</span>

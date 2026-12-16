@@ -929,7 +929,7 @@ export function AadhaarPrintStudio() {
           <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
           <span className="leading-relaxed">
             <strong>Official UIDAI Notice:</strong> FileZenith is an independent educational tool and is not affiliated with UIDAI. This tool formats your personal document locally for paper printing. Official PVC Aadhaar cards should be ordered directly from UIDAI at{' '}
-            <a href="https://myaadhaar.uidai.gov.in" target="_blank" rel="noopener noreferrer" className="font-bold underline text-amber-950 hover:text-indigo-600">
+            <a href="https://myaadhaar.uidai.gov.in" target="_blank" rel="noopener noreferrer" className="font-semibold underline text-amber-950 hover:text-[#b8322c]">
               myaadhaar.uidai.gov.in
             </a>
             .
@@ -1006,7 +1006,7 @@ export function AadhaarPrintStudio() {
                   <button
                     type="button"
                     onClick={handleDirectPrintPdf}
-                    className="flex-1 min-w-[220px] py-4 bg-rose-600 hover:bg-rose-700 text-white font-black text-sm rounded-2xl flex items-center justify-center gap-2.5 shadow-lg shadow-rose-600/20 hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer"
+                    className="flex-1 min-w-[220px] py-3.5 bg-[#c93b35] hover:bg-[#b8322c] text-white font-medium text-sm rounded-[8px] flex items-center justify-center gap-2.5 transition-all cursor-pointer"
                   >
                     <Printer className="w-5 h-5" />
                     <span>Direct Print e-Aadhaar (Same as PDF)</span>
@@ -1016,7 +1016,7 @@ export function AadhaarPrintStudio() {
                     type="button"
                     onClick={handleDownloadUnlockedPdf}
                     disabled={isGenerating}
-                    className="px-6 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm rounded-2xl flex items-center justify-center gap-2 shadow-md shadow-indigo-600/20 hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer disabled:opacity-50"
+                    className="px-6 py-3.5 bg-[#242322] hover:bg-[#141413] text-white font-medium text-sm rounded-[8px] flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
                   >
                     <FileDown className="w-4 h-4 text-white" />
                     <span>Download Unlocked PDF (No Password)</span>
@@ -1048,7 +1048,7 @@ export function AadhaarPrintStudio() {
                   <button
                     type="button"
                     onClick={handleDirectPrintPdf}
-                    className="flex-1 min-w-[200px] py-4 bg-rose-600 hover:bg-rose-700 text-white font-black text-sm rounded-2xl flex items-center justify-center gap-2.5 shadow-lg shadow-rose-600/20 hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer"
+                    className="flex-1 min-w-[200px] py-3.5 bg-[#c93b35] hover:bg-[#b8322c] text-white font-medium text-sm rounded-[8px] flex items-center justify-center gap-2.5 transition-all cursor-pointer"
                   >
                     <Printer className="w-5 h-5" />
                     <span>Direct Print Now (1-Click A4)</span>
@@ -1057,7 +1057,7 @@ export function AadhaarPrintStudio() {
                     type="button"
                     onClick={handleDownloadUnlockedPdf}
                     disabled={isGenerating}
-                    className="px-6 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm rounded-2xl flex items-center justify-center gap-2 shadow-md shadow-indigo-600/20 transition-all cursor-pointer disabled:opacity-50"
+                    className="px-6 py-3.5 bg-[#242322] hover:bg-[#141413] text-white font-medium text-sm rounded-[8px] flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
                   >
                     <FileDown className="w-4 h-4 text-white" />
                     <span>Save Decrypted PDF</span>
@@ -1532,7 +1532,7 @@ export function AadhaarPrintStudio() {
             <div className="flex flex-wrap gap-3 pt-4 border-t border-slate-100">
               <button
                 onClick={handlePrintNow}
-                className="flex-1 min-w-[200px] py-4 bg-rose-600 hover:bg-rose-700 text-white font-black text-sm rounded-2xl flex items-center justify-center gap-2.5 shadow-lg shadow-rose-600/20 hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer"
+                className="flex-1 min-w-[200px] py-3.5 bg-[#c93b35] hover:bg-[#b8322c] text-white font-medium text-sm rounded-[8px] flex items-center justify-center gap-2.5 transition-all cursor-pointer"
               >
                 <Printer className="w-5 h-5" />
                 <span>Print Now (1-Click A4 / PVC)</span>
@@ -1541,7 +1541,7 @@ export function AadhaarPrintStudio() {
               <button
                 onClick={handleDownloadPdf}
                 disabled={isGenerating}
-                className="px-6 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm rounded-2xl flex items-center justify-center gap-2 shadow-md shadow-indigo-600/20 hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer disabled:opacity-50"
+                className="px-6 py-3.5 bg-[#242322] hover:bg-[#141413] text-white font-medium text-sm rounded-[8px] flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
               >
                 <FileDown className="w-4 h-4 text-white" />
                 <span>Download Print-Ready PDF</span>

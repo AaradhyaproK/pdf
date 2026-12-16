@@ -100,11 +100,11 @@ export default function CompressPDFTo1MBPage() {
         />
 
         {/* Compression Controls */}
-        <div className="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div className="bg-white rounded-[14px] border border-[#e6e3dd] p-5 sm:p-6 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e6e3dd] pb-4">
             <div className="flex items-center gap-2">
-              <Target className="w-5 h-5 text-indigo-600" />
-              <span className="font-black text-slate-900 text-sm sm:text-base">
+              <Target className="w-5 h-5 text-[#b8322c]" />
+              <span className="font-medium text-[#242322] text-sm sm:text-base">
                 Target Ceiling Size
               </span>
             </div>
@@ -120,10 +120,10 @@ export default function CompressPDFTo1MBPage() {
                   key={item.kb}
                   type="button"
                   onClick={() => setTargetKB(item.kb)}
-                  className={`px-3 py-1 text-xs font-bold rounded-lg border transition-all ${
+                  className={`px-3 py-1 text-xs font-mono font-medium rounded-[6px] border transition-colors cursor-pointer ${
                     targetKB === item.kb
-                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
-                      : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                      ? 'bg-[#242322] text-white border-[#242322]'
+                      : 'bg-[#f5f4f1] text-[#474542] border-[#e6e3dd] hover:bg-[#e6e3dd]'
                   }`}
                 >
                   {item.label}
@@ -134,9 +134,9 @@ export default function CompressPDFTo1MBPage() {
 
           {/* Slider & Display */}
           <div className="space-y-3">
-            <div className="flex justify-between items-center text-xs font-bold text-slate-700">
+            <div className="flex justify-between items-center text-xs font-medium text-[#474542]">
               <span>Maximum Target Size:</span>
-              <span className="text-indigo-600 font-extrabold text-sm">
+              <span className="text-[#b8322c] font-mono font-semibold text-sm">
                 {targetKB >= 1024 ? `${(targetKB / 1024).toFixed(1)} MB` : `${targetKB} KB`} ({targetKB} KB)
               </span>
             </div>
@@ -147,9 +147,9 @@ export default function CompressPDFTo1MBPage() {
               step="50"
               value={targetKB}
               onChange={(e) => setTargetKB(Number(e.target.value))}
-              className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+              className="w-full h-2 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
             />
-            <div className="flex justify-between text-[11px] text-slate-400">
+            <div className="flex justify-between text-[11px] font-mono text-[#5c5955]">
               <span>300 KB</span>
               <span>1 MB (1024 KB Standard)</span>
               <span>5 MB</span>
@@ -157,17 +157,17 @@ export default function CompressPDFTo1MBPage() {
           </div>
 
           {/* Sibling size presets */}
-          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 pt-2 border-t border-slate-100">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#5c5955] pt-2 border-t border-[#e6e3dd]">
             <span>Other common targets:</span>
             <Link
               href="/pdf/compress-to-100kb"
-              className="px-2.5 py-1 bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-700 rounded-lg font-medium transition-colors"
+              className="px-2.5 py-1 bg-[#f5f4f1] hover:bg-[#242322] hover:text-white text-[#242322] border border-[#e6e3dd] rounded-[6px] font-medium transition-colors"
             >
               Compress to 100KB →
             </Link>
             <Link
               href="/pdf/compress-to-200kb"
-              className="px-2.5 py-1 bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-700 rounded-lg font-medium transition-colors"
+              className="px-2.5 py-1 bg-[#f5f4f1] hover:bg-[#242322] hover:text-white text-[#242322] border border-[#e6e3dd] rounded-[6px] font-medium transition-colors"
             >
               Compress to 200KB →
             </Link>
@@ -178,7 +178,7 @@ export default function CompressPDFTo1MBPage() {
             type="button"
             onClick={handleCompress}
             disabled={files.length === 0 || isProcessing}
-            className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white font-black text-sm sm:text-base rounded-2xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed"
+            className="w-full py-3.5 fz-btn-primary text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isProcessing ? (
               <>
@@ -196,28 +196,28 @@ export default function CompressPDFTo1MBPage() {
 
         {/* Download & Result Card */}
         {resultInfo && downloadUrl && (
-          <div className="bg-emerald-50 border border-emerald-200 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
-            <div className="flex items-center gap-2 text-emerald-800">
-              <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" />
-              <h3 className="font-black text-base sm:text-lg">PDF Optimized Successfully!</h3>
+          <div className="bg-[#f0fdf4] border border-[#bbf7d0] rounded-[14px] p-5 sm:p-6 space-y-4">
+            <div className="flex items-center gap-2 text-[#15803d]">
+              <CheckCircle2 className="w-6 h-6 text-[#15803d] shrink-0" />
+              <h3 className="font-medium text-base sm:text-lg">PDF Optimized Successfully!</h3>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-white p-4 rounded-2xl border border-emerald-100 text-center">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-white p-4 rounded-[10px] border border-[#bbf7d0] text-center">
               <div>
-                <p className="text-[11px] font-bold text-slate-400 uppercase">Original Size</p>
-                <p className="text-sm sm:text-base font-black text-slate-700">
+                <p className="text-[11px] font-mono text-[#5c5955] uppercase">Original Size</p>
+                <p className="text-sm sm:text-base font-mono font-semibold text-[#242322]">
                   {formatBytes(resultInfo.origSize)}
                 </p>
               </div>
               <div>
-                <p className="text-[11px] font-bold text-emerald-600 uppercase">Reduced Size</p>
-                <p className="text-sm sm:text-base font-black text-emerald-700">
+                <p className="text-[11px] font-mono text-[#15803d] uppercase">Reduced Size</p>
+                <p className="text-sm sm:text-base font-mono font-semibold text-[#15803d]">
                   {formatBytes(resultInfo.compSize)}
                 </p>
               </div>
               <div className="col-span-2 sm:col-span-1">
-                <p className="text-[11px] font-bold text-indigo-600 uppercase">Payload Saved</p>
-                <p className="text-sm sm:text-base font-black text-indigo-700">
+                <p className="text-[11px] font-mono text-[#b8322c] uppercase">Payload Saved</p>
+                <p className="text-sm sm:text-base font-mono font-semibold text-[#b8322c]">
                   {getSavedPercent()}% Reduction
                 </p>
               </div>

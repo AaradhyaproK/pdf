@@ -198,48 +198,41 @@ export function ToolLayout({
       ];
 
   return (
-    <main className="min-h-screen w-full bg-slate-50/70 pt-3 sm:pt-6 pb-32 sm:pb-16 px-2 sm:px-6 lg:px-8 transition-colors">
-      <div className="max-w-7xl mx-auto space-y-3 sm:space-y-6">
-        {/*
-          No-index handling for thin/utility tools is done through the
-          Metadata API (see generateToolMetadata + NOINDEX_SLUGS in
-          lib/seo-config.ts). A <head> element is never rendered inside the
-          document body — that is invalid HTML.
-        */}
-
+    <main className="min-h-screen w-full bg-[#faf9f7] pt-5 sm:pt-8 pb-32 sm:pb-20 px-3 sm:px-6 lg:px-8 text-[#242322]">
+      <div className="max-w-7xl mx-auto space-y-5 sm:space-y-6">
         {/* Header Leaderboard Ad Slot (CLS = 0) - suppressed on noindex tools */}
         {!isNoindexTool && <LazyAdSlot slotType="header-leaderboard" />}
 
         {/* Main Grid: Workspace & Sticky Sidebar */}
-        <div className={`grid grid-cols-1 ${hideSidebar ? 'w-full' : 'lg:grid-cols-12'} gap-3 sm:gap-6 items-start`}>
+        <div className={`grid grid-cols-1 ${hideSidebar ? 'w-full' : 'lg:grid-cols-12'} gap-6 items-start`}>
           {/* Main Content Workspace */}
-          <div className={`${hideSidebar ? 'w-full' : 'lg:col-span-8'} space-y-3 sm:space-y-6 min-w-0`}>
+          <div className={`${hideSidebar ? 'w-full' : 'lg:col-span-8'} space-y-5 sm:space-y-6 min-w-0`}>
             {/* Visible Breadcrumb Navigation */}
-            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-slate-600">
-              <Link prefetch={false} href="/" className="hover:text-indigo-700 transition-colors">
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#6b7280]">
+              <Link prefetch={false} href="/" className="hover:text-[#242322] transition-colors">
                 Home
               </Link>
-              <ChevronRight className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
-              <Link prefetch={false} href={hubLink.href} className="hover:text-indigo-700 transition-colors">
+              <ChevronRight className="w-3.5 h-3.5 text-[#6b7280]" aria-hidden="true" />
+              <Link prefetch={false} href={hubLink.href} className="hover:text-[#242322] transition-colors">
                 {hubLink.label}
               </Link>
               {title && (
                 <>
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
-                  <span className="text-slate-900 truncate max-w-[260px] sm:max-w-md">{title}</span>
+                  <ChevronRight className="w-3.5 h-3.5 text-[#6b7280]" aria-hidden="true" />
+                  <span className="text-[#242322] font-semibold truncate max-w-[260px] sm:max-w-md">{title}</span>
                 </>
               )}
             </nav>
 
             {/* Tool Header Title & Subtitle Container */}
             {title && !hideTitle && (
-              <div className="p-3.5 sm:p-0 rounded-2xl sm:rounded-none bg-white sm:bg-transparent border sm:border-none border-slate-200/90 sm:shadow-none shadow-2xs space-y-1.5 sm:space-y-2">
-                <h1 className="text-lg sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-snug sm:leading-tight">
+              <div className="space-y-2">
+                <h1 className="fz-display text-2xl sm:text-4xl lg:text-5xl text-[#242322] leading-[1.1]">
                   {title}
                 </h1>
 
                 {subtitle && (
-                  <p className="text-xs sm:text-base lg:text-lg text-slate-600 leading-relaxed font-medium">
+                  <p className="text-sm sm:text-base text-[#374151] leading-relaxed">
                     {subtitle}
                   </p>
                 )}
@@ -247,13 +240,13 @@ export function ToolLayout({
             )}
 
             {/* Honest Processing Mode & Trust Reassurance Near Tool Controls */}
-            <div className="px-3.5 py-2.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 text-xs text-slate-700 space-y-1.5">
+            <div className="px-4 py-3 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] text-xs text-[#474542] space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
-                  <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true" />
-                  <span className="font-semibold text-slate-800">{profile.shortNotice}</span>
+                  <ShieldCheck className="w-4 h-4 text-[#10b981] shrink-0" aria-hidden="true" />
+                  <span className="font-semibold text-[#242322]">{profile.shortNotice}</span>
                 </div>
-                <div className="flex items-center gap-3 text-[11px] font-bold text-indigo-700 shrink-0">
+                <div className="flex items-center gap-3 text-xs font-medium text-[#242322] shrink-0">
                   <Link prefetch={false} href="/privacy" className="hover:underline">Privacy</Link>
                   <Link prefetch={false} href="/security" className="hover:underline">Security</Link>
                   <Link prefetch={false} href="/data-processing" className="hover:underline">Data Processing</Link>
@@ -264,7 +257,7 @@ export function ToolLayout({
                 normSlug === '/image/passport-maker' ||
                 normSlug === '/image/visa-photo-maker' ||
                 normSlug.startsWith('/tools/')) && (
-                <p className="text-[11px] font-medium text-amber-900 bg-amber-50/90 border border-amber-200/80 rounded-xl px-2.5 py-1.5">
+                <p className="text-xs font-medium text-[#242322] bg-white border border-[#e6e3dd] rounded-[8px] px-3 py-2">
                   File requirements can change. Confirm the latest dimensions, format and size limits on the official application portal before uploading.
                 </p>
               )}
@@ -274,56 +267,50 @@ export function ToolLayout({
             {noCardWrapper ? (
               children
             ) : (
-              <div className="bg-white p-3 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-md">
+              <div className="bg-white p-4 sm:p-8 rounded-[14px] border border-[#e6e3dd] shadow-[0_1px_2px_rgba(36,35,34,0.04)]">
                 {children}
               </div>
             )}
 
-            {/*
-              Post-Download In-Feed Ad Slot.
-              The unit sits well clear of the download button (48px on mobile,
-              56px on desktop) so it can never be mistaken for an interactive
-              control, which is what Google means by "ads must not be placed in
-              a way that causes accidental clicks".
-            */}
+            {/* Post-Download In-Feed Ad Slot */}
             {!isNoindexTool && (
-              <div className="pt-12 sm:pt-14 border-t border-slate-200/60">
+              <div className="pt-12 border-t border-[#e6e3dd]">
                 <LazyAdSlot slotType="post-download" />
               </div>
             )}
 
-            {/* When hideSidebar is true, render the sidebar guides, privacy & PWA cards cleanly below the studio */}
+            {/* When hideSidebar is true, render the sidebar guides, privacy & PWA cards below */}
             {hideSidebar && (
-              <div className="pt-6 sm:pt-8 border-t border-slate-200/80 space-y-5">
+              <div className="pt-6 border-t border-[#e6e3dd] space-y-5">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
-                    <BookOpen className="w-4 h-4 text-indigo-600" aria-hidden="true" />
+                  <h2 className="text-xs sm:text-sm font-mono font-semibold uppercase tracking-wider text-[#242322] flex items-center gap-2">
+                    <BookOpen className="w-4 h-4 text-[#242322]" aria-hidden="true" />
                     Helpful Guides, Privacy &amp; Quick Links
                   </h2>
-                  <span className="text-[11px] text-slate-600 font-semibold">Related Resources</span>
+                  <span className="text-xs text-[#5c5955] font-medium">Related Resources</span>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
                   {/* 1. Privacy Card */}
-                  <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-2xs space-y-3 flex flex-col justify-between">
+                  <div className="bg-[#f5f4f1] p-6 rounded-[14px] border border-[#e6e3dd] space-y-3 flex flex-col justify-between">
                     <div className="space-y-3">
-                      <div className="flex items-center gap-2">
-                        <div className="p-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">
-                          <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+                      <div className="flex items-center gap-2.5">
+                        <div className="p-2 rounded-[8px] bg-white text-[#242322] border border-[#e6e3dd]">
+                          <ShieldCheck className="w-4 h-4 text-[#15803d]" aria-hidden="true" />
                         </div>
                         <div>
-                          <h3 className="text-xs font-black uppercase tracking-wider text-slate-900">
+                          <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#242322]">
                             {privacyCard.title}
                           </h3>
-                          <p className="text-[10px] text-emerald-800 font-bold">{privacyCard.subtitle}</p>
+                          <p className="text-[11px] text-[#5c5955] font-medium">{privacyCard.subtitle}</p>
                         </div>
                       </div>
-                      <p className="text-xs text-slate-600 leading-relaxed font-medium">
+                      <p className="text-xs text-[#474542] leading-relaxed">
                         {privacyCard.desc}
                       </p>
                     </div>
-                    <div className="pt-2 flex flex-wrap gap-1.5 text-[10px] font-bold text-slate-700">
+                    <div className="pt-2 flex flex-wrap gap-1.5 text-[11px] font-medium text-[#242322]">
                       {privacyCard.badges.map((b, bIdx) => (
-                        <span key={bIdx} className="px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200">
+                        <span key={bIdx} className="px-2.5 py-0.5 rounded-full bg-white border border-[#e6e3dd]">
                           {b}
                         </span>
                       ))}
@@ -331,20 +318,16 @@ export function ToolLayout({
                   </div>
 
                   {/* 2. Helpful Step-by-Step Guides Card */}
-                  <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-2xs space-y-3 flex flex-col justify-between">
+                  <div className="bg-white p-6 rounded-[14px] border border-[#e6e3dd] space-y-3 flex flex-col justify-between">
                     <div className="space-y-3">
-                      <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                      <div className="flex items-center justify-between border-b border-[#e6e3dd] pb-2.5">
                         <div className="flex items-center gap-2">
-                          <div className="p-1.5 rounded-lg bg-indigo-50 text-indigo-600">
-                            <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-                          </div>
-                          <h3 className="text-xs font-black uppercase tracking-wider text-slate-900">
+                          <BookOpen className="w-4 h-4 text-[#242322]" aria-hidden="true" />
+                          <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#242322]">
                             Helpful Guides
                           </h3>
                         </div>
-                        <Link prefetch={false} href="/blog"
-                          className="text-[10px] font-bold text-indigo-700 hover:underline flex items-center gap-0.5"
-                        >
+                        <Link prefetch={false} href="/blog" className="text-xs font-semibold text-[#242322] hover:underline">
                           View All →
                         </Link>
                       </div>
@@ -352,10 +335,10 @@ export function ToolLayout({
                         {sidebarGuides.map((guide, gIdx) => (
                           <li key={gIdx}>
                             <Link prefetch={false} href={guide.href}
-                              className="p-2 rounded-xl bg-slate-50 hover:bg-indigo-50 hover:text-indigo-700 flex items-center justify-between border border-slate-200/70 transition-colors group"
+                              className="p-2.5 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] flex items-center justify-between border border-[#e6e3dd] hover:border-[#242322] transition-colors group"
                             >
-                              <span className="font-semibold text-slate-800 group-hover:text-indigo-700 truncate mr-2">{guide.title}</span>
-                              <ArrowRight className="w-3 h-3 text-slate-600 group-hover:text-indigo-700 group-hover:translate-x-0.5 transition-all shrink-0" aria-hidden="true" />
+                              <span className="font-medium text-[#242322] truncate mr-2">{guide.title}</span>
+                              <ArrowRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#242322] shrink-0" aria-hidden="true" />
                             </Link>
                           </li>
                         ))}
@@ -364,28 +347,26 @@ export function ToolLayout({
                   </div>
 
                   {/* 3. PWA App Install Card */}
-                  <div className="bg-gradient-to-br from-slate-900 to-indigo-950 text-white p-5 rounded-3xl shadow-md space-y-3 border border-slate-800 flex flex-col justify-between">
+                  <div className="bg-[#f5f4f1] text-[#242322] p-6 rounded-[14px] space-y-3 border border-[#e6e3dd] flex flex-col justify-between">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <div className="p-1.5 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                            <Smartphone className="w-3.5 h-3.5" aria-hidden="true" />
+                          <div className="p-1.5 rounded-[8px] bg-white border border-[#e6e3dd] text-[#242322]">
+                            <Smartphone className="w-4 h-4" aria-hidden="true" />
                           </div>
-                          <h3 className="text-xs font-black uppercase tracking-wider text-white">
+                          <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#242322]">
                             Install FileZenith App
                           </h3>
                         </div>
-                        <span className="text-[9px] bg-emerald-500/20 text-emerald-200 px-2 py-0.5 rounded-full font-bold border border-emerald-500/30">
+                        <span className="text-[11px] bg-white text-[#242322] px-2.5 py-0.5 rounded-full font-medium border border-[#e6e3dd]">
                           Web App
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-300 leading-relaxed font-medium">
+                      <p className="text-xs text-[#474542] leading-relaxed">
                         Add FileZenith to your Home Screen for quick standalone access to local browser tools.
                       </p>
                     </div>
-                    <Link prefetch={false} href="/download-app"
-                      className="w-full py-2 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 text-xs font-black text-center flex items-center justify-center gap-1.5 transition-all shadow-xs"
-                    >
+                    <Link prefetch={false} href="/download-app" className="fz-btn-primary !w-full">
                       <Download className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>App Install Guide</span>
                     </Link>
@@ -401,28 +382,28 @@ export function ToolLayout({
             <SEOContent slug={slug} />
           </div>
 
-          {/* Sticky Sidebar (Ad Placement Unit + E-E-A-T Trust & Quick Navigation) */}
+          {/* Sticky Sidebar (Ad Placement Unit + Trust & Quick Navigation) */}
           {!hideSidebar && (
             <div className="lg:col-span-4 space-y-5 lg:sticky lg:top-20">
             {/* 1. Client-Side Privacy Guarantee Card */}
-            <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-2xs space-y-3">
-              <div className="flex items-center gap-2">
-                <div className="p-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <div className="bg-[#f5f4f1] p-5 rounded-[14px] border border-[#e6e3dd] space-y-3">
+              <div className="flex items-center gap-2.5">
+                <div className="p-2 rounded-[8px] bg-white text-[#15803d] border border-[#e6e3dd]">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 className="text-xs font-black uppercase tracking-wider text-slate-900">
+                  <h2 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#242322]">
                     {privacyCard.title}
                   </h2>
-                  <p className="text-[10px] text-emerald-800 font-bold">{privacyCard.subtitle}</p>
+                  <p className="text-[11px] text-[#4b5563] font-medium">{privacyCard.subtitle}</p>
                 </div>
               </div>
-              <p className="text-xs text-slate-600 leading-relaxed font-medium">
+              <p className="text-xs text-[#374151] leading-relaxed">
                 {privacyCard.desc}
               </p>
-              <div className="pt-1 flex flex-wrap gap-1.5 text-[10px] font-bold text-slate-700">
+              <div className="pt-1 flex flex-wrap gap-1.5 text-[11px] font-medium text-[#242322]">
                 {privacyCard.badges.map((b, bIdx) => (
-                  <span key={bIdx} className="px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200">
+                  <span key={bIdx} className="px-2.5 py-0.5 rounded-full bg-white border border-[#e6e3dd]">
                     {b}
                   </span>
                 ))}
@@ -430,19 +411,15 @@ export function ToolLayout({
             </div>
 
             {/* 2. Helpful Step-by-Step Guides Card */}
-            <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-2xs space-y-3">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+            <div className="bg-white p-5 rounded-[14px] border border-[#e6e3dd] space-y-3">
+              <div className="flex items-center justify-between border-b border-[#e6e3dd] pb-2.5">
                 <div className="flex items-center gap-2">
-                  <div className="p-1.5 rounded-lg bg-indigo-50 text-indigo-600">
-                    <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-                  </div>
-                  <h2 className="text-xs font-black uppercase tracking-wider text-slate-900">
+                  <BookOpen className="w-4 h-4 text-[#242322]" aria-hidden="true" />
+                  <h2 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#242322]">
                     Helpful Guides
                   </h2>
                 </div>
-                <Link prefetch={false} href="/blog"
-                  className="text-[10px] font-bold text-indigo-700 hover:underline flex items-center gap-0.5"
-                >
+                <Link prefetch={false} href="/blog" className="text-xs font-semibold text-[#242322] hover:underline">
                   View All →
                 </Link>
               </div>
@@ -450,10 +427,10 @@ export function ToolLayout({
                 {sidebarGuides.map((guide, gIdx) => (
                   <li key={gIdx}>
                     <Link prefetch={false} href={guide.href}
-                      className="p-2 rounded-xl bg-slate-50 hover:bg-indigo-50 hover:text-indigo-700 flex items-center justify-between border border-slate-200/70 transition-colors group"
+                      className="p-2.5 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] flex items-center justify-between border border-[#e6e3dd] hover:border-[#242322] transition-colors group"
                     >
-                      <span className="font-semibold text-slate-800 group-hover:text-indigo-700">{guide.title}</span>
-                      <ArrowRight className="w-3 h-3 text-slate-600 group-hover:text-indigo-700 group-hover:translate-x-0.5 transition-all shrink-0" aria-hidden="true" />
+                      <span className="font-medium text-[#242322]">{guide.title}</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#242322] shrink-0" aria-hidden="true" />
                     </Link>
                   </li>
                 ))}
@@ -461,19 +438,15 @@ export function ToolLayout({
             </div>
 
             {/* 3. Popular Studio Tools Card (Context-Aware) */}
-            <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-2xs space-y-3">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+            <div className="bg-white p-5 rounded-[14px] border border-[#e6e3dd] space-y-3">
+              <div className="flex items-center justify-between border-b border-[#e6e3dd] pb-2.5">
                 <div className="flex items-center gap-2">
-                  <div className="p-1.5 rounded-lg bg-rose-50 text-rose-600">
-                    <Layers className="w-3.5 h-3.5" aria-hidden="true" />
-                  </div>
-                  <h2 className="text-xs font-black uppercase tracking-wider text-slate-900">
+                  <Layers className="w-4 h-4 text-[#242322]" aria-hidden="true" />
+                  <h2 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#242322]">
                     Popular Workflow Tools
                   </h2>
                 </div>
-                <Link prefetch={false} href={hubLink.href}
-                  className="text-[10px] font-bold text-rose-700 hover:underline flex items-center gap-0.5"
-                >
+                <Link prefetch={false} href={hubLink.href} className="text-xs font-semibold text-[#242322] hover:underline">
                   Explore Hub →
                 </Link>
               </div>
@@ -481,20 +454,20 @@ export function ToolLayout({
                 {sidebarTools.map((tool) => (
                   <li key={tool.href}>
                     <Link prefetch={false} href={tool.href}
-                      className="p-2.5 rounded-xl bg-slate-50 hover:bg-rose-50/70 hover:text-rose-700 flex items-center justify-between border border-slate-200/70 transition-colors group"
+                      className="p-2.5 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] flex items-center justify-between border border-[#e6e3dd] hover:border-[#242322] transition-colors group"
                     >
                       <div className="min-w-0 pr-2">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-bold text-slate-800 group-hover:text-rose-700 truncate">{tool.name}</span>
+                          <span className="font-semibold text-[#242322] truncate">{tool.name}</span>
                           {tool.badge && (
-                            <span className="text-[9px] font-black px-1.5 py-0.2 rounded bg-white text-slate-600 border border-slate-200 shrink-0">
+                            <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white text-[#242322] border border-[#e6e3dd] shrink-0">
                               {tool.badge}
                             </span>
                           )}
                         </div>
-                        <p className="text-[10px] text-slate-600 font-medium truncate mt-0.5">{tool.desc}</p>
+                        <p className="text-[11px] text-[#5c5955] truncate mt-0.5">{tool.desc}</p>
                       </div>
-                      <ArrowRight className="w-3.5 h-3.5 text-slate-600 group-hover:text-rose-600 group-hover:translate-x-0.5 transition-all shrink-0" aria-hidden="true" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#242322] shrink-0" aria-hidden="true" />
                     </Link>
                   </li>
                 ))}
@@ -502,81 +475,77 @@ export function ToolLayout({
             </div>
 
             {/* 4. How Processing Works Card */}
-            <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-2xs space-y-3.5">
-              <div className="flex items-center gap-2 border-b border-slate-100 pb-2.5">
-                <div className="p-1.5 rounded-lg bg-sky-50 text-sky-600">
-                  <Cpu className="w-3.5 h-3.5" aria-hidden="true" />
-                </div>
-                <h2 className="text-xs font-black uppercase tracking-wider text-slate-900">
+            <div className="bg-[#f5f4f1] p-5 rounded-[14px] border border-[#e6e3dd] space-y-3.5">
+              <div className="flex items-center gap-2 border-b border-[#e6e3dd] pb-2.5">
+                <Cpu className="w-4 h-4 text-[#242322]" aria-hidden="true" />
+                <h2 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#242322]">
                   How Processing Works
                 </h2>
               </div>
               <div className="space-y-2.5 text-xs">
                 <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-slate-100 text-slate-700 font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[#242322] text-white font-semibold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                     1
                   </span>
                   <div>
-                    <p className="font-bold text-slate-900 text-xs">Browser Memory Input</p>
-                    <p className="text-[11px] text-slate-600 font-medium leading-relaxed">
+                    <p className="font-semibold text-[#242322] text-xs">Browser Memory Input</p>
+                    <p className="text-[11px] text-[#474542] leading-relaxed">
                       Files load into your browser memory locally where supported without uploading documents to FileZenith storage servers.
                     </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[#242322] text-white font-semibold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                     2
                   </span>
                   <div>
-                    <p className="font-bold text-slate-900 text-xs">Client-Side Conversion</p>
-                    <p className="text-[11px] text-slate-600 font-medium leading-relaxed">
+                    <p className="font-semibold text-[#242322] text-xs">Client-Side Conversion</p>
+                    <p className="text-[11px] text-[#474542] leading-relaxed">
                       PDF, image, and utility routines run using JavaScript, Canvas, or WASM engines in your tab.
                     </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[#242322] text-white font-semibold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                     3
                   </span>
                   <div>
-                    <p className="font-bold text-slate-900 text-xs">Direct Download</p>
-                    <p className="text-[11px] text-slate-600 font-medium leading-relaxed">
+                    <p className="font-semibold text-[#242322] text-xs">Direct Download</p>
+                    <p className="text-[11px] text-[#474542] leading-relaxed">
                       Export files straight to your device; active memory clears when you reset or close the tab.
                     </p>
                   </div>
                 </div>
               </div>
-              <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] font-extrabold text-slate-600">
-                <span className="flex items-center gap-1 text-emerald-800">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-700" aria-hidden="true" /> No File Storage
+              <div className="pt-2 border-t border-[#e6e3dd] flex items-center justify-between text-xs font-medium text-[#242322]">
+                <span className="flex items-center gap-1">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" aria-hidden="true" /> No File Storage
                 </span>
-                <Link prefetch={false} href="/data-processing" className="text-indigo-700 hover:underline">
+                <Link prefetch={false} href="/data-processing" className="font-semibold hover:underline">
                   Full Disclosure →
                 </Link>
               </div>
             </div>
 
             {/* 5. PWA App Card */}
-            <div className="bg-gradient-to-br from-slate-900 to-indigo-950 text-white p-5 rounded-3xl shadow-md space-y-3 border border-slate-800">
+            <div className="bg-white text-[#242322] p-5 rounded-[14px] space-y-3 border border-[#e6e3dd]">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="p-1.5 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                  <div className="p-1.5 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322]">
                     <Smartphone className="w-3.5 h-3.5" aria-hidden="true" />
                   </div>
-                  <h2 className="text-xs font-black uppercase tracking-wider text-white">
+                  <h2 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#242322]">
                     Install FileZenith App
                   </h2>
                 </div>
-                <span className="text-[9px] bg-emerald-500/20 text-emerald-200 px-2 py-0.5 rounded-full font-bold border border-emerald-500/30">
+                <span className="text-[11px] bg-[#f5f4f1] text-[#242322] px-2 py-0.5 rounded-full font-medium border border-[#e6e3dd]">
                   Web App
                 </span>
               </div>
-              <p className="text-[11px] text-slate-300 leading-relaxed font-medium">
+              <p className="text-xs text-[#474542] leading-relaxed">
                 Install FileZenith on your desktop or mobile Home Screen for quick access to local browser tools.
               </p>
-              <Link prefetch={false} href="/download-app"
-                className="w-full py-2 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 text-xs font-black text-center flex items-center justify-center gap-1.5 transition-all shadow-xs"
-              >
+              <Link prefetch={false} href="/download-app" className="fz-btn-primary !w-full">
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>App Install Guide</span>
               </Link>

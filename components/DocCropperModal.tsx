@@ -459,15 +459,15 @@ export function DocCropperModal({
 
             <button
               onClick={() => setRotation((r) => (r + 90) % 360)}
-              className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1 transition-colors cursor-pointer"
+              className="p-2 rounded-[8px] bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] font-medium text-xs flex items-center gap-1 transition-colors cursor-pointer"
               title="Rotate 90°"
             >
-              <RotateCw className="w-3.5 h-3.5 text-indigo-600" />
+              <RotateCw className="w-3.5 h-3.5 text-[#242322]" />
             </button>
 
             <button
               onClick={handleResetFull}
-              className="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1 transition-colors cursor-pointer"
+              className="px-2.5 py-2 rounded-[8px] bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] font-medium text-xs flex items-center gap-1 transition-colors cursor-pointer"
               title="Reset Full Edges"
             >
               <Maximize className="w-3.5 h-3.5" />
@@ -476,28 +476,28 @@ export function DocCropperModal({
 
             <button
               onClick={onClose}
-              className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 active:scale-90 text-slate-900 flex items-center justify-center font-bold transition-all cursor-pointer shrink-0 shadow-2xs"
+              className="w-9 h-9 rounded-full bg-[#f5f4f1] hover:bg-[#e6e3dd] active:scale-90 text-[#242322] flex items-center justify-center transition-all cursor-pointer shrink-0"
               aria-label="Close modal"
             >
-              <X className="w-5 h-5 stroke-[2.5]" />
+              <X className="w-5 h-5 stroke-[2]" />
             </button>
           </div>
         </div>
 
         {/* Face Alignment & Zoom Pad Bar */}
-        <div className="px-4 py-2 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0 text-slate-800 text-xs">
-          <div className="flex items-center gap-1.5 font-black uppercase text-[11px] text-indigo-900">
-            <Sliders className="w-3.5 h-3.5 text-indigo-600" />
+        <div className="px-4 py-2 bg-[#faf9f7] border-b border-[#e6e3dd] flex flex-wrap items-center justify-between gap-2 shrink-0 text-[#242322] text-xs">
+          <div className="flex items-center gap-1.5 font-mono uppercase text-[11px] text-[#242322]">
+            <Sliders className="w-3.5 h-3.5 text-[#b8322c]" />
             <span>Crop, Zoom & Face Alignment Pad</span>
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
             {/* Directional Nudge Buttons */}
-            <div className="flex items-center gap-1 bg-white border border-slate-200 p-1 rounded-xl shadow-2xs">
+            <div className="flex items-center gap-1 bg-white border border-[#e6e3dd] p-1 rounded-[8px]">
               <button
                 type="button"
                 onClick={() => handleNudge(0, -3)}
-                className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-indigo-100 text-slate-800 cursor-pointer"
+                className="p-1.5 rounded-[6px] bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] cursor-pointer"
                 title="Nudge Up"
                 aria-label="Nudge crop frame up"
               >
@@ -506,7 +506,7 @@ export function DocCropperModal({
               <button
                 type="button"
                 onClick={() => handleNudge(0, 3)}
-                className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-indigo-100 text-slate-800 cursor-pointer"
+                className="p-1.5 rounded-[6px] bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] cursor-pointer"
                 title="Nudge Down"
                 aria-label="Nudge crop frame down"
               >
@@ -515,7 +515,7 @@ export function DocCropperModal({
               <button
                 type="button"
                 onClick={() => handleNudge(-3, 0)}
-                className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-indigo-100 text-slate-800 cursor-pointer"
+                className="p-1.5 rounded-[6px] bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] cursor-pointer"
                 title="Nudge Left"
                 aria-label="Nudge crop frame left"
               >
@@ -524,7 +524,7 @@ export function DocCropperModal({
               <button
                 type="button"
                 onClick={() => handleNudge(3, 0)}
-                className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-indigo-100 text-slate-800 cursor-pointer"
+                className="p-1.5 rounded-[6px] bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] cursor-pointer"
                 title="Nudge Right"
                 aria-label="Nudge crop frame right"
               >
@@ -536,9 +536,9 @@ export function DocCropperModal({
             <button
               type="button"
               onClick={handleCenterBox}
-              className="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-800 font-extrabold text-xs flex items-center gap-1 shadow-2xs cursor-pointer"
+              className="px-2.5 py-1.5 rounded-[8px] bg-white border border-[#e6e3dd] hover:bg-[#f5f4f1] text-[#242322] font-medium text-xs flex items-center gap-1 cursor-pointer"
             >
-              <Target className="w-3.5 h-3.5 text-indigo-600" aria-hidden="true" />
+              <Target className="w-3.5 h-3.5 text-[#b8322c]" aria-hidden="true" />
               <span>Center Head</span>
             </button>
 
@@ -637,7 +637,7 @@ export function DocCropperModal({
                     y1={pt.y}
                     x2={nextPt.x}
                     y2={nextPt.y}
-                    stroke="#6366f1"
+                    stroke="#c93b35"
                     strokeWidth="1.2"
                     strokeDasharray="2 1"
                   />
@@ -648,7 +648,7 @@ export function DocCropperModal({
               <polygon
                 points={polyPointsStr}
                 fill="none"
-                stroke="#a5b4fc"
+                stroke="#ffffff"
                 strokeWidth="0.6"
               />
             </svg>
@@ -660,8 +660,8 @@ export function DocCropperModal({
                 <div
                   key={idx}
                   onPointerDown={handlePointerDown(idx)}
-                  className={`absolute w-8 h-8 sm:w-9 sm:h-9 -ml-4 -mt-4 sm:-ml-4.5 sm:-mt-4.5 rounded-full bg-indigo-600 border-2 border-white shadow-xl cursor-grab active:cursor-grabbing flex items-center justify-center z-30 transition-transform ${
-                    isActive ? 'scale-125 ring-4 ring-indigo-400/50 bg-indigo-500' : 'hover:scale-110'
+                  className={`absolute w-8 h-8 sm:w-9 sm:h-9 -ml-4 -mt-4 sm:-ml-4.5 sm:-mt-4.5 rounded-full bg-[#242322] border-2 border-white shadow-xl cursor-grab active:cursor-grabbing flex items-center justify-center z-30 transition-transform ${
+                    isActive ? 'scale-125 ring-4 ring-[#c93b35]/50 bg-[#c93b35]' : 'hover:scale-110'
                   }`}
                   style={{
                     left: `${pt.x}%`,
@@ -669,7 +669,7 @@ export function DocCropperModal({
                   }}
                 >
                   <div className="w-2.5 h-2.5 rounded-full bg-white animate-pulse" />
-                  <span className="absolute -top-5 px-1.5 py-0.2 rounded bg-slate-900/90 text-white font-black text-[9px] shadow-2xs pointer-events-none uppercase">
+                  <span className="absolute -top-5 px-1.5 py-0.5 rounded-[4px] bg-[#1e1d1c] text-white font-mono text-[9px] pointer-events-none uppercase">
                     {cornerLabels[idx]}
                   </span>
                 </div>
@@ -679,15 +679,15 @@ export function DocCropperModal({
         </div>
 
         {/* Footer Actions */}
-        <div className="p-4 bg-white border-t border-slate-100 flex items-center justify-between shrink-0">
-          <p className="text-xs text-slate-500 font-semibold hidden sm:block">
+        <div className="p-4 bg-white border-t border-[#e6e3dd] flex items-center justify-between shrink-0">
+          <p className="text-xs text-[#5c5955] hidden sm:block">
             Drag 4 dots to select document corners. Unwarps auto-straightened onto white page.
           </p>
 
           <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
             <button
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-colors cursor-pointer"
+              className="px-4 py-2.5 rounded-[8px] bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] font-medium text-xs transition-colors cursor-pointer"
             >
               Cancel
             </button>
@@ -695,12 +695,12 @@ export function DocCropperModal({
             <button
               onClick={handleApplyCrop}
               disabled={isProcessing}
-              className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs shadow-md transition-all flex items-center gap-1.5 disabled:opacity-50 cursor-pointer active:scale-95"
+              className="fz-btn-primary text-xs disabled:opacity-50"
             >
               {isProcessing ? (
                 <RefreshCw className="w-4 h-4 animate-spin" />
               ) : (
-                <Check className="w-4 h-4 text-amber-300" />
+                <Check className="w-4 h-4 text-[#c93b35]" />
               )}
               <span>Crop & Clean Document</span>
             </button>

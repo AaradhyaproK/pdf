@@ -8,7 +8,7 @@ import {
   FileText,
   Image as ImageIcon,
   Wrench,
-  ChevronDown,
+  Plus,
   Search,
   X,
   ArrowLeft,
@@ -189,12 +189,50 @@ export function Navbar() {
   return (
     <header
       ref={navContainerRef}
-      className={`sticky top-0 inset-x-0 z-50 w-full transition-all duration-300 pt-[env(safe-area-inset-top,0px)] ${
-        scrolled
-          ? 'bg-white/95 backdrop-blur-xl border-b border-slate-200 shadow-xs'
-          : 'bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-2xs'
+      className={`sticky top-0 inset-x-0 z-50 w-full bg-white border-b border-[#e6e3dd] transition-shadow duration-150 pt-[env(safe-area-inset-top,0px)] ${
+        scrolled ? 'shadow-[0_2px_10px_rgba(36,35,34,0.06)]' : ''
       }`}
     >
+      {/* Tailscale Dark Upper Utility Strip */}
+      <div className="hidden md:block w-full bg-[#242322] text-white border-b border-[#353431]">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8 h-9 flex items-center justify-between gap-4 text-[11px] font-mono uppercase tracking-[0.07em]">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="inline-grid grid-cols-3 gap-[2px] shrink-0" aria-hidden="true">
+              <span className="w-1 h-1 rounded-full bg-white/40" />
+              <span className="w-1 h-1 rounded-full bg-white" />
+              <span className="w-1 h-1 rounded-full bg-white/40" />
+              <span className="w-1 h-1 rounded-full bg-white" />
+              <span className="w-1 h-1 rounded-full bg-[#c93b35]" />
+              <span className="w-1 h-1 rounded-full bg-white" />
+            </span>
+            <span className="text-[#d6d3ce] truncate">
+              100% browser-local PDF &amp; photo processing.
+            </span>
+            <Link
+              prefetch={false}
+              href="/data-processing"
+              className="text-white underline underline-offset-4 decoration-white/60 hover:decoration-white py-1 shrink-0"
+            >
+              Read Privacy Spec →
+            </Link>
+          </div>
+          <nav aria-label="Secondary Utility Navigation" className="flex items-center gap-5 shrink-0 text-[#d6d3ce]">
+            <Link prefetch={false} href="/blog" className="hover:text-white py-1 transition-colors">
+              Blog
+            </Link>
+            <Link prefetch={false} href="/sitemap" className="hover:text-white py-1 transition-colors">
+              Directory
+            </Link>
+            <Link prefetch={false} href="/download-app" className="hover:text-white py-1 transition-colors">
+              Download
+            </Link>
+            <Link prefetch={false} href="/contact" className="hover:text-white py-1 transition-colors">
+              Contact
+            </Link>
+          </nav>
+        </div>
+      </div>
+
       {searchOpen && (
         <NavbarSearchPanel
           mode="mobile"
@@ -214,19 +252,19 @@ export function Navbar() {
             <div className="flex items-center gap-2 min-w-0">
               <button
                 onClick={handleBack}
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-100/90 hover:bg-slate-200/90 border border-slate-200/90 shadow-xs hover:shadow transition-all cursor-pointer shrink-0 flex items-center justify-center text-slate-900 active:scale-90"
+                className="w-9 h-9 rounded-full bg-white hover:bg-[#f8f9fa] border border-[#e5e7eb] transition-colors cursor-pointer shrink-0 flex items-center justify-center text-[#111111]"
                 aria-label="Go Back"
                 title="Go Back to Previous Page"
               >
-                <ArrowLeft className="w-5 h-5 text-slate-900 stroke-[2.5]" />
+                <ArrowLeft className="w-4 h-4 text-[#111111] stroke-[2.2]" />
               </button>
-              <Link prefetch={false} href="/" className="flex items-center gap-1.5 min-w-0 shrink active:scale-95 transition-transform">
+              <Link prefetch={false} href="/" className="flex items-center gap-1.5 min-w-0 shrink">
                 <img src="/filezenith-logo.png" alt="FileZenith Logo" width={24} height={24} fetchPriority="low" decoding="async" className="w-6 h-6 object-contain shrink-0" />
-                <span className="font-black text-xs sm:text-sm text-slate-900 truncate tracking-tight">FileZenith</span>
+                <span className="fz-display text-sm text-[#111111] truncate tracking-tight">FileZenith</span>
               </Link>
             </div>
           ) : (
-            <Link prefetch={false} href="/" className="flex items-center gap-2 group shrink-0 active:scale-95 transition-transform duration-200">
+            <Link prefetch={false} href="/" className="flex items-center gap-2 group shrink-0">
               <img
                 src="/filezenith-logo.png"
                 alt="FileZenith Logo"
@@ -234,9 +272,9 @@ export function Navbar() {
                 height={28}
                 fetchPriority="low"
                 decoding="async"
-                className={`object-contain transition-all duration-300 ${scrolled ? 'w-6 h-6' : 'w-7 h-7'}`}
+                className="w-7 h-7 object-contain"
               />
-              <span className={`font-black tracking-tight text-slate-900 leading-none transition-all duration-300 ${scrolled ? 'text-xs sm:text-sm' : 'text-sm sm:text-base'}`}>
+              <span className="fz-display tracking-tight text-[#242322] font-semibold leading-none text-base">
                 FileZenith
               </span>
             </Link>
@@ -247,11 +285,11 @@ export function Navbar() {
               <a
                 href={compressReadyInfo.url}
                 download={`compressed-${compressReadyInfo.name}`}
-                className="px-2.5 py-1.5 flex items-center gap-1 text-white bg-emerald-600 hover:bg-emerald-700 rounded-full font-black active:scale-95 transition-all cursor-pointer shrink-0 shadow-md animate-in zoom-in-95 duration-200"
+                className="px-3 py-1.5 flex items-center gap-1 text-white bg-[#242322] hover:bg-[#141413] rounded-[6px] font-medium cursor-pointer shrink-0"
                 title="Download Compressed PDF"
               >
-                <Download className="w-3.5 h-3.5 text-white stroke-[2.5]" />
-                <span className="text-[11px] font-black tracking-tight">PDF</span>
+                <Download className="w-3.5 h-3.5 text-white stroke-[2.2]" />
+                <span className="text-xs font-medium tracking-tight">PDF</span>
               </a>
             )}
 
@@ -260,12 +298,12 @@ export function Navbar() {
                 setSearchOpen(true);
                 setIsMobileMenuOpen(false);
               }}
-              className="px-3 py-1.5 flex items-center gap-1.5 text-slate-800 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-200/90 rounded-full active:scale-95 transition-all cursor-pointer shrink-0 shadow-xs"
+              className="px-3 h-9 flex items-center gap-1.5 text-[#242322] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] rounded-[6px] transition-colors cursor-pointer shrink-0"
               aria-label="Search tools"
               title="Search Tools"
             >
-              <Search className="w-4 h-4 text-slate-800 stroke-[2.2]" />
-              <span className="text-xs font-extrabold tracking-tight text-slate-800">Search</span>
+              <Search className="w-3.5 h-3.5 text-[#474542] stroke-[2.2]" />
+              <span className="text-xs font-medium text-[#242322]">Search</span>
             </button>
 
               <button
@@ -273,10 +311,10 @@ export function Navbar() {
                   setIsMobileMenuOpen((prev) => !prev);
                   setSearchOpen(false);
                 }}
-                className={`w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer border shrink-0 ${
+                className={`w-9 h-9 rounded-[6px] flex items-center justify-center transition-colors cursor-pointer border shrink-0 ${
                   isMobileMenuOpen
-                    ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
-                    : 'bg-slate-100 text-slate-800 hover:bg-slate-200 border-slate-200/90'
+                    ? 'bg-[#242322] text-white border-[#242322]'
+                    : 'bg-white text-[#242322] hover:bg-[#faf9f7] border-[#e6e3dd]'
                 }`}
                 aria-expanded={isMobileMenuOpen}
                 aria-label="Toggle menu"
@@ -296,32 +334,30 @@ export function Navbar() {
       )}
 
       <div className="hidden md:flex max-w-7xl mx-auto px-4 lg:px-8 h-16 items-center justify-between gap-2 lg:gap-4">
-        <Link prefetch={false} href="/" className="flex items-center gap-2.5 group shrink-0 active:scale-95 transition-transform duration-200">
+        <Link prefetch={false} href="/" className="flex items-center gap-2.5 group shrink-0">
           <img
             src="/filezenith-logo.png"
             alt="FileZenith Logo"
-            width={36}
-            height={36}
+            width={30}
+            height={30}
             fetchPriority="low"
             decoding="async"
-            className="w-9 h-9 object-contain group-hover:scale-105 transition-transform"
+            className="w-7.5 h-7.5 object-contain"
           />
-          <div className="flex flex-col">
-            <span className="font-black text-xl tracking-tight text-slate-900 leading-none">FileZenith</span>
-            <span className="text-[10px] text-slate-600 font-medium tracking-wide">Private Browser Tools</span>
-          </div>
+          <span className="font-semibold text-xl tracking-[-0.03em] text-[#242322] leading-none">FileZenith</span>
         </Link>
 
-        <nav aria-label="Primary" className="flex items-center gap-0.5 lg:gap-1 text-xs font-bold text-slate-700">
+        <nav aria-label="Primary" className="flex items-center gap-1 min-w-0">
           {/* PDF Tools */}
           <div className="relative py-4 flex items-center" onMouseEnter={() => handleMouseEnter('pdf')} onMouseLeave={handleMouseLeave}>
             <Link
               prefetch={false}
               href="/pdf-tools"
               onClick={closeAllNavbars}
+              aria-current={isActive('/pdf') ? 'page' : undefined}
               className={`fz-nav-item ${isActive('/pdf') ? 'fz-nav-active' : ''}`}
             >
-              <FileText className="w-3.5 h-3.5 text-slate-700 shrink-0" aria-hidden="true" />
+              <FileText className="w-3.5 h-3.5 text-[#5c5955] shrink-0 hidden 2xl:inline" aria-hidden="true" />
               <span>PDF Tools</span>
             </Link>
             <button
@@ -330,9 +366,9 @@ export function Navbar() {
               aria-expanded={activeDropdown === 'pdf'}
               aria-haspopup="menu"
               aria-label="Toggle PDF Tools menu"
-              className="p-1 text-slate-600 hover:text-slate-900 rounded cursor-pointer"
+              className="p-0.5 text-[#5c5955] hover:text-[#242322] rounded cursor-pointer"
             >
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${activeDropdown === 'pdf' ? 'rotate-180 text-slate-900' : ''}`} aria-hidden="true" />
+              <Plus className={`w-3.5 h-3.5 transition-transform duration-150 ${activeDropdown === 'pdf' ? 'rotate-45 text-[#242322]' : ''}`} aria-hidden="true" />
             </button>
             {activeDropdown === 'pdf' && <NavbarDropdownPanel activeDropdown="pdf" closeAllNavbars={closeAllNavbars} />}
           </div>
@@ -343,9 +379,10 @@ export function Navbar() {
               prefetch={false}
               href="/image-tools"
               onClick={closeAllNavbars}
+              aria-current={isActive('/image') ? 'page' : undefined}
               className={`fz-nav-item ${isActive('/image') ? 'fz-nav-active' : ''}`}
             >
-              <ImageIcon className="w-3.5 h-3.5 text-slate-700 shrink-0" aria-hidden="true" />
+              <ImageIcon className="w-3.5 h-3.5 text-[#5c5955] shrink-0 hidden 2xl:inline" aria-hidden="true" />
               <span>Image Tools</span>
             </Link>
             <button
@@ -354,9 +391,9 @@ export function Navbar() {
               aria-expanded={activeDropdown === 'image'}
               aria-haspopup="menu"
               aria-label="Toggle Image Tools menu"
-              className="p-1 text-slate-600 hover:text-slate-900 rounded cursor-pointer"
+              className="p-0.5 text-[#5c5955] hover:text-[#242322] rounded cursor-pointer"
             >
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${activeDropdown === 'image' ? 'rotate-180 text-slate-900' : ''}`} aria-hidden="true" />
+              <Plus className={`w-3.5 h-3.5 transition-transform duration-150 ${activeDropdown === 'image' ? 'rotate-45 text-[#242322]' : ''}`} aria-hidden="true" />
             </button>
             {activeDropdown === 'image' && <NavbarDropdownPanel activeDropdown="image" closeAllNavbars={closeAllNavbars} />}
           </div>
@@ -367,11 +404,11 @@ export function Navbar() {
               prefetch={false}
               href="/govt-job-tools"
               onClick={closeAllNavbars}
+              aria-current={isActive('/govt-job-tools') || isActive('/tools') || isActive('/csc-cyber-cafe-tools') ? 'page' : undefined}
               className={`fz-nav-item ${isActive('/govt-job-tools') || isActive('/tools') || isActive('/csc-cyber-cafe-tools') ? 'fz-nav-active' : ''}`}
             >
-              <Landmark className="w-3.5 h-3.5 text-slate-700 shrink-0" aria-hidden="true" />
-              <span className="hidden xl:inline">Government Tools</span>
-              <span className="xl:hidden">Govt Tools</span>
+              <Landmark className="w-3.5 h-3.5 text-[#5c5955] shrink-0 hidden 2xl:inline" aria-hidden="true" />
+              <span>Govt Tools</span>
             </Link>
           </div>
 
@@ -381,9 +418,10 @@ export function Navbar() {
               prefetch={false}
               href="/utility-tools"
               onClick={closeAllNavbars}
+              aria-current={isActive('/utility') || isActive('/social') ? 'page' : undefined}
               className={`fz-nav-item ${isActive('/utility') || isActive('/social') ? 'fz-nav-active' : ''}`}
             >
-              <Wrench className="w-3.5 h-3.5 text-slate-700 shrink-0" aria-hidden="true" />
+              <Wrench className="w-3.5 h-3.5 text-[#5c5955] shrink-0 hidden 2xl:inline" aria-hidden="true" />
               <span>Utility Tools</span>
             </Link>
             <button
@@ -392,9 +430,9 @@ export function Navbar() {
               aria-expanded={activeDropdown === 'utility'}
               aria-haspopup="menu"
               aria-label="Toggle Utility Tools menu"
-              className="p-1 text-slate-600 hover:text-slate-900 rounded cursor-pointer"
+              className="p-0.5 text-[#5c5955] hover:text-[#242322] rounded cursor-pointer"
             >
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${activeDropdown === 'utility' ? 'rotate-180 text-slate-900' : ''}`} aria-hidden="true" />
+              <Plus className={`w-3.5 h-3.5 transition-transform duration-150 ${activeDropdown === 'utility' ? 'rotate-45 text-[#242322]' : ''}`} aria-hidden="true" />
             </button>
             {activeDropdown === 'utility' && <NavbarDropdownPanel activeDropdown="utility" closeAllNavbars={closeAllNavbars} />}
           </div>
@@ -405,9 +443,10 @@ export function Navbar() {
               prefetch={false}
               href="/blog"
               onClick={closeAllNavbars}
+              aria-current={isActive('/blog') ? 'page' : undefined}
               className={`fz-nav-item ${isActive('/blog') ? 'fz-nav-active' : ''}`}
             >
-              <BookOpen className="w-3.5 h-3.5 text-slate-700 shrink-0" aria-hidden="true" />
+              <BookOpen className="w-3.5 h-3.5 text-[#5c5955] shrink-0 hidden 2xl:inline" aria-hidden="true" />
               <span>Guides</span>
             </Link>
           </div>
@@ -418,23 +457,24 @@ export function Navbar() {
               prefetch={false}
               href="/privacy"
               onClick={closeAllNavbars}
+              aria-current={isActive('/privacy') || isActive('/data-processing') ? 'page' : undefined}
               className={`fz-nav-item ${isActive('/privacy') || isActive('/data-processing') ? 'fz-nav-active' : ''}`}
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-slate-700 shrink-0" aria-hidden="true" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#5c5955] shrink-0 hidden 2xl:inline" aria-hidden="true" />
               <span>Privacy</span>
             </Link>
           </div>
         </nav>
 
-        <div ref={searchContainerRef} className="relative flex items-center w-36 lg:w-48 xl:w-56 shrink-0">
+        <div ref={searchContainerRef} className="relative flex items-center gap-2.5 shrink-0">
           <div
-            className={`w-full relative flex items-center rounded-full transition-all duration-200 ${
+            className={`w-36 lg:w-44 relative flex items-center rounded-[6px] transition-colors duration-150 ${
               searchOpen
-                ? 'ring-2 ring-slate-900/20 bg-white border border-slate-800 shadow-md'
-                : 'bg-slate-100/90 hover:bg-slate-200/60 border border-slate-200/90 focus-within:ring-2 focus-within:ring-indigo-500/30 focus-within:border-indigo-500'
+                ? 'bg-white border border-[#242322]'
+                : 'bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] focus-within:bg-white focus-within:border-[#242322]'
             }`}
           >
-            <Search className="w-4 h-4 text-slate-500 absolute left-3.5 pointer-events-none stroke-[2.2]" aria-hidden="true" />
+            <Search className="w-3.5 h-3.5 text-[#5c5955] absolute left-3 pointer-events-none stroke-[2]" aria-hidden="true" />
             <input
               ref={desktopSearchInputRef}
               type="text"
@@ -446,22 +486,31 @@ export function Navbar() {
                 if (!searchOpen) setSearchOpen(true);
               }}
               placeholder="Search tools..."
-              className="w-full pl-9 pr-14 py-1.5 bg-transparent text-xs font-semibold text-slate-900 placeholder:text-slate-500 focus:outline-none"
+              className="w-full h-9 pl-8 pr-10 bg-transparent text-[13px] font-medium text-[#242322] placeholder:text-[#5c5955] focus:outline-none"
             />
             {searchQuery ? (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 text-slate-500 hover:text-slate-700 p-1 cursor-pointer"
+                className="absolute right-2 text-[#5c5955] hover:text-[#242322] p-1 cursor-pointer"
                 aria-label="Clear search"
               >
                 <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             ) : (
-              <kbd className="absolute right-3 pointer-events-none px-1.5 py-0.5 text-[10px] font-extrabold text-slate-600 bg-white rounded border border-slate-200 shadow-2xs">
+              <kbd className="absolute right-2 pointer-events-none px-1.5 py-0.5 text-[10px] font-mono text-[#5c5955] bg-white rounded border border-[#e6e3dd]">
                 ⌘K
               </kbd>
             )}
           </div>
+
+          <Link
+            prefetch={false}
+            href="/studio"
+            className="hidden lg:inline-flex fz-btn-primary shrink-0 !min-h-[38px] !px-4 !text-[13px]"
+          >
+            <span className="hidden xl:inline">Open Studio — it&apos;s free!</span>
+            <span className="xl:hidden">Open Studio</span>
+          </Link>
 
           {searchOpen && (
             <NavbarSearchPanel

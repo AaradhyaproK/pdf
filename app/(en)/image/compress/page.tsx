@@ -113,10 +113,10 @@ export default function CompressImagePage() {
               <button
                 type="button"
                 onClick={() => setMode('target')}
-                className={`flex-1 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all cursor-pointer ${
+                className={`flex-1 py-2.5 rounded-[8px] font-medium text-xs sm:text-sm transition-all cursor-pointer ${
                   mode === 'target'
-                    ? 'bg-white text-indigo-900 shadow-sm border border-slate-200/80'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white text-[#242322] border border-[#e6e3dd]'
+                    : 'text-[#474542] hover:text-[#242322]'
                 }`}
               >
                 Target File Size Limit (KB)
@@ -124,10 +124,10 @@ export default function CompressImagePage() {
               <button
                 type="button"
                 onClick={() => setMode('quality')}
-                className={`flex-1 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all cursor-pointer ${
+                className={`flex-1 py-2.5 rounded-[8px] font-medium text-xs sm:text-sm transition-all cursor-pointer ${
                   mode === 'quality'
-                    ? 'bg-white text-indigo-900 shadow-sm border border-slate-200/80'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white text-[#242322] border border-[#e6e3dd]'
+                    : 'text-[#474542] hover:text-[#242322]'
                 }`}
               >
                 Quality Percentage (%)
@@ -138,11 +138,11 @@ export default function CompressImagePage() {
             {mode === 'target' ? (
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-black uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
-                    <HardDrive className="w-4 h-4 text-indigo-600" />
+                  <label className="text-xs font-mono uppercase tracking-wider text-[#474542] flex items-center gap-1.5">
+                    <HardDrive className="w-4 h-4 text-[#b8322c]" />
                     <span>Select Target KB Limit</span>
                   </label>
-                  <span className="text-xs font-black text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+                  <span className="text-xs font-mono font-medium text-[#b8322c] bg-[#fdf2f2] px-3 py-1 rounded-[6px] border border-[#f5d0ce]">
                     Target: &lt; {targetKB} KB
                   </span>
                 </div>
@@ -153,10 +153,10 @@ export default function CompressImagePage() {
                       key={kb}
                       type="button"
                       onClick={() => setTargetKB(kb)}
-                      className={`px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-black border transition-all cursor-pointer ${
+                      className={`px-3 py-2.5 rounded-[8px] text-xs sm:text-sm font-mono font-medium border transition-all cursor-pointer ${
                         targetKB === kb
-                          ? 'bg-indigo-600 text-white border-indigo-700 shadow-md scale-[1.02]'
-                          : 'bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-800'
+                          ? 'bg-[#242322] text-white border-[#242322]'
+                          : 'bg-[#f5f4f1] hover:bg-[#e6e3dd] border-[#e6e3dd] text-[#242322]'
                       }`}
                     >
                       &lt; {kb} KB
@@ -168,11 +168,11 @@ export default function CompressImagePage() {
               /* Mode 2: Quality Percentage Slider */
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-black uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
-                    <Sliders className="w-4 h-4 text-indigo-600" />
+                  <label className="text-xs font-mono uppercase tracking-wider text-[#474542] flex items-center gap-1.5">
+                    <Sliders className="w-4 h-4 text-[#b8322c]" />
                     <span>Quality Percentage (%)</span>
                   </label>
-                  <span className="text-xs font-black text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+                  <span className="text-xs font-mono font-medium text-[#b8322c] bg-[#fdf2f2] px-3 py-1 rounded-[6px] border border-[#f5d0ce]">
                     Quality: {qualityPercent}%
                   </span>
                 </div>
@@ -183,9 +183,9 @@ export default function CompressImagePage() {
                   max="90"
                   value={qualityPercent}
                   onChange={(e) => setQualityPercent(Number(e.target.value))}
-                  className="w-full accent-indigo-600 cursor-pointer h-2 bg-slate-200 rounded-lg"
+                  className="w-full accent-[#c93b35] cursor-pointer h-2 bg-[#e6e3dd] rounded-lg"
                 />
-                <div className="flex justify-between text-[11px] font-bold text-slate-500">
+                <div className="flex justify-between text-[11px] font-mono text-[#5c5955]">
                   <span>10% (Maximum Compression)</span>
                   <span>90% (High Clarity)</span>
                 </div>
@@ -195,7 +195,7 @@ export default function CompressImagePage() {
             <button
               onClick={handleCompress}
               disabled={isProcessing}
-              className="w-full py-3.5 sm:py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 sm:py-4 fz-btn-primary text-sm sm:text-base"
             >
               {isProcessing ? (
                 <>
@@ -204,7 +204,7 @@ export default function CompressImagePage() {
                 </>
               ) : (
                 <>
-                  <Sparkles className="w-5 h-5 text-indigo-200" />
+                  <Sparkles className="w-5 h-5 text-[#c93b35]" />
                   <span>Compress Image Now</span>
                 </>
               )}
@@ -284,9 +284,9 @@ export default function CompressImagePage() {
             <button
               onClick={handleCompress}
               disabled={isProcessing}
-              className="px-3.5 py-2 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs flex items-center gap-1.5 shrink-0 shadow-md cursor-pointer whitespace-nowrap"
+              className="fz-btn-primary text-xs shrink-0 whitespace-nowrap"
             >
-              {isProcessing ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-indigo-200" />}
+              {isProcessing ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-[#c93b35]" />}
               <span>Compress</span>
             </button>
           )}

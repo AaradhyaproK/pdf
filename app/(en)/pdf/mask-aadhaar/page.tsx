@@ -712,7 +712,7 @@ export default function MaskAadhaarPage() {
               className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
             />
             <div className="max-w-md mx-auto space-y-3">
-              <div className="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <div className="w-14 h-14 mx-auto rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#b8322c] flex items-center justify-center">
                 <UploadCloud className="w-7 h-7" />
               </div>
               <h3 className="text-base sm:text-lg font-bold text-slate-900">
@@ -758,49 +758,49 @@ export default function MaskAadhaarPage() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <button
                   onClick={() => applyPreset('standard')}
-                  className={`p-3 rounded-2xl border text-left text-xs font-bold transition-all ${
+                  className={`p-3 rounded-[10px] border text-left text-xs font-medium transition-all cursor-pointer ${
                     activePreset === 'standard'
-                      ? 'border-indigo-600 bg-indigo-50/70 text-indigo-950 shadow-xs'
-                      : 'border-slate-200 hover:border-slate-300 text-slate-700'
+                      ? 'border-[#242322] bg-[#f5f4f1] text-[#242322]'
+                      : 'border-[#e6e3dd] hover:border-[#242322] text-[#474542]'
                   }`}
                 >
-                  <div className="font-black text-slate-900 flex items-center gap-1.5">
+                  <div className="font-semibold text-[#242322] flex items-center gap-1.5">
                     <span>Standard First-8 Digits</span>
-                    {activePreset === 'standard' && <Check className="w-3.5 h-3.5 text-indigo-600" />}
+                    {activePreset === 'standard' && <Check className="w-3.5 h-3.5 text-[#b8322c]" />}
                   </div>
-                  <div className="text-[11px] text-slate-500 font-medium mt-0.5">
+                  <div className="text-[11px] text-[#5c5955] mt-0.5">
                     Masks first 8 numbers (XXXX XXXX 1234)
                   </div>
                 </button>
 
                 <button
                   onClick={() => applyPreset('full')}
-                  className={`p-3 rounded-2xl border text-left text-xs font-bold transition-all ${
+                  className={`p-3 rounded-[10px] border text-left text-xs font-medium transition-all cursor-pointer ${
                     activePreset === 'full'
-                      ? 'border-indigo-600 bg-indigo-50/70 text-indigo-950 shadow-xs'
-                      : 'border-slate-200 hover:border-slate-300 text-slate-700'
+                      ? 'border-[#242322] bg-[#f5f4f1] text-[#242322]'
+                      : 'border-[#e6e3dd] hover:border-[#242322] text-[#474542]'
                   }`}
                 >
-                  <div className="font-black text-slate-900 flex items-center gap-1.5">
+                  <div className="font-semibold text-[#242322] flex items-center gap-1.5">
                     <span>Maximum Security (Number + QR)</span>
-                    {activePreset === 'full' && <Check className="w-3.5 h-3.5 text-indigo-600" />}
+                    {activePreset === 'full' && <Check className="w-3.5 h-3.5 text-[#b8322c]" />}
                   </div>
-                  <div className="text-[11px] text-slate-500 font-medium mt-0.5">
+                  <div className="text-[11px] text-[#5c5955] mt-0.5">
                     Redacts numbers AND scannable QR code
                   </div>
                 </button>
 
                 <button
                   onClick={() => applyPreset('custom')}
-                  className={`p-3 rounded-2xl border text-left text-xs font-bold transition-all ${
+                  className={`p-3 rounded-[10px] border text-left text-xs font-medium transition-all cursor-pointer ${
                     activePreset === 'custom'
-                      ? 'border-indigo-600 bg-indigo-50/70 text-indigo-950 shadow-xs'
-                      : 'border-slate-200 hover:border-slate-300 text-slate-700'
+                      ? 'border-[#242322] bg-[#f5f4f1] text-[#242322]'
+                      : 'border-[#e6e3dd] hover:border-[#242322] text-[#474542]'
                   }`}
                 >
-                  <div className="font-black text-slate-900 flex items-center gap-1.5">
+                  <div className="font-semibold text-[#242322] flex items-center gap-1.5">
                     <span>Custom Blackout Filter</span>
-                    {activePreset === 'custom' && <Check className="w-3.5 h-3.5 text-indigo-600" />}
+                    {activePreset === 'custom' && <Check className="w-3.5 h-3.5 text-[#b8322c]" />}
                   </div>
                   <div className="text-[11px] text-slate-500 font-medium mt-0.5">
                     Draw, drag, resize &amp; rotate any black box
@@ -822,21 +822,21 @@ export default function MaskAadhaarPage() {
                   onClick={() => addCustomBlackout('qr')}
                   className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1 transition-all"
                 >
-                  <Plus className="w-3 h-3 text-indigo-600" />
+                  <Plus className="w-3 h-3 text-[#b8322c]" />
                   + QR Code Box
                 </button>
                 <button
                   onClick={() => addCustomBlackout('vid')}
-                  className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1 transition-all"
+                  className="px-2.5 py-1.5 rounded-[7px] bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] text-xs font-medium flex items-center gap-1 transition-all cursor-pointer"
                 >
-                  <Plus className="w-3 h-3 text-indigo-600" />
+                  <Plus className="w-3 h-3 text-[#b8322c]" />
                   + Virtual ID (VID)
                 </button>
                 <button
                   onClick={() => addCustomBlackout('photo')}
-                  className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1 transition-all"
+                  className="px-2.5 py-1.5 rounded-[7px] bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] text-xs font-medium flex items-center gap-1 transition-all cursor-pointer"
                 >
-                  <Plus className="w-3 h-3 text-indigo-600" />
+                  <Plus className="w-3 h-3 text-[#b8322c]" />
                   + Photo Redactor
                 </button>
               </div>
@@ -879,10 +879,10 @@ export default function MaskAadhaarPage() {
 
             {/* Selected Blackout Box Precision Controls */}
             {selectedMask && (
-              <div className="bg-white p-4 sm:p-5 rounded-3xl border border-indigo-200 shadow-sm space-y-4 animate-in fade-in">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div className="bg-white p-4 sm:p-5 rounded-[14px] border border-[#e6e3dd] space-y-4 animate-in fade-in">
+                <div className="flex items-center justify-between border-b border-[#e6e3dd] pb-3">
                   <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-indigo-600 shrink-0" />
+                    <span className="w-3 h-3 rounded-full bg-[#c93b35] shrink-0" />
                     <span className="text-xs font-black text-slate-900">
                       Selected: {selectedMask.label}
                     </span>
@@ -921,26 +921,26 @@ export default function MaskAadhaarPage() {
                           text: selectedMask.text || 'XXXX XXXX ',
                         })
                       }
-                      className={`p-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all ${
+                      className={`p-2.5 rounded-[8px] border text-xs font-medium flex items-center justify-center gap-2 transition-all cursor-pointer ${
                         selectedMask.fillType === 'text'
-                          ? 'border-indigo-600 bg-indigo-50 text-indigo-900 shadow-xs'
-                          : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                          ? 'border-[#242322] bg-[#f5f4f1] text-[#242322]'
+                          : 'border-[#e6e3dd] bg-white text-[#474542] hover:bg-[#faf9f7]'
                       }`}
                     >
-                      <span className="font-mono font-bold text-indigo-600">XXXX</span>
+                      <span className="font-mono font-semibold text-[#b8322c]">XXXX</span>
                       <span>Masked Format (XXXX-XXXX-)</span>
                     </button>
                   </div>
                 </div>
 
                 {/* 2. Finger Rotate & Quick Angle Controls */}
-                <div className="space-y-2 pt-1 border-t border-slate-100">
+                <div className="space-y-2 pt-1 border-t border-[#e6e3dd]">
                   <div className="flex items-center justify-between">
-                    <label className="text-[11px] font-black uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-                      <RotateCw className="w-3.5 h-3.5 text-indigo-600" />
+                    <label className="text-[11px] font-mono uppercase tracking-wider text-[#474542] flex items-center gap-1.5">
+                      <RotateCw className="w-3.5 h-3.5 text-[#b8322c]" />
                       <span>Rotate Angle (Tilted Photo Correction):</span>
                     </label>
-                    <span className="text-xs font-black text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md">
+                    <span className="text-xs font-mono text-[#b8322c] bg-[#fdf2f2] px-2 py-0.5 rounded-[5px]">
                       {selectedMask.rotation > 0 ? '+' : ''}
                       {selectedMask.rotation}°
                     </span>
@@ -951,7 +951,7 @@ export default function MaskAadhaarPage() {
                       onClick={() =>
                         updateSelectedMask({ rotation: (selectedMask.rotation - 1) % 360 })
                       }
-                      className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold"
+                      className="p-2 rounded-[7px] bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] text-xs font-mono cursor-pointer"
                       title="-1 Degree"
                     >
                       -1°
@@ -964,13 +964,13 @@ export default function MaskAadhaarPage() {
                       onChange={(e) =>
                         updateSelectedMask({ rotation: Number(e.target.value) })
                       }
-                      className="w-full accent-indigo-600"
+                      className="w-full accent-[#c93b35]"
                     />
                     <button
                       onClick={() =>
                         updateSelectedMask({ rotation: (selectedMask.rotation + 1) % 360 })
                       }
-                      className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold"
+                      className="p-2 rounded-[7px] bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] text-xs font-mono cursor-pointer"
                       title="+1 Degree"
                     >
                       +1°
@@ -979,15 +979,15 @@ export default function MaskAadhaarPage() {
 
                   {/* Quick Angle Presets */}
                   <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                    <span className="text-[10px] text-slate-400 font-bold">Quick Snap:</span>
+                    <span className="text-[10px] text-[#5c5955] font-mono">Quick Snap:</span>
                     {[-15, -5, -2, 0, 2, 5, 15, 90].map((deg) => (
                       <button
                         key={deg}
                         onClick={() => updateSelectedMask({ rotation: deg })}
-                        className={`px-2 py-1 rounded-lg text-[10px] font-bold transition-colors ${
+                        className={`px-2 py-1 rounded-[5px] text-[10px] font-mono transition-colors cursor-pointer ${
                           selectedMask.rotation === deg
-                            ? 'bg-indigo-600 text-white'
-                            : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                            ? 'bg-[#242322] text-white'
+                            : 'bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#474542]'
                         }`}
                       >
                         {deg === 0 ? '0° (Level)' : `${deg > 0 ? '+' : ''}${deg}°`}
@@ -1037,11 +1037,11 @@ export default function MaskAadhaarPage() {
 
             {/* Generate Action Buttons */}
             <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3">
-              <button
-                onClick={handleGenerateMaskedFile}
-                disabled={isProcessing}
-                className="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-              >
+                    <button
+                      onClick={handleGenerateMaskedFile}
+                      disabled={isProcessing}
+                      className="w-full py-4 fz-btn-primary text-sm disabled:opacity-50"
+                    >
                 {isProcessing ? (
                   <>
                     <RefreshCw className="w-4 h-4 animate-spin" />

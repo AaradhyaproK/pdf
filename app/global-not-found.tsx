@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Inter } from 'next/font/google';
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin'], display: 'swap' });
+const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
 
 export const metadata: Metadata = {
   title: '404 — Page Not Found | FileZenith',
@@ -17,33 +17,33 @@ export const metadata: Metadata = {
 export default function GlobalNotFound() {
   return (
     <html lang="en" className={`${inter.className} h-full light`}>
-      <body className="min-h-full bg-slate-50 text-slate-900 antialiased flex items-center justify-center p-4">
-        <main className="max-w-xl w-full text-center space-y-6 p-8 rounded-3xl bg-white border border-slate-200/90 shadow-xl">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-black border border-rose-200">
+      <body className="min-h-full bg-[#faf9f7] text-[#242322] antialiased flex items-center justify-center p-4">
+        <main className="max-w-xl w-full text-center space-y-6 p-8 rounded-[16px] bg-white border border-[#e6e3dd]">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[6px] bg-[#faf9f7] text-[#b8322c] font-mono text-[11px] tracking-[0.08em] uppercase border border-[#e6e3dd]">
             <span>Error 404 • Page Not Found</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
+          <h1 className="fz-display text-3xl sm:text-5xl text-[#242322]">
             Page Not Found
           </h1>
-          <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-[#5c5955] max-w-md mx-auto leading-relaxed">
             The page or tool you requested may have moved or been consolidated into a main hub. Explore our free browser-local PDF, image, and exam tools below.
           </p>
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               href="/"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-md transition-all"
+              className="fz-btn-primary w-full sm:w-auto"
             >
               Back to Home
             </Link>
             <Link
               href="/pdf-tools"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition-all"
+              className="fz-btn-secondary w-full sm:w-auto"
             >
               Browse PDF Tools
             </Link>
             <Link
               href="/govt-job-tools"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-sm transition-all"
+              className="fz-btn-secondary w-full sm:w-auto"
             >
               Govt Exam Tools
             </Link>

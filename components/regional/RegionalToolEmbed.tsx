@@ -69,14 +69,14 @@ function LocalPdfCompressPanel({ locale, defaultKB = 200 }: { locale: RegionalLo
   };
 
   return (
-    <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-        <div className="flex items-center gap-2 font-black text-sm sm:text-base text-slate-900">
-          <Minimize2 className="w-5 h-5 text-indigo-600" aria-hidden="true" />
+    <div className="bg-white rounded-[14px] border border-[#e6e3dd] p-5 sm:p-8 space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e6e3dd] pb-3">
+        <div className="flex items-center gap-2 font-semibold text-sm sm:text-base text-[#242322]">
+          <Minimize2 className="w-5 h-5 text-[#242322]" aria-hidden="true" />
           <span>{labels.heading}</span>
         </div>
-        <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-          <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-[8px] bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd]">
+          <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
           100% Client-Side
         </span>
       </div>
@@ -99,9 +99,9 @@ function LocalPdfCompressPanel({ locale, defaultKB = 200 }: { locale: RegionalLo
         subtitle={labels.dropSub}
       />
 
-      <div className="space-y-3 bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+      <div className="space-y-3 bg-[#f5f4f1] rounded-[12px] p-4 border border-[#e6e3dd]">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <label htmlFor="regional-kb-input" className="text-xs sm:text-sm font-extrabold text-slate-800">
+          <label htmlFor="regional-kb-input" className="text-xs sm:text-sm font-semibold text-[#242322]">
             {labels.targetLabel}
           </label>
           <div className="flex items-center gap-1.5">
@@ -110,10 +110,10 @@ function LocalPdfCompressPanel({ locale, defaultKB = 200 }: { locale: RegionalLo
                 key={preset}
                 type="button"
                 onClick={() => setTargetKB(preset)}
-                className={`px-3 py-1 rounded-xl text-xs font-extrabold border transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-[8px] text-xs font-semibold border transition-colors cursor-pointer ${
                   targetKB === preset
-                    ? 'bg-indigo-600 text-white border-indigo-600'
-                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                    ? 'bg-[#242322] text-white border-[#242322]'
+                    : 'bg-white text-[#474542] border-[#e6e3dd] hover:bg-[#faf9f7]'
                 }`}
               >
                 {preset} KB
@@ -126,7 +126,7 @@ function LocalPdfCompressPanel({ locale, defaultKB = 200 }: { locale: RegionalLo
               max={5000}
               value={targetKB}
               onChange={(e) => setTargetKB(Number(e.target.value))}
-              className="w-20 px-2.5 py-1 rounded-xl border border-slate-300 text-xs font-black text-slate-900 bg-white"
+              className="w-20 px-2.5 py-1.5 rounded-[8px] border border-[#e6e3dd] text-xs font-semibold text-[#242322] bg-white"
             />
           </div>
         </div>
@@ -135,16 +135,16 @@ function LocalPdfCompressPanel({ locale, defaultKB = 200 }: { locale: RegionalLo
           type="button"
           onClick={handleCompress}
           disabled={isProcessing || files.length === 0}
-          className="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white font-black text-sm shadow-sm transition-all cursor-pointer"
+          className="fz-btn-primary w-full py-3.5 text-sm disabled:opacity-40 cursor-pointer"
         >
           {isProcessing ? labels.working : `${labels.cta} (${targetKB} KB)`}
         </button>
       </div>
 
       {downloadUrl && stats && (
-        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-emerald-900 text-xs sm:text-sm font-bold">
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" aria-hidden="true" />
+        <div className="p-4 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-[#242322] text-xs sm:text-sm font-semibold">
+            <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" aria-hidden="true" />
             <span>
               {labels.ready} ({stats.origKB} KB → {stats.compKB} KB)
             </span>
@@ -152,7 +152,7 @@ function LocalPdfCompressPanel({ locale, defaultKB = 200 }: { locale: RegionalLo
           <a
             href={downloadUrl}
             download={`filezenith-compressed-${stats.compKB}kb.pdf`}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm transition-colors"
+            className="fz-btn-primary w-full sm:w-auto px-5 py-2.5 text-xs sm:text-sm"
           >
             <Download className="w-4 h-4" aria-hidden="true" />
             <span>{labels.dl}</span>
@@ -216,13 +216,13 @@ function LocalPdfUnlockPanel({ locale }: { locale: RegionalLocale }) {
   };
 
   return (
-    <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-5">
-      <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
-        <div className="flex items-center gap-2 font-black text-sm sm:text-base text-slate-900">
-          <Unlock className="w-5 h-5 text-indigo-600" aria-hidden="true" />
+    <div className="bg-white rounded-[14px] border border-[#e6e3dd] p-5 sm:p-8 space-y-5">
+      <div className="flex items-center justify-between gap-2 border-b border-[#e6e3dd] pb-3">
+        <div className="flex items-center gap-2 font-semibold text-sm sm:text-base text-[#242322]">
+          <Unlock className="w-5 h-5 text-[#242322]" aria-hidden="true" />
           <span>{labels.heading}</span>
         </div>
-        <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+        <span className="text-[11px] font-semibold px-2.5 py-1 rounded-[8px] bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd]">
           Local Decryption
         </span>
       </div>
@@ -243,8 +243,8 @@ function LocalPdfUnlockPanel({ locale }: { locale: RegionalLocale }) {
         subtitle={labels.dropSub}
       />
 
-      <div className="space-y-3 bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
-        <label htmlFor="regional-pw-input" className="block text-xs sm:text-sm font-extrabold text-slate-800">
+      <div className="space-y-3 bg-[#f5f4f1] rounded-[12px] p-4 border border-[#e6e3dd]">
+        <label htmlFor="regional-pw-input" className="block text-xs sm:text-sm font-semibold text-[#242322]">
           {labels.pwLabel}
         </label>
         <div className="relative">
@@ -254,13 +254,13 @@ function LocalPdfUnlockPanel({ locale }: { locale: RegionalLocale }) {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder={labels.pwPh}
-            className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 bg-white"
+            className="w-full px-3.5 py-2.5 pr-10 rounded-[8px] border border-[#e6e3dd] text-sm font-medium text-[#242322] bg-white"
           />
           <button
             type="button"
             onClick={() => setShowPassword((p) => !p)}
             aria-label={showPassword ? 'Hide password' : 'Show password'}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800 cursor-pointer"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5c5955] hover:text-[#242322] cursor-pointer"
           >
             {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </button>
@@ -270,22 +270,22 @@ function LocalPdfUnlockPanel({ locale }: { locale: RegionalLocale }) {
           type="button"
           onClick={handleUnlock}
           disabled={isProcessing || files.length === 0}
-          className="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white font-black text-sm shadow-sm transition-all cursor-pointer"
+          className="fz-btn-primary w-full py-3.5 text-sm disabled:opacity-40 cursor-pointer"
         >
           {isProcessing ? labels.working : labels.cta}
         </button>
       </div>
 
       {downloadUrl && (
-        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-emerald-900 text-xs sm:text-sm font-bold">
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" aria-hidden="true" />
+        <div className="p-4 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-[#242322] text-xs sm:text-sm font-semibold">
+            <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" aria-hidden="true" />
             <span>{labels.ready}</span>
           </div>
           <a
             href={downloadUrl}
             download="filezenith-unlocked.pdf"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm transition-colors"
+            className="fz-btn-primary w-full sm:w-auto px-5 py-2.5 text-xs sm:text-sm"
           >
             <Download className="w-4 h-4" aria-hidden="true" />
             <span>{labels.dl}</span>

@@ -962,7 +962,7 @@ export function HtmlToPdfStudio() {
               type="button"
               onClick={handleDownloadPdf}
               disabled={isExporting}
-              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-sm shadow-blue-500/25 transition active:scale-95 disabled:opacity-50 min-h-[40px]"
+              className="flex-1 sm:flex-none fz-btn-primary text-xs sm:text-sm min-h-[40px]"
             >
               {isExporting ? (
                 <>
@@ -1142,10 +1142,10 @@ export function HtmlToPdfStudio() {
                       <button
                         key={key}
                         onClick={() => handleSelectTemplate(key)}
-                        className={`px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap transition flex items-center gap-1.5 shrink-0 ${
+                        className={`px-2.5 py-1 rounded-[6px] text-xs font-medium whitespace-nowrap transition flex items-center gap-1.5 shrink-0 cursor-pointer ${
                           selectedTemplateKey === key
-                            ? 'bg-blue-600 text-white shadow-xs'
-                            : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
+                            ? 'bg-[#242322] text-white'
+                            : 'bg-white text-[#474542] border border-[#e6e3dd] hover:bg-[#f5f4f1]'
                         }`}
                       >
                         <span>{item.icon}</span>
@@ -1231,7 +1231,7 @@ export function HtmlToPdfStudio() {
                     <button
                       onClick={handleFetchUrl}
                       disabled={isFetchingUrl || !inputUrl.trim()}
-                      className="px-5 py-3 sm:py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-xs transition flex items-center justify-center gap-2 disabled:opacity-50 min-h-[46px]"
+                      className="fz-btn-primary text-sm min-h-[46px] disabled:opacity-50"
                     >
                       {isFetchingUrl ? (
                         <>
@@ -1308,18 +1308,18 @@ export function HtmlToPdfStudio() {
                     }
                   }}
                   onClick={() => fileInputRef.current?.click()}
-                  className="border-2 border-dashed border-slate-300 hover:border-blue-500 bg-slate-50 hover:bg-blue-50/50 rounded-2xl p-8 cursor-pointer transition flex flex-col items-center justify-center group"
+                  className="border-2 border-dashed border-[#d6d2ca] hover:border-[#242322] bg-[#faf9f7] hover:bg-[#f5f4f1] rounded-[12px] p-8 cursor-pointer transition flex flex-col items-center justify-center group"
                 >
-                  <div className="w-14 h-14 rounded-2xl bg-white shadow-xs border border-slate-200 flex items-center justify-center text-blue-600 mb-4 group-hover:scale-105 transition">
+                  <div className="w-14 h-14 rounded-[12px] bg-white border border-[#e6e3dd] flex items-center justify-center text-[#b8322c] mb-4 group-hover:scale-105 transition">
                     <FileCode className="w-7 h-7" aria-hidden="true" />
                   </div>
-                  <h3 className="font-bold text-slate-800 text-base mb-1">
+                  <h3 className="font-medium text-[#242322] text-base mb-1">
                     Upload HTML Document
                   </h3>
-                  <p className="text-xs text-slate-600 max-w-sm mb-4">
-                    Drag and drop your <code className="text-blue-600 font-semibold">.html</code>, <code className="text-blue-600 font-semibold">.htm</code>, or text file here, or click to browse.
+                  <p className="text-xs text-[#474542] max-w-sm mb-4">
+                    Drag and drop your <code className="text-[#b8322c] font-mono">.html</code>, <code className="text-[#b8322c] font-mono">.htm</code>, or text file here, or click to browse.
                   </p>
-                  <span className="px-4 py-2 bg-blue-600 group-hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-xs transition">
+                  <span className="fz-btn-primary text-xs">
                     Select Local File
                   </span>
                 </div>
@@ -1430,7 +1430,7 @@ export function HtmlToPdfStudio() {
                 <button
                   onClick={handleDownloadPdf}
                   disabled={isExporting}
-                  className="flex-1 sm:flex-none px-4 py-2.5 sm:py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm shadow-xs transition flex items-center justify-center gap-2 min-h-[44px] sm:min-h-0"
+                  className="flex-1 sm:flex-none px-4 py-2.5 sm:py-1.5 rounded-[8px] bg-[#242322] hover:bg-[#141413] text-white font-medium text-xs sm:text-sm transition flex items-center justify-center gap-2 min-h-[44px] sm:min-h-0 cursor-pointer"
                 >
                   {isExporting ? (
                     <RefreshCw className="w-4 h-4 animate-spin" />
@@ -1468,7 +1468,7 @@ export function HtmlToPdfStudio() {
               <button
                 onClick={handleDownloadPdf}
                 disabled={isExporting}
-                className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-1.5 transition shadow-xs"
+                className="px-3.5 py-1.5 rounded-[8px] bg-[#c93b35] hover:bg-[#b8322c] text-white text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download</span>
@@ -1553,7 +1553,7 @@ export function HtmlToPdfStudio() {
               </button>
               <button
                 onClick={() => setShowSuccessModal(false)}
-                className="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shadow-xs"
+                className="flex-1 py-2.5 px-4 rounded-[8px] bg-[#242322] hover:bg-[#141413] text-white text-xs font-medium transition cursor-pointer"
               >
                 Done
               </button>

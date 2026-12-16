@@ -174,10 +174,10 @@ export default function PDFOCRPage() {
 
         {/* OCR Language Selection & Process Button */}
         {files.length > 0 && (
-          <div className="p-4 sm:p-6 bg-white rounded-3xl border border-slate-200/90 shadow-md space-y-4 text-slate-900">
+          <div className="p-4 sm:p-6 bg-white rounded-[14px] border border-[#e6e3dd] space-y-4 text-[#242322]">
             <div className="space-y-2">
-              <label className="text-xs font-black uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                <Globe className="w-4 h-4 text-indigo-600" />
+              <label className="text-xs font-mono uppercase tracking-wider text-[#474542] flex items-center gap-1.5">
+                <Globe className="w-4 h-4 text-[#b8322c]" />
                 <span>Select Document Language (OCR Support)</span>
               </label>
 
@@ -185,7 +185,7 @@ export default function PDFOCRPage() {
                 value={lang}
                 onChange={(e) => setLang(e.target.value)}
                 disabled={isProcessing}
-                className="w-full px-4 py-3.5 rounded-2xl border border-slate-300 bg-white text-slate-900 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-xs cursor-pointer"
+                className="w-full px-4 py-3.5 rounded-[10px] border border-[#e6e3dd] bg-[#faf9f7] focus:bg-white text-[#242322] font-medium text-sm focus:outline-none focus:border-[#242322] cursor-pointer"
               >
                 {OCR_LANGUAGES.map((group) => (
                   <optgroup key={group.group} label={group.group}>
@@ -197,15 +197,15 @@ export default function PDFOCRPage() {
                   </optgroup>
                 ))}
               </select>
-              <p className="text-[11px] text-slate-500 font-medium">
-                Supports Hindi (हिंदी), Marathi (मराठी), English, Bengali, Tamil, Telugu, Gujarati, Spanish, French & 15+ more.
+              <p className="text-[11px] text-[#5c5955]">
+                Supports Hindi (हिंदी), Marathi (मराठी), English, Bengali, Tamil, Telugu, Gujarati, Spanish, French &amp; 15+ more.
               </p>
             </div>
 
             <button
               onClick={handleRunOCR}
               disabled={isProcessing}
-              className="w-full py-3.5 sm:py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-extrabold text-sm sm:text-base shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 sm:py-4 fz-btn-primary text-sm sm:text-base disabled:opacity-50"
             >
               {isProcessing ? (
                 <>
@@ -214,7 +214,7 @@ export default function PDFOCRPage() {
                 </>
               ) : (
                 <>
-                  <Sparkles className="w-5 h-5 text-indigo-200" />
+                  <Sparkles className="w-5 h-5 text-[#c93b35]" />
                   <span>Extract Editable Text Now</span>
                 </>
               )}

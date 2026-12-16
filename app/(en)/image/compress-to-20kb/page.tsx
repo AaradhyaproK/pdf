@@ -65,7 +65,7 @@ export default function CompressImageTo20KBPage() {
             <button
               onClick={handleCompress}
               disabled={isProcessing}
-              className="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-base shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2"
+              className="w-full py-4 fz-btn-primary text-base"
             >
               <Zap className="w-5 h-5" />
               <span>{isProcessing ? 'Compressing under 20KB...' : 'Compress Image to < 20KB'}</span>
@@ -98,17 +98,17 @@ export default function CompressImageTo20KBPage() {
 
         {/* Feature badges */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-          <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
-            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span className="text-xs font-bold text-slate-700">100% In-Browser Privacy</span>
+          <div className="p-3.5 rounded-[10px] bg-[#f5f4f1] border border-[#e6e3dd] flex items-center gap-2.5">
+            <ShieldCheck className="w-4 h-4 text-[#15803d] shrink-0" />
+            <span className="text-xs font-medium text-[#242322]">100% In-Browser Privacy</span>
           </div>
-          <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
-            <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0" />
-            <span className="text-xs font-bold text-slate-700">Govt Exam & SSC / UPSC Ready</span>
+          <div className="p-3.5 rounded-[10px] bg-[#f5f4f1] border border-[#e6e3dd] flex items-center gap-2.5">
+            <CheckCircle2 className="w-4 h-4 text-[#b8322c] shrink-0" />
+            <span className="text-xs font-medium text-[#242322]">Govt Exam & SSC / UPSC Ready</span>
           </div>
-          <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+          <div className="p-3.5 rounded-[10px] bg-[#f5f4f1] border border-[#e6e3dd] flex items-center gap-2.5">
             <Zap className="w-4 h-4 text-amber-600 shrink-0" />
-            <span className="text-xs font-bold text-slate-700">Sharp Text & Signature Clarity</span>
+            <span className="text-xs font-medium text-[#242322]">Sharp Text & Signature Clarity</span>
           </div>
         </div>
       </div>

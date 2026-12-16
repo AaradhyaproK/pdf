@@ -16,23 +16,24 @@ export function HomepageFAQAccordion({ faqs }: { faqs: FAQItem[] }) {
   };
 
   return (
-    <section className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 mb-8 sm:mb-16">
-      <div className="p-4 sm:p-10 bg-white border border-slate-200/90 rounded-2xl sm:rounded-3xl space-y-4 sm:space-y-6 shadow-2xs">
-        <div className="flex items-center gap-3 pb-3 sm:pb-4 border-b border-slate-100">
-          <div className="p-2 sm:p-3 rounded-2xl bg-rose-50 text-rose-600 border border-rose-100 shrink-0">
-            <HelpCircle className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div className="space-y-6">
+        <div className="flex items-center gap-3 pb-4 border-b border-[#e6e3dd]">
+          <div className="p-2.5 rounded-[8px] bg-white text-[#242322] border border-[#e6e3dd] shrink-0">
+            <HelpCircle className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
-            <h2 className="text-lg sm:text-2xl font-black text-slate-900 leading-tight">
+            <span className="fz-eyebrow block mb-1">Documentation FAQ</span>
+            <h2 className="fz-display text-2xl sm:text-3xl text-[#242322] leading-tight">
               Frequently Asked Questions
             </h2>
-            <p className="text-[11px] sm:text-xs text-slate-600 font-medium">
+            <p className="text-xs sm:text-sm text-[#5c5955]">
               Everything you need to know about FileZenith browser-local processing, privacy, and limits.
             </p>
           </div>
         </div>
 
-        <div className="space-y-2.5 sm:space-y-3">
+        <div className="space-y-3">
           {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
@@ -44,13 +45,13 @@ export function HomepageFAQAccordion({ faqs }: { faqs: FAQItem[] }) {
                   className="fz-faq-btn"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className={`text-xs sm:text-sm font-black shrink-0 ${isOpen ? 'text-rose-700' : 'text-slate-600'}`}>
-                      Q{idx + 1}.
+                    <span className={`text-xs font-mono shrink-0 ${isOpen ? 'text-[#b8322c]' : 'text-[#5c5955]'}`}>
+                      0{idx + 1}.
                     </span>
-                    <span className="text-xs sm:text-base font-extrabold text-slate-900 leading-snug text-left">{faq.q}</span>
+                    <span className="text-sm sm:text-base font-medium text-[#242322] leading-snug text-left">{faq.q}</span>
                   </div>
                   <div className={`p-1.5 rounded-full shrink-0 transition-transform ${
-                    isOpen ? 'rotate-180 bg-rose-100 text-rose-700' : 'bg-slate-200/70 text-slate-600'
+                    isOpen ? 'rotate-180 bg-[#242322] text-white' : 'bg-[#faf9f7] text-[#242322]'
                   }`}>
                     <ChevronDown className="w-4 h-4" aria-hidden="true" />
                   </div>

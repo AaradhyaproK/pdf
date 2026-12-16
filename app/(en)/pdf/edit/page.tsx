@@ -1256,7 +1256,7 @@ export default function PDFEditPage() {
                   >
                     Prev
                   </button>
-                  <span className="font-black text-xs text-indigo-950 px-1.5">
+                  <span className="font-mono font-semibold text-xs text-[#242322] px-1.5">
                     {currentPage}/{numPages}
                   </span>
                   <button
@@ -1422,8 +1422,8 @@ export default function PDFEditPage() {
 
                 <button
                   onClick={() => setShowGrid((g) => !g)}
-                  className={`px-2.5 py-1 rounded-lg font-bold text-xs flex items-center gap-1 border transition-all ${
-                    showGrid ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-100 text-slate-700 border-slate-200'
+                  className={`px-2.5 py-1 rounded-[6px] font-medium text-xs flex items-center gap-1 border transition-colors cursor-pointer ${
+                    showGrid ? 'bg-[#242322] text-white border-[#242322]' : 'bg-[#f5f4f1] text-[#474542] border-[#e6e3dd]'
                   }`}
                 >
                   <Grid className="w-3 h-3" />
@@ -1433,17 +1433,17 @@ export default function PDFEditPage() {
 
               {/* Stamps & Zoom Controls */}
               <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
-                <div className="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200/80">
+                <div className="flex items-center gap-1 bg-[#f5f4f1] p-0.5 rounded-[7px] border border-[#e6e3dd]">
                   <button
                     onClick={() => setZoom((z) => Math.max(0.6, z - 0.2))}
-                    className="px-1.5 font-black text-xs text-slate-700 hover:bg-white rounded"
+                    className="px-1.5 font-mono text-xs text-[#242322] hover:bg-white rounded"
                   >
                     -
                   </button>
-                  <span className="font-black text-[11px] text-slate-900 px-1">{Math.round(zoom * 100)}%</span>
+                  <span className="font-mono text-[11px] text-[#242322] px-1">{Math.round(zoom * 100)}%</span>
                   <button
                     onClick={() => setZoom((z) => Math.min(2.5, z + 0.2))}
-                    className="px-1.5 font-black text-xs text-slate-700 hover:bg-white rounded"
+                    className="px-1.5 font-mono text-xs text-[#242322] hover:bg-white rounded"
                   >
                     +
                   </button>
@@ -1452,8 +1452,8 @@ export default function PDFEditPage() {
                 <div className="flex items-center gap-1">
                   <button
                     onClick={() => handleAddStampPreset('date')}
-                    className={`px-2 py-1 rounded-lg text-[11px] font-bold border transition-all ${
-                      activeStampPreset === 'date' ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-slate-100 text-slate-700 border-slate-200'
+                    className={`px-2 py-1 rounded-[6px] text-[11px] font-medium border transition-colors cursor-pointer ${
+                      activeStampPreset === 'date' ? 'bg-[#242322] text-white border-[#242322]' : 'bg-[#f5f4f1] text-[#474542] border-[#e6e3dd]'
                     }`}
                   >
                     + Date
@@ -1626,7 +1626,7 @@ export default function PDFEditPage() {
                         /* MOVE ONLY CONTROL BAR */
                         <>
                           <div
-                            className="cursor-move px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 flex items-center gap-1.5 font-black text-[11px]"
+                            className="cursor-move px-2 py-1 rounded-[6px] bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd] flex items-center gap-1.5 font-medium text-[11px]"
                             title="Click & Drag to reposition text anywhere, or use Arrow keys (1px nudge)"
                             onMouseDown={(e) => {
                               e.stopPropagation();
@@ -1634,7 +1634,7 @@ export default function PDFEditPage() {
                               dragStartRef.current = { x: e.clientX, y: e.clientY };
                             }}
                           >
-                            <Move className="w-3.5 h-3.5 text-indigo-600" />
+                            <Move className="w-3.5 h-3.5 text-[#b8322c]" />
                             <span>Drag / Nudge Position</span>
                           </div>
 
@@ -1757,8 +1757,8 @@ export default function PDFEditPage() {
                                 },
                               });
                             }}
-                            className={`p-1 rounded-lg hover:bg-slate-100 ${
-                              activeEditingTextObj.isBold ? 'bg-indigo-600 text-white' : 'text-slate-700'
+                            className={`p-1 rounded-[5px] hover:bg-[#f5f4f1] ${
+                              activeEditingTextObj.isBold ? 'bg-[#242322] text-white' : 'text-[#474542]'
                             }`}
                           >
                             <Bold className="w-3.5 h-3.5" />
@@ -1776,8 +1776,8 @@ export default function PDFEditPage() {
                                 },
                               });
                             }}
-                            className={`p-1 rounded-lg hover:bg-slate-100 ${
-                              activeEditingTextObj.isItalic ? 'bg-indigo-600 text-white' : 'text-slate-700'
+                            className={`p-1 rounded-[5px] hover:bg-[#f5f4f1] ${
+                              activeEditingTextObj.isItalic ? 'bg-[#242322] text-white' : 'text-[#474542]'
                             }`}
                           >
                             <Italic className="w-3.5 h-3.5" />
@@ -1893,7 +1893,7 @@ export default function PDFEditPage() {
                         >
                           {/* Drag Move Handle */}
                           <div
-                            className="flex items-center gap-1 bg-blue-600 hover:bg-blue-700 px-2 py-1 rounded-lg text-white font-black text-xs cursor-move select-none active:scale-95 transition-all shadow-xs"
+                            className="flex items-center gap-1 bg-[#242322] hover:bg-[#141413] px-2 py-1 rounded-[6px] text-white font-medium text-xs cursor-move select-none active:scale-95 transition-all"
                             title="Click & Drag to position photo anywhere on PDF page"
                             onMouseDown={(e) => {
                               e.stopPropagation();
@@ -2130,7 +2130,7 @@ export default function PDFEditPage() {
             {/* Format Drawer Toggle Pill */}
             <button
               onClick={() => setIsMobileDrawerOpen(true)}
-              className="p-2 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-[11px] flex items-center gap-1 shrink-0 shadow-md cursor-pointer active:scale-95 transition-all"
+              className="p-2 rounded-[10px] bg-[#242322] hover:bg-[#141413] text-white font-medium text-[11px] flex items-center gap-1 shrink-0 cursor-pointer active:scale-95 transition-all"
               title="Open formatting & page drawer"
             >
               <SlidersHorizontal className="w-4 h-4" />
@@ -2142,52 +2142,52 @@ export default function PDFEditPage() {
           {isMobileDrawerOpen && (
             <div
               onClick={() => setIsMobileDrawerOpen(false)}
-              className="fixed inset-0 z-50 bg-slate-950/40 backdrop-blur-xs sm:hidden transition-opacity"
+              className="fixed inset-0 z-50 bg-[#242322]/40 backdrop-blur-xs sm:hidden transition-opacity"
             />
           )}
 
           {/* Native iOS Bottom Sheet Drawer */}
           <div
-            className={`fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-2xl border-t border-slate-200/90 shadow-2xl rounded-t-[32px] p-4 space-y-4 sm:hidden text-slate-900 transition-transform duration-300 ease-out select-none touch-manipulation ${
+            className={`fixed bottom-0 inset-x-0 z-50 bg-[#faf9f7] border-t border-[#e6e3dd] shadow-2xl rounded-t-[24px] p-4 space-y-4 sm:hidden text-[#242322] transition-transform duration-300 ease-out select-none touch-manipulation ${
               isMobileDrawerOpen ? 'translate-y-0' : 'translate-y-full pointer-events-none'
             }`}
           >
             {/* Drawer Drag Handle Pill */}
             <div
-              className="w-12 h-1.5 bg-slate-300 rounded-full mx-auto -mt-1 mb-1 cursor-pointer"
+              className="w-12 h-1.5 bg-[#d6d2ca] rounded-full mx-auto -mt-1 mb-1 cursor-pointer"
               onClick={() => setIsMobileDrawerOpen(false)}
             />
 
-            <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+            <div className="flex items-center justify-between border-b border-[#e6e3dd] pb-2.5">
               <div className="flex items-center gap-2">
-                <SlidersHorizontal className="w-4 h-4 text-indigo-600" />
-                <h4 className="text-sm font-black text-slate-900">Format & Page Controls</h4>
+                <SlidersHorizontal className="w-4 h-4 text-[#b8322c]" />
+                <h4 className="text-sm font-medium text-[#242322]">Format & Page Controls</h4>
               </div>
               <button
                 onClick={() => setIsMobileDrawerOpen(false)}
-                className="p-1.5 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 font-bold"
+                className="p-1.5 rounded-full bg-[#f5f4f1] text-[#474542] hover:bg-[#e6e3dd]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Page Navigation Stepper & Operations */}
-            <div className="flex items-center justify-between gap-2 bg-slate-50 p-2 rounded-2xl border border-slate-200/70">
+            <div className="flex items-center justify-between gap-2 bg-white p-2 rounded-[10px] border border-[#e6e3dd]">
               <div className="flex items-center gap-1.5">
                 <button
                   disabled={currentPage <= 1}
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                  className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-200 text-slate-900 disabled:opacity-40 font-black text-xs border border-slate-200/60"
+                  className="px-3 py-1.5 rounded-[7px] bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] disabled:opacity-40 font-medium text-xs border border-[#e6e3dd]"
                 >
                   Prev
                 </button>
-                <span className="font-black text-xs text-indigo-950 px-1.5">
+                <span className="font-mono font-semibold text-xs text-[#242322] px-1.5">
                   Page {currentPage} of {numPages}
                 </span>
                 <button
                   disabled={currentPage >= numPages}
                   onClick={() => setCurrentPage((p) => Math.min(numPages, p + 1))}
-                  className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-200 text-slate-900 disabled:opacity-40 font-black text-xs border border-slate-200/60"
+                  className="px-3 py-1.5 rounded-[7px] bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] disabled:opacity-40 font-medium text-xs border border-[#e6e3dd]"
                 >
                   Next
                 </button>
@@ -2195,14 +2195,14 @@ export default function PDFEditPage() {
               <div className="flex items-center gap-1.5">
                 <button
                   onClick={handleRotateCurrentPage}
-                  className="p-2 rounded-xl bg-white hover:bg-slate-200 text-slate-700 border border-slate-200/60"
+                  className="p-2 rounded-[7px] bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] border border-[#e6e3dd]"
                   title="Rotate Page"
                 >
                   <RotateCw className="w-4 h-4" />
                 </button>
                 <button
                   onClick={handleDeleteCurrentPage}
-                  className="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/60"
+                  className="p-2 rounded-[7px] bg-[#fdf2f2] hover:bg-[#fbe5e4] text-[#b8322c] border border-[#f5d0ce]"
                   title="Delete Page"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -2212,24 +2212,24 @@ export default function PDFEditPage() {
 
             {/* Zoom Controls */}
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-extrabold text-slate-700">Page Zoom</span>
-              <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200/80">
+              <span className="text-xs font-medium text-[#474542]">Page Zoom</span>
+              <div className="flex items-center gap-1.5 bg-white p-1 rounded-[8px] border border-[#e6e3dd]">
                 <button
                   onClick={() => setZoom((z) => Math.max(0.6, z - 0.2))}
-                  className="px-2.5 py-1 font-black text-xs text-slate-800 bg-white rounded-lg"
+                  className="px-2.5 py-1 font-mono text-xs text-[#242322] bg-[#f5f4f1] rounded-[5px]"
                 >
                   -
                 </button>
-                <span className="font-black text-xs text-slate-900 px-2">{Math.round(zoom * 100)}%</span>
+                <span className="font-mono text-xs text-[#242322] px-2">{Math.round(zoom * 100)}%</span>
                 <button
                   onClick={() => setZoom((z) => Math.min(2.5, z + 0.2))}
-                  className="px-2.5 py-1 font-black text-xs text-slate-800 bg-white rounded-lg"
+                  className="px-2.5 py-1 font-mono text-xs text-[#242322] bg-[#f5f4f1] rounded-[5px]"
                 >
                   +
                 </button>
                 <button
                   onClick={() => setZoom(0.85)}
-                  className="px-2 py-1 font-black text-[11px] text-indigo-600 bg-indigo-50 rounded-lg ml-1"
+                  className="px-2 py-1 font-mono text-[11px] text-[#b8322c] bg-[#fdf2f2] rounded-[5px] ml-1"
                 >
                   Fit
                 </button>

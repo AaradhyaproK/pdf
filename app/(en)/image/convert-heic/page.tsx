@@ -71,7 +71,7 @@ export default function ConvertHEICPage() {
           <button
             onClick={handleConvertHEIC}
             disabled={isProcessing}
-            className="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-base shadow-lg transition-all flex items-center justify-center gap-2"
+            className="w-full py-4 fz-btn-primary text-base"
           >
             <Smartphone className="w-5 h-5" />
             <span>{isProcessing ? 'Decoding HEIC Photos...' : `Convert ${files.length} HEIC Photos to JPG`}</span>
@@ -106,7 +106,7 @@ export default function ConvertHEICPage() {
                   <a
                     href={item.url}
                     download={item.name}
-                    className="px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-bold text-xs shrink-0 flex items-center gap-1"
+                    className="px-3 py-1.5 rounded-[7px] bg-[#242322] hover:bg-[#141413] text-white font-medium text-xs shrink-0 flex items-center gap-1 transition-colors"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Download</span>

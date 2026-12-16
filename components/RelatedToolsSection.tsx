@@ -28,54 +28,55 @@ export function RelatedToolsSection({ currentSlug }: RelatedToolsSectionProps) {
   return (
     <div className="w-full my-6 space-y-4">
       {/* Header Container */}
-      <div className="flex items-center justify-between gap-3 border-b border-slate-200/80 pb-3">
+      <div className="flex items-center justify-between gap-3 border-b border-[#e6e3dd] pb-3">
         <div>
-          <h3 className="text-base sm:text-xl font-black text-slate-900 tracking-tight">
+          <span className="fz-eyebrow block mb-1">Next Step Workflows</span>
+          <h3 className="fz-display text-lg sm:text-xl text-[#242322]">
             Explore Related FileZenith Tools
           </h3>
         </div>
 
         {/* View All Link */}
         <Link prefetch={false} href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-black text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100/80 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl border border-rose-200/80 transition-all duration-200 active:scale-95 shrink-0 shadow-2xs"
+          className="fz-btn-secondary !min-h-[34px] !py-1.5 !px-3 !text-xs shrink-0"
         >
           <span>View All</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>
 
-      {/* 3 Recommended Tools - Single Row Grid on Desktop, Smooth Horizontal Snap Scroll on Mobile */}
-      <div className="flex sm:grid sm:grid-cols-3 gap-3 overflow-x-auto sm:overflow-visible snap-x snap-mandatory scrollbar-none pb-1 -mx-2 px-2 sm:mx-0 sm:px-0">
+      {/* 3 Recommended Tools */}
+      <div className="flex sm:grid sm:grid-cols-3 gap-3 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar pb-1 -mx-2 px-2 sm:mx-0 sm:px-0">
         {relatedTools.map((tool) => {
           const Icon = getCategoryIcon(tool.category);
           return (
             <Link prefetch={false} key={tool.id}
               href={tool.slug}
-              className="w-[82%] sm:w-auto shrink-0 sm:shrink snap-start p-3.5 rounded-2xl bg-white border border-slate-200/90 hover:border-rose-400/60 shadow-2xs hover:shadow-md transition-all duration-200 flex flex-col justify-between group relative overflow-hidden"
+              className="w-[82%] sm:w-auto shrink-0 sm:shrink snap-start p-4 rounded-[12px] bg-white border border-[#e6e3dd] hover:border-[#242322] hover:shadow-[0_6px_18px_rgba(36,35,34,0.06)] transition-all flex flex-col justify-between group"
             >
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <div className={`p-2 rounded-xl border transition-colors shrink-0 ${tool.iconBgClass}`}>
-                    <Icon className="w-4.5 h-4.5" />
+                  <div className="p-2 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322] group-hover:bg-[#242322] group-hover:text-white group-hover:border-[#242322] transition-colors shrink-0">
+                    <Icon className="w-4 h-4" />
                   </div>
                   {tool.badge && (
-                    <span className={`text-[9px] font-black px-2 py-0.5 rounded-full border ${tool.badgeStyle}`}>
+                    <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd]">
                       {tool.badge}
                     </span>
                   )}
                 </div>
 
                 <div>
-                  <h4 className={`text-xs sm:text-sm font-black text-slate-900 transition-colors truncate ${tool.hoverTitleClass}`}>
+                  <h4 className="text-sm font-semibold text-[#242322] group-hover:underline truncate">
                     {tool.name}
                   </h4>
-                  <p className="text-[11px] text-slate-500 line-clamp-2 mt-0.5 leading-relaxed">
+                  <p className="text-xs text-[#474542] line-clamp-2 mt-1 leading-relaxed">
                     {tool.desc}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-slate-400 group-hover:text-rose-600 transition-colors">
+              <div className="mt-3 pt-2.5 border-t border-[#e6e3dd] flex items-center justify-between text-xs font-medium text-[#5c5955] group-hover:text-[#242322] transition-colors">
                 <span>Launch Tool</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </div>

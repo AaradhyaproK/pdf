@@ -149,10 +149,10 @@ export function FullPageViewerModal({
               <button
                 type="button"
                 onClick={() => onToggleSelectPage(currentPage.pageNumber)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-[8px] text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
                   isSelected
-                    ? 'bg-indigo-600 text-white shadow-xs'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    ? 'bg-[#242322] text-white'
+                    : 'bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd] hover:bg-[#e6e3dd]'
                 }`}
               >
                 {isSelected ? (
@@ -162,7 +162,7 @@ export function FullPageViewerModal({
                   </>
                 ) : (
                   <>
-                    <Square className="w-3.5 h-3.5 text-slate-400" />
+                    <Square className="w-3.5 h-3.5 text-[#5c5955]" />
                     <span>Select Page</span>
                   </>
                 )}
@@ -173,36 +173,36 @@ export function FullPageViewerModal({
               type="button"
               onClick={handleRotate}
               aria-label="Rotate page"
-              className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1 transition-colors cursor-pointer"
+              className="p-2 rounded-[8px] bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] font-medium text-xs flex items-center gap-1 transition-colors cursor-pointer"
               title="Rotate Page"
             >
-              <RotateCw className="w-3.5 h-3.5 text-indigo-600" aria-hidden="true" />
+              <RotateCw className="w-3.5 h-3.5 text-[#242322]" aria-hidden="true" />
             </button>
 
             <button
               type="button"
               onClick={handleDownloadSinglePage}
               aria-label="Download page image"
-              className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1 transition-colors cursor-pointer"
+              className="p-2 rounded-[8px] bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] font-medium text-xs flex items-center gap-1 transition-colors cursor-pointer"
               title="Save Image"
             >
-              <Download className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
+              <Download className="w-3.5 h-3.5 text-[#15803d]" aria-hidden="true" />
             </button>
 
             <button
               type="button"
               onClick={onClose}
-              className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 active:scale-90 text-slate-900 flex items-center justify-center font-bold transition-all cursor-pointer shrink-0 shadow-2xs"
+              className="w-9 h-9 rounded-full bg-[#f5f4f1] hover:bg-[#e6e3dd] active:scale-90 text-[#242322] flex items-center justify-center transition-all cursor-pointer shrink-0"
               aria-label="Close preview"
             >
-              <X className="w-5 h-5 stroke-[2.5]" />
+              <X className="w-5 h-5 stroke-[2]" />
             </button>
           </div>
         </div>
 
         {/* Page Jump Selector Bar */}
-        <div className="px-4 py-2 bg-slate-50/80 border-b border-slate-100 flex items-center gap-1.5 overflow-x-auto shrink-0 scrollbar-none">
-          <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider shrink-0 mr-1">
+        <div className="px-4 py-2 bg-[#faf9f7] border-b border-[#e6e3dd] flex items-center gap-1.5 overflow-x-auto shrink-0 scrollbar-none">
+          <span className="text-[10px] font-mono text-[#5c5955] uppercase tracking-wider shrink-0 mr-1">
             Jump to:
           </span>
           {pages.map((p, idx) => (
@@ -215,10 +215,10 @@ export function FullPageViewerModal({
                 const el = document.getElementById(`modal-page-${idx}`);
                 el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
-              className={`px-2.5 py-0.5 rounded-md text-[11px] font-black transition-all shrink-0 cursor-pointer ${
+              className={`px-2.5 py-0.5 rounded-[5px] text-[11px] font-mono transition-colors shrink-0 cursor-pointer ${
                 currentIndex === idx
-                  ? 'bg-slate-900 text-white shadow-2xs'
-                  : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'
+                  ? 'bg-[#242322] text-white'
+                  : 'bg-white border border-[#e6e3dd] text-[#474542] hover:bg-[#f5f4f1]'
               }`}
             >
               #{p.pageNumber}
@@ -227,7 +227,7 @@ export function FullPageViewerModal({
         </div>
 
         {/* Document Reader Surface */}
-        <div className="flex-1 overflow-y-auto overscroll-contain touch-pan-y bg-slate-50/50 p-3 sm:p-6 space-y-8 custom-scrollbar">
+        <div className="flex-1 overflow-y-auto overscroll-contain touch-pan-y bg-[#faf9f7] p-3 sm:p-6 space-y-8 custom-scrollbar">
           {pages.map((p, idx) => {
             const pageRotation = ((p.rotation || 0) + (idx === currentIndex ? localRotation : 0)) % 360;
             const isRotated = Math.abs(pageRotation % 180) === 90;
@@ -239,20 +239,20 @@ export function FullPageViewerModal({
                 className="w-full space-y-2 group"
               >
                 {/* Floating Page Toolbar */}
-                <div className="flex items-center justify-between px-1 text-slate-700">
-                  <span className="px-2.5 py-0.5 rounded-md bg-slate-900 text-white font-black text-[11px] shrink-0">
+                <div className="flex items-center justify-between px-1 text-[#474542]">
+                  <span className="px-2.5 py-0.5 rounded-[5px] bg-[#242322] text-white font-mono text-[11px] shrink-0">
                     Page {p.pageNumber} of {pages.length}
                   </span>
 
                   {pageRotation !== 0 && (
-                    <span className="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-extrabold text-[10px]">
+                    <span className="px-2 py-0.5 rounded-[5px] bg-[#fdf2f2] text-[#b8322c] border border-[#f5d0ce] font-mono text-[10px]">
                       {pageRotation}°
                     </span>
                   )}
                 </div>
 
                 {/* Document Canvas Image */}
-                <div className="w-full flex items-center justify-center py-2 overflow-hidden bg-white rounded-2xl border border-slate-200/90 shadow-md">
+                <div className="w-full flex items-center justify-center py-2 overflow-hidden bg-white rounded-[12px] border border-[#e6e3dd]">
                   <img
                     src={p.dataUrl}
                     alt={`Document Page ${p.pageNumber}`}

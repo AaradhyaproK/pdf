@@ -137,44 +137,44 @@ export function RegionalToolPageTemplate({ page }: { page: RegionalPageConfig })
   };
 
   return (
-    <main className="min-h-screen bg-slate-50/70 py-8 px-4 sm:px-6 lg:px-8 text-slate-900">
+    <main className="min-h-screen bg-[#faf9f7] py-8 px-4 sm:px-6 lg:px-8 text-[#242322]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <div className="max-w-5xl mx-auto space-y-8">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-slate-600">
-          <Link href="/" className="hover:text-indigo-700">{copy.homeLabel}</Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
-          <Link href={copy.hubHref} className="hover:text-indigo-700">{copy.hubName}</Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
-          <span className="text-slate-900 font-extrabold">{page.name}</span>
+      <div className="max-w-7xl mx-auto space-y-8">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#5c5955]">
+          <Link href="/" className="hover:text-[#242322] transition-colors">{copy.homeLabel}</Link>
+          <ChevronRight className="w-3.5 h-3.5 text-[#5c5955]" aria-hidden="true" />
+          <Link href={copy.hubHref} className="hover:text-[#242322] transition-colors">{copy.hubName}</Link>
+          <ChevronRight className="w-3.5 h-3.5 text-[#5c5955]" aria-hidden="true" />
+          <span className="text-[#242322] font-semibold">{page.name}</span>
         </nav>
 
-        <header className="space-y-3 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-2xs">
+        <header className="space-y-4 bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd]">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-black">
-              <Sparkles className="w-3.5 h-3.5 text-indigo-600" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd] text-xs font-semibold">
+              <Sparkles className="w-3.5 h-3.5 text-[#242322]" aria-hidden="true" />
               <span>{page.badge}</span>
             </span>
             <Link
               href={page.enPath}
-              className="text-xs font-bold text-indigo-700 hover:underline"
+              className="text-xs font-semibold text-[#242322] hover:underline underline-offset-4"
             >
               {copy.enVersionLabel} →
             </Link>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-snug">
+          <h1 className="fz-display text-2xl sm:text-4xl text-[#242322] leading-[1.15]">
             {page.h1}
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-600 font-medium leading-relaxed">
+          <p className="text-sm sm:text-base text-[#474542] leading-relaxed">
             {page.intro}
           </p>
 
-          <div className="flex items-start gap-2 p-3 rounded-2xl bg-emerald-50/80 border border-emerald-200 text-emerald-950 text-xs font-bold">
-            <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
+          <div className="flex items-start gap-2 p-3 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322] text-xs font-semibold">
+            <ShieldCheck className="w-4 h-4 text-[#15803d] shrink-0 mt-0.5" aria-hidden="true" />
             <span>{page.privacyNote}</span>
           </div>
         </header>
@@ -185,34 +185,34 @@ export function RegionalToolPageTemplate({ page }: { page: RegionalPageConfig })
         </section>
 
         {/* Official Specs Table */}
-        <section className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-4">
-          <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-            <Table className="w-5 h-5 text-indigo-600" aria-hidden="true" />
-            <h2 className="text-base sm:text-lg font-black text-slate-900">{copy.specsHeading}</h2>
+        <section className="bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] space-y-4">
+          <div className="flex items-center gap-2 border-b border-[#e6e3dd] pb-3">
+            <Table className="w-5 h-5 text-[#242322]" aria-hidden="true" />
+            <h2 className="fz-display text-base sm:text-lg text-[#242322]">{copy.specsHeading}</h2>
           </div>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto rounded-[8px] border border-[#e6e3dd]">
             <table className="w-full text-left text-xs sm:text-sm border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 font-bold text-slate-700">
-                  <th className="p-3 rounded-l-xl">{copy.paramCol}</th>
-                  <th className="p-3 rounded-r-xl">{copy.specCol}</th>
+                <tr className="border-b border-[#e6e3dd] bg-[#f5f4f1] font-semibold text-[#242322]">
+                  <th className="p-3">{copy.paramCol}</th>
+                  <th className="p-3">{copy.specCol}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#e6e3dd]">
                 {page.specs.map((row, idx) => (
                   <tr key={idx}>
-                    <td className="p-3 font-bold text-slate-900">{row.label}</td>
-                    <td className="p-3 font-semibold text-emerald-800">{row.value}</td>
+                    <td className="p-3 font-semibold text-[#242322]">{row.label}</td>
+                    <td className="p-3 font-medium text-[#242322]">{row.value}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 text-xs flex items-start gap-2">
-            <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
+          <div className="p-3.5 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#474542] text-xs flex items-start gap-2">
+            <AlertTriangle className="w-4 h-4 text-[#b45309] shrink-0 mt-0.5" aria-hidden="true" />
             <div>
-              <strong className="font-extrabold block">{copy.disclaimerTitle}</strong>
+              <strong className="font-semibold text-[#242322] block">{copy.disclaimerTitle}</strong>
               <span>{copy.disclaimerBody}</span>
             </div>
           </div>
@@ -220,14 +220,14 @@ export function RegionalToolPageTemplate({ page }: { page: RegionalPageConfig })
 
         {/* Step by Step + Use Cases */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <section className="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs space-y-4">
-            <h2 className="text-base sm:text-lg font-black text-slate-900 border-b border-slate-100 pb-3">
+          <section className="bg-white p-6 rounded-[14px] border border-[#e6e3dd] space-y-4">
+            <h2 className="fz-display text-base sm:text-lg text-[#242322] border-b border-[#e6e3dd] pb-3">
               {copy.stepsHeading}
             </h2>
-            <ol className="space-y-3 text-xs sm:text-sm font-medium text-slate-700">
+            <ol className="space-y-3 text-xs sm:text-sm text-[#474542]">
               {page.steps.map((st, idx) => (
                 <li key={idx} className="flex items-start gap-2.5">
-                  <span className="w-6 h-6 rounded-full bg-indigo-600 text-white font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-6 h-6 rounded-full bg-[#242322] text-white font-semibold text-xs flex items-center justify-center shrink-0 mt-0.5">
                     {idx + 1}
                   </span>
                   <span className="leading-relaxed">{st}</span>
@@ -236,18 +236,18 @@ export function RegionalToolPageTemplate({ page }: { page: RegionalPageConfig })
             </ol>
           </section>
 
-          <section className="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs space-y-4">
-            <h2 className="text-base sm:text-lg font-black text-slate-900 border-b border-slate-100 pb-3">
+          <section className="bg-white p-6 rounded-[14px] border border-[#e6e3dd] space-y-4">
+            <h2 className="fz-display text-base sm:text-lg text-[#242322] border-b border-[#e6e3dd] pb-3">
               {copy.useCasesHeading}
             </h2>
             <div className="space-y-3">
               {page.useCases.map((uc, idx) => (
-                <div key={idx} className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-                  <h3 className="font-extrabold text-xs sm:text-sm text-slate-900 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0" aria-hidden="true" />
+                <div key={idx} className="p-3.5 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] space-y-1">
+                  <h3 className="font-semibold text-xs sm:text-sm text-[#242322] flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#15803d] shrink-0" aria-hidden="true" />
                     <span>{uc.title}</span>
                   </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{uc.detail}</p>
+                  <p className="text-xs text-[#474542] leading-relaxed">{uc.detail}</p>
                 </div>
               ))}
             </div>
@@ -255,18 +255,18 @@ export function RegionalToolPageTemplate({ page }: { page: RegionalPageConfig })
         </div>
 
         {/* Troubleshooting */}
-        <section className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-4">
-          <h2 className="text-base sm:text-lg font-black text-slate-900 border-b border-slate-100 pb-3">
+        <section className="bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] space-y-4">
+          <h2 className="fz-display text-base sm:text-lg text-[#242322] border-b border-[#e6e3dd] pb-3">
             {copy.troubleshootHeading}
           </h2>
           <div className="space-y-3">
             {page.troubleshooting.map((tr, idx) => (
-              <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1 text-xs sm:text-sm">
-                <p className="font-black text-slate-900">
+              <div key={idx} className="p-4 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] space-y-1 text-xs sm:text-sm">
+                <p className="font-semibold text-[#242322]">
                   {copy.problemLabel} {tr.problem}
                 </p>
-                <p className="font-medium text-slate-700 leading-relaxed">
-                  <strong className="text-emerald-800">{copy.fixLabel}</strong> {tr.fix}
+                <p className="text-[#474542] leading-relaxed">
+                  <strong className="font-semibold text-[#242322]">{copy.fixLabel}</strong> {tr.fix}
                 </p>
               </div>
             ))}
@@ -274,23 +274,23 @@ export function RegionalToolPageTemplate({ page }: { page: RegionalPageConfig })
         </section>
 
         {/* Visible FAQs */}
-        <section className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-4">
-          <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-            <HelpCircle className="w-5 h-5 text-indigo-600" aria-hidden="true" />
-            <h2 className="text-base sm:text-lg font-black text-slate-900">{copy.faqHeading}</h2>
+        <section className="bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] space-y-4">
+          <div className="flex items-center gap-2 border-b border-[#e6e3dd] pb-3">
+            <HelpCircle className="w-5 h-5 text-[#242322]" aria-hidden="true" />
+            <h2 className="fz-display text-base sm:text-lg text-[#242322]">{copy.faqHeading}</h2>
           </div>
           <div className="space-y-3">
             {page.faqs.map((faq, idx) => (
               <details
                 key={idx}
                 open={idx < 2}
-                className="group border border-slate-200 rounded-2xl p-4 bg-white open:border-indigo-200 open:bg-indigo-50/20"
+                className="group border border-[#e6e3dd] rounded-[12px] p-4 bg-white open:bg-[#f5f4f1]"
               >
-                <summary className="font-extrabold text-xs sm:text-sm text-slate-900 cursor-pointer flex justify-between items-center gap-2">
+                <summary className="font-semibold text-xs sm:text-sm text-[#242322] cursor-pointer flex justify-between items-center gap-2">
                   <span>{faq.question}</span>
-                  <span className="text-indigo-600 font-black text-xs shrink-0">▼</span>
+                  <span className="text-[#242322] font-bold text-xs shrink-0">▼</span>
                 </summary>
-                <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed mt-3 pt-3 border-t border-slate-100">
+                <p className="text-xs sm:text-sm text-[#474542] leading-relaxed mt-3 pt-3 border-t border-[#e6e3dd]">
                   {faq.answer}
                 </p>
               </details>
@@ -300,25 +300,25 @@ export function RegionalToolPageTemplate({ page }: { page: RegionalPageConfig })
 
         {/* Related Regional Tools */}
         <section className="space-y-4">
-          <h2 className="text-base sm:text-lg font-black text-slate-900">{copy.relatedHeading}</h2>
+          <h2 className="fz-display text-base sm:text-lg text-[#242322]">{copy.relatedHeading}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {related.map((rel) => (
               <Link
                 key={rel.path}
                 href={rel.path}
-                className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-indigo-400 shadow-2xs transition-all flex flex-col justify-between gap-2 group"
+                className="p-5 rounded-[14px] bg-white border border-[#e6e3dd] hover:border-[#242322] hover:shadow-[0_6px_18px_rgba(36,35,34,0.06)] transition-all flex flex-col justify-between gap-2 group"
               >
                 <div>
-                  <span className="text-[10px] font-black text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md">
+                  <span className="text-[11px] font-semibold text-[#474542] bg-[#f5f4f1] border border-[#e6e3dd] px-2 py-0.5 rounded-[6px]">
                     {rel.badge}
                   </span>
-                  <h3 className="font-black text-sm text-slate-900 group-hover:text-indigo-700 mt-2">
+                  <h3 className="font-semibold text-sm text-[#242322] mt-2">
                     {rel.name}
                   </h3>
                 </div>
-                <span className="inline-flex items-center gap-1 text-xs font-extrabold text-indigo-600">
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#242322]">
                   <span>{copy.openTool}</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                 </span>
               </Link>
             ))}

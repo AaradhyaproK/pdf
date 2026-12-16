@@ -142,7 +142,7 @@ export default function WebPToJPGPage() {
             </span>
             <Link
               href="/image/jpg-to-webp"
-              className="px-4 py-2 rounded-xl font-bold text-xs sm:text-sm text-slate-600 hover:text-indigo-600 hover:bg-white/60 transition-all flex items-center gap-1.5"
+              className="px-4 py-2 rounded-[8px] font-medium text-xs sm:text-sm text-[#474542] hover:text-[#242322] hover:bg-[#f5f4f1] transition-all flex items-center gap-1.5"
             >
               <ArrowRightLeft className="w-3.5 h-3.5" />
               Switch to JPG to WebP
@@ -171,16 +171,16 @@ export default function WebPToJPGPage() {
               e.preventDefault();
               handleFileSelect(e.dataTransfer.files);
             }}
-            className="p-8 sm:p-14 border-2 border-dashed border-indigo-300 hover:border-indigo-500 rounded-3xl bg-indigo-50/20 hover:bg-indigo-50/40 transition-all text-center cursor-pointer space-y-4 group"
+            className="p-8 sm:p-14 border-2 border-dashed border-[#d6d2ca] hover:border-[#242322] rounded-[14px] bg-[#faf9f7] hover:bg-[#f5f4f1] transition-all text-center cursor-pointer space-y-4 group"
           >
-            <div className="w-16 h-16 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mx-auto shadow-sm group-hover:scale-105 transition-transform">
+            <div className="w-16 h-16 rounded-[12px] bg-white border border-[#e6e3dd] text-[#b8322c] flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">
               <Upload className="w-8 h-8" aria-hidden="true" />
             </div>
             <div>
-              <h2 className="text-lg sm:text-xl font-black text-slate-900">
-                Drag & Drop WebP files here, or click to browse
+              <h2 className="fz-display text-lg sm:text-xl text-[#242322]">
+                Drag &amp; Drop WebP files here, or click to browse
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+              <p className="text-xs sm:text-sm text-[#474542] mt-1">
                 Supports multiple WebP files. Processed locally in your browser without file uploads.
               </p>
             </div>
@@ -194,7 +194,7 @@ export default function WebPToJPGPage() {
             />
             <button
               type="button"
-              className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm shadow-md transition-all"
+              className="fz-btn-primary text-sm"
             >
               Select Images (All Formats)
             </button>
@@ -202,17 +202,17 @@ export default function WebPToJPGPage() {
         ) : (
           <div className="space-y-6">
             {/* Settings & Controls Card */}
-            <div className="bg-slate-50 p-4 sm:p-6 rounded-2xl border border-slate-200 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+            <div className="bg-[#faf9f7] p-4 sm:p-6 rounded-[14px] border border-[#e6e3dd] space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e6e3dd] pb-3">
                 <div className="flex items-center gap-2">
-                  <Settings className="w-4 h-4 text-indigo-600" />
-                  <span className="font-black text-sm text-slate-900">Conversion Settings</span>
+                  <Settings className="w-4 h-4 text-[#b8322c]" />
+                  <span className="font-medium text-sm text-[#242322]">Conversion Settings</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition-colors"
+                    className="text-xs font-medium text-[#242322] bg-white hover:bg-[#f5f4f1] border border-[#e6e3dd] px-3 py-1.5 rounded-[7px] transition-colors cursor-pointer"
                   >
                     + Add More
                   </button>
@@ -302,7 +302,7 @@ export default function WebPToJPGPage() {
                   type="button"
                   onClick={handleConvert}
                   disabled={isProcessing}
-                  className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-300 text-white font-bold rounded-xl text-sm shadow-md transition-all flex items-center justify-center gap-2"
+                  className="w-full py-3 fz-btn-primary text-sm disabled:opacity-50"
                 >
                   {isProcessing ? (
                     <>
@@ -376,7 +376,7 @@ export default function WebPToJPGPage() {
                       <button
                         type="button"
                         onClick={() => handleDownloadSingle(item)}
-                        className="w-full py-2 bg-slate-900 hover:bg-indigo-600 text-white font-bold text-xs rounded-xl shadow-xs transition-colors flex items-center justify-center gap-1.5"
+                        className="w-full py-2 bg-[#242322] hover:bg-[#141413] text-white font-medium text-xs rounded-[7px] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5" /> Download JPG
                       </button>

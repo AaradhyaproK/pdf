@@ -182,23 +182,23 @@ export function MobileBottomDrawer({
   return (
     <div className="md:hidden fixed inset-0 z-50 flex flex-col justify-end animate-in fade-in duration-200">
       <div
-        className="fixed inset-0 bg-slate-950/40 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-[#242322]/45 backdrop-blur-xs transition-opacity"
         onClick={onClose}
       />
 
-      <div className="relative liquid-glass-drawer rounded-t-3xl shadow-2xl border-t border-white/60 max-h-[85dvh] h-[75dvh] flex flex-col overflow-hidden animate-in slide-in-from-bottom duration-300 z-10">
-        <div className="pt-3 pb-1 flex justify-center shrink-0">
+      <div className="relative bg-[#faf9f7] rounded-t-[16px] shadow-[0_-12px_36px_rgba(36,35,34,0.12)] border-t border-[#e6e3dd] max-h-[85dvh] h-[75dvh] flex flex-col overflow-hidden animate-in slide-in-from-bottom duration-300 z-10">
+        <div className="pt-3 pb-1 flex justify-center shrink-0 bg-white">
           <button
             type="button"
             onClick={onClose}
             aria-label="Close tools drawer"
-            className="p-2 cursor-pointer rounded-full hover:bg-slate-100/70"
+            className="p-2 cursor-pointer rounded-[8px] hover:bg-[#f5f4f1]"
           >
-            <span className="block w-12 h-1.5 rounded-full bg-slate-300/80 shadow-xs" />
+            <span className="block w-12 h-1.5 rounded-full bg-[#d6d3ce]" />
           </button>
         </div>
 
-        <div className="px-5 py-3 border-b border-slate-200/60 flex items-center justify-between shrink-0">
+        <div className="px-5 py-3 border-b border-[#e6e3dd] bg-white flex items-center justify-between shrink-0">
           <Link
             prefetch={false}
             href={
@@ -214,13 +214,13 @@ export function MobileBottomDrawer({
             }}
             className="flex items-center gap-2 group cursor-pointer"
           >
-            <div className="p-2 rounded-xl bg-slate-900 text-white font-bold shadow-xs group-hover:scale-105 transition-transform">
+            <div className="p-2 rounded-[8px] bg-[#242322] text-white">
               {activeDrawer === 'pdf' && <FileText className="w-4 h-4" />}
               {activeDrawer === 'image' && <ImageIcon className="w-4 h-4" />}
               {activeDrawer === 'utility' && <Wrench className="w-4 h-4" />}
             </div>
             <div>
-              <h3 className="text-sm font-black text-slate-900 capitalize tracking-tight group-hover:text-indigo-600 transition-colors flex items-center gap-1.5">
+              <h3 className="text-sm font-semibold text-[#242322] capitalize tracking-tight flex items-center gap-1.5">
                 <span>
                   {activeDrawer === 'pdf'
                     ? 'PDF Studio Tools'
@@ -228,37 +228,37 @@ export function MobileBottomDrawer({
                     ? 'Image Studio Tools'
                     : 'Daily Quick Utilities'}
                 </span>
-                <span className="text-[10px] text-indigo-600 font-extrabold group-hover:translate-x-0.5 transition-transform">→ Hub</span>
+                <span className="text-[10px] text-[#242322] font-semibold group-hover:translate-x-0.5 transition-transform">→ Hub</span>
               </h3>
-              <p className="text-[10px] text-slate-500 font-semibold flex items-center gap-1">
-                <ShieldCheck className="w-3 h-3 text-emerald-600" /> 100% Client-Side • Tap to Open Hub
+              <p className="text-[10px] text-[#5c5955] font-medium flex items-center gap-1">
+                <ShieldCheck className="w-3 h-3 text-[#15803d]" /> 100% Client-Side • Tap to Open Hub
               </p>
             </div>
           </Link>
 
           <button
             onClick={onClose}
-            className="p-2 rounded-full bg-slate-100/80 text-slate-600 hover:bg-slate-200 active:scale-90 transition-all"
+            className="p-2 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322] hover:bg-[#e6e3dd] transition-colors"
             aria-label="Close tools drawer"
           >
             <X className="w-4.5 h-4.5" />
           </button>
         </div>
 
-        <div className="p-4 bg-slate-50/70 border-b border-slate-200/50 backdrop-blur-md shrink-0">
+        <div className="p-4 bg-[#f5f4f1] border-b border-[#e6e3dd] shrink-0">
           <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#5c5955] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={`Search ${activeDrawer.toUpperCase()} tools...`}
-              className="w-full pl-9 pr-4 py-2.5 bg-white/90 border border-slate-200/90 rounded-2xl text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/20 focus:border-slate-800 shadow-xs"
+              className="w-full pl-9 pr-4 py-2.5 bg-white border border-[#e6e3dd] rounded-[8px] text-xs text-[#242322] placeholder:text-[#5c5955] focus:outline-none focus:border-[#242322]"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold hover:text-slate-600"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5c5955] text-xs font-semibold hover:text-[#242322]"
               >
                 Clear
               </button>
@@ -272,14 +272,14 @@ export function MobileBottomDrawer({
           className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 space-y-2.5 pb-28 [touch-action:pan-y] [-webkit-overflow-scrolling:touch]"
         >
           {filteredTools.length === 0 ? (
-            <div className="py-8 text-center text-xs text-slate-400 font-medium">
+            <div className="py-8 text-center text-xs text-[#5c5955] font-medium">
               No tools found matching &quot;{searchQuery}&quot;
             </div>
           ) : (
             filteredTools.map((tool, idx) => {
               const Icon = tool.icon;
-              const iconStyle = 'bg-slate-100/90 text-slate-800 border-slate-200/80';
-              const badgeStyle = 'bg-slate-100 text-slate-700 border-slate-200/80';
+              const iconStyle = 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]';
+              const badgeStyle = 'bg-[#f5f4f1] text-[#474542] border-[#e6e3dd]';
 
               return (
                 <Link
@@ -293,17 +293,17 @@ export function MobileBottomDrawer({
                     }
                     handleSelectTool(tool.slug);
                   }}
-                  className="w-full text-left p-3 rounded-2xl bg-white/80 hover:bg-white active:bg-slate-100 border border-slate-200/70 flex items-center justify-between active:scale-[0.98] transition-all duration-150 shadow-2xs cursor-pointer select-none"
+                  className="w-full text-left p-3 rounded-[12px] bg-white hover:bg-[#f5f4f1] border border-[#e6e3dd] flex items-center justify-between transition-colors cursor-pointer select-none"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className={`p-2.5 rounded-xl border shrink-0 ${iconStyle}`}>
+                    <div className={`p-2 rounded-[8px] border shrink-0 ${iconStyle}`}>
                       <Icon className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <span className="text-xs font-black text-slate-900 block truncate">
+                      <span className="text-xs font-semibold text-[#242322] block truncate">
                         {tool.name}
                       </span>
-                      <p className="text-[11px] text-slate-500 truncate mt-0.5 font-medium">
+                      <p className="text-[11px] text-[#5c5955] truncate mt-0.5">
                         {tool.desc}
                       </p>
                     </div>
@@ -313,8 +313,8 @@ export function MobileBottomDrawer({
                     const badgeText = isRecommended ? 'Recommended' : tool.badge;
                     return badgeText ? (
                       <span
-                        className={`text-[9px] font-black px-2 py-0.5 rounded-full border shrink-0 ${
-                          isRecommended ? 'bg-emerald-50 text-emerald-700 border-emerald-300 animate-pulse' : badgeStyle
+                        className={`text-[9px] font-semibold px-2 py-0.5 rounded-[6px] border shrink-0 ${
+                          isRecommended ? 'bg-[#c93b35] text-white border-[#c93b35]' : badgeStyle
                         }`}
                       >
                         {badgeText}

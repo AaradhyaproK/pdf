@@ -230,7 +230,7 @@ export default function HtmlToPdfPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50/50 py-8 sm:py-12 text-slate-900">
+    <main className="min-h-screen bg-[#faf9f7] py-8 sm:py-12 text-[#242322]">
       {/* Inject Structured JSON-LD Schemas */}
       <script
         type="application/ld+json"
@@ -249,18 +249,18 @@ export default function HtmlToPdfPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs sm:text-sm text-slate-700">
-          <Link href="/" className="hover:text-blue-600 transition-colors">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs sm:text-sm text-[#5c5955]">
+          <Link href="/" className="hover:text-[#242322] transition-colors">
             Home
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
-          <Link href="/pdf-tools" className="hover:text-blue-600 transition-colors">
+          <ChevronRight className="w-3.5 h-3.5 text-[#5c5955]" />
+          <Link href="/pdf-tools" className="hover:text-[#242322] transition-colors">
             PDF Tools
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
-          <span className="text-slate-900 font-semibold truncate">
+          <ChevronRight className="w-3.5 h-3.5 text-[#5c5955]" />
+          <span className="text-[#242322] font-semibold truncate">
             HTML &amp; URL to PDF Converter
           </span>
         </nav>
@@ -268,30 +268,31 @@ export default function HtmlToPdfPage() {
         {/* Hero Header */}
         <div className="space-y-4 text-center sm:text-left">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-900 border border-blue-200 shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-blue-700" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] text-xs font-semibold bg-white text-[#242322] border border-[#e6e3dd]">
+              <Sparkles className="w-3.5 h-3.5 text-[#c93b35]" />
               100% Free &bull; No Watermark
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-200 shadow-2xs">
-              <Globe className="w-3.5 h-3.5 text-emerald-700" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] text-xs font-semibold bg-white text-[#242322] border border-[#e6e3dd]">
+              <Globe className="w-3.5 h-3.5 text-[#15803d]" />
               URL to PDF &bull; HTML Code &bull; .HTML Files
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200 shadow-2xs">
-              <CheckCircle2 className="w-3.5 h-3.5 text-amber-700" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] text-xs font-semibold bg-white text-[#242322] border border-[#e6e3dd]">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#242322]" />
               A4 &bull; US Letter &bull; Vector Print
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-900 border border-purple-200 shadow-2xs">
-              <Lock className="w-3.5 h-3.5 text-purple-700" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] text-xs font-semibold bg-white text-[#242322] border border-[#e6e3dd]">
+              <Lock className="w-3.5 h-3.5 text-[#15803d]" />
               100% In-Browser Private
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
+          <span className="fz-eyebrow block">Developer &amp; Print Engine</span>
+          <h1 className="fz-display text-2xl sm:text-4xl lg:text-5xl text-[#242322]">
             HTML &amp; URL to PDF Converter Online
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-700 max-w-3xl leading-relaxed">
-            Convert <strong>raw HTML code</strong>, <strong>local .html files</strong>, or <strong>public website URLs</strong> into clean printable PDF documents. Raw HTML and local files render in your browser without uploading document code, while fetching an external URL uses FileZenith&apos;s temporary server fetch proxy to retrieve that page&apos;s HTML (see <a href="/data-processing" className="text-indigo-700 underline hover:text-indigo-800">Data Processing</a>).
+          <p className="text-sm sm:text-base text-[#474542] max-w-3xl leading-relaxed">
+            Convert <strong className="text-[#242322]">raw HTML code</strong>, <strong className="text-[#242322]">local .html files</strong>, or <strong className="text-[#242322]">public website URLs</strong> into clean printable PDF documents. Raw HTML and local files render in your browser without uploading document code, while fetching an external URL uses FileZenith&apos;s temporary server fetch proxy to retrieve that page&apos;s HTML (see <a href="/data-processing" className="text-[#242322] font-semibold underline underline-offset-4">Data Processing</a>).
           </p>
         </div>
 
@@ -304,106 +305,106 @@ export default function HtmlToPdfPage() {
         <HtmlToPdfStudio />
 
         {/* Mid-Content AdSlot — kept clear of the studio's download button */}
-        <div className="w-full pt-12 sm:pt-14 border-t border-slate-200/60">
+        <div className="w-full pt-12 sm:pt-14 border-t border-[#e6e3dd]">
           <AdSlot slotType="post-download" />
         </div>
 
         {/* Competitor Comparison Matrix (Why FileZenith is #1) */}
-        <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
+        <section className="bg-white rounded-[14px] border border-[#e6e3dd] p-6 sm:p-8 space-y-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="p-2 rounded-lg bg-blue-50 text-blue-600">
+              <span className="p-2 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322]">
                 <Award className="w-5 h-5" />
               </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+              <h2 className="fz-display text-xl sm:text-2xl text-[#242322]">
                 Why FileZenith Beats Other HTML &amp; URL to PDF Converters
               </h2>
             </div>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-[#474542]">
               Most online converters upload your confidential financial invoices, customer details, or proprietary code to third-party cloud servers. Here is how FileZenith delivers a superior, private experience:
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-2xs">
+          <div className="overflow-x-auto rounded-[12px] border border-[#e6e3dd]">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-slate-700 font-semibold">
-                  <th className="py-3 px-4 font-bold">Feature / Capability</th>
-                  <th className="py-3 px-4 font-bold text-blue-700 bg-blue-50/50">FileZenith Studio</th>
-                  <th className="py-3 px-4 font-bold text-slate-700">Standard Cloud Converters (iLovePDF, CloudConvert)</th>
+                <tr className="border-b border-[#e6e3dd] bg-[#f5f4f1] text-[#242322] font-semibold">
+                  <th className="py-3 px-4 font-semibold">Feature / Capability</th>
+                  <th className="py-3 px-4 font-semibold text-[#242322] bg-[#f5f4f1]">FileZenith Studio</th>
+                  <th className="py-3 px-4 font-semibold text-[#5c5955]">Standard Cloud Converters (iLovePDF, CloudConvert)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-slate-600">
+              <tbody className="divide-y divide-[#e6e3dd] text-[#474542]">
                 <tr>
-                  <td className="py-3.5 px-4 font-medium text-slate-900">Fetch Webpage from URL</td>
-                  <td className="py-3.5 px-4 font-semibold text-emerald-600 bg-blue-50/20">
-                    <Check className="w-4 h-4 inline-block mr-1 text-emerald-500" />
+                  <td className="py-3.5 px-4 font-medium text-[#242322]">Fetch Webpage from URL</td>
+                  <td className="py-3.5 px-4 font-semibold text-[#15803d] bg-[#faf9f7]">
+                    <Check className="w-4 h-4 inline-block mr-1 text-[#15803d]" />
                     Instant 1-Click with Live Preview
                   </td>
-                  <td className="py-3.5 px-4 text-slate-500">
+                  <td className="py-3.5 px-4 text-[#5c5955]">
                     Often blocked by paywalls or captcha
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-3.5 px-4 font-medium text-slate-900">Confidentiality &amp; Privacy</td>
-                  <td className="py-3.5 px-4 font-semibold text-emerald-600 bg-blue-50/20">
-                    <Check className="w-4 h-4 inline-block mr-1 text-emerald-500" />
+                  <td className="py-3.5 px-4 font-medium text-[#242322]">Confidentiality &amp; Privacy</td>
+                  <td className="py-3.5 px-4 font-semibold text-[#15803d] bg-[#faf9f7]">
+                    <Check className="w-4 h-4 inline-block mr-1 text-[#15803d]" />
                     100% In-Browser (Zero server storage)
                   </td>
-                  <td className="py-3.5 px-4 text-slate-500">
-                    <XIcon className="w-4 h-4 inline-block mr-1 text-rose-400" />
+                  <td className="py-3.5 px-4 text-[#5c5955]">
+                    <XIcon className="w-4 h-4 inline-block mr-1 text-[#b8322c]" />
                     Uploaded to remote cloud servers
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-3.5 px-4 font-medium text-slate-900">Live Real-Time Preview</td>
-                  <td className="py-3.5 px-4 font-semibold text-emerald-600 bg-blue-50/20">
-                    <Check className="w-4 h-4 inline-block mr-1 text-emerald-500" />
+                  <td className="py-3.5 px-4 font-medium text-[#242322]">Live Real-Time Preview</td>
+                  <td className="py-3.5 px-4 font-semibold text-[#15803d] bg-[#faf9f7]">
+                    <Check className="w-4 h-4 inline-block mr-1 text-[#15803d]" />
                     Instant split-screen paper sheet mockup
                   </td>
-                  <td className="py-3.5 px-4 text-slate-500">
-                    <XIcon className="w-4 h-4 inline-block mr-1 text-rose-400" />
+                  <td className="py-3.5 px-4 text-[#5c5955]">
+                    <XIcon className="w-4 h-4 inline-block mr-1 text-[#b8322c]" />
                     None (Blind conversion queue)
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-3.5 px-4 font-medium text-slate-900">Vector Text &amp; Selectable Text</td>
-                  <td className="py-3.5 px-4 font-semibold text-emerald-600 bg-blue-50/20">
-                    <Check className="w-4 h-4 inline-block mr-1 text-emerald-500" />
+                  <td className="py-3.5 px-4 font-medium text-[#242322]">Vector Text &amp; Selectable Text</td>
+                  <td className="py-3.5 px-4 font-semibold text-[#15803d] bg-[#faf9f7]">
+                    <Check className="w-4 h-4 inline-block mr-1 text-[#15803d]" />
                     100% Crisp Vector (Copyable text &amp; links)
                   </td>
-                  <td className="py-3.5 px-4 text-slate-500">
+                  <td className="py-3.5 px-4 text-[#5c5955]">
                     Often flattened into blurry images
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-3.5 px-4 font-medium text-slate-900">CSS Background Colors &amp; Gradients</td>
-                  <td className="py-3.5 px-4 font-semibold text-emerald-600 bg-blue-50/20">
-                    <Check className="w-4 h-4 inline-block mr-1 text-emerald-500" />
+                  <td className="py-3.5 px-4 font-medium text-[#242322]">CSS Background Colors &amp; Gradients</td>
+                  <td className="py-3.5 px-4 font-semibold text-[#15803d] bg-[#faf9f7]">
+                    <Check className="w-4 h-4 inline-block mr-1 text-[#15803d]" />
                     Automatic exact print color adjust
                   </td>
-                  <td className="py-3.5 px-4 text-slate-500">
+                  <td className="py-3.5 px-4 text-[#5c5955]">
                     Often strips background colors to save ink
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-3.5 px-4 font-medium text-slate-900">Starter Design Templates</td>
-                  <td className="py-3.5 px-4 font-semibold text-emerald-600 bg-blue-50/20">
-                    <Check className="w-4 h-4 inline-block mr-1 text-emerald-500" />
+                  <td className="py-3.5 px-4 font-medium text-[#242322]">Starter Design Templates</td>
+                  <td className="py-3.5 px-4 font-semibold text-[#15803d] bg-[#faf9f7]">
+                    <Check className="w-4 h-4 inline-block mr-1 text-[#15803d]" />
                     Built-in Invoices, Reports, Resumes, Receipts
                   </td>
-                  <td className="py-3.5 px-4 text-slate-500">
-                    <XIcon className="w-4 h-4 inline-block mr-1 text-rose-400" />
+                  <td className="py-3.5 px-4 text-[#5c5955]">
+                    <XIcon className="w-4 h-4 inline-block mr-1 text-[#b8322c]" />
                     None provided
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-3.5 px-4 font-medium text-slate-900">File Limits &amp; Watermarks</td>
-                  <td className="py-3.5 px-4 font-semibold text-emerald-600 bg-blue-50/20">
-                    <Check className="w-4 h-4 inline-block mr-1 text-emerald-500" />
+                  <td className="py-3.5 px-4 font-medium text-[#242322]">File Limits &amp; Watermarks</td>
+                  <td className="py-3.5 px-4 font-semibold text-[#15803d] bg-[#faf9f7]">
+                    <Check className="w-4 h-4 inline-block mr-1 text-[#15803d]" />
                     Zero Watermarks &amp; 100% Free Forever
                   </td>
-                  <td className="py-3.5 px-4 text-slate-500">
+                  <td className="py-3.5 px-4 text-[#5c5955]">
                     Paid paywalls, daily conversion caps
                   </td>
                 </tr>
@@ -414,72 +415,72 @@ export default function HtmlToPdfPage() {
 
         {/* 4 Practical Everyday Use Cases Grid */}
         <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-2xs space-y-2">
-            <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center font-bold">
+          <div className="bg-white rounded-[14px] p-5 border border-[#e6e3dd] space-y-2">
+            <div className="w-9 h-9 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322] flex items-center justify-center font-bold">
               <FileText className="w-5 h-5" />
             </div>
-            <h3 className="font-bold text-slate-900 text-sm">Invoices &amp; Billing Slips</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <h3 className="font-semibold text-[#242322] text-sm">Invoices &amp; Billing Slips</h3>
+            <p className="text-xs text-[#474542] leading-relaxed">
               Convert itemized client invoices, receipts, and order confirmations with exact CSS table background colors, borders, and payment details.
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-2xs space-y-2">
-            <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center font-bold">
+          <div className="bg-white rounded-[14px] p-5 border border-[#e6e3dd] space-y-2">
+            <div className="w-9 h-9 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#15803d] flex items-center justify-center font-bold">
               <Globe className="w-5 h-5" />
             </div>
-            <h3 className="font-bold text-slate-900 text-sm">Web Articles &amp; Documentation</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <h3 className="font-semibold text-[#242322] text-sm">Web Articles &amp; Documentation</h3>
+            <p className="text-xs text-[#474542] leading-relaxed">
               Fetch live Wikipedia articles, blog tutorials, and developer docs into cleanly paginated, printable reading sheets with working links.
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-2xs space-y-2">
-            <div className="w-9 h-9 rounded-xl bg-purple-50 border border-purple-100 text-purple-600 flex items-center justify-center font-bold">
+          <div className="bg-white rounded-[14px] p-5 border border-[#e6e3dd] space-y-2">
+            <div className="w-9 h-9 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322] flex items-center justify-center font-bold">
               <Code2 className="w-5 h-5" />
             </div>
-            <h3 className="font-bold text-slate-900 text-sm">Resumes &amp; Portfolios</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <h3 className="font-semibold text-[#242322] text-sm">Resumes &amp; Portfolios</h3>
+            <p className="text-xs text-[#474542] leading-relaxed">
               Compile modern HTML/CSS developer resumes and CVs into razor-sharp vector A4 documents without blurry fonts or broken lines.
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-2xs space-y-2">
-            <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center font-bold">
+          <div className="bg-white rounded-[14px] p-5 border border-[#e6e3dd] space-y-2">
+            <div className="w-9 h-9 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322] flex items-center justify-center font-bold">
               <Layers className="w-5 h-5" />
             </div>
-            <h3 className="font-bold text-slate-900 text-sm">Dashboards &amp; Receipts</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <h3 className="font-semibold text-[#242322] text-sm">Dashboards &amp; Receipts</h3>
+            <p className="text-xs text-[#474542] leading-relaxed">
               Export data dashboards, transaction logs, and retail POS checkout slips with automated repeating table headers across every page.
             </p>
           </div>
         </section>
 
         {/* Developer Print CSS Cheat Sheet Section */}
-        <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
+        <section className="bg-white rounded-[14px] border border-[#e6e3dd] p-6 sm:p-8 space-y-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="p-2 rounded-lg bg-indigo-50 text-indigo-600">
+              <span className="p-2 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322]">
                 <Code2 className="w-5 h-5" />
               </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+              <h2 className="fz-display text-xl sm:text-2xl text-[#242322]">
                 Developer Print CSS Cheat Sheet &amp; Best Practices
               </h2>
             </div>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-[#474542]">
               When converting HTML code or webpages to PDF, use these proven CSS rules to guarantee consistent page breaks, repeatable headers, and razor-sharp printing:
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
             {/* Snippet 1 */}
-            <div className="p-4 bg-slate-900 text-slate-200 rounded-xl space-y-2">
-              <div className="text-blue-400 font-bold font-sans text-xs flex items-center justify-between">
+            <div className="p-4 bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322] rounded-[12px] space-y-2">
+              <div className="text-[#242322] font-semibold font-sans text-xs flex items-center justify-between">
                 <span>1. Clean Multi-Page Breaks</span>
-                <span className="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-slate-400">CSS</span>
+                <span className="text-[10px] bg-white border border-[#e6e3dd] px-2 py-0.5 rounded-[6px] text-[#474542]">CSS</span>
               </div>
-              <p className="text-slate-400 font-sans text-[11px]">Forces content after this element onto a brand new page:</p>
-              <pre className="overflow-x-auto text-[11px] leading-relaxed text-emerald-400">
+              <p className="text-[#5c5955] font-sans text-[11px]">Forces content after this element onto a brand new page:</p>
+              <pre className="overflow-x-auto text-[11px] leading-relaxed text-[#242322] bg-white p-3 rounded-[8px] border border-[#e6e3dd]">
 {`.page-break {
   page-break-after: always;
   break-after: page;
@@ -488,13 +489,13 @@ export default function HtmlToPdfPage() {
             </div>
 
             {/* Snippet 2 */}
-            <div className="p-4 bg-slate-900 text-slate-200 rounded-xl space-y-2">
-              <div className="text-blue-400 font-bold font-sans text-xs flex items-center justify-between">
+            <div className="p-4 bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322] rounded-[12px] space-y-2">
+              <div className="text-[#242322] font-semibold font-sans text-xs flex items-center justify-between">
                 <span>2. Prevent Awkward Card / Row Splits</span>
-                <span className="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-slate-400">CSS</span>
+                <span className="text-[10px] bg-white border border-[#e6e3dd] px-2 py-0.5 rounded-[6px] text-[#474542]">CSS</span>
               </div>
-              <p className="text-slate-400 font-sans text-[11px]">Prevents tables, signatures, or cards from being sliced across pages:</p>
-              <pre className="overflow-x-auto text-[11px] leading-relaxed text-emerald-400">
+              <p className="text-[#5c5955] font-sans text-[11px]">Prevents tables, signatures, or cards from being sliced across pages:</p>
+              <pre className="overflow-x-auto text-[11px] leading-relaxed text-[#242322] bg-white p-3 rounded-[8px] border border-[#e6e3dd]">
 {`.card, tr, .signature-box {
   page-break-inside: avoid;
   break-inside: avoid;
@@ -503,13 +504,13 @@ export default function HtmlToPdfPage() {
             </div>
 
             {/* Snippet 3 */}
-            <div className="p-4 bg-slate-900 text-slate-200 rounded-xl space-y-2">
-              <div className="text-blue-400 font-bold font-sans text-xs flex items-center justify-between">
+            <div className="p-4 bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322] rounded-[12px] space-y-2">
+              <div className="text-[#242322] font-semibold font-sans text-xs flex items-center justify-between">
                 <span>3. Preserve Background Colors &amp; Fills</span>
-                <span className="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-slate-400">CSS</span>
+                <span className="text-[10px] bg-white border border-[#e6e3dd] px-2 py-0.5 rounded-[6px] text-[#474542]">CSS</span>
               </div>
-              <p className="text-slate-400 font-sans text-[11px]">Forces browsers to print table header colors and badges:</p>
-              <pre className="overflow-x-auto text-[11px] leading-relaxed text-emerald-400">
+              <p className="text-[#5c5955] font-sans text-[11px]">Forces browsers to print table header colors and badges:</p>
+              <pre className="overflow-x-auto text-[11px] leading-relaxed text-[#242322] bg-white p-3 rounded-[8px] border border-[#e6e3dd]">
 {`* {
   -webkit-print-color-adjust: exact !important;
   print-color-adjust: exact !important;
@@ -518,13 +519,13 @@ export default function HtmlToPdfPage() {
             </div>
 
             {/* Snippet 4 */}
-            <div className="p-4 bg-slate-900 text-slate-200 rounded-xl space-y-2">
-              <div className="text-blue-400 font-bold font-sans text-xs flex items-center justify-between">
+            <div className="p-4 bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322] rounded-[12px] space-y-2">
+              <div className="text-[#242322] font-semibold font-sans text-xs flex items-center justify-between">
                 <span>4. Repeat Table Headers on Every Page</span>
-                <span className="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-slate-400">CSS</span>
+                <span className="text-[10px] bg-white border border-[#e6e3dd] px-2 py-0.5 rounded-[6px] text-[#474542]">CSS</span>
               </div>
-              <p className="text-slate-400 font-sans text-[11px]">Ensures multi-page invoice tables repeat header titles automatically:</p>
-              <pre className="overflow-x-auto text-[11px] leading-relaxed text-emerald-400">
+              <p className="text-[#5c5955] font-sans text-[11px]">Ensures multi-page invoice tables repeat header titles automatically:</p>
+              <pre className="overflow-x-auto text-[11px] leading-relaxed text-[#242322] bg-white p-3 rounded-[8px] border border-[#e6e3dd]">
 {`thead {
   display: table-header-group;
 }
@@ -537,79 +538,79 @@ tfoot {
         </section>
 
         {/* Step-by-Step Guide */}
-        <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
+        <section className="bg-white rounded-[14px] border border-[#e6e3dd] p-6 sm:p-8 space-y-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="p-2 rounded-lg bg-blue-50 text-blue-600">
+              <span className="p-2 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322]">
                 <BookOpen className="w-5 h-5" />
               </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+              <h2 className="fz-display text-xl sm:text-2xl text-[#242322]">
                 How to Convert HTML or URL to PDF in 3 Easy Steps
               </h2>
             </div>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-[#474542]">
               Transform any web link, markup, or template into a beautifully formatted PDF document in under 10 seconds:
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
-              <div className="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center text-sm shadow-xs">
+            <div className="p-5 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] space-y-3">
+              <div className="w-8 h-8 rounded-[8px] bg-[#242322] text-white font-semibold flex items-center justify-center text-sm">
                 1
               </div>
-              <h3 className="font-bold text-slate-900 text-base">Paste URL or HTML Code</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Enter any public website URL in the <strong>Fetch from URL</strong> tab, paste raw HTML &amp; CSS into the <strong>Code Editor</strong>, or upload a local <code className="text-blue-600 font-semibold">.html</code> file.
+              <h3 className="font-semibold text-[#242322] text-base">Paste URL or HTML Code</h3>
+              <p className="text-xs sm:text-sm text-[#474542] leading-relaxed">
+                Enter any public website URL in the <strong>Fetch from URL</strong> tab, paste raw HTML &amp; CSS into the <strong>Code Editor</strong>, or upload a local <code className="text-[#242322] font-semibold">.html</code> file.
               </p>
             </div>
 
-            <div className="p-5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
-              <div className="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center text-sm shadow-xs">
+            <div className="p-5 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] space-y-3">
+              <div className="w-8 h-8 rounded-[8px] bg-[#242322] text-white font-semibold flex items-center justify-center text-sm">
                 2
               </div>
-              <h3 className="font-bold text-slate-900 text-base">Configure Paper &amp; Margins</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <h3 className="font-semibold text-[#242322] text-base">Configure Paper &amp; Margins</h3>
+              <p className="text-xs sm:text-sm text-[#474542] leading-relaxed">
                 Choose your paper format (A4, Letter, Legal), orientation (Portrait or Landscape), margins, and zoom level. The live paper sheet preview updates in real time.
               </p>
             </div>
 
-            <div className="p-5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
-              <div className="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center text-sm shadow-xs">
+            <div className="p-5 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] space-y-3">
+              <div className="w-8 h-8 rounded-[8px] bg-[#242322] text-white font-semibold flex items-center justify-center text-sm">
                 3
               </div>
-              <h3 className="font-bold text-slate-900 text-base">Export Instant or Vector PDF</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <h3 className="font-semibold text-[#242322] text-base">Export Instant or Vector PDF</h3>
+              <p className="text-xs sm:text-sm text-[#474542] leading-relaxed">
                 Click <strong>Download PDF</strong> for an instant direct file download, or click <strong>Vector Print</strong> for 100% crisp vector fonts, selectable text, and clickable links.
               </p>
             </div>
           </div>
         </section>
 
-        {/* Deep-Dive FAQ Accordion Section (Matching PAN & Signature Tools) */}
-        <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
+        {/* Deep-Dive FAQ Accordion Section */}
+        <section className="bg-white rounded-[14px] border border-[#e6e3dd] p-6 sm:p-8 space-y-6">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <HelpCircle className="w-5 h-5 text-blue-600" />
-              <h2 className="text-xl sm:text-2xl font-black text-slate-900">
+              <HelpCircle className="w-5 h-5 text-[#242322]" />
+              <h2 className="fz-display text-xl sm:text-2xl text-[#242322]">
                 Frequently Asked Questions (HTML &amp; URL to PDF)
               </h2>
             </div>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-[#474542]">
               Clear answers to the most common questions about URL fetching, page breaking, CSS background colors, and document security:
             </p>
           </div>
 
-          <div className="divide-y divide-slate-200">
+          <div className="divide-y divide-[#e6e3dd]">
             {HTML_TO_PDF_FAQS.map((faq, idx) => (
               <details key={idx} className="group py-4 cursor-pointer" open={idx < 2}>
-                <summary className="flex items-center justify-between font-bold text-slate-900 text-base group-hover:text-blue-600 transition-colors list-none">
+                <summary className="flex items-center justify-between font-semibold text-[#242322] text-base hover:underline list-none">
                   <span className="flex items-start gap-2.5">
-                    <span className="text-blue-600 font-black shrink-0 text-sm">Q{idx + 1}.</span>
+                    <span className="font-mono text-[#b8322c] font-semibold shrink-0 text-sm">Q{idx + 1}.</span>
                     <span>{faq.question}</span>
                   </span>
-                  <ChevronRight className="w-4 h-4 text-slate-500 group-open:rotate-90 transition-transform shrink-0 ml-4" />
+                  <ChevronRight className="w-4 h-4 text-[#5c5955] group-open:rotate-90 transition-transform shrink-0 ml-4" />
                 </summary>
-                <p className="mt-3 text-sm text-slate-600 leading-relaxed pl-7 pr-4">
+                <p className="mt-3 text-sm text-[#474542] leading-relaxed pl-7 pr-4">
                   {faq.answer}
                 </p>
               </details>
@@ -618,15 +619,15 @@ tfoot {
         </section>
 
         {/* High-Traffic Search Keywords & Supported Queries Matrix (Goldmine SEO) */}
-        <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-4">
-          <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-            <Sparkles className="w-5 h-5 text-blue-600" />
-            <h2 className="text-base sm:text-lg font-black text-slate-900">
+        <section className="bg-white rounded-[14px] border border-[#e6e3dd] p-6 sm:p-8 space-y-4">
+          <div className="flex items-center gap-2 border-b border-[#e6e3dd] pb-3">
+            <Sparkles className="w-5 h-5 text-[#c93b35]" />
+            <h2 className="fz-display text-base sm:text-lg text-[#242322]">
               High Search Intent Queries &bull; HTML &amp; Webpage PDF Conversion
             </h2>
           </div>
 
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+          <p className="text-xs sm:text-sm text-[#474542] leading-relaxed font-medium">
             FileZenith’s in-browser conversion engine is calibrated for high-performance developer workflows, invoice printing, and public web article archiving:
           </p>
 
@@ -663,7 +664,7 @@ tfoot {
             ].map((kw, i) => (
               <span
                 key={i}
-                className="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200/80 text-[10px] font-bold text-slate-600 hover:text-blue-600 transition-colors"
+                className="px-2.5 py-1 rounded-full bg-[#f5f4f1] border border-[#e6e3dd] text-[10px] font-medium text-[#474542]"
               >
                 {kw}
               </span>
@@ -671,16 +672,16 @@ tfoot {
           </div>
         </section>
 
-        {/* Related Document & PDF Tools Hub (Matching FileZenith Standards) */}
-        <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
+        {/* Related Document & PDF Tools Hub */}
+        <section className="bg-white rounded-[14px] border border-[#e6e3dd] p-6 sm:p-8 space-y-6">
           <div className="space-y-1">
-            <span className="text-xs font-black uppercase tracking-wider text-blue-600">
+            <span className="fz-eyebrow block">
               Productivity &amp; Document Suite
             </span>
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900">
+            <h2 className="fz-display text-xl sm:text-2xl text-[#242322]">
               Explore More Fast In-Browser File Tools
             </h2>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-[#474542]">
               Every tool on FileZenith operates 100% inside your browser memory for uncompromising privacy and speed:
             </p>
           </div>
@@ -688,88 +689,88 @@ tfoot {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <Link
               href="/tools/online-signature-maker"
-              className="group p-4 rounded-xl border border-slate-200 hover:border-blue-500 bg-slate-50 hover:bg-white transition-all shadow-2xs hover:shadow-sm flex flex-col justify-between"
+              className="group p-4 rounded-[12px] border border-[#e6e3dd] hover:border-[#242322] bg-[#faf9f7] hover:bg-white transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center gap-2 mb-2">
-                  <div className="p-1.5 rounded-lg bg-blue-100 text-blue-700">
+                  <div className="p-1.5 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322]">
                     <FileText className="w-4 h-4" />
                   </div>
-                  <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition-colors">
+                  <h3 className="font-semibold text-[#242322] text-sm group-hover:underline">
                     Online Signature Maker
                   </h3>
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-[#474542] leading-relaxed">
                   Draw or type authentic digital signatures and export as transparent PNG or 300 DPI JPEG.
                 </p>
               </div>
-              <div className="mt-3 flex items-center gap-1 text-xs text-blue-600 font-bold group-hover:translate-x-1 transition-transform">
+              <div className="mt-3 flex items-center gap-1 text-xs text-[#242322] font-semibold group-hover:translate-x-1 transition-transform">
                 <span>Create Signature &rarr;</span>
               </div>
             </Link>
 
             <Link
               href="/pdf/compress"
-              className="group p-4 rounded-xl border border-slate-200 hover:border-emerald-500 bg-slate-50 hover:bg-white transition-all shadow-2xs hover:shadow-sm flex flex-col justify-between"
+              className="group p-4 rounded-[12px] border border-[#e6e3dd] hover:border-[#242322] bg-[#faf9f7] hover:bg-white transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center gap-2 mb-2">
-                  <div className="p-1.5 rounded-lg bg-emerald-100 text-emerald-700">
+                  <div className="p-1.5 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322]">
                     <Layers className="w-4 h-4" />
                   </div>
-                  <h3 className="font-bold text-slate-900 text-sm group-hover:text-emerald-600 transition-colors">
+                  <h3 className="font-semibold text-[#242322] text-sm group-hover:underline">
                     Compress PDF Online
                   </h3>
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-[#474542] leading-relaxed">
                   Reduce PDF document file size by up to 80% without losing readable text sharpness.
                 </p>
               </div>
-              <div className="mt-3 flex items-center gap-1 text-xs text-emerald-600 font-bold group-hover:translate-x-1 transition-transform">
+              <div className="mt-3 flex items-center gap-1 text-xs text-[#242322] font-semibold group-hover:translate-x-1 transition-transform">
                 <span>Compress PDF &rarr;</span>
               </div>
             </Link>
 
             <Link
               href="/pdf/merge"
-              className="group p-4 rounded-xl border border-slate-200 hover:border-purple-500 bg-slate-50 hover:bg-white transition-all shadow-2xs hover:shadow-sm flex flex-col justify-between"
+              className="group p-4 rounded-[12px] border border-[#e6e3dd] hover:border-[#242322] bg-[#faf9f7] hover:bg-white transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center gap-2 mb-2">
-                  <div className="p-1.5 rounded-lg bg-purple-100 text-purple-700">
+                  <div className="p-1.5 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322]">
                     <Layers className="w-4 h-4" />
                   </div>
-                  <h3 className="font-bold text-slate-900 text-sm group-hover:text-purple-600 transition-colors">
+                  <h3 className="font-semibold text-[#242322] text-sm group-hover:underline">
                     Merge PDF Documents
                   </h3>
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-[#474542] leading-relaxed">
                   Combine multiple PDF pages, marksheets, and receipts into one uniform master file.
                 </p>
               </div>
-              <div className="mt-3 flex items-center gap-1 text-xs text-purple-600 font-bold group-hover:translate-x-1 transition-transform">
+              <div className="mt-3 flex items-center gap-1 text-xs text-[#242322] font-semibold group-hover:translate-x-1 transition-transform">
                 <span>Merge Files &rarr;</span>
               </div>
             </Link>
 
             <Link
               href="/pdf/pdf-to-word"
-              className="group p-4 rounded-xl border border-slate-200 hover:border-amber-500 bg-slate-50 hover:bg-white transition-all shadow-2xs hover:shadow-sm flex flex-col justify-between"
+              className="group p-4 rounded-[12px] border border-[#e6e3dd] hover:border-[#242322] bg-[#faf9f7] hover:bg-white transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center gap-2 mb-2">
-                  <div className="p-1.5 rounded-lg bg-amber-100 text-amber-700">
+                  <div className="p-1.5 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322]">
                     <FileCheck className="w-4 h-4" />
                   </div>
-                  <h3 className="font-bold text-slate-900 text-sm group-hover:text-amber-600 transition-colors">
+                  <h3 className="font-semibold text-[#242322] text-sm group-hover:underline">
                     PDF to Word DOCX
                   </h3>
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-[#474542] leading-relaxed">
                   Convert PDF documents into fully editable Microsoft Word (.docx) files 100% offline.
                 </p>
               </div>
-              <div className="mt-3 flex items-center gap-1 text-xs text-amber-600 font-bold group-hover:translate-x-1 transition-transform">
+              <div className="mt-3 flex items-center gap-1 text-xs text-[#242322] font-semibold group-hover:translate-x-1 transition-transform">
                 <span>Convert to DOCX &rarr;</span>
               </div>
             </Link>

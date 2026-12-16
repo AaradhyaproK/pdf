@@ -115,14 +115,14 @@ export function Footer() {
   return (
     <footer
       id="main-footer"
-      className="w-full bg-white text-slate-600 border-t border-slate-200/80 pt-10 sm:pt-16 pb-10 px-4 sm:px-8 mt-auto"
+      className="w-full bg-[#1e1d1c] text-[#d6d3ce] border-t border-[#353431] py-16 px-4 sm:px-8 mt-auto"
     >
-      <div className="max-w-7xl mx-auto space-y-8 sm:space-y-10">
+      <div className="max-w-7xl mx-auto space-y-10">
         {/* Unified Single-DOM Brand + 4 Responsive Accordion/Grid Columns */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-8 lg:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-8">
           {/* Column 1: Brand Identity */}
-          <div className="bg-slate-50/70 sm:bg-transparent p-4 sm:p-0 rounded-2xl sm:rounded-none border border-slate-200/70 sm:border-none space-y-3 sm:space-y-4">
-            <Link prefetch={false} href="/" className="flex items-center gap-2 group w-fit">
+          <div className="bg-[#292826] sm:bg-transparent p-5 sm:p-0 rounded-xl sm:rounded-none border border-[#353431] sm:border-none space-y-4">
+            <Link prefetch={false} href="/" className="flex items-center gap-2.5 group w-fit">
               <img
                 src="/filezenith-logo.png"
                 alt="FileZenith Logo"
@@ -130,39 +130,39 @@ export function Footer() {
                 height={32}
                 loading="lazy"
                 decoding="async"
-                className="w-8 h-8 object-contain"
+                className="w-8 h-8 object-contain rounded-md bg-white p-0.5"
               />
-              <span className="font-black text-xl tracking-tight text-slate-900">FileZenith</span>
+              <span className="font-semibold text-xl tracking-[-0.03em] text-white">FileZenith</span>
             </Link>
 
-            <p className="text-xs text-slate-600 leading-relaxed font-medium">
+            <p className="text-xs text-[#d6d3ce] leading-relaxed">
               Free browser-based PDF, image, and utility studio. Processed locally in your browser where supported without file uploads to FileZenith storage servers.
             </p>
 
             <Link
               prefetch={false}
               href="/data-processing"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-[11px] font-bold hover:bg-emerald-100 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] bg-[#292826] border border-[#3f3d3a] text-white text-[12px] font-medium hover:border-[#5c5955] transition-colors"
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#34d399]" aria-hidden="true" />
               <span>Local Processing Disclosure</span>
             </Link>
 
-            <div className="space-y-1 pt-1 text-xs font-semibold text-slate-700">
+            <div className="space-y-1.5 pt-1 text-xs font-medium text-[#d6d3ce]">
               <a
                 href="mailto:contact@filezenith.com"
-                className="flex items-center gap-2 py-1.5 min-h-[28px] hover:text-indigo-600 transition-colors"
+                className="flex items-center gap-2 py-1 min-h-[28px] hover:text-white transition-colors"
               >
-                <Mail className="w-3.5 h-3.5 text-slate-600" aria-hidden="true" />
+                <Mail className="w-3.5 h-3.5 text-[#d6d3ce]" aria-hidden="true" />
                 <span>contact@filezenith.com</span>
               </a>
               <a
                 href="https://www.instagram.com/file_zenith/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 py-1.5 min-h-[28px] hover:text-rose-600 transition-colors"
+                className="flex items-center gap-2 py-1 min-h-[28px] hover:text-white transition-colors"
               >
-                <ExternalLink className="w-3.5 h-3.5 text-slate-600" aria-hidden="true" />
+                <ExternalLink className="w-3.5 h-3.5 text-[#d6d3ce]" aria-hidden="true" />
                 <span>Follow on Instagram @file_zenith</span>
               </a>
             </div>
@@ -174,10 +174,10 @@ export function Footer() {
               <input type="checkbox" id={`fz-fcol-${col.id}`} defaultChecked={idx === 0} className="sr-only" />
               <label htmlFor={`fz-fcol-${col.id}`} className="fz-flab">
                 <span className="flex items-center gap-2">
-                  <ColumnIcon id={col.id} className={col.accentClass} />
+                  <ColumnIcon id={col.id} className="text-[#d6d3ce]" />
                   <span>{col.title}</span>
                 </span>
-                <ChevronDown className="w-4 h-4 text-slate-600 sm:hidden" aria-hidden="true" />
+                <ChevronDown className="w-4 h-4 text-[#d6d3ce] sm:hidden" aria-hidden="true" />
               </label>
 
               <ul className="fz-ful">
@@ -195,17 +195,17 @@ export function Footer() {
           ))}
         </div>
 
-        {/* Download Web App Promo Card */}
-        <div className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-indigo-600 via-purple-600 to-rose-600 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+        {/* Download Web App Promo Card (Elevated Warm Charcoal #292826) */}
+        <div className="p-5 sm:p-6 rounded-xl bg-[#292826] border border-[#353431] flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3 text-center sm:text-left">
-            <div className="p-2.5 sm:p-3 rounded-2xl bg-white/15 shrink-0 hidden sm:block">
-              <Smartphone className="w-6 h-6 text-white" aria-hidden="true" />
+            <div className="p-2.5 rounded-lg bg-[#353431] text-white shrink-0 hidden sm:block">
+              <Smartphone className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
-              <h2 className="text-sm sm:text-base font-black text-white">
+              <h2 className="text-sm sm:text-base font-semibold text-white">
                 Install FileZenith Web App (PWA)
               </h2>
-              <p className="text-[11px] sm:text-xs text-white/90 font-medium">
+              <p className="text-xs text-[#d6d3ce]">
                 Launch local PDF, image, and utility tools in a fast Home Screen window without cloud upload queues.
               </p>
             </div>
@@ -213,21 +213,21 @@ export function Footer() {
           <Link
             prefetch={false}
             href="/download-app"
-            className="w-full sm:w-auto px-5 py-2.5 bg-white hover:bg-slate-50 text-slate-900 rounded-xl font-black text-xs sm:text-sm shadow-md transition-all text-center shrink-0 cursor-pointer"
+            className="w-full sm:w-auto px-5 py-2.5 min-h-[40px] inline-flex items-center justify-center bg-white hover:bg-[#faf9f7] text-[#242322] rounded-[6px] font-medium text-xs sm:text-sm transition-colors text-center shrink-0 cursor-pointer"
           >
             View App Install Guide
           </Link>
         </div>
 
         {/* Footer Bottom Legal & Copyright Bar */}
-        <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-medium text-slate-600">
+        <div className="pt-6 border-t border-[#353431] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#d6d3ce]">
           <p className="text-center sm:text-left">
             © {new Date().getFullYear()} FileZenith. Product of{' '}
             <a
               href="https://www.snab.co.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold text-slate-800 hover:text-indigo-700 hover:underline transition-colors"
+              className="font-semibold text-white hover:underline transition-colors"
             >
               Snab Innovations
             </a>

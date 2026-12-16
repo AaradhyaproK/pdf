@@ -220,7 +220,7 @@ export default function PdfToExcelPage() {
               {/* Extraction Strategy Tabs */}
               <div className="space-y-2">
                 <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                  <Sliders className="w-3.5 h-3.5 text-indigo-600" />
+                  <Sliders className="w-3.5 h-3.5 text-[#b8322c]" />
                   Table Detection Strategy
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -285,7 +285,7 @@ export default function PdfToExcelPage() {
                 {/* Sheet Layout */}
                 <div className="space-y-2">
                   <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                    <Layers className="w-3.5 h-3.5 text-indigo-600" />
+                    <Layers className="w-3.5 h-3.5 text-[#b8322c]" />
                     Multi-Page Sheet Layout
                   </label>
                   <div className="grid grid-cols-2 gap-2 p-1 bg-slate-200/50 rounded-2xl border border-white/60">
@@ -373,7 +373,7 @@ export default function PdfToExcelPage() {
                       />
                       <div>
                         <span className="text-xs font-bold text-slate-900 block flex items-center gap-1">
-                          <Hash className="w-3.5 h-3.5 text-indigo-600" /> Auto-Parse Real Numbers
+                          <Hash className="w-3.5 h-3.5 text-[#b8322c]" /> Auto-Parse Real Numbers
                         </span>
                         <span className="text-[11px] text-slate-500 font-medium">
                           Converts numeric text to real Excel numbers for instant =SUM() calculations.
@@ -519,7 +519,7 @@ export default function PdfToExcelPage() {
                       <span className="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full font-bold whitespace-nowrap">
                         {result.totalRows} Rows Detected
                       </span>
-                      <span className="text-xs bg-indigo-50 text-indigo-700 border border-indigo-200 px-2.5 py-0.5 rounded-full font-bold whitespace-nowrap">
+                      <span className="text-xs font-mono bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd] px-2.5 py-0.5 rounded-[6px] whitespace-nowrap">
                         {result.totalCols} Columns
                       </span>
                     </div>

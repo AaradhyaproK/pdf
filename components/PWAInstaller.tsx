@@ -104,18 +104,18 @@ export function PWAInstaller() {
   if (isInstalled || !showInstallBanner) return null;
 
   return (
-    <div className="fixed bottom-24 left-4 right-4 sm:bottom-4 sm:left-auto sm:right-4 z-50 sm:max-w-sm bg-slate-900 text-white p-4.5 rounded-3xl shadow-2xl border border-slate-800 space-y-3 animate-in slide-in-from-bottom duration-300">
+    <div className="fixed bottom-24 left-4 right-4 sm:bottom-4 sm:left-auto sm:right-4 z-50 sm:max-w-sm bg-[#1e1d1c] text-white p-4.5 rounded-[14px] shadow-2xl border border-[#353431] space-y-3 animate-in slide-in-from-bottom duration-300">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-indigo-600 flex items-center justify-center text-white shrink-0 shadow-md">
+          <div className="w-10 h-10 rounded-[10px] bg-[#c93b35] flex items-center justify-center text-white shrink-0">
             <Smartphone className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
-            <h4 className="text-xs font-black text-white flex items-center gap-1.5">
+            <h4 className="text-xs font-medium text-white flex items-center gap-1.5">
               <span>Install FileZenith App</span>
-              <span className="text-[9px] bg-indigo-500/30 text-indigo-200 px-1.5 py-0.5 rounded font-extrabold">Web App</span>
+              <span className="text-[9px] font-mono uppercase bg-[#292826] text-[#d6d3ce] border border-[#353431] px-1.5 py-0.5 rounded-[6px]">Web App</span>
             </h4>
-            <p className="text-[11px] text-slate-300 font-medium mt-0.5">
+            <p className="text-[11px] text-[#d6d3ce] mt-0.5">
               {isIOS
                 ? 'Add FileZenith to your iPhone / iPad Home Screen for fast access to browser tools.'
                 : 'Install FileZenith for quick Home Screen access to cached browser-based tools.'}
@@ -125,7 +125,7 @@ export function PWAInstaller() {
         <button
           type="button"
           onClick={handleDismiss}
-          className="text-slate-300 hover:text-white p-1 rounded-lg transition-colors cursor-pointer"
+          className="text-[#a8a49e] hover:text-white p-1.5 rounded-[6px] transition-colors cursor-pointer"
           aria-label="Dismiss install banner"
           title="Dismiss"
         >
@@ -135,13 +135,13 @@ export function PWAInstaller() {
 
       {/* iOS Safari Mobile Instruction Banner */}
       {isIOS ? (
-        <div className="bg-slate-800/90 p-3 rounded-2xl border border-slate-700 text-xs text-slate-200 space-y-1.5">
-          <p className="font-bold text-indigo-300 flex items-center gap-1">
-            <Share className="w-3.5 h-3.5 text-indigo-400" /> How to install on iOS Safari:
+        <div className="bg-[#292826] p-3 rounded-[10px] border border-[#353431] text-xs text-[#d6d3ce] space-y-1.5">
+          <p className="font-medium text-white flex items-center gap-1">
+            <Share className="w-3.5 h-3.5 text-[#c93b35]" /> How to install on iOS Safari:
           </p>
-          <ol className="list-decimal list-inside text-[11px] text-slate-300 space-y-1 font-semibold">
+          <ol className="list-decimal list-inside text-[11px] text-[#d6d3ce] space-y-1">
             <li>Tap the <strong className="text-white">Share</strong> button at bottom of Safari</li>
-            <li>Scroll down & tap <strong className="text-white">"Add to Home Screen"</strong></li>
+            <li>Scroll down &amp; tap <strong className="text-white">&quot;Add to Home Screen&quot;</strong></li>
           </ol>
         </div>
       ) : (
@@ -149,13 +149,13 @@ export function PWAInstaller() {
         <div className="flex items-center gap-2 pt-1">
           <button
             onClick={handleInstallClick}
-            className="flex-1 py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs shadow-md transition-all flex items-center justify-center gap-1.5"
+            className="flex-1 py-2.5 px-4 rounded-[8px] bg-white hover:bg-[#faf9f7] text-[#242322] font-medium text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <Download className="w-4 h-4" /> Install App to Home Screen
           </button>
           <button
             onClick={handleDismiss}
-            className="py-3 px-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs transition-colors"
+            className="py-2.5 px-3.5 rounded-[8px] bg-[#292826] hover:bg-[#353431] border border-[#353431] text-[#d6d3ce] font-medium text-xs transition-colors cursor-pointer"
           >
             Later
           </button>

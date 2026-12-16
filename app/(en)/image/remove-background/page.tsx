@@ -281,7 +281,7 @@ export default function RemoveBackgroundPage() {
               <div className="space-y-2">
                 <label className="text-xs font-bold text-slate-700 flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
-                    <Sliders className="w-4 h-4 text-indigo-600" />
+                    <Sliders className="w-4 h-4 text-[#b8322c]" />
                     Detection Sensitivity (Tolerance: {tolerance})
                   </span>
                 </label>
@@ -291,23 +291,23 @@ export default function RemoveBackgroundPage() {
                   max="70"
                   value={tolerance}
                   onChange={(e) => setTolerance(Number(e.target.value))}
-                  className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                  className="w-full h-2 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                  <Palette className="w-4 h-4 text-indigo-600" />
+                <label className="text-xs font-medium text-[#474542] flex items-center gap-1.5">
+                  <Palette className="w-4 h-4 text-[#b8322c]" />
                   Background Format
                 </label>
                 <div className="grid grid-cols-3 gap-2">
                   <button
                     type="button"
                     onClick={() => setBgFormat('transparent')}
-                    className={`py-2 rounded-xl text-xs font-bold border transition-all ${
+                    className={`py-2 rounded-[8px] text-xs font-medium border transition-colors cursor-pointer ${
                       bgFormat === 'transparent'
-                        ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
-                        : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                        ? 'border-[#242322] bg-[#f5f4f1] text-[#242322]'
+                        : 'border-[#e6e3dd] bg-white text-[#474542] hover:bg-[#faf9f7]'
                     }`}
                   >
                     Transparent
@@ -315,10 +315,10 @@ export default function RemoveBackgroundPage() {
                   <button
                     type="button"
                     onClick={() => setBgFormat('white')}
-                    className={`py-2 rounded-xl text-xs font-bold border transition-all ${
+                    className={`py-2 rounded-[8px] text-xs font-medium border transition-colors cursor-pointer ${
                       bgFormat === 'white'
-                        ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
-                        : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                        ? 'border-[#242322] bg-[#f5f4f1] text-[#242322]'
+                        : 'border-[#e6e3dd] bg-white text-[#474542] hover:bg-[#faf9f7]'
                     }`}
                   >
                     White
@@ -326,10 +326,10 @@ export default function RemoveBackgroundPage() {
                   <button
                     type="button"
                     onClick={() => setBgFormat('color')}
-                    className={`py-2 rounded-xl text-xs font-bold border transition-all ${
+                    className={`py-2 rounded-[8px] text-xs font-medium border transition-colors cursor-pointer ${
                       bgFormat === 'color'
-                        ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
-                        : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                        ? 'border-[#242322] bg-[#f5f4f1] text-[#242322]'
+                        : 'border-[#e6e3dd] bg-white text-[#474542] hover:bg-[#faf9f7]'
                     }`}
                   >
                     Custom
@@ -340,12 +340,12 @@ export default function RemoveBackgroundPage() {
 
             {bgFormat === 'color' && (
               <div className="space-y-1">
-                <label className="text-xs font-bold text-slate-700">Custom Backdrop Color</label>
+                <label className="text-xs font-medium text-[#474542]">Custom Backdrop Color</label>
                 <input
                   type="color"
                   value={customBgColor}
                   onChange={(e) => setCustomBgColor(e.target.value)}
-                  className="w-full h-10 rounded-xl cursor-pointer border border-slate-200 bg-white p-1"
+                  className="w-full h-10 rounded-[8px] cursor-pointer border border-[#e6e3dd] bg-white p-1"
                 />
               </div>
             )}
@@ -353,9 +353,9 @@ export default function RemoveBackgroundPage() {
             <button
               onClick={handleRemoveBG}
               disabled={isProcessing}
-              className="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold text-base shadow-md shadow-indigo-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-4 fz-btn-primary text-base"
             >
-              <Sparkles className="w-5 h-5 text-indigo-200" />
+              <Sparkles className="w-5 h-5 text-[#c93b35]" />
               <span>{isProcessing ? 'Removing Background...' : 'Remove Background Now'}</span>
             </button>
           </div>
@@ -363,11 +363,11 @@ export default function RemoveBackgroundPage() {
 
         {/* Interactive Brush, Restore & Zoom Pixel Perfection Canvas Workspace */}
         {resultBlob && (
-          <div className="space-y-4 pt-6 border-t border-slate-200 animate-in fade-in duration-200">
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-indigo-50/80 border border-indigo-100">
+          <div className="space-y-4 pt-6 border-t border-[#e6e3dd] animate-in fade-in duration-200">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd]">
               <div>
-                <h4 className="font-extrabold text-slate-900 flex items-center gap-2 text-sm sm:text-base">
-                  <Scissors className="w-5 h-5 text-indigo-600" />
+                <h4 className="font-medium text-[#242322] flex items-center gap-2 text-sm sm:text-base">
+                  <Scissors className="w-5 h-5 text-[#b8322c]" />
                   Interactive Touch & Brush Precision Editor
                 </h4>
                 <p className="text-xs text-slate-600 mt-0.5">
@@ -405,10 +405,10 @@ export default function RemoveBackgroundPage() {
                   <button
                     type="button"
                     onClick={() => setActiveTool('restore')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all ${
+                    className={`px-3 py-1.5 rounded-[7px] text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
                       activeTool === 'restore'
-                        ? 'bg-indigo-600 text-white shadow-xs'
-                        : 'text-slate-700 hover:bg-slate-200'
+                        ? 'bg-[#242322] text-white'
+                        : 'text-[#474542] hover:bg-[#e6e3dd]'
                     }`}
                   >
                     <Paintbrush className="w-3.5 h-3.5" />
@@ -471,9 +471,9 @@ export default function RemoveBackgroundPage() {
               </div>
 
               {/* Brush Size Slider */}
-              <div className="flex items-center gap-3 pt-2 border-t border-slate-100">
-                <span className="text-xs font-bold text-slate-600 shrink-0">
-                  Brush Size: <span className="text-indigo-600">{brushSize}px</span>
+              <div className="flex items-center gap-3 pt-2 border-t border-[#e6e3dd]">
+                <span className="text-xs font-medium text-[#474542] shrink-0">
+                  Brush Size: <span className="font-mono font-semibold text-[#b8322c]">{brushSize}px</span>
                 </span>
                 <input
                   type="range"
@@ -481,7 +481,7 @@ export default function RemoveBackgroundPage() {
                   max="80"
                   value={brushSize}
                   onChange={(e) => setBrushSize(Number(e.target.value))}
-                  className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                  className="w-full h-2 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
                 />
               </div>
             </div>

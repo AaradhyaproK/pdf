@@ -507,36 +507,36 @@ function ToolDeepDiveEditorial({ deepDive }: { deepDive: ToolDeepDive | null }) 
 
   if (deepDive) {
     return (
-      <section className="bg-white border border-slate-200/90 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xs space-y-6 text-slate-700">
-        <div className="border-b border-slate-100 pb-4 space-y-1">
-          <div className="flex items-center gap-2 text-indigo-600 text-xs font-black uppercase tracking-wider">
+      <section className="bg-white border border-[#e6e3dd] rounded-[14px] p-6 sm:p-8 space-y-6 text-[#474542]">
+        <div className="border-b border-[#e6e3dd] pb-4 space-y-1">
+          <div className="flex items-center gap-2 fz-eyebrow">
             <BookOpen className="w-4 h-4 shrink-0" />
             <span>{deepDive.badge}</span>
           </div>
-          <h2 className="text-lg sm:text-2xl font-black text-slate-900 leading-snug">
+          <h2 className="fz-display text-xl sm:text-2xl text-[#242322] leading-snug">
             {deepDive.heading}
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#5c5955] leading-relaxed">
             {deepDive.subheading}
           </p>
         </div>
 
-        <div className="space-y-6 text-xs sm:text-sm leading-relaxed font-medium">
+        <div className="space-y-6 text-sm leading-relaxed">
           {deepDive.sections.map((sec, sIdx) => (
             <div key={sIdx} className="space-y-2.5">
-              <h3 className="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
-                <span className="w-6 h-6 rounded-lg bg-indigo-50 text-indigo-600 font-black text-xs flex items-center justify-center shrink-0">
+              <h3 className="text-base font-semibold text-[#242322] flex items-center gap-2">
+                <span className="w-6 h-6 rounded-[6px] bg-[#242322] text-white font-semibold text-xs flex items-center justify-center shrink-0">
                   {sIdx + 1}
                 </span>
                 <span>{sec.title.replace(/^\d+[\.\)]\s*/, '')}</span>
               </h3>
               {sec.paragraphs.map((p, pIdx) => (
-                <p key={pIdx} className="text-slate-600 leading-relaxed">
+                <p key={pIdx} className="text-[#474542] leading-relaxed">
                   {p}
                 </p>
               ))}
               {sec.bullets && sec.bullets.length > 0 && (
-                <ul className="list-disc pl-5 space-y-1.5 text-slate-600">
+                <ul className="list-disc pl-5 space-y-1.5 text-[#474542]">
                   {sec.bullets.map((b, bIdx) => (
                     <li key={bIdx} className="leading-relaxed">
                       {b}
@@ -545,22 +545,22 @@ function ToolDeepDiveEditorial({ deepDive }: { deepDive: ToolDeepDive | null }) 
                 </ul>
               )}
               {sec.table && (
-                <div className="overflow-x-auto my-3 rounded-2xl border border-slate-200 shadow-2xs">
-                  <table className="w-full text-left text-xs border-collapse">
+                <div className="overflow-x-auto my-3 rounded-[12px] border border-[#e6e3dd]">
+                  <table className="w-full text-left text-xs sm:text-sm border-collapse">
                     <thead>
-                      <tr className="bg-slate-100 text-slate-900 border-b border-slate-200">
+                      <tr className="bg-[#f5f4f1] text-[#242322] border-b border-[#e6e3dd]">
                         {sec.table.headers.map((h, hIdx) => (
-                          <th key={hIdx} className="p-3 font-black uppercase text-[10px] tracking-wider">
+                          <th key={hIdx} className="p-3 font-semibold text-xs">
                             {h}
                           </th>
                         ))}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-[#e6e3dd]">
                       {sec.table.rows.map((row, rIdx) => (
-                        <tr key={rIdx} className={rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}>
+                        <tr key={rIdx} className={rIdx % 2 === 0 ? 'bg-white' : 'bg-[#faf9f7]'}>
                           {row.map((cell, cIdx) => (
-                            <td key={cIdx} className="p-3 text-slate-700 leading-normal font-medium">
+                            <td key={cIdx} className="p-3 text-[#474542] leading-normal">
                               {cell}
                             </td>
                           ))}
@@ -723,7 +723,7 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
     ].includes(slug);
 
   return (
-    <div className="w-full space-y-6 sm:space-y-10 mt-6 sm:mt-12 pt-6 sm:pt-10 border-t border-slate-200/80 text-slate-700">
+    <div className="w-full space-y-8 mt-8 pt-8 border-t border-[#e6e3dd] text-[#474542]">
       {/* Inject Structured Data JSON-LD Schemas */}
       {schemas.map((schema, idx) => (
         <script
@@ -735,20 +735,20 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
       ))}
 
       {/* Tool Overview Card */}
-      <section className="space-y-3 bg-white border border-slate-200/90 rounded-2xl sm:rounded-3xl p-4 sm:p-8 shadow-2xs">
-        <div className="flex items-center gap-2">
-          <div className="p-1.5 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100 shrink-0">
-            <Sparkles className="w-4 h-4 text-indigo-600" />
+      <section className="space-y-3 bg-[#f5f4f1] border border-[#e6e3dd] rounded-[14px] p-6 sm:p-8">
+        <div className="flex items-center gap-2.5">
+          <div className="p-1.5 rounded-[8px] bg-white text-[#242322] border border-[#e6e3dd] shrink-0">
+            <Sparkles className="w-4 h-4 text-[#242322]" aria-hidden="true" />
           </div>
-          <h2 className="text-base sm:text-2xl font-black text-slate-900">
+          <h2 className="fz-display text-lg sm:text-2xl text-[#242322]">
             About {cleanTitle}
           </h2>
         </div>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+        <p className="text-sm text-[#374151] leading-relaxed">
           {tool.description}
         </p>
         {deepDive?.subheading && (
-          <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-medium">
+          <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed">
             {deepDive.subheading}
           </p>
         )}
@@ -756,11 +756,11 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
 
       {/* How-To Step-by-Step Guide */}
       <section className="space-y-4">
-        <div className="text-center max-w-2xl mx-auto space-y-1 sm:space-y-2">
-          <h2 className="text-lg sm:text-2xl font-black text-slate-900">
+        <div className="text-center max-w-2xl mx-auto space-y-1.5">
+          <h2 className="fz-display text-xl sm:text-2xl text-[#242322]">
             How to Use {cleanTitle}
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 font-medium">
+          <p className="text-xs sm:text-sm text-[#4b5563]">
             {isFileTool
               ? `Follow these simple steps to process your ${fileTerm} securely on your device.`
               : isCalculator
@@ -769,22 +769,22 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
           {tool.howToSteps.map((step, idx) => (
             <div
               key={idx}
-              className="relative bg-white border border-slate-200/90 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-2xs hover:shadow-md transition-all space-y-2.5 flex flex-col justify-between"
+              className="relative bg-[#f5f4f1] border border-[#e6e3dd] rounded-[14px] p-5 sm:p-6 space-y-3 flex flex-col justify-between"
             >
               <div className="flex items-center justify-between">
-                <div className="px-3 py-1 rounded-xl bg-indigo-600 text-white font-black text-xs shadow-xs">
+                <div className="px-3 py-1 rounded-[6px] bg-[#242322] text-white font-semibold text-xs">
                   Step {idx + 1}
                 </div>
               </div>
               <div className="space-y-1">
-                <h3 className="text-sm sm:text-base font-black text-slate-900">
+                <h3 className="text-sm sm:text-base font-semibold text-[#242322]">
                   {step.title}
                 </h3>
-                <p className="text-xs text-slate-600 font-medium leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#374151] leading-relaxed">
                   {step.text}
                 </p>
               </div>
@@ -796,41 +796,41 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
       {/* Feature Comparison Table */}
       {tool.comparisonTable && (
         <section className="space-y-4">
-          <div className="text-center max-w-2xl mx-auto space-y-1 sm:space-y-2">
-            <h2 className="text-lg sm:text-2xl font-black text-slate-900">
+          <div className="text-center max-w-2xl mx-auto space-y-1.5">
+            <h2 className="fz-display text-xl sm:text-2xl text-[#242322]">
               Why Choose FileZenith?
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 font-medium">
+            <p className="text-xs sm:text-sm text-[#4b5563]">
               {isFileTool
                 ? `See how FileZenith browser processing compares against standard cloud ${fileTerm} converters.`
                 : 'See how FileZenith compares against standard online alternatives.'}
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl sm:rounded-3xl border border-slate-200 bg-white shadow-2xs">
+          <div className="overflow-x-auto rounded-[14px] border border-[#e6e3dd] bg-white">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50">
-                  <th className="p-3 sm:p-4 font-black text-slate-900">Feature</th>
-                  <th className="p-3 sm:p-4 font-black text-indigo-700 flex items-center gap-1">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <tr className="border-b border-[#e6e3dd] bg-[#f5f4f1]">
+                  <th className="p-3 sm:p-4 font-semibold text-[#242322]">Feature</th>
+                  <th className="p-3 sm:p-4 font-semibold text-[#242322] flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#10b981] shrink-0" />
                     FileZenith
                   </th>
-                  <th className="p-3 sm:p-4 font-bold text-slate-500">
+                  <th className="p-3 sm:p-4 font-medium text-[#4b5563]">
                     {isFileTool ? 'Standard Cloud Converters' : 'Other Online Tools'}
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#e6e3dd]">
                 {tool.comparisonTable.map((row, idx) => (
-                  <tr key={idx} className="hover:bg-slate-50/60">
-                    <td className="p-3 sm:p-4 font-extrabold text-slate-900">
+                  <tr key={idx} className="hover:bg-[#faf9f7]">
+                    <td className="p-3 sm:p-4 font-semibold text-[#242322]">
                       {row.feature}
                     </td>
-                    <td className="p-3 sm:p-4 font-extrabold text-emerald-700 bg-emerald-50/30">
+                    <td className="p-3 sm:p-4 font-semibold text-[#242322] bg-[#f5f4f1]">
                       {row.omnitool}
                     </td>
-                    <td className="p-3 sm:p-4 text-slate-500 font-medium">
+                    <td className="p-3 sm:p-4 text-[#5c5955]">
                       {row.standardCloud}
                     </td>
                   </tr>
@@ -841,62 +841,61 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
         </section>
       )}
 
-      {/* Comprehensive In-Depth Editorial Guide (800+ Words for Superior SEO & E-E-A-T) */}
+      {/* Comprehensive In-Depth Editorial Guide */}
       <ToolDeepDiveEditorial deepDive={deepDive} />
 
-      {/* Frequently Asked Questions (People Also Ask Targeted) — Compulsory 8+ FAQs */}
-      <section className="space-y-4 sm:space-y-6">
-        <div className="text-center max-w-2xl mx-auto space-y-1.5 sm:space-y-2">
-          <h2 className="text-xl sm:text-3xl font-extrabold text-slate-900">
+      {/* Frequently Asked Questions */}
+      <section className="space-y-5">
+        <div className="text-center max-w-2xl mx-auto space-y-1.5">
+          <span className="fz-eyebrow block">Common Questions</span>
+          <h2 className="fz-display text-2xl sm:text-3xl text-[#242322]">
             Frequently Asked Questions
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 font-medium">
+          <p className="text-xs sm:text-sm text-[#5c5955]">
             Everything you need to know about {tool.title} privacy, speed, and limits.
           </p>
         </div>
 
-        <div className="max-w-3xl mx-auto space-y-2.5 sm:space-y-3">
+        <div className="max-w-3xl mx-auto space-y-3">
           {completeFaqs.map((faq, idx) => {
             const isOpen = openFaqs.has(idx);
             return (
               <div
                 key={idx}
-                className={`rounded-2xl border transition-all duration-150 overflow-hidden cursor-pointer ${
+                className={`rounded-[12px] border transition-colors overflow-hidden cursor-pointer ${
                   isOpen
-                    ? 'border-indigo-300 bg-indigo-50/20 shadow-2xs ring-1 ring-indigo-200/40'
-                    : 'border-slate-200/80 bg-white hover:bg-slate-50/60'
+                    ? 'border-[#d6d3ce] bg-[#f5f4f1]'
+                    : 'border-[#e6e3dd] bg-white hover:border-[#d6d3ce]'
                 }`}
               >
                 <button
                   type="button"
                   onClick={() => toggleFaq(idx)}
-                  className="w-full p-3.5 sm:p-5 flex items-center justify-between text-left gap-3 cursor-pointer select-none"
+                  className="w-full p-4 sm:p-5 flex items-center justify-between text-left gap-3 cursor-pointer select-none"
                   aria-expanded={isOpen}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className={`text-xs sm:text-sm font-black shrink-0 ${isOpen ? 'text-indigo-700' : 'text-slate-600'}`}>
+                    <span className={`text-xs sm:text-sm font-mono font-semibold shrink-0 ${isOpen ? 'text-[#242322]' : 'text-[#5c5955]'}`}>
                       Q{idx + 1}.
                     </span>
-                    <span className="text-xs sm:text-base font-extrabold text-slate-900 leading-snug">
+                    <span className="text-sm sm:text-base font-semibold text-[#242322] leading-snug">
                       {faq.question}
                     </span>
                   </div>
                   <div className={`p-1.5 rounded-full shrink-0 transition-transform duration-150 ${
-                    isOpen ? 'rotate-180 bg-indigo-100 text-indigo-700' : 'bg-slate-100 text-slate-600'
+                    isOpen ? 'rotate-180 bg-[#242322] text-white' : 'bg-[#f5f4f1] text-[#242322]'
                   }`}>
                     <ChevronDown className="w-4 h-4" aria-hidden="true" />
                   </div>
                 </button>
 
                 <div
-                  className={`px-3.5 pb-3.5 sm:px-5 sm:pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed font-medium pt-2 border-t border-indigo-100/60 ${
+                  className={`px-4 pb-4 sm:px-5 sm:pb-5 text-sm text-[#474542] leading-relaxed pt-3 border-t border-[#e6e3dd] ${
                     isOpen ? 'block' : 'hidden'
                   }`}
                   aria-hidden={!isOpen}
                 >
-                  <div className="pl-3.5 sm:pl-5 border-l-2 border-indigo-400/80">
-                    {faq.answer}
-                  </div>
+                  {faq.answer}
                 </div>
               </div>
             );
@@ -906,53 +905,51 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
 
       {/* Recommended Step-by-Step Guides & Articles */}
       {recommendedArticles.length > 0 && (
-        <section className="space-y-4 sm:space-y-6 pt-2">
+        <section className="space-y-4 pt-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="p-1.5 rounded-xl bg-rose-50 text-rose-600 border border-rose-100 shrink-0">
-                <BookOpen className="w-4 h-4 text-rose-600" />
-              </div>
-              <h2 className="text-base sm:text-2xl font-black text-slate-900">
-                Recommended Step-by-Step Guides & Articles
+              <BookOpen className="w-4 h-4 text-[#242322]" aria-hidden="true" />
+              <h2 className="fz-display text-lg sm:text-2xl text-[#242322]">
+                Recommended Step-by-Step Guides &amp; Articles
               </h2>
             </div>
             <Link
               href="/blog"
               prefetch={false}
-              className="text-xs font-black text-rose-600 hover:text-rose-800 flex items-center gap-1"
+              className="text-xs font-semibold text-[#242322] hover:underline flex items-center gap-1"
             >
               <span>All Guides</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {recommendedArticles.map((art, idx) => (
               <Link
                 key={idx}
                 href={art.url}
-                className="p-3.5 sm:p-5 bg-white border border-slate-200/90 rounded-2xl shadow-2xs hover:border-rose-300 hover:shadow-md transition-all group flex flex-col justify-between space-y-3 active:scale-[0.99]"
+                className="p-4 sm:p-5 bg-white border border-[#e6e3dd] rounded-[14px] hover:border-[#242322] hover:shadow-[0_6px_18px_rgba(36,35,34,0.06)] transition-all group flex flex-col justify-between space-y-3"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-1.5">
-                    <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 group-hover:bg-rose-50 group-hover:text-rose-700 transition-colors">
+                    <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322]">
                       {art.badge}
                     </span>
                     {art.readTime && (
-                      <span className="text-[10px] font-semibold text-slate-600 flex items-center gap-1">
+                      <span className="text-xs font-medium text-[#5c5955] flex items-center gap-1">
                         <Clock className="w-3 h-3" aria-hidden="true" />
                         {art.readTime}
                       </span>
                     )}
                   </div>
-                  <h3 className="text-xs sm:text-sm font-black text-slate-900 group-hover:text-rose-600 transition-colors line-clamp-2 leading-snug">
+                  <h3 className="text-sm font-semibold text-[#242322] group-hover:underline line-clamp-2 leading-snug">
                     {art.title}
                   </h3>
-                  <p className="text-[11px] text-slate-500 font-medium line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-[#474542] line-clamp-2 leading-relaxed">
                     {art.desc}
                   </p>
                 </div>
-                <div className="pt-2 flex items-center text-[10px] font-black text-rose-600 group-hover:underline">
+                <div className="pt-2 flex items-center text-xs font-semibold text-[#242322] group-hover:underline">
                   <span>Read Full Guide &rarr;</span>
                 </div>
               </Link>
@@ -962,33 +959,33 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
       )}
 
       {/* Related Tools Internal Links Section */}
-      <section className="space-y-4 sm:space-y-6 pt-2">
+      <section className="space-y-4 pt-2">
         <div className="flex items-center justify-between">
-          <h2 className="text-base sm:text-2xl font-black text-slate-900">
+          <h2 className="fz-display text-lg sm:text-2xl text-[#242322]">
             Explore Related FileZenith Tools
           </h2>
-          <Link href="/" prefetch={false} className="text-xs font-black text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+          <Link href="/" prefetch={false} className="text-xs font-semibold text-[#242322] hover:underline flex items-center gap-1">
             <span>View All</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {relatedTools.map((rel, idx) => (
             <Link
               key={idx}
               href={rel.slug}
-              className="p-3.5 sm:p-5 bg-white border border-slate-200/90 rounded-2xl shadow-2xs hover:border-indigo-300 hover:shadow-md transition-all group flex flex-col justify-between space-y-3 active:scale-[0.99]"
+              className="p-4 sm:p-5 bg-[#f5f4f1] border border-[#e6e3dd] rounded-[14px] hover:bg-white hover:border-[#242322] transition-all group flex flex-col justify-between space-y-3"
             >
               <div className="space-y-1.5">
-                <span className="text-xs font-black text-indigo-700 group-hover:underline block leading-snug">
+                <span className="text-sm font-semibold text-[#242322] group-hover:underline block leading-snug">
                   {rel.name}
                 </span>
-                <p className="text-[11px] text-slate-500 font-medium leading-relaxed">
+                <p className="text-xs text-[#474542] leading-relaxed">
                   {rel.desc}
                 </p>
               </div>
-              <div className="pt-2 flex items-center text-[10px] font-black text-slate-600 group-hover:text-indigo-700">
+              <div className="pt-2 flex items-center text-xs font-semibold text-[#242322]">
                 <span>Use Tool Now &rarr;</span>
               </div>
             </Link>

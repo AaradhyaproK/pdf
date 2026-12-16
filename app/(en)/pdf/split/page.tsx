@@ -203,9 +203,9 @@ export default function SplitPDFPage() {
         />
 
         {isLoadingPages && (
-          <div className="p-8 text-center bg-white rounded-3xl border border-slate-200 shadow-sm space-y-3">
-            <RefreshCw className="w-8 h-8 text-indigo-600 animate-spin mx-auto" />
-            <p className="text-sm font-bold text-slate-700">Rendering High-Resolution PDF Pages...</p>
+          <div className="p-8 text-center bg-white rounded-[14px] border border-[#e6e3dd] space-y-3">
+            <RefreshCw className="w-8 h-8 text-[#b8322c] animate-spin mx-auto" />
+            <p className="text-sm font-medium text-[#242322]">Rendering High-Resolution PDF Pages...</p>
           </div>
         )}
 
@@ -230,7 +230,7 @@ export default function SplitPDFPage() {
             <button
               onClick={handleSplit}
               disabled={isProcessing || selectedPages.length === 0}
-              className="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-black text-sm sm:text-base shadow-xl shadow-indigo-600/20 disabled:opacity-40 transition-all cursor-pointer flex items-center justify-center gap-2"
+              className="w-full py-4 fz-btn-primary text-sm sm:text-base disabled:opacity-40"
             >
               <Scissors className="w-4 h-4" />
               <span>

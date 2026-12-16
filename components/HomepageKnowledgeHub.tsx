@@ -135,39 +135,36 @@ const TOTAL_GUIDES_COUNT = KNOWLEDGE_CLUSTERS.reduce((acc, c) => acc + c.guides.
 
 export function HomepageKnowledgeHub() {
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-10">
       {/* 1. Header with Editorial Authority Signals */}
-      <div className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-10 shadow-2xs space-y-6">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-100 pb-6">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-extrabold">
-              <BookOpen className="w-3.5 h-3.5 text-indigo-600" />
-              <span>Editorial Knowledge Base &amp; Technical Manuals</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight">
-              In-Depth Guides, Official Exam Specs &amp; Technical Tutorials
+      <div className="space-y-8">
+        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 border-b border-[#e6e3dd] pb-6">
+          <div className="space-y-2.5">
+            <span className="fz-eyebrow block">Editorial Knowledge Base &amp; Manuals</span>
+            <h2 className="fz-display text-2xl sm:text-4xl text-[#242322] leading-[1.15]">
+              In-Depth Guides, Exam Specs &amp; Tutorials
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 font-medium max-w-2xl leading-relaxed">
-              Every tool on FileZenith is backed by comprehensive, step-by-step guides researched against official portal notifications, document standards, and mathematical formulas.
+            <p className="text-sm sm:text-base text-[#474542] max-w-2xl leading-relaxed">
+              Every tool on FileZenith is backed by step-by-step guides researched against official portal notifications, document standards, and clear formulas.
             </p>
           </div>
 
           <Link
             href="/blog"
-            className="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs shadow-md transition-all flex items-center gap-2 shrink-0 group active:scale-95"
+            className="fz-btn-primary shrink-0"
           >
             <span>Explore All {TOTAL_GUIDES_COUNT} Guides</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
 
         {/* 2. Top 4 Featured Cornerstone Guides */}
         <div>
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-black uppercase tracking-wider text-slate-500">
+            <h3 className="text-xs font-mono uppercase tracking-[0.06em] text-[#5c5955]">
               Featured In-Depth Walkthroughs
             </h3>
-            <span className="text-xs font-bold text-slate-600">
+            <span className="text-xs font-medium text-[#5c5955]">
               {TOTAL_GUIDES_COUNT} Comprehensive Articles Available
             </span>
           </div>
@@ -175,7 +172,7 @@ export function HomepageKnowledgeHub() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {FEATURED_GUIDES.map((post) => (
               <article key={post.slug} className="fz-kh-card group">
-                <div className="relative h-40 w-full bg-slate-900 overflow-hidden">
+                <div className="relative h-40 w-full bg-[#faf9f7] overflow-hidden border-b border-[#e6e3dd]">
                   <img
                     src={post.image}
                     alt={post.title}
@@ -183,10 +180,10 @@ export function HomepageKnowledgeHub() {
                     height={338}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                    className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200"
                   />
                   <div className="absolute top-2.5 left-2.5">
-                    <span className="text-[10px] font-extrabold bg-slate-900/80 text-white px-2 py-0.5 rounded-md border border-white/20">
+                    <span className="text-[11px] font-medium bg-[#111111] text-white px-2.5 py-0.5 rounded-full">
                       {post.badge}
                     </span>
                   </div>
@@ -194,16 +191,16 @@ export function HomepageKnowledgeHub() {
 
                 <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between text-[11px] font-bold text-slate-500">
-                      <span className="text-indigo-600 font-extrabold">{post.category}</span>
-                      <span className="text-slate-600">{post.readTime}</span>
+                    <div className="flex items-center justify-between text-xs font-medium text-[#4b5563]">
+                      <span className="text-[#111111] font-semibold">{post.category}</span>
+                      <span>{post.readTime}</span>
                     </div>
 
-                    <h4 className="text-sm font-black text-slate-900 group-hover:text-indigo-600 transition-colors leading-snug line-clamp-2">
+                    <h4 className="text-sm font-semibold text-[#111111] group-hover:underline leading-snug line-clamp-2">
                       <a href={`/blog/${post.slug}`}>{post.title}</a>
                     </h4>
 
-                    <p className="text-xs text-slate-600 font-medium leading-relaxed line-clamp-2">
+                    <p className="text-xs text-[#4b5563] leading-relaxed line-clamp-2">
                       {typeof post.desc === 'string' && post.desc.includes('₹')
                         ? post.desc.split('₹').map((part, idx, arr) =>
                             idx < arr.length - 1 ? <span key={idx}>{part}<span className="inr-sym">₹</span></span> : part
@@ -212,11 +209,11 @@ export function HomepageKnowledgeHub() {
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-slate-200/60 flex items-center justify-between text-xs">
-                    <span className="text-[11px] font-medium text-slate-600">{post.updatedDate}</span>
+                  <div className="pt-3 border-t border-[#f3f4f6] flex items-center justify-between text-xs">
+                    <span className="text-[#6b7280]">{post.updatedDate}</span>
                     <a
                       href={`/blog/${post.slug}`}
-                      className="font-extrabold text-indigo-600 group-hover:text-indigo-700"
+                      className="font-semibold text-[#111111] hover:underline"
                     >
                       Read →
                     </a>
@@ -227,44 +224,44 @@ export function HomepageKnowledgeHub() {
           </div>
         </div>
 
-        {/* 3. Comprehensive 4-Category Directory (All Guides Crawlable by Search Engines) */}
-        <div className="pt-6 border-t border-slate-100 space-y-6">
+        {/* 3. Comprehensive 4-Category Directory */}
+        <div className="pt-4 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 className="text-lg font-black text-slate-900">
+              <h3 className="fz-display text-lg sm:text-xl text-[#111111]">
                 Browse Complete Guides Library by Domain
               </h3>
-              <p className="text-xs text-slate-500 font-medium">
-                Direct access to all {TOTAL_GUIDES_COUNT} specialized articles, regulatory specifications, and technical reference manuals.
+              <p className="text-xs sm:text-sm text-[#4b5563]">
+                Direct access to all {TOTAL_GUIDES_COUNT} specialized articles, regulatory specifications, and technical manuals.
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-extrabold w-fit">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#111111] border border-[#e5e7eb] text-xs font-medium w-fit">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#10b981]" aria-hidden="true" />
               100% Free • Primary Sources Cited
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {KNOWLEDGE_CLUSTERS.map((cluster) => {
               const Icon = cluster.icon;
               return (
                 <div key={cluster.id} className="fz-kh-cluster">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <div className={`p-2 rounded-xl ${cluster.iconBg}`}>
-                        <Icon className="w-4 h-4" />
+                      <div className="p-2 rounded-[8px] bg-[#f5f5f5] border border-[#e5e7eb] text-[#111111]">
+                        <Icon className="w-4 h-4" aria-hidden="true" />
                       </div>
-                      <span className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border ${cluster.badgeColor}`}>
+                      <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#f5f5f5] border border-[#e5e7eb] text-[#111111]">
                         {cluster.guides.length} Guides
                       </span>
                     </div>
 
                     <div>
-                      <h4 className="text-sm font-black text-slate-900 leading-snug">{cluster.title}</h4>
-                      <p className="text-[11px] text-slate-500 font-medium leading-relaxed mt-1">{cluster.description}</p>
+                      <h4 className="text-sm font-semibold text-[#111111] leading-snug">{cluster.title}</h4>
+                      <p className="text-xs text-[#4b5563] leading-relaxed mt-1">{cluster.description}</p>
                     </div>
 
-                    <ul className="space-y-2 pt-2 border-t border-slate-200/60">
+                    <ul className="space-y-2 pt-2 border-t border-[#f3f4f6]">
                       {cluster.guides.map((guide) => (
                         <li key={guide.slug}>
                           <a href={`/blog/${guide.slug}`}>{guide.title}</a>
@@ -273,11 +270,11 @@ export function HomepageKnowledgeHub() {
                     </ul>
                   </div>
 
-                  <div className="pt-2 border-t border-slate-200/60">
+                  <div className="pt-2 border-t border-[#f3f4f6]">
                     <Link
                       prefetch={false}
                       href="/blog"
-                      className="text-xs font-bold text-indigo-600 hover:text-indigo-700 flex items-center justify-between"
+                      className="text-xs font-semibold text-[#111111] hover:underline flex items-center justify-between"
                     >
                       <span>Explore this cluster</span>
                       <span>→</span>
