@@ -67,43 +67,43 @@
   },
   {
     "source": "/social",
-    "destination": "/social-tools",
+    "destination": "/image-tools",
     "statusCode": 301,
     "cluster": "Category Hub Alias Consolidation"
   },
   {
     "source": "/social/youtube-downloader",
-    "destination": "/social-tools",
+    "destination": "/image-tools",
     "statusCode": 301,
     "cluster": "Retired Social Downloader Redirect"
   },
   {
     "source": "/social/youtube-shorts-downloader",
-    "destination": "/social-tools",
+    "destination": "/image-tools",
     "statusCode": 301,
     "cluster": "Retired Social Downloader Redirect"
   },
   {
     "source": "/social/twitter-downloader",
-    "destination": "/social-tools",
+    "destination": "/image-tools",
     "statusCode": 301,
     "cluster": "Retired Social Downloader Redirect"
   },
   {
     "source": "/social/linkedin-downloader",
-    "destination": "/social-tools",
+    "destination": "/image-tools",
     "statusCode": 301,
     "cluster": "Retired Social Downloader Redirect"
   },
   {
     "source": "/social/instagram-downloader",
-    "destination": "/social-tools",
+    "destination": "/image-tools",
     "statusCode": 301,
     "cluster": "Retired Social Downloader Redirect"
   },
   {
     "source": "/social/instagram-reels-downloader",
-    "destination": "/social-tools",
+    "destination": "/image-tools",
     "statusCode": 301,
     "cluster": "Retired Social Downloader Redirect"
   }

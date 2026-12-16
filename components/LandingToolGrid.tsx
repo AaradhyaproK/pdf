@@ -414,21 +414,6 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['jee photo resizer', 'cuet photo resizer', 'nta photo date of taking stamp', 'jee main'],
   },
   {
-    id: 'instagram-caption-copier',
-    name: 'Instagram Caption & Bio Formatter',
-    slug: '/social/instagram-caption-copier',
-    desc: 'Format clean line breaks, invisible spaces & aesthetic bio captions for Instagram & TikTok.',
-    category: 'social',
-    tags: ['social', 'utility'],
-    icon: MessageSquare,
-    badge: 'IG Bio',
-    colorClass: 'text-pink-600',
-    iconBgClass: 'bg-pink-50 text-pink-600 border-pink-100 group-hover:bg-pink-600 group-hover:text-white',
-    hoverTitleClass: 'group-hover:text-pink-600',
-    badgeStyle: 'bg-pink-50 text-pink-700 border-pink-200',
-    keywords: ['instagram caption', 'clean line breaks', 'invisible space instagram', 'ig bio font', 'aesthetic captions'],
-  },
-  {
     id: 'youtube-thumbnail-downloader',
     name: 'YouTube Thumbnail Downloader (1080p Full HD)',
     slug: '/social/youtube-thumbnail-downloader',
@@ -464,59 +449,6 @@ export const ALL_TOOLS: ToolItem[] = [
     hoverTitleClass: 'group-hover:text-emerald-600',
     badgeStyle: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     keywords: ['mask aadhaar', 'masked aadhaar', 'hide aadhaar digits', 'aadhaar kyc offline'],
-  },
-  {
-    id: 'habit-tracker-planner',
-    name: 'Printable Habit Tracker & Goal Planner PDF',
-    slug: '/pdf/habit-tracker-planner',
-    desc: 'Design 30-day habit planners, New Year resolution sheets & daily routines in print-ready vector A4 PDF.',
-    category: 'pdf',
-    tags: ['organize'],
-    icon: Calendar,
-    badge: 'Printable A4',
-    colorClass: 'text-indigo-600',
-    iconBgClass: 'bg-indigo-50 text-indigo-600 border-indigo-100 group-hover:bg-indigo-600 group-hover:text-white',
-    hoverTitleClass: 'group-hover:text-indigo-600',
-    badgeStyle: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-    keywords: ['habit tracker', 'printable habit tracker', 'new year resolution', 'planner pdf', 'daily goal sheet'],
-  },
-  {
-    id: 'polaroid-maker',
-    name: 'Polaroid & Vintage Memory Card Maker',
-    slug: '/image/polaroid-maker',
-    desc: 'Turn couple photos & memories into vintage Polaroid cards with handwritten captions & date stamps.',
-    category: 'image',
-    tags: ['image'],
-    icon: Camera,
-    badge: 'Valentine Ready',
-    colorClass: 'text-rose-600',
-    iconBgClass: 'bg-rose-50 text-rose-600 border-rose-100 group-hover:bg-rose-600 group-hover:text-white',
-    hoverTitleClass: 'group-hover:text-rose-600',
-    badgeStyle: 'bg-rose-50 text-rose-700 border-rose-200',
-    keywords: ['polaroid maker', 'vintage photo card', 'valentine card', 'couple photo frame', 'photobooth strip'],
-  },
-  {
-    id: 'greeting-card-maker',
-    name: 'Printable Greeting & Love Card Maker',
-    slug: '/image/greeting-card-maker',
-    desc: 'Design romantic love cards, anniversary vows & birthday greetings with personal photos. Export A4 bi-fold PDF & 300 DPI PNG.',
-    category: 'image',
-    tags: ['image'],
-    icon: Heart,
-    badge: 'Printable A4',
-    colorClass: 'text-rose-600',
-    iconBgClass: 'bg-rose-50 text-rose-600 border-rose-100 group-hover:bg-rose-600 group-hover:text-white',
-    hoverTitleClass: 'group-hover:text-rose-600',
-    badgeStyle: 'bg-rose-50 text-rose-700 border-rose-200',
-    keywords: [
-      'greeting card maker',
-      'printable greeting card',
-      'love card maker',
-      'anniversary card maker',
-      'birthday card printable',
-      'folding card a4',
-      'bifold card template'
-    ],
   },
   {
     id: 'visa-photo-maker',
@@ -844,20 +776,6 @@ export const ALL_TOOLS: ToolItem[] = [
     badgeStyle: 'bg-indigo-50 text-indigo-700 border-indigo-200',
   },
   {
-    id: 'glassmorphism-generator',
-    name: 'Glassmorphism CSS Generator',
-    slug: '/utility/glassmorphism-generator',
-    desc: 'Design beautiful frosted glass UI effects and generate CSS instantly.',
-    category: 'utility',
-    tags: ['utility'],
-    icon: Hexagon,
-    badge: 'UI Tool',
-    colorClass: 'text-teal-600',
-    iconBgClass: 'bg-teal-50 text-teal-600 border-teal-100 group-hover:bg-teal-600 group-hover:text-white',
-    hoverTitleClass: 'group-hover:text-teal-600',
-    badgeStyle: 'bg-teal-50 text-teal-700 border-teal-200',
-  },
-  {
     id: 'color-palette-extractor',
     name: 'Image Color Picker & Palette',
     slug: '/image/color-palette-extractor',
@@ -1061,20 +979,6 @@ export const ALL_TOOLS: ToolItem[] = [
     iconBgClass: 'bg-emerald-50 text-emerald-600 border-emerald-100 group-hover:bg-emerald-600 group-hover:text-white',
     hoverTitleClass: 'group-hover:text-emerald-600',
     badgeStyle: 'bg-rose-50 text-rose-700 border-rose-200',
-  },
-  {
-    id: 'fancy-text-generator',
-    name: 'Fancy Text Generator',
-    slug: '/utility/fancy-text-generator',
-    desc: '30+ stylish Unicode fonts, gothic, cursive, bold & gaming tags for IG bio.',
-    category: 'utility',
-    tags: ['utility'],
-    icon: Sparkles,
-    badge: '30+ Styles',
-    colorClass: 'text-emerald-600',
-    iconBgClass: 'bg-emerald-50 text-emerald-600 border-emerald-100 group-hover:bg-emerald-600 group-hover:text-white',
-    hoverTitleClass: 'group-hover:text-emerald-600',
-    badgeStyle: 'bg-purple-50 text-purple-700 border-purple-200',
   },
   {
     id: 'password-generator',
@@ -1808,8 +1712,8 @@ export function LandingToolGrid() {
 
         {/* Category Hubs Shortcut Links */}
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2">
-          <span className="text-[10px] uppercase tracking-wider text-slate-400 font-extrabold flex items-center gap-1">
-            <Layers className="w-3 h-3 text-slate-400" />
+          <span className="text-[10px] uppercase tracking-wider text-slate-600 font-extrabold flex items-center gap-1">
+            <Layers className="w-3 h-3 text-slate-500" />
             Topical Category Hubs:
           </span>
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full no-scrollbar flex-wrap justify-center px-1">
@@ -1825,25 +1729,13 @@ export function LandingToolGrid() {
               <Calculator className="w-3.5 h-3.5 text-emerald-600 group-hover:text-white" />
               <span>Daily Utilities</span>
             </Link>
-            <Link href="/social-tools" prefetch={false} className="group fz-hub-pill">
-              <Share2 className="w-3.5 h-3.5 text-pink-600 group-hover:text-white" />
-              <span>Social Tools</span>
-            </Link>
             <Link href="/calculators" prefetch={false} className="group fz-hub-pill">
               <Calculator className="w-3.5 h-3.5 text-emerald-600 group-hover:text-white" />
               <span>Calculators</span>
             </Link>
-            <Link href="/text-tools" prefetch={false} className="group fz-hub-pill">
-              <Type className="w-3.5 h-3.5 text-indigo-600 group-hover:text-white" />
-              <span>Text Tools</span>
-            </Link>
-            <Link href="/developer-tools" prefetch={false} className="group fz-hub-pill">
-              <Code2 className="w-3.5 h-3.5 text-amber-600 group-hover:text-white" />
-              <span>Developer Tools</span>
-            </Link>
-            <Link href="/ai-tools" prefetch={false} className="group fz-hub-pill">
-              <Sparkles className="w-3.5 h-3.5 text-purple-600 group-hover:text-white" />
-              <span>AI Tools</span>
+            <Link href="/private-file-tools" prefetch={false} className="group fz-hub-pill">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 group-hover:text-white" />
+              <span>Private File Tools</span>
             </Link>
             <Link href="/govt-job-tools" prefetch={false} className="group fz-hub-pill">
               <UserCheck className="w-3.5 h-3.5 text-rose-600 group-hover:text-white" />
@@ -1852,6 +1744,12 @@ export function LandingToolGrid() {
             <Link href="/csc-cyber-cafe-tools" prefetch={false} className="group fz-hub-pill bg-amber-50 text-amber-900 hover:bg-amber-600 border-amber-300/80 font-extrabold">
               <Printer className="w-3.5 h-3.5 text-amber-600 group-hover:text-white" />
               <span>CSC &amp; Cyber Cafe Tools</span>
+            </Link>
+            <Link href="/hi" prefetch={false} className="group fz-hub-pill bg-indigo-50 text-indigo-800 hover:bg-indigo-600 border-indigo-200 font-extrabold">
+              <span>हिंदी टूल्स (Hindi)</span>
+            </Link>
+            <Link href="/mr" prefetch={false} className="group fz-hub-pill bg-orange-50 text-orange-800 hover:bg-orange-600 border-orange-200 font-extrabold">
+              <span>मराठी टूल्स (Marathi)</span>
             </Link>
           </div>
         </div>

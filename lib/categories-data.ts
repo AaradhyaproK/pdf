@@ -40,7 +40,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
   'pdf-tools': {
     slug: 'pdf-tools',
     title: 'Free Online PDF Tools: Merge, Split, Compress & Edit PDF Files',
-    metaTitle: 'Free Online PDF Tools: Merge, Compress & Split | FileZenith',
+    metaTitle: 'Online PDF Tools: Merge, Compress & Split | FileZenith',
     metaDescription: 'Free browser PDF tools: merge PDFs, split pages, compress files to 100KB or 200KB, convert PDF to Word DOCX, OCR, and mask Aadhaar locally.',
     h1: 'Free Online PDF Tools & Document Utilities',
     intro: 'Organize, compress, convert, and edit your PDF files directly inside your browser. Powered by WebAssembly and local client-side processing — your confidential documents are never uploaded to any cloud server, with zero file size caps and zero subscriptions.',
@@ -93,13 +93,6 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
           { name: 'Remove PDF Password', slug: '/pdf/remove-password', description: 'Unlock and remove owner passwords from bank statements, payslips, and e-Aadhaar PDFs.', isPopular: true, badge: 'Unlock', iconName: 'Unlock' },
           { name: 'Watermark PDF', slug: '/pdf/watermark', description: 'Overlay custom confidential stamps, logos, or text watermarks across PDF pages.', iconName: 'Stamp' }
         ]
-      },
-      {
-        title: 'Printable Planners & Productivity',
-        description: 'Generate high-resolution vector printable PDFs for habit tracking, study plans, and goals.',
-        tools: [
-          { name: 'Printable Habit & Goal Tracker', slug: '/pdf/habit-tracker-planner', description: 'Design custom 30-day habit trackers, New Year resolution sheets & daily routines in print-ready vector A4 PDF.', isPopular: true, badge: 'Printable A4', iconName: 'Calendar' }
-        ]
       }
     ],
     popularTools: [
@@ -148,7 +141,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
     relatedCategories: [
       { name: 'Image Tools', slug: '/image-tools', desc: 'Compress photos, convert HEIC, and resize passport images.' },
       { name: 'Utility & Calculators', slug: '/utility-tools', desc: 'Financial calculators, converters, and daily productivity tools.' },
-      { name: 'Social Media Tools', slug: '/social-tools', desc: 'WhatsApp direct chat, thumbnail downloads, and bio fonts.' },
+      { name: 'CSC & Cyber Cafe Hub', slug: '/csc-cyber-cafe-tools', desc: 'Aadhaar print, PAN 213×213, and marksheet merger workflows.' },
       { name: 'Govt Job Exam Tools', slug: '/govt-job-tools', desc: 'SSC, UPSC, Aadhaar print, and signature resizers.' }
     ],
     keywords: [
@@ -188,7 +181,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
   'image-tools': {
     slug: 'image-tools',
     title: 'Free Online Image Tools: Compress, Convert, Resize & Edit Images',
-    metaTitle: 'Free Online Image Tools: Compress, Convert & Resize | FileZenith',
+    metaTitle: 'Online Image Tools: Compress & Resize | FileZenith',
     metaDescription: 'Free browser image tools: compress to 20KB or 50KB, resize dimensions, convert HEIC/WebP to JPG, remove backgrounds, and crop passport photos.',
     h1: 'Free Online Image Tools & Compressors',
     intro: 'Process, compress, convert, and resize images directly in your browser. No files uploaded to external servers, no watermark, and no account required.',
@@ -225,7 +218,8 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
           { name: 'Resize Image Dimensions', slug: '/image/resize', description: 'Resize pixel width and height or scale by percentage.', iconName: 'Sliders' },
           { name: 'Pics to PDF Converter', slug: '/image/pics-to-pdf', description: 'Convert multiple photos into a single PDF document.', isPopular: true, badge: 'Popular', iconName: 'Camera' },
           { name: 'AI Background Remover', slug: '/image/remove-background', description: 'Remove photo backgrounds automatically in your browser.', isPopular: true, badge: '100% Local AI', iconName: 'Scissors' },
-          { name: 'Color Palette Extractor', slug: '/image/color-palette-extractor', description: 'Extract dominant hex color codes from any image.', iconName: 'Palette' }
+          { name: 'Color Palette Extractor', slug: '/image/color-palette-extractor', description: 'Extract dominant hex color codes from any image.', iconName: 'Palette' },
+          { name: 'YouTube Thumbnail Downloader', slug: '/social/youtube-thumbnail-downloader', description: 'Download HD & 4K cover thumbnails from public YouTube URLs.', badge: 'HD Covers', iconName: 'Image' }
         ]
       },
       {
@@ -245,14 +239,6 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
           { name: 'UPSC Photo Resizer', slug: '/tools/upsc-photo-resizer', description: '350x350 px OTR square photo format with Name & Date.', badge: 'UPSC OTR', iconName: 'UserCheck' },
           { name: 'NEET Photo Resizer', slug: '/tools/neet-photo-resizer', description: 'NEET passport & postcard 4"x6" photo with DOP stamp.', badge: 'NEET UG', iconName: 'UserCheck' },
           { name: 'Photo Name & Date Generator', slug: '/tools/photo-name-date-generator', description: 'Overlay candidate full name and date on passport photos.', badge: 'Name & Date', iconName: 'Calendar' }
-        ]
-      },
-      {
-        title: 'Creative Memory & Polaroid Cards',
-        description: 'Create aesthetic vintage photo prints, Polaroid cards, and romantic gifts 100% privately.',
-        tools: [
-          { name: 'Printable Greeting & Love Card Maker', slug: '/image/greeting-card-maker', description: 'Design romantic love cards, birthday greetings, and anniversary cards with photos. Export digital PNG or printable bi-fold A4 PDF.', isPopular: true, badge: 'Printable A4', iconName: 'Heart' },
-          { name: 'Polaroid & Memory Card Maker', slug: '/image/polaroid-maker', description: 'Turn couple photos & memories into vintage Polaroid cards with handwritten captions & date stamps. Export high-res PNG or printable A4 PDF.', isPopular: true, badge: 'Valentine Ready', iconName: 'Camera' }
         ]
       }
     ],
@@ -302,7 +288,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
       { name: 'PDF Tools', slug: '/pdf-tools', desc: 'Merge, split, and compress PDF documents.' },
       { name: 'Govt Job Exam Tools', slug: '/govt-job-tools', desc: 'SSC, UPSC, Aadhaar print, and signature resizers.' },
       { name: 'Utility & Calculators', slug: '/utility-tools', desc: 'Calculators, converters, and daily productivity tools.' },
-      { name: 'Social Media Tools', slug: '/social-tools', desc: 'WhatsApp direct chat, thumbnail downloads, and bio fonts.' }
+      { name: 'Private File Tools', slug: '/private-file-tools', desc: 'Zero-upload local PDF redaction, masking & compression tools.' }
     ],
     keywords: [
       'free online image tools',
@@ -342,7 +328,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
   'utility-tools': {
     slug: 'utility-tools',
     title: 'Free Online Utility Tools: Calculators, Converters & Daily Productivity',
-    metaTitle: 'Free Online Utilities: Calculators & Tools | FileZenith',
+    metaTitle: 'Online Utilities, Calculators & Converters | FileZenith',
     metaDescription: 'Free browser utilities: electricity bill, EPF, age, EMI and tax calculators, Apple Pages/Numbers converters, text tools, and developer formatters.',
     h1: 'Free Online Utilities, Calculators & Productivity Tools',
     intro: 'A complete suite of free browser utilities for students, developers, job seekers, and daily productivity. Calculate loans and taxes, convert Apple Pages and Numbers, format text, and generate passwords directly in your browser.',
@@ -385,7 +371,6 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
         tools: [
           { name: 'Word & Character Counter', slug: '/utility/word-counter', description: 'Count words, characters, sentences, paragraphs, and reading time in real-time.', isPopular: true, badge: 'Upgraded', iconName: 'Type' },
           { name: 'Typing Speed Test (WPM Cert)', slug: '/utility/typing-speed-test', description: 'Test typing speed in WPM with accuracy score and downloadable PNG certificate.', isPopular: true, badge: 'Viral Test', iconName: 'Zap' },
-          { name: 'Fancy Text Generator', slug: '/utility/fancy-text-generator', description: 'Generate 30+ stylish Unicode fonts for Instagram bio and WhatsApp.', isPopular: true, badge: 'Cool Fonts', iconName: 'Sparkles' },
           { name: 'Number to Words Converter', slug: '/utility/number-to-words', description: 'Convert numbers into words and currency cheques (USD / INR Lakhs & Crores).', isPopular: true, badge: 'Cheque Tool', iconName: 'DollarSign' },
           { name: 'Text Case Converter', slug: '/utility/case-converter', description: 'Convert text to UPPERCASE, lowercase, Title Case, camelCase, and snake_case.', badge: 'Writing', iconName: 'Type' },
           { name: 'Free Text to Speech (TTS)', slug: '/utility/text-to-speech', description: 'Browser-based voice synthesizer with zero character caps.', badge: 'No Limit', iconName: 'Volume2' }
@@ -401,7 +386,9 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
           { name: 'JSON Formatter & Validator', slug: '/utility/json-formatter', description: 'Format, beautify, minify, and validate JSON data with syntax highlighting.', isPopular: true, badge: 'Popular', iconName: 'Code2' },
           { name: 'Base64 Encoder / Decoder', slug: '/utility/base64', description: 'Encode or decode text, files, and images into Base64 format securely.', isPopular: true, iconName: 'Code2' },
           { name: 'Hash Generator (MD5 / SHA)', slug: '/utility/hash-generator', description: 'Generate MD5, SHA-1, SHA-256 and verify file checksum integrity.', isPopular: true, badge: 'Checksum', iconName: 'Hash' },
-          { name: 'URL Encoder / Decoder', slug: '/utility/url-encoder-decoder', description: 'Encode or decode URLs and inspect query parameters cleanly.', isPopular: true, badge: 'RFC 3986', iconName: 'FileCode' }
+          { name: 'URL Encoder / Decoder', slug: '/utility/url-encoder-decoder', description: 'Encode or decode URLs and inspect query parameters cleanly.', isPopular: true, badge: 'RFC 3986', iconName: 'FileCode' },
+          { name: 'WhatsApp Direct Chat Link', slug: '/social/whatsapp-direct-chat', description: 'Start WhatsApp messages directly without saving contacts on your phone.', badge: 'WhatsApp', iconName: 'MessageSquare' },
+          { name: 'YouTube Tag Extractor', slug: '/social/youtube-tag-extractor', description: 'Inspect public topic tags and keywords from YouTube video URLs.', badge: 'Video Tags', iconName: 'Code2' }
         ]
       }
     ],
@@ -450,7 +437,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
     relatedCategories: [
       { name: 'PDF Tools', slug: '/pdf-tools', desc: 'Merge, split, and compress PDF documents.' },
       { name: 'Image Tools', slug: '/image-tools', desc: 'Compress, convert, and resize images.' },
-      { name: 'Social Media Tools', slug: '/social-tools', desc: 'WhatsApp direct chat, thumbnail downloads, and bio fonts.' },
+      { name: 'Calculators', slug: '/calculators', desc: 'Tax, EMI, SIP, EPF, CGPA, and salary calculators.' },
       { name: 'Govt Job Exam Tools', slug: '/govt-job-tools', desc: 'SSC, UPSC, Aadhaar print, and signature resizers.' }
     ],
     keywords: [
@@ -491,145 +478,6 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
       'base64 encoder decoder image to data url',
       'pomodoro timer 25 min study clock',
       'spin the wheel random winner picker confetti'
-    ]
-  },
-
-  'social-tools': {
-    slug: 'social-tools',
-    title: 'Free Online Social & Creator Tools: YouTube Thumbnails, WhatsApp & Text Utilities',
-    metaTitle: 'Free Social & Creator Tools: YouTube & WhatsApp | FileZenith',
-    metaDescription: 'Free online creator tools: download YouTube thumbnails, extract video tags, start direct WhatsApp chats, format Instagram captions, and build QR codes.',
-    h1: 'Free Online Social Media & Creator Utilities',
-    intro: 'Streamline content publishing and quick messaging workflows without installs or logins. Download HD YouTube covers, extract video metadata, format clean social captions, start unsaved WhatsApp chats, and generate vector QR codes.',
-    subgroups: [
-      {
-        title: 'YouTube, WhatsApp & Social Caption Tools',
-        description: 'Everyday creator and messaging utilities built for speed and convenience.',
-        tools: [
-          { name: 'YouTube Thumbnail Downloader', slug: '/social/youtube-thumbnail-downloader', description: 'Fetch and save HD (1280×720) & 4K YouTube video cover thumbnails.', isPopular: true, badge: 'HD Covers', iconName: 'Image' },
-          { name: 'YouTube Tag Extractor', slug: '/social/youtube-tag-extractor', description: 'Inspect video metadata and extract public topic tags from YouTube URLs.', isPopular: true, badge: 'SEO Tags', iconName: 'Code2' },
-          { name: 'WhatsApp Direct Chat', slug: '/social/whatsapp-direct-chat', description: 'Open direct wa.me WhatsApp chats without saving phone contacts.', isPopular: true, badge: 'Direct Chat', iconName: 'Share2' },
-          { name: 'Instagram Line Break & Caption Copier', slug: '/social/instagram-caption-copier', description: 'Preserve clean spacing and invisible line breaks for Instagram captions and bios.', isPopular: true, badge: 'Captions', iconName: 'Type' }
-        ]
-      },
-      {
-        title: 'Publishing, QR & Privacy Utilities',
-        description: 'Prepare share links, clean hidden photo metadata, and stylize social bios locally.',
-        tools: [
-          { name: 'Custom QR Code Generator', slug: '/utility/qr-generator', description: 'Generate SVG and PNG QR codes linking to profiles, menus, and websites.', isPopular: true, badge: 'Custom QR', iconName: 'QrCode' },
-          { name: 'Fancy Text Generator', slug: '/utility/fancy-text-generator', description: 'Generate Unicode font variations for bios, captions, and profile names.', isPopular: true, badge: 'Unicode', iconName: 'Sparkles' },
-          { name: 'Text Case & Repeater Utilities', slug: '/utility/text-repeater', description: 'Repeat phrases or format lines cleanly in browser memory.', badge: 'Text', iconName: 'Type' },
-          { name: 'PDF & EXIF Metadata Remover', slug: '/utility/metadata-remover', description: 'Scrub camera EXIF, GPS tags, and author fields before posting photos.', isPopular: true, badge: 'Privacy Scrub', iconName: 'EyeOff' }
-        ]
-      }
-    ],
-    popularTools: [
-      { name: 'YouTube Thumbnail Downloader', slug: '/social/youtube-thumbnail-downloader', description: 'Download HD & HQ YouTube thumbnails quickly.' },
-      { name: 'YouTube Tag Extractor', slug: '/social/youtube-tag-extractor', description: 'Inspect video keywords and tags from a public URL.' },
-      { name: 'WhatsApp Direct Chat', slug: '/social/whatsapp-direct-chat', description: 'Message phone numbers directly without saving contacts.' },
-      { name: 'Instagram Line Break Copier', slug: '/social/instagram-caption-copier', description: 'Format captions with preserved line breaks.' }
-    ],
-    faqs: [
-      {
-        question: 'Do YouTube Thumbnail Downloader and Tag Extractor require FileZenith login?',
-        answer: 'No. Paste any public YouTube video link to inspect public thumbnails and metadata without signing in or installing browser extensions.'
-      },
-      {
-        question: 'How does WhatsApp Direct Chat open chats without saving a contact?',
-        answer: 'The tool formats an official wa.me deep link locally in your browser from the country code, phone number, and optional prefilled text you enter. No phone numbers are saved to FileZenith servers.'
-      },
-      {
-        question: 'Which social utilities run strictly locally vs querying external endpoints?',
-        answer: 'WhatsApp Direct Chat, Instagram Caption Copier, QR Code Generator, Fancy Text, and Metadata Remover execute locally in your browser. YouTube Thumbnail Downloader and Tag Extractor query public YouTube endpoints (and /api/download-image for cover downloads). See our Data Processing page for exact details.'
-      }
-    ],
-    relatedCategories: [
-      { name: 'Utility Studio', slug: '/utility-tools', desc: 'Calculators, formatting & office tools' },
-      { name: 'Image Tools', slug: '/image-tools', desc: 'Crop, compress & convert photos locally' },
-      { name: 'Private File Tools', slug: '/private-file-tools', desc: 'Browser-local document & privacy tools' }
-    ],
-    keywords: [
-      'youtube thumbnail downloader hd',
-      'youtube tag extractor tool',
-      'whatsapp direct chat without saving number',
-      'instagram caption line break spacer',
-      'custom qr code generator'
-    ]
-  },
-
-  'productivity-tools': {
-    slug: 'productivity-tools',
-    title: 'Free Online Productivity Tools: Password Generator, QR Code & Office Converters',
-    metaTitle: 'Free Online Productivity Tools | FileZenith',
-    metaDescription: 'Boost daily workflow with free productivity tools: Random password generator, QR code maker, Apple iWork converters, and document utilities.',
-    h1: 'Free Online Productivity & Security Utilities',
-    intro: 'Tools designed to streamline daily tasks, protect password security, and format documents quickly with 100% in-browser privacy.',
-    subgroups: [
-      {
-        title: 'Apple iWork & Office Document Conversion',
-        description: 'Convert between Apple Pages, Numbers, Microsoft Word, and Excel formats.',
-        tools: [
-          { name: 'Pages to Word Converter', slug: '/utility/pages-to-word', description: 'Convert Apple Pages (.pages) to Word (.docx) for Windows PC.', isPopular: true, badge: 'Apple Tool', iconName: 'FileText' },
-          { name: 'Word to Pages Converter', slug: '/utility/word-to-pages', description: 'Convert Microsoft Word (.docx) to Apple Pages format.', isPopular: true, badge: 'New', iconName: 'FileCode' },
-          { name: 'Numbers to Excel Converter', slug: '/utility/numbers-to-excel', description: 'Convert Apple Numbers (.numbers) to Excel (.xlsx) spreadsheets.', isPopular: true, badge: 'Apple Tool', iconName: 'Table' },
-          { name: 'Excel to Numbers Converter', slug: '/utility/excel-to-numbers', description: 'Convert Excel spreadsheets to Apple Numbers format.', isPopular: true, badge: 'New', iconName: 'Table' }
-        ]
-      },
-      {
-        title: 'Security & Utility Tools',
-        description: 'Boost your personal and professional workflow.',
-        tools: [
-          { name: 'Password Generator', slug: '/utility/password-generator', description: 'Generate strong, cryptographically secure passwords 100% offline.', isPopular: true, badge: 'Secure', iconName: 'Lock' },
-          { name: 'QR Code Generator', slug: '/utility/qr-generator', description: 'Generate custom QR codes for links, WiFi, and contact cards.', isPopular: true, badge: 'Custom QR', iconName: 'QrCode' },
-          { name: 'Word & Character Counter', slug: '/utility/word-counter', description: 'Track word count, character count, and reading time in real-time.', isPopular: true, badge: 'Upgraded', iconName: 'Type' },
-          { name: 'JSON Formatter & Validator', slug: '/utility/json-formatter', description: 'Format, beautify, and validate JSON data safely.', isPopular: true, badge: 'Popular', iconName: 'Code2' }
-        ]
-      }
-    ],
-    popularTools: [
-      { name: 'Pages to Word Converter', slug: '/utility/pages-to-word', description: 'Open Apple Pages files in Word on Windows PC.' },
-      { name: 'Numbers to Excel Converter', slug: '/utility/numbers-to-excel', description: 'Convert Apple Numbers spreadsheets to Excel.' },
-      { name: 'Password Generator', slug: '/utility/password-generator', description: 'Create strong passwords to protect your accounts.' },
-      { name: 'QR Code Generator', slug: '/utility/qr-generator', description: 'Generate QR codes for instant mobile sharing.' }
-    ],
-    faqs: [
-      {
-        question: 'Are generated passwords stored, transmitted, or logged anywhere?',
-        answer: 'Never! Passwords are generated strictly inside your browser local memory using the cryptographically secure window.crypto.getRandomValues() API. Zero bytes are ever transmitted over the network or stored in any database.'
-      },
-      {
-        question: 'How do I convert Apple Pages (.pages) documents to Word (.docx) on a Windows PC?',
-        answer: 'Simply drop your .pages file into our Pages to Word tool. It unpacks the Apple iWork package, parses the document tree, and reconstructs standard Microsoft Word DOCX styling locally in your web browser.'
-      },
-      {
-        question: 'How can I open Apple Numbers (.numbers) spreadsheets in Microsoft Excel?',
-        answer: 'Our Numbers to Excel tool parses the internal protobuf tables of Apple Numbers workbooks and converts sheets, rows, and cell values directly into Microsoft Excel (.xlsx) format without needing a Mac or iCloud account.'
-      },
-      {
-        question: 'Can I convert Microsoft Word (.docx) documents into native Apple Pages (.pages) format?',
-        answer: 'Yes! Our Word to Pages tool parses your DOCX document hierarchy and bundles it into an Apple Pages package that opens natively on iPad, iPhone, and Mac with zero formatting drift.'
-      },
-      {
-        question: 'Do generated QR codes expire, or is there a limit on scans?',
-        answer: 'All QR codes created on FileZenith are static and permanent. The payload (URL, text, Wi-Fi password, or vCard) is directly etched into the matrix pattern, meaning they never expire and have unlimited scans forever.'
-      },
-      {
-        question: 'How does the Word and Character Counter measure reading and speaking speed?',
-        answer: 'Our counter uses cognitive benchmarks: 200 words per minute for average silent reading speed and 130 words per minute for professional spoken delivery, providing precise estimates for speeches, essays, and articles.'
-      },
-      {
-        question: 'Is my JSON data validated securely without exposing proprietary payloads?',
-        answer: 'Yes! JSON formatting, tree inspection, and syntax validation execute 100% client-side in browser memory. No tokens, private APIs, or JSON payloads ever touch any remote server.'
-      },
-      {
-        question: 'Can I use these productivity utilities on mobile phones (Android & iPhone)?',
-        answer: 'Yes! All productivity tools are fully responsive, touch-friendly, and optimized for mobile Safari, Chrome, and Firefox without requiring app installs or account sign-ups.'
-      }
-    ],
-    relatedCategories: [
-      { name: 'Daily Utilities', slug: '/utility-tools', desc: 'Calculators, text formatters, and utilities.' },
-      { name: 'PDF Tools', slug: '/pdf-tools', desc: 'Merge, split, and compress PDFs.' },
-      { name: 'Developer Tools', slug: '/developer-tools', desc: 'Developer encoding utilities.' }
     ]
   },
 
@@ -703,139 +551,8 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
     ],
     relatedCategories: [
       { name: 'Daily Utilities', slug: '/utility-tools', desc: 'Calculators, text formatters, and utilities.' },
-      { name: 'Text Tools', slug: '/text-tools', desc: 'Word counters and text generators.' },
-      { name: 'Developer Tools', slug: '/developer-tools', desc: 'JSON formatters and Base64 encoders.' }
-    ]
-  },
-
-  'developer-tools': {
-    slug: 'developer-tools',
-    title: 'Free Developer Tools: Base64 Encoder, JSON Formatter & QR Generator',
-    metaTitle: 'Free Developer Tools: Base64, JSON & QR Code | FileZenith',
-    metaDescription: 'Free browser-based developer utilities: Base64 encoder/decoder, JSON formatter and validator, and customizable QR code generator.',
-    h1: 'Free Online Developer Utilities',
-    intro: 'Essential client-side developer tools for encoding, decoding, formatting JSON data, and generating QR codes securely.',
-    subgroups: [
-      {
-        title: 'Encoding & Formatting Utilities',
-        description: 'Fast, secure utilities for web developers and programmers.',
-        tools: [
-          { name: 'URL Encoder / Decoder', slug: '/utility/url-encoder-decoder', description: 'Encode or decode URLs and inspect query parameters.', isPopular: true, badge: 'RFC 3986', iconName: 'FileCode' },
-          { name: 'Hash Generator (MD5 / SHA)', slug: '/utility/hash-generator', description: 'Generate MD5, SHA-256 and verify file checksums.', isPopular: true, badge: 'Checksum', iconName: 'Hash' },
-          { name: 'Base64 Encoder / Decoder', slug: '/utility/base64', description: 'Encode or decode text and binary data into Base64 format.', isPopular: true, iconName: 'Code2' },
-          { name: 'JSON Formatter & Validator', slug: '/utility/json-formatter', description: 'Format, beautify, minify, and validate JSON data.', isPopular: true, badge: 'Popular', iconName: 'Code2' },
-          { name: 'QR Code Generator', slug: '/utility/qr-generator', description: 'Create customizable QR codes for URLs, WiFi, and text.', isPopular: true, badge: 'Custom QR', iconName: 'QrCode' }
-        ]
-      }
-    ],
-    popularTools: [
-      { name: 'JSON Formatter & Validator', slug: '/utility/json-formatter', description: 'Beautify messy JSON strings with syntax highlighting.' },
-      { name: 'Base64 Encoder / Decoder', slug: '/utility/base64', description: 'Encode and decode Base64 strings safely.' },
-      { name: 'QR Code Generator', slug: '/utility/qr-generator', description: 'Generate high-res downloadable QR codes.' }
-    ],
-    faqs: [
-      {
-        question: 'Is my JSON data, API payload, or token sent to any backend server?',
-        answer: 'No! All JSON formatting, tree parsing, minification, and validation execute strictly in your local web browser memory. No private API keys, proprietary payloads, or JWT tokens are ever transmitted across the internet.'
-      },
-      {
-        question: 'Does the Base64 encoder support both ASCII strings and UTF-8 / binary files?',
-        answer: 'Yes! Our Base64 tool handles standard ASCII, multi-byte international UTF-8 characters, and binary files without corrupted character encoding or padding issues.'
-      },
-      {
-        question: 'How does the Hash Generator compute MD5 and SHA-256 checksums locally?',
-        answer: 'Our tool leverages browser-native Web Cryptography API (crypto.subtle.digest) and WebAssembly to compute cryptographic MD5, SHA-1, SHA-256, and SHA-512 hashes at hardware speed directly in your device memory.'
-      },
-      {
-        question: 'What is the difference between URL encoding (RFC 3986) and form-urlencoded format?',
-        answer: 'Standard URL encode percent-escapes reserved characters according to RFC 3986 (e.g., spaces become %20), whereas application/x-www-form-urlencoded replaces spaces with "+" signs. Our tool supports both modes with full query parameter parsing.'
-      },
-      {
-        question: 'Can the QR Code Generator encode Wi-Fi credentials, vCards, and URLs into vector SVG?',
-        answer: 'Yes! You can generate QR codes for website URLs, Wi-Fi WPA2 network logins, contact vCards, SMS, and plain text, with instant downloads available in both PNG and lossless SVG vector formats.'
-      },
-      {
-        question: 'Does the JSON Formatter support minification for production payloads?',
-        answer: 'Yes! You can beautify JSON with 2-space or 4-space indentation for debugging, or minify JSON into a single compact line with whitespace stripped to reduce payload size before API transmission.'
-      },
-      {
-        question: 'Can I verify software download integrity using the SHA-256 checksum tool?',
-        answer: 'Yes! Drag and drop any downloaded installer (.exe, .dmg, .zip) into the Hash Generator. It computes the SHA-256 hash locally in seconds so you can compare it with the developer published checksum to confirm file integrity.'
-      },
-      {
-        question: 'Are all developer utilities available offline without an active internet connection?',
-        answer: 'Yes! Once the page is loaded in your browser, all formatting, encoding, hashing, and QR generation logic run completely client-side in JavaScript without requiring an active network connection.'
-      }
-    ],
-    relatedCategories: [
-      { name: 'Productivity Tools', slug: '/productivity-tools', desc: 'Password generator and utility tools.' },
-      { name: 'Daily Utilities', slug: '/utility-tools', desc: 'Financial calculators and converters.' }
-    ]
-  },
-
-  'text-tools': {
-    slug: 'text-tools',
-    title: 'Free Online Text Tools: Word Counter, Typing Speed Test & Text Formatting',
-    metaTitle: 'Free Online Text Tools: Word Counter, Typing Test | FileZenith',
-    metaDescription: 'Free online text utilities: Word & character counter, typing speed test, fancy text generator, number to words converter, and markdown editor.',
-    h1: 'Free Online Text & Writing Utilities',
-    intro: 'Format text, count words and reading time, test your typing speed, generate stylish font styles, and convert cheque amounts to words.',
-    subgroups: [
-      {
-        title: 'Writing & Counting Utilities',
-        description: 'Tools for writers, students, and content creators.',
-        tools: [
-          { name: 'Word & Character Counter', slug: '/utility/word-counter', description: 'Count words, characters, sentences, paragraphs, and reading time.', isPopular: true, badge: 'Upgraded', iconName: 'Type' },
-          { name: 'Typing Speed Test', slug: '/utility/typing-speed-test', description: 'Test typing speed in WPM with accuracy score.', isPopular: true, badge: 'Viral Test', iconName: 'Zap' },
-          { name: 'Fancy Text Generator', slug: '/utility/fancy-text-generator', description: 'Generate cool Unicode fonts for Instagram bio and WhatsApp.', isPopular: true, badge: 'Cool Fonts', iconName: 'Sparkles' },
-          { name: 'Number to Words Converter', slug: '/utility/number-to-words', description: 'Convert numbers into words and currency cheques (USD/INR).', isPopular: true, badge: 'Cheque Tool', iconName: 'DollarSign' },
-          { name: 'Text Repeater (Up to 10k)', slug: '/utility/text-repeater', description: 'Repeat words, lines, or emojis locally up to 10,000 times.', badge: 'Text', iconName: 'Sparkles' },
-          { name: 'Markdown Editor', slug: '/utility/markdown-editor', description: 'Live Markdown preview editor with export.', iconName: 'FileText' }
-        ]
-      }
-    ],
-    popularTools: [
-      { name: 'Word & Character Counter', slug: '/utility/word-counter', description: 'Instant word, character, and sentence counter.' },
-      { name: 'Typing Speed Test', slug: '/utility/typing-speed-test', description: 'Challenge your typing speed in WPM.' },
-      { name: 'Number to Words Converter', slug: '/utility/number-to-words', description: 'Write bank cheques and invoices accurately.' }
-    ],
-    faqs: [
-      {
-        question: 'Does the Word Counter count characters without spaces and total sentences?',
-        answer: 'Yes! Our Word Counter provides a detailed metrics dashboard including total words, characters with spaces, characters without spaces, syllables, sentences, paragraphs, reading time, and speaking time in real-time.'
-      },
-      {
-        question: 'How does the Typing Speed Test calculate Net Words Per Minute (WPM) and accuracy?',
-        answer: 'WPM is calculated using the international standard: (Total Characters typed / 5) divided by time in minutes. Uncorrected errors reduce your Gross WPM to Net WPM. Upon completion, you receive an accuracy percentage and can download a verified certificate.'
-      },
-      {
-        question: 'How does the Number to Words Converter format Indian Rupees (Lakhs/Crores) and USD (Millions)?',
-        answer: 'Our tool supports both the Indian Numbering System (Lakhs, Crores, Arab) formatted specifically for bank cheques, invoices, and demand drafts, and the Western International System (Millions, Billions, Trillions) formatted for legal agreements.'
-      },
-      {
-        question: 'Can I use the Fancy Text Generator for Instagram bios, TikTok handles, and WhatsApp?',
-        answer: 'Yes! The generator converts standard text into over 40 aesthetic Unicode font styles (Cursive, Gothic, Bold Sans, Bubble, Small Caps). Because these are standard Unicode characters, they display properly on all iOS and Android devices.'
-      },
-      {
-        question: 'Does the Markdown Editor support live side-by-side preview and HTML export?',
-        answer: 'Yes! It features a dual-pane editor with live rendering for headings, GitHub Flavored Markdown (GFM) tables, task lists, code blocks with syntax highlighting, and one-click export to HTML or raw markdown.'
-      },
-      {
-        question: 'How is reading time estimated by the Word Counter?',
-        answer: 'Reading time is calculated using an established cognitive rate of 200 words per minute for typical adult readers, giving authors and students accurate length guidance for essays, articles, and speeches.'
-      },
-      {
-        question: 'Does the Text Repeater tool support custom delimiters and new lines?',
-        answer: 'Yes! You can repeat any phrase up to 10,000 times, choose spaces, commas, periods, or new lines as delimiters, and copy the result with one click for messaging, testing, or creative typing.'
-      },
-      {
-        question: 'Is my pasted confidential writing stored or analyzed by AI?',
-        answer: 'Never! All text analysis, counting, and conversions occur entirely in your local browser memory. No text is ever uploaded to any server, analyzed by external models, or cached in any database.'
-      }
-    ],
-    relatedCategories: [
-      { name: 'Daily Utilities', slug: '/utility-tools', desc: 'Calculators and daily utilities.' },
-      { name: 'Calculators', slug: '/calculators', desc: 'Financial and student calculators.' }
+      { name: 'Govt Job Exam Tools', slug: '/govt-job-tools', desc: 'Exam age cutoffs, SSC, UPSC & banking resizers.' },
+      { name: 'Private File Tools', slug: '/private-file-tools', desc: 'Browser-local PDF compression and privacy tools.' }
     ]
   },
 
@@ -922,67 +639,6 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
       { name: 'Image Tools', slug: '/image-tools', desc: 'Compress, crop, and convert images.' },
       { name: 'PDF Tools', slug: '/pdf-tools', desc: 'Merge, split, and compress PDFs.' },
       { name: 'Daily Utilities', slug: '/utility-tools', desc: 'Age, tax, and salary calculators.' }
-    ]
-  },
-
-  'ai-tools': {
-    slug: 'ai-tools',
-    title: 'Free Browser AI Tools: AI Background Remover & Document Extractor',
-    metaTitle: 'Free Browser AI Tools: Remove Background & OCR | FileZenith',
-    metaDescription: '100% Free browser AI tools. Remove image backgrounds locally in your browser and extract OCR text from scanned PDFs without server processing.',
-    h1: 'Free Browser-Based AI Tools',
-    intro: 'Leverage client-side AI models directly in your browser. Remove backgrounds from photos and extract text from scanned PDFs with 100% privacy.',
-    subgroups: [
-      {
-        title: 'Client-Side AI Image & Document Tools',
-        description: 'Browser AI models running without cloud costs or privacy risks.',
-        tools: [
-          { name: 'AI Background Remover', slug: '/image/remove-background', description: 'Remove photo backgrounds automatically in your browser.', isPopular: true, badge: '100% Local AI', iconName: 'Scissors' },
-          { name: 'PDF OCR Text Extractor', slug: '/pdf/ocr', description: 'Extract text from scanned PDF documents using OCR.', isPopular: true, badge: 'Browser OCR', iconName: 'FileCheck' }
-        ]
-      }
-    ],
-    popularTools: [
-      { name: 'AI Background Remover', slug: '/image/remove-background', description: 'Instant transparent background cutout.' },
-      { name: 'PDF OCR Text Extractor', slug: '/pdf/ocr', description: 'Extract readable text from images and PDF scans.' }
-    ],
-    faqs: [
-      {
-        question: 'How does browser AI work without server uploads or cloud GPU costs?',
-        answer: 'FileZenith utilizes WebAssembly (Wasm) and client-side ONNX neural network runtimes that execute machine learning models directly inside your browser using your computer or phone CPU and WebGL/WebGPU acceleration.'
-      },
-      {
-        question: 'Is AI background removal completely free with unlimited image downloads?',
-        answer: 'Yes! Unlike commercial cloud background removers that offer 1 free low-res trial and charge $0.20 per HD cutout, FileZenith AI Background Remover is 100% free with unlimited full-resolution downloads and zero credits required.'
-      },
-      {
-        question: 'What image formats and resolutions are supported by the AI Background Remover?',
-        answer: 'You can upload JPG, PNG, and WebP images of any resolution. The AI neural engine segments human portraits, products, animals, and objects, outputting a crystal-clear transparent PNG.'
-      },
-      {
-        question: 'How does the PDF OCR Text Extractor recognize scanned text in your browser?',
-        answer: 'Our OCR engine runs a compiled WebAssembly build of Tesseract.js directly inside your browser. It scans PDF pages and images, identifies characters across multiple languages, and outputs selectable, editable text.'
-      },
-      {
-        question: 'Are my private photos or confidential documents used to train AI models?',
-        answer: 'Never! Because processing takes place entirely on your device with zero data transmitted to any cloud server, your files cannot be scraped, stored, or used for model training.'
-      },
-      {
-        question: 'Does the background remover output high-resolution transparent PNG cutouts?',
-        answer: 'Yes! Your output file is exported as an uncompressed, full-resolution transparent PNG matching the exact pixel dimensions of your original photo without artificial downscaling.'
-      },
-      {
-        question: 'Can I use client-side AI tools on low-spec laptops and mobile devices?',
-        answer: 'Yes! The models are quantized to under 40MB and stream incrementally into browser memory, running smoothly on modern smartphones, Chromebooks, Windows PCs, and Macs.'
-      },
-      {
-        question: 'How does FileZenith local AI compare to paid cloud tools like Remove.bg or Adobe Express?',
-        answer: 'Traditional tools upload your images to third-party servers, impose strict daily limits, and place watermarks unless you purchase monthly plans. FileZenith provides instant local processing, total privacy, zero watermarks, and unlimited free use.'
-      }
-    ],
-    relatedCategories: [
-      { name: 'Image Tools', slug: '/image-tools', desc: 'Image compression and conversion.' },
-      { name: 'PDF Tools', slug: '/pdf-tools', desc: 'Merge and split PDF files.' }
     ]
   },
 
@@ -1180,6 +836,23 @@ export function getCategoryMetadata(slug: string): Metadata {
   const url = `${siteUrl}/${slug}`;
   const ogImageUrl = `${siteUrl}/api/og?title=${encodeURIComponent(category.h1 || category.title)}&category=${encodeURIComponent('Tool Directory')}&desc=${encodeURIComponent(category.metaDescription)}&badge=${encodeURIComponent('All-In-One Studio')}`;
 
+  const languages =
+    slug === 'govt-job-tools'
+      ? {
+          'en-IN': url,
+          'hi-IN': `${siteUrl}/hi`,
+          'mr-IN': `${siteUrl}/mr`,
+          'x-default': url,
+        }
+      : slug === 'csc-cyber-cafe-tools'
+      ? {
+          'en-IN': url,
+          'hi-IN': `${siteUrl}/hi`,
+          'mr-IN': `${siteUrl}/mr`,
+          'x-default': url,
+        }
+      : undefined;
+
   return {
     title: {
       absolute: normalizeTitle(category.metaTitle),
@@ -1188,6 +861,7 @@ export function getCategoryMetadata(slug: string): Metadata {
     keywords: category.keywords,
     alternates: {
       canonical: url,
+      ...(languages ? { languages } : {}),
     },
     openGraph: {
       title: normalizeTitle(category.metaTitle),

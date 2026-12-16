@@ -1,0 +1,65 @@
+import type { Metadata, Viewport } from 'next';
+import { Inter } from 'next/font/google';
+import '../../globals.css';
+import { RegionalNavbar, RegionalFooter } from '@/components/regional/RegionalChrome';
+import { DeferredGlobalOverlays } from '@/components/DeferredGlobalOverlays';
+import { DeferredThirdPartyScripts } from '@/components/DeferredThirdPartyScripts';
+import { ADSENSE_PUBLISHER_ID } from '@/lib/ads-config';
+import { CONSENT_DEFAULT_SNIPPET } from '@/lib/consent';
+
+const inter = Inter({ subsets: ['latin'], display: 'swap' });
+
+export const viewport: Viewport = {
+  themeColor: '#ea580c',
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: 'cover',
+};
+
+const GA4_MEASUREMENT_ID = 'G-J7BLZG6H57';
+
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.filezenith.com'),
+  title: {
+    default: 'FileZenith मराठी — MPSC, ७/१२ PDF व आधार टूल्स',
+    template: '%s | FileZenith',
+  },
+  description:
+    'मोफत मराठी PDF कॉम्प्रेसर, MPSC व पोलीस भरती फोटो रिसाइझर, डिजिटल ७/१२ उतारा PDF आणि आधार-पॅन प्रिंट टूल्स थेट ब्राउझरमध्ये वापरा.',
+  manifest: '/manifest.json',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  other: {
+    'google-adsense-account': ADSENSE_PUBLISHER_ID,
+  },
+};
+
+export default function MarathiRootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="mr" className="h-full scroll-smooth light">
+      <head>
+        <script
+          id="google-consent-default"
+          dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SNIPPET }}
+        />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      </head>
+      <body className={`${inter.className} min-h-full flex flex-col bg-slate-50/70 text-slate-900 antialiased`}>
+        <RegionalNavbar locale="mr" />
+        <div className="flex-1">{children}</div>
+        <RegionalFooter locale="mr" />
+        <DeferredGlobalOverlays />
+        <DeferredThirdPartyScripts adsenseClient={ADSENSE_PUBLISHER_ID} ga4Id={GA4_MEASUREMENT_ID} />
+      </body>
+    </html>
+  );
+}

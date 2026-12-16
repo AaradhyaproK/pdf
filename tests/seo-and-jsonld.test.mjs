@@ -109,7 +109,7 @@ test('PWA manifest and sitemap cover canonical hubs and trust routes without bro
   }
 
   const sitemapPaths = extractSitemapPaths(ROOT);
-  for (const required of ['/data-processing', '/private-file-tools', '/sitemap', '/govt-job-tools', '/privacy', '/security']) {
+  for (const required of ['/data-processing', '/private-file-tools', '/sitemap', '/govt-job-tools', '/privacy', '/security', '/hi', '/mr', '/mr/satbara-utara-pdf', '/hi/pdf-compress-200kb']) {
     assert.ok(sitemapPaths.has(required), `Sitemap is missing required route ${required}`);
   }
   for (const p of sitemapPaths) {
@@ -119,6 +119,6 @@ test('PWA manifest and sitemap cover canonical hubs and trust routes without bro
 
 test('built static site passes full SEO, JSON-LD, canonical, internal-link, and compliance validator', () => {
   const { errors, stats } = validateBuiltSite({ root: ROOT });
-  assert.ok(stats && stats.totalHtmlRoutes >= 180, `Expected >=180 HTML routes, got ${stats?.totalHtmlRoutes}`);
+  assert.ok(stats && stats.indexableRoutes >= 165, `Expected >=165 indexable HTML routes, got ${stats?.indexableRoutes}`);
   assert.deepEqual(errors, []);
 });

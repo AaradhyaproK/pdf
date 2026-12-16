@@ -25,6 +25,17 @@ const FORBIDDEN_CLAIMS = [
   { label: 'ESIGN/eIDAS legal validity claim', re: /under the ESIGN Act and UETA.*eIDAS Regulation/i },
 ];
 
+const NOINDEX_FILE_PATH = path.join(ROOT, 'lib', 'noindex-slugs.ts');
+
+export function extractNoindexSlugs(root = ROOT) {
+  const txt = fs.readFileSync(path.join(root, 'lib', 'noindex-slugs.ts'), 'utf8');
+  const slugs = new Set();
+  for (const m of txt.matchAll(/'(\/[^']+)'/g)) {
+    slugs.add(m[1]);
+  }
+  return slugs;
+}
+
 const PUBLIC_STATIC_ALLOW = new Set([
   '/robots.txt',
   '/sitemap.xml',
@@ -115,21 +126,26 @@ export function validateBuiltSite({ root = ROOT } = {}) {
 
   const allHtmlFiles = walkHtmlFiles(htmlDir);
   const redirectSources = extractRedirectSources(root);
+  const noindexSlugs = extractNoindexSlugs(root);
 
   const publicRoutes = new Set();
+  const indexableRoutes = new Set();
   const inboundLinks = new Map();
   const pageTitleMap = new Map();
   const pageDescMap = new Map();
 
   for (const file of allHtmlFiles) {
     const rel = path.relative(htmlDir, file);
-    if (rel === '_not-found.html' || rel === '_global-error.html') continue;
+    if (rel === '_not-found.html' || rel === '_global-error.html' || rel === 'global-not-found.html') continue;
     const route =
       rel === 'index.html'
         ? '/'
         : '/' + rel.replace(/\/index\.html$/, '').replace(/\.html$/, '');
     publicRoutes.add(route);
-    inboundLinks.set(route, new Set());
+    if (!noindexSlugs.has(route)) {
+      indexableRoutes.add(route);
+      inboundLinks.set(route, new Set());
+    }
   }
 
   // Homepage size budget preserved from Phase 2B.1
@@ -141,13 +157,35 @@ export function validateBuiltSite({ root = ROOT } = {}) {
 
   for (const file of allHtmlFiles) {
     const rel = path.relative(htmlDir, file);
-    const isErrorTemplate = rel === '_not-found.html' || rel === '_global-error.html';
+    const isErrorTemplate =
+      rel === '_not-found.html' || rel === '_global-error.html' || rel === 'global-not-found.html';
     const route = isErrorTemplate
       ? `/${rel}`
       : rel === 'index.html'
       ? '/'
       : '/' + rel.replace(/\/index\.html$/, '').replace(/\.html$/, '');
+    const isIntentionalNoindex = noindexSlugs.has(route);
     const html = fs.readFileSync(file, 'utf8');
+
+    if (route === '/hi' || route.startsWith('/hi/')) {
+      if (!/<html\b[^>]*lang="hi"/i.test(html)) {
+        errors.push(`${route}: missing <html lang="hi">`);
+      }
+    } else if (route === '/mr' || route.startsWith('/mr/')) {
+      if (!/<html\b[^>]*lang="mr"/i.test(html)) {
+        errors.push(`${route}: missing <html lang="mr">`);
+      }
+    }
+
+    // Check robots directive matches indexability expectation
+    if (!isErrorTemplate) {
+      const hasNoindexMeta = /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html);
+      if (isIntentionalNoindex && !hasNoindexMeta) {
+        errors.push(`${route}: listed in NOINDEX_SLUGS but missing noindex meta tag`);
+      } else if (!isIntentionalNoindex && hasNoindexMeta) {
+        errors.push(`${route}: unexpected noindex meta tag on public indexable route`);
+      }
+    }
 
     // 1. Metadata & canonicals on all public routes
     if (!isErrorTemplate) {
@@ -161,6 +199,10 @@ export function validateBuiltSite({ root = ROOT } = {}) {
         }
         if (title.length < 40 || title.length > 65) {
           errors.push(`${route}: <title> length ${title.length} outside [40..65]: "${title}"`);
+        }
+        const titleStem = title.replace(/\s*\|\s*FileZenith\s*$/i, '').trim();
+        if (/\b(?:to|for|of|in|with|and|or|the|a|an|live|zero|apple|official)\s*$/i.test(titleStem) || /[&:—-]\s*$/.test(titleStem)) {
+          errors.push(`${route}: title appears clipped mid-phrase: "${title}"`);
         }
         if (pageTitleMap.has(title)) {
           errors.push(`${route}: duplicate <title> with ${pageTitleMap.get(title)}: "${title}"`);
@@ -298,20 +340,24 @@ export function validateBuiltSite({ root = ROOT } = {}) {
           errors.push(`${route}: internal link points to redirected route "${cleanPath}"`);
           continue;
         }
+        if (!isIntentionalNoindex && noindexSlugs.has(cleanPath)) {
+          errors.push(`${route}: indexable page links to noindex toy route "${cleanPath}"`);
+          continue;
+        }
         if (!publicRoutes.has(cleanPath)) {
           errors.push(`${route}: broken internal link "${rawHref}"`);
           continue;
         }
-        if (cleanPath !== route && inboundLinks.has(cleanPath)) {
+        if (!isIntentionalNoindex && cleanPath !== route && inboundLinks.has(cleanPath)) {
           inboundLinks.get(cleanPath).add(route);
         }
       }
     }
   }
 
-  // 5. Zero orphan pages check (every public route has >= 1 inbound internal link from another page)
+  // 5. Zero orphan pages check (every indexable route has >= 1 inbound internal link from another indexable page)
   const orphans = [];
-  for (const route of publicRoutes) {
+  for (const route of indexableRoutes) {
     if (route === '/') continue;
     const sources = inboundLinks.get(route);
     if (!sources || sources.size === 0) {
@@ -319,7 +365,7 @@ export function validateBuiltSite({ root = ROOT } = {}) {
     }
   }
   if (orphans.length > 0) {
-    errors.push(`Orphan public routes with 0 inbound internal links: ${orphans.join(', ')}`);
+    errors.push(`Orphan indexable routes with 0 inbound internal links: ${orphans.join(', ')}`);
   }
 
   // 6. Check public/llm*.txt for forbidden claims or redirected links
@@ -372,6 +418,9 @@ export function validateBuiltSite({ root = ROOT } = {}) {
     if (redirectSources.has(p)) {
       errors.push(`sitemap.xml contains redirected route "${p}"`);
     }
+    if (noindexSlugs.has(p)) {
+      errors.push(`sitemap.xml contains noindex route "${p}"`);
+    }
   }
 
   // 10. Ensure blog bundle JSON stays in sync with content/blog/*.mdx for Cloudflare Workers runtime
@@ -406,6 +455,7 @@ export function validateBuiltSite({ root = ROOT } = {}) {
     warnings,
     stats: {
       totalHtmlRoutes: publicRoutes.size,
+      indexableRoutes: indexableRoutes.size,
       sitemapRoutes: sitemapPaths.size,
       indexHtmlBytes: indexBytes,
       orphansCount: orphans.length,

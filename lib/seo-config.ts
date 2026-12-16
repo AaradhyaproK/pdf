@@ -20,7 +20,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/pdf/edit': {
     slug: '/pdf/edit',
     title: 'Edit PDF Online Free — Add Text, Whiteout & Sign (No Signup)',
-    metaTitle: 'Edit PDF Online Free — Add Text, Whiteout & Sign (100% Free)',
+    metaTitle: 'Edit PDF Online Free — Add Text, Whiteout & Sign',
     description: 'Edit PDF online free directly in your browser. Add text, erase content with whiteout, draw annotations & sign documents 100% privately. Zero server upload.',
     keywords: [
       'edit pdf online',
@@ -123,7 +123,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/pdf/merge': {
     slug: '/pdf/merge',
     title: 'Merge PDF Online Free — Combine Multiple PDF Files in Seconds',
-    metaTitle: 'Merge PDF Online Free — Combine Multiple PDF Files',
+    metaTitle: 'Merge PDF Online Free — Combine PDF Files Fast',
     description: 'Merge PDF files online free in seconds. Combine multiple PDF documents into one single organized file 100% privately. Zero server upload, fast & unlimited.',
     keywords: [
       'merge pdf',
@@ -151,7 +151,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/pdf/split': {
     slug: '/pdf/split',
     title: 'Split PDF Online Free — Separate & Extract PDF Pages Instantly',
-    metaTitle: 'Split PDF Online Free — Extract & Separate PDF Pages (No Limits)',
+    metaTitle: 'Split PDF Online Free — Extract PDF Pages Fast',
     description: 'Split PDF pages online free in seconds. Extract specific page ranges or split PDF into single pages 100% privately in browser. Zero upload, fast & unlimited.',
     keywords: [
       'split pdf',
@@ -180,7 +180,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/pdf/organize': {
     slug: '/pdf/organize',
     title: 'Organize PDF Pages Free — Rotate, Reorder & Delete Pages',
-    metaTitle: 'Organize PDF Pages Free Online — Rotate & Reorder PDF',
+    metaTitle: 'Organize PDF Pages — Rotate & Reorder Locally',
     description: 'Organize PDF pages free online in seconds. Rotate sideways pages, delete unwanted pages, and reorder document structure 100% privately with zero server upload.',
     keywords: [
       'organize pdf',
@@ -208,7 +208,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/pdf/ocr': {
     slug: '/pdf/ocr',
     title: 'Free PDF OCR & Text Extractor Online (Hindi, English & 50+ Languages)',
-    metaTitle: 'PDF OCR Online Free — Extract Text from Scanned PDF (AI OCR)',
+    metaTitle: 'PDF OCR Online Free — Extract Text from Scans',
     description: 'Extract editable text from scanned PDFs & images free online. Supports English, Hindi, Marathi & 50+ languages. 100% private in-browser AI OCR with zero upload.',
     keywords: [
       'pdf ocr',
@@ -261,7 +261,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/pdf/watermark': {
     slug: '/pdf/watermark',
     title: 'Watermark PDF Online Free — Add Text & Logo Stamp in Seconds',
-    metaTitle: 'Watermark PDF Free Online — Add Text & Logo Stamp (Private)',
+    metaTitle: 'Watermark PDF Free — Add Text & Logo Stamps',
     description: 'Add custom text or image logo watermarks to PDF free online. Adjust transparency, angle & position 100% privately in browser with zero server uploads.',
     keywords: [
       'watermark pdf',
@@ -289,7 +289,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/pdf/protect': {
     slug: '/pdf/protect',
     title: 'Password Protect PDF Free Online — Encrypt PDF with 128-Bit RC4',
-    metaTitle: 'Password Protect PDF Free Online — 128-Bit Encryption (Safe)',
+    metaTitle: 'Password Protect PDF — 128-Bit Encryption Free',
     description: 'Password protect PDF free online in browser. Encrypt PDF files with 128-bit security 100% privately with zero server uploads. Protect your PDF now!',
     keywords: [
       'password protect pdf',
@@ -317,7 +317,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/pdf/remove-password': {
     slug: '/pdf/remove-password',
     title: 'Unlock PDF Password Online Free — Remove PDF Restrictions',
-    metaTitle: 'Unlock PDF Password Free Online — Remove PDF Restrictions',
+    metaTitle: 'Unlock PDF Password — Remove PDF Locks Locally',
     description: 'Remove password from PDF free online in browser. Unlock secured PDF files 100% privately with zero server uploads. Remove PDF password now!',
     keywords: [
       'remove pdf password',
@@ -345,7 +345,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/pdf/to-image': {
     slug: '/pdf/to-image',
     title: 'Convert PDF to JPG or PNG Online Free — High-Res Images',
-    metaTitle: 'Convert PDF to JPG/PNG Free Online — High-Res Image Extractor',
+    metaTitle: 'Convert PDF to JPG & PNG — High-Res Extractor',
     description: 'Convert PDF to JPG or PNG free online in seconds. Export PDF pages into crisp high-resolution images 100% privately in browser with zero uploads.',
     keywords: [
       'pdf to jpg',
@@ -374,7 +374,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/image/compress': {
     slug: '/image/compress',
     title: 'Compress Image to 50KB, 20KB, 100KB Online — Free Photo Resizer',
-    metaTitle: 'Compress Image to 50KB, 20KB, 100KB Online Free (Photo Resizer)',
+    metaTitle: 'Compress Image to 20KB, 50KB or 100KB Online',
     description: 'Compress image to 50KB, 20KB, 100KB, or 200KB online free. Fast JPG, PNG & WebP photo resizer in KB for govt exams, job applications, and official portals.',
     keywords: [
       'compress image to 50kb',
@@ -512,7 +512,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/image/resize': {
     slug: '/image/resize',
     title: 'Resize Image Online Free — Change Photo Pixels & Dimensions',
-    metaTitle: 'Resize Image Free Online — Change Photo Dimensions & Pixels',
+    metaTitle: 'Resize Image Pixels & Dimensions Online Free',
     description: 'Resize image free online in seconds. Change photo width and height in pixels or percentage 100% privately in browser. Zero server upload, lock aspect ratio.',
     keywords: [
       'resize image',
@@ -577,7 +577,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/image/remove-background': {
     slug: '/image/remove-background',
     title: 'Remove Background from Image Free — AI Cutout Online (No Watermark)',
-    metaTitle: 'Remove Background from Image Free — AI Cutout (No Watermark)',
+    metaTitle: 'Remove Background from Image — Free HD Cutouts',
     description: 'Remove image background automatically with free AI cutout. Download HD transparent PNGs instantly with zero server upload & no watermarks. 100% free.',
     keywords: [
       'remove background',
@@ -605,7 +605,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/image/convert-heic': {
     slug: '/image/convert-heic',
     title: 'Convert Apple iPhone HEIC Photos to JPG Online Free',
-    metaTitle: 'HEIC to JPG Converter Free Online — Batch Convert',
+    metaTitle: 'HEIC to JPG Converter — Batch Convert iPhone Pics',
     description: 'Convert Apple iPhone .heic and .heif photos into JPG files in batches locally inside your browser without uploading photos to remote servers.',
     keywords: [
       'how to convert heic to jpg',
@@ -662,7 +662,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/image/pics-to-pdf': {
     slug: '/image/pics-to-pdf',
     title: 'Free Pics & Image to PDF Converter Online (JPG, PNG & Photos)',
-    metaTitle: 'Pics to PDF Converter Free — Photos to PDF Online',
+    metaTitle: 'Pics to PDF Converter — Photos to PDF in Browser',
     description: 'Convert JPG, PNG, WebP, and HEIC photos into one clean PDF document locally inside your browser without uploading files to external servers.',
     keywords: [
       'pics to pdf',
@@ -706,7 +706,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/image/jpg-to-png': {
     slug: '/image/jpg-to-png',
     title: 'JPG to PNG Converter Online (Lossless Image Conversion)',
-    metaTitle: 'Convert JPG to PNG Online Free — Lossless Converter',
+    metaTitle: 'Convert JPG to PNG — Lossless Browser Converter',
     description: 'Convert JPG/JPEG images to high-resolution PNG format online. 100% free, bulk image conversion, zero compression artifacts, client-side processing.',
     keywords: ['jpg to png', 'convert jpg to png', 'jpeg to png converter', 'jpg to png high quality'],
     category: 'image',
@@ -725,7 +725,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/qr-generator': {
     slug: '/utility/qr-generator',
     title: 'Free QR Code Generator with Logo Online (URL, Wi-Fi & SVG)',
-    metaTitle: 'Free QR Code Generator with Logo — Custom URL, Wi-Fi & Vector SVG',
+    metaTitle: 'QR Code Generator with Logo — Vector SVG & PNG',
     description: 'Create custom QR codes with center logo free online. Generate Wi-Fi, URL, WhatsApp & VCard QR codes. Download HD PNG & vector SVG with zero server upload.',
     keywords: [
       'qr code generator',
@@ -764,7 +764,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/word-counter': {
     slug: '/utility/word-counter',
     title: 'Word Counter Online Free — Real-Time Word & Character Count',
-    metaTitle: 'Word Counter Free Online — Count Words, Characters & Sentences',
+    metaTitle: 'Word & Character Counter — Live Text Stats',
     description: 'Word counter free online in browser. Count words, characters, sentences, paragraphs & reading time in real-time. 100% private, no text uploaded to server.',
     keywords: [
       'word counter',
@@ -792,7 +792,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/json-formatter': {
     slug: '/utility/json-formatter',
     title: 'JSON Formatter & Validator Online Free — Prettify & Convert CSV',
-    metaTitle: 'JSON Formatter & Validator Free Online — Prettify, Minify & CSV',
+    metaTitle: 'JSON Formatter & Validator — Beautify & Minify',
     description: 'JSON formatter free online in browser. Prettify, minify, validate syntax & convert JSON arrays to CSV 100% privately with zero server upload. Instant & secure.',
     keywords: [
       'json formatter',
@@ -843,7 +843,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/image/crop': {
     slug: '/image/crop',
     title: 'Free Online Image Cropper & Aspect Ratio Tool',
-    metaTitle: 'Crop Image Online Free - 1:1, 16:9, 4:3 Aspect Ratio | FileZenith',
+    metaTitle: 'Crop Image Online — 1:1, 16:9 & Custom Ratios',
     description: 'Crop images online free to exact aspect ratios (1:1, 16:9, 4:3, 9:16, 3:2). Rotate, flip & resize photos 100% privately in browser without upload.',
     keywords: [
       'crop image online free',
@@ -895,7 +895,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/pdf/pdf-to-word': {
     slug: '/pdf/pdf-to-word',
     title: 'PDF to Word Converter — Convert PDF to Editable DOCX Online Free',
-    metaTitle: 'PDF to Word Converter — Convert PDF to Editable DOCX (100% Free)',
+    metaTitle: 'PDF to Word Converter — Convert PDF to DOCX Free',
     description: 'Convert PDF to editable Word (.docx) free online. Preserves formatting, tables and paragraphs with zero server upload. No signup or email required.',
     keywords: [
       'pdf to docx',
@@ -1022,7 +1022,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/pdf/word-to-pdf': {
     slug: '/pdf/word-to-pdf',
     title: 'Word to PDF Converter — Convert DOCX to PDF Online Free',
-    metaTitle: 'Word to PDF Converter — Convert DOCX to PDF (100% Free & Fast)',
+    metaTitle: 'Word to PDF Converter — Convert DOCX to PDF Free',
     description: 'Convert Word (.docx) to PDF free online without Microsoft Office. Preserves formatting, tables & fonts. 100% private browser conversion with zero upload.',
     keywords: [
       'word to pdf converter',
@@ -1059,7 +1059,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/pages-to-word': {
     slug: '/utility/pages-to-word',
     title: 'Pages to Word Converter — Convert Apple Pages to DOCX Free Online',
-    metaTitle: 'Pages to Word Converter — Convert Apple Pages to DOCX (Free & Fast)',
+    metaTitle: 'Pages to Word Converter (.pages to DOCX Free)',
     description: 'Convert Apple Pages (.pages) to Word (.docx) free online. Open and edit Pages documents on Windows PC with zero server upload. 100% private & instant.',
     keywords: [
       'pages to word converter',
@@ -1158,7 +1158,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/numbers-to-excel': {
     slug: '/utility/numbers-to-excel',
     title: 'Numbers to Excel Converter — Convert Apple Numbers to XLSX Free',
-    metaTitle: 'Numbers to Excel Converter — Convert Apple Numbers to XLSX (Free)',
+    metaTitle: 'Numbers to Excel Converter (.numbers to XLSX)',
     description: 'Convert Apple Numbers (.numbers) spreadsheets to Excel (.xlsx) free online. Open Numbers sheets on Windows PC directly in browser with zero server upload.',
     keywords: [
       'numbers to excel converter',
@@ -1206,7 +1206,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/excel-to-numbers': {
     slug: '/utility/excel-to-numbers',
     title: 'Excel to Numbers Converter — Convert XLSX to Apple Numbers Free',
-    metaTitle: 'Excel to Numbers Converter — Convert XLSX to Apple Numbers (Free)',
+    metaTitle: 'Excel to Numbers Converter (.xlsx to .numbers)',
     description: 'Convert Microsoft Excel (.xlsx, .csv) to Apple Numbers (.numbers) free online. 100% private in-browser spreadsheet conversion with zero server upload.',
     keywords: [
       'excel to numbers converter',
@@ -1305,7 +1305,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/image/svg-converter': {
     slug: '/image/svg-converter',
     title: 'High-Res SVG to PNG & JPG Vector Converter',
-    metaTitle: 'Convert SVG to PNG / JPG Free Online - 2x 4x HD Scale | FileZenith',
+    metaTitle: 'SVG to PNG & JPG Converter — HD Vector Scale',
     description: 'Convert SVG vectors to crisp PNG and JPG images at 2x, 4x, or 8x resolution with transparent or colored backgrounds directly in your browser.',
     keywords: [
       'svg to png converter online',
@@ -1330,7 +1330,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/age-calculator': {
     slug: '/utility/age-calculator',
     title: 'Exact Online Age Calculator & Birthday Countdown Free',
-    metaTitle: 'Age Calculator Free Online — Exact Age in Years, Months & Days',
+    metaTitle: 'Age Calculator Online — Exact Years, Months & Days',
     description: 'Calculate your exact age in years, months, days, hours, and seconds free online. Live next birthday countdown, zodiac sign & milestones with 100% privacy.',
     keywords: [
       'age calculator',
@@ -1361,7 +1361,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/percentage-calculator': {
     slug: '/utility/percentage-calculator',
     title: 'All-in-One Online Percentage Calculator Free',
-    metaTitle: 'Percentage Calculator Online Free — % Increase, Marks & Sales Tax',
+    metaTitle: 'Percentage Calculator — % Change, Marks & Tax',
     description: 'Calculate percentages, % increase/decrease, X is what % of Y, shopping discounts with sales tax/VAT, and student exam marks percentage free online.',
     keywords: [
       'percentage calculator online',
@@ -1387,7 +1387,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/cgpa-to-percentage': {
     slug: '/utility/cgpa-to-percentage',
     title: 'CGPA to Percentage Calculator — Free 10 Point CGPA to % Converter',
-    metaTitle: 'CGPA to Percentage Calculator Online (Free CBSE & College Formula)',
+    metaTitle: 'CGPA to Percentage Calculator (CBSE & Colleges)',
     description: 'Convert CGPA to percentage online for CBSE, Mumbai University, VTU, and engineering grading formulas using our free 10-point browser calculator.',
     keywords: [
       'cgpa to percentage',
@@ -1417,7 +1417,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/typing-speed-test': {
     slug: '/utility/typing-speed-test',
     title: 'Online Typing Speed Test (WPM, Accuracy & CPM)',
-    metaTitle: 'Typing Speed Test Free Online - Measure WPM & Accuracy | FileZenith',
+    metaTitle: 'Typing Speed Test — Measure WPM & Accuracy',
     description: 'Test your typing speed (WPM), accuracy, and CPM online free. Practice 15s, 30s, 60s, or 2 min typing tests with real-time feedback and shareable score badges.',
     keywords: [
       'typing speed test online',
@@ -1468,7 +1468,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/password-generator': {
     slug: '/utility/password-generator',
     title: 'Secure Random Password Generator & Strength Meter',
-    metaTitle: 'Strong Password Generator Free Online - 100% Offline | FileZenith',
+    metaTitle: 'Password Generator — Offline Random Passwords',
     description: 'Generate strong random passwords and memorable passphrases locally using Web Crypto entropy and a real-time password strength estimator.',
     keywords: [
       'password generator online',
@@ -1517,7 +1517,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/emi-calculator': {
     slug: '/utility/emi-calculator',
     title: 'Loan EMI Calculator — Home, Car & Personal Loan Monthly EMI',
-    metaTitle: 'Loan EMI Calculator — Monthly Instalment & Interest',
+    metaTitle: 'Loan EMI Calculator — Home, Car & Bank Schedule',
     description: 'Calculate monthly EMI for home loans, car loans, and personal loans free online. View a complete yearly amortization schedule and total interest breakdown.',
     keywords: [
       'emi calculator',
@@ -1544,7 +1544,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/bike-emi-calculator': {
     slug: '/utility/bike-emi-calculator',
     title: 'Bike Loan EMI Calculator — Two-Wheeler Monthly Instalment',
-    metaTitle: 'Bike Loan EMI Calculator — Two-Wheeler Instalment',
+    metaTitle: 'Bike Loan EMI Calculator — Two-Wheeler Schedule',
     description: 'Estimate monthly two-wheeler EMI and total interest from your bike price, down payment, interest rate, and tenure locally in your browser.',
     keywords: [
       'bike emi calculator',
@@ -1626,7 +1626,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/income-tax-calculator': {
     slug: '/utility/income-tax-calculator',
     title: 'Income Tax Calculator Online (Old vs New Regime FY 2026-27)',
-    metaTitle: 'Income Tax Calculator FY 2026-27 — New vs Old Regime Tax Comparison',
+    metaTitle: 'Income Tax Calculator FY 2026-27 (Old vs New)',
     description: 'Compare Old vs New Income Tax regimes for FY 2026-27 (AY 2027-28) using Section 80C, 80D, HRA, and standard deduction rules locally.',
     keywords: [
       'income tax calculator india',
@@ -1651,7 +1651,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/sip-calculator': {
     slug: '/utility/sip-calculator',
     title: 'SIP Calculator — Monthly Mutual Fund Investment Growth',
-    metaTitle: 'SIP Calculator — Monthly Investment Growth & Returns',
+    metaTitle: 'SIP Calculator — Mutual Fund Returns & Corpus',
     description: 'Calculate the future value of your monthly Mutual Fund SIP free online. See total invested amount vs estimated wealth gain with a full compounding breakdown.',
     keywords: [
       'sip calculator',
@@ -1676,7 +1676,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/salary-calculator': {
     slug: '/utility/salary-calculator',
     title: 'CTC to In-Hand Take-Home Salary Calculator India Online',
-    metaTitle: 'CTC to In-Hand Salary Calculator India — Monthly Take-Home (Free)',
+    metaTitle: 'CTC to In-Hand Salary Calculator India (PF & Tax)',
     description: 'Calculate monthly take-home salary from annual CTC free online. View deductions breakdown for Employee PF, Professional Tax, and estimated TDS.',
     keywords: [
       'ctc to in hand salary calculator',
@@ -1699,7 +1699,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/gst-calculator': {
     slug: '/utility/gst-calculator',
     title: 'GST Calculator Online (Add or Remove GST 5%, 12%, 18%, 28%)',
-    metaTitle: 'GST Calculator Online Free — Add or Remove GST (5%, 12%, 18%, 28%)',
+    metaTitle: 'GST Calculator India — Add or Remove 5% to 28%',
     description: 'Calculate inclusive or exclusive GST for 5%, 12%, 18%, and 28% slabs with CGST/SGST breakdown and E-Way threshold checks in your browser.',
     keywords: [
       'gst calculator',
@@ -1731,7 +1731,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/bmi-calculator': {
     slug: '/utility/bmi-calculator',
     title: 'BMI Calculator & Ideal Body Weight Range',
-    metaTitle: 'BMI Calculator Free Online - Check Body Mass Index | FileZenith',
+    metaTitle: 'BMI Calculator India — Body Mass Index & Health',
     description: 'Calculate Body Mass Index (BMI) and healthy weight range locally in your browser with clear reference categories for adult men and women.',
     keywords: [
       'bmi calculator',
@@ -1854,7 +1854,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/epf-calculator': {
     slug: '/utility/epf-calculator',
     title: 'EPF Calculator: EPFO Interest Rate & Growth Projection',
-    metaTitle: 'EPF Calculator 2026 - Calculate PF Balance & Interest | FileZenith',
+    metaTitle: 'EPF Calculator 2026 — PF Balance & Interest',
     description: 'Project EPF retirement savings with the 8.25% EPFO rate, employee and employer contributions, and yearly salary increments locally.',
     keywords: [
       'epf calculator',
@@ -2111,7 +2111,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/image/color-palette-extractor': {
     slug: '/image/color-palette-extractor',
     title: 'Image Color Picker & Palette Extractor Online',
-    metaTitle: 'Free Image Color Picker & Palette Extractor Online',
+    metaTitle: 'Image Color Picker & HEX Palette Extractor',
     description: 'Extract color palettes from images instantly. Free online color picker from image tool. Find exact HEX codes and dominant colors from any photo.',
     keywords: [
       'image color picker online',
@@ -2229,7 +2229,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/tools/ssc-photo-resizer': {
     slug: '/tools/ssc-photo-resizer',
     title: 'SSC Photo Resizer (20 to 50KB with Name & Date Stamp) Free',
-    metaTitle: 'SSC Photo Resizer 20 to 50KB Online (Name & Date Stamp Free)',
+    metaTitle: 'SSC Photo Resizer 20–50KB (Name & Date Stamp)',
     description: 'Resize photo for SSC CGL, CHSL, MTS & GD forms to exact 20KB-50KB with candidate name and date stamp. 3.5x4.5cm format, 100% compliant & free.',
     keywords: [
       'ssc photo resizer 20 to 50kb',
@@ -2271,7 +2271,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/tools/signature-resizer-10-to-20kb': {
     slug: '/tools/signature-resizer-10-to-20kb',
     title: 'Signature Resizer 10 to 20KB Online Free (B&W Clean)',
-    metaTitle: 'Signature Resizer 10 to 20KB Online Free — SSC, IBPS, UPSC',
+    metaTitle: 'Signature Resizer 10–20KB (SSC, IBPS & UPSC)',
     description: 'Resize signature to exact 10KB - 20KB online free for SSC, IBPS, SBI, and government forms. Auto B&W cleanup removes shadows & yellow paper tint instantly.',
     keywords: [
       'signature resizer 10 to 20kb',
@@ -2698,7 +2698,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/pdf/mask-aadhaar': {
     slug: '/pdf/mask-aadhaar',
     title: 'Mask Aadhaar Card Online (Hide First 8 Digits Offline & Free)',
-    metaTitle: 'Mask Aadhaar Card Online — Hide First 8 Digits (100% Private & Free)',
+    metaTitle: 'Mask Aadhaar Card Online — Hide First 8 Digits',
     description: 'Mask your Aadhaar card online to hide the first 8 digits (XXXX-XXXX-1234) for hotels, banks & KYC. 100% in-browser offline processing with zero cloud uploads.',
     keywords: [
       'mask aadhaar card online',
@@ -2730,7 +2730,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/image/visa-photo-maker': {
     slug: '/image/visa-photo-maker',
     title: 'Embassy Visa Photo Maker Online (DS-160, Schengen, UK)',
-    metaTitle: 'Embassy Visa Photo Maker — DS-160 & Schengen Specs',
+    metaTitle: 'Visa Photo Maker — US DS-160 & Schengen Specs',
     description: 'Crop international visa photos for US DS-160 (2x2 in), Schengen (35x45mm), UK, Canada, and UAE with head-chin oval guides in browser.',
     keywords: [
       'visa photo maker online',
@@ -2763,7 +2763,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/pdf/redact': {
     slug: '/pdf/redact',
     title: 'Permanently Redact PDF Online (True Zero-Leak Blackout Tool)',
-    metaTitle: 'Redact PDF Online Free — Permanent Blackout & Zero Leak',
+    metaTitle: 'Redact PDF Online — Permanent Visual Blackout',
     description: 'Black out sensitive text, PAN numbers, and account details in PDFs by flattening pages into pixels locally without uploading files.',
     keywords: [
       'redact pdf online free',
@@ -2793,7 +2793,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/keynote-to-powerpoint': {
     slug: '/utility/keynote-to-powerpoint',
     title: 'Convert Apple Keynote to PDF & Slides (.key to .pdf / .pptx)',
-    metaTitle: 'Keynote to PDF Converter Online (.key to .pdf Free)',
+    metaTitle: 'Keynote to PDF Converter (.key to PDF & Slides)',
     description: 'Open and convert Apple Keynote (.key) presentations on Windows, Android & Linux. Extract high-res slides and printable PDF presentation decks 100% in-browser.',
     keywords: [
       'keynote to pdf online',
@@ -2823,7 +2823,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/utility/metadata-remover': {
     slug: '/utility/metadata-remover',
     title: 'Remove PDF & Image Metadata (EXIF, Author & GPS Stripper)',
-    metaTitle: 'Remove Metadata from PDF & Photos Online (EXIF & GPS Stripper)',
+    metaTitle: 'Metadata Remover — Scrub PDF & EXIF GPS Data',
     description: 'Scrub hidden metadata from PDF files and images (JPG, PNG, WebP). Remove author names, device models, GPS coordinates & edit history 100% privately.',
     keywords: [
       'remove metadata from pdf online',
@@ -2853,7 +2853,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/pdf/combine-marksheets': {
     slug: '/pdf/combine-marksheets',
     title: 'Combine Marksheets into Single PDF under 500KB (College & Govt Portals)',
-    metaTitle: 'Combine Marksheets into Single PDF under 500KB / 300KB Free',
+    metaTitle: 'Combine Marksheets into PDF Under 500KB / 300KB',
     description: 'Merge 10th, 12th, Degree marksheets & category certificates into 1 clean PDF under 500KB or 300KB. Tuned for text legibility across DU, IIT, JoSAA, NEET & UPSC.',
     keywords: [
       'combine marksheets into single pdf under 500kb',
@@ -3103,7 +3103,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
   '/tools/online-signature-maker': {
     slug: '/tools/online-signature-maker',
     title: 'Online Signature Maker & Resize Signature (10KB - 20KB) Free',
-    metaTitle: 'Online Signature Maker & Signature Resize (10KB - 20KB) Free',
+    metaTitle: 'Online Signature Maker & 10–20KB Exam Resizer',
     description: 'Create, draw, or resize signature to 10-20KB online free for SSC, UPSC, and government exams. Download transparent PNG or 10KB-20KB exam signature JPEG.',
     keywords: [
       'signature resize',
@@ -3184,6 +3184,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
 
 export { NOINDEX_SLUGS } from './noindex-slugs';
 import { NOINDEX_SLUGS } from './noindex-slugs';
+import { getRegionalAlternates } from './regional-pages';
 
 export function generateToolMetadata(slug: string): Metadata {
   const tool = SEO_REGISTRY[slug];
@@ -3213,13 +3214,16 @@ export function generateToolMetadata(slug: string): Metadata {
 
     const ogImageUrl = `${siteUrl}/api/og?title=${encodeURIComponent(stripBrandSuffix(tool.metaTitle || tool.title))}&category=${encodeURIComponent(categoryLabel)}&desc=${encodeURIComponent(tool.description)}&badge=${encodeURIComponent('100% Client-Side Engine')}`;
 
+    const regionalLanguages = getRegionalAlternates(slug, siteUrl);
+
     return {
       title: {
         absolute: absoluteTitle,
       },
       description: tool.description,      keywords: tool.keywords.join(', '),
       alternates: {
-        canonical: canonicalUrl
+        canonical: canonicalUrl,
+        ...(regionalLanguages ? { languages: regionalLanguages } : {}),
       },
       robots: NOINDEX_SLUGS.has(slug)
         ? {
@@ -3360,7 +3364,7 @@ export function generateToolSchemas(slug: string) {
     pdf: { path: '/pdf-tools', name: 'PDF Tools' },
     image: { path: '/image-tools', name: 'Image Tools' },
     utility: { path: '/utility-tools', name: 'Utility Tools' },
-    social: { path: '/social-tools', name: 'Social Tools' },
+    social: { path: '/image-tools', name: 'Image Tools' },
   };
   const hubInfo = slug.startsWith('/tools/')
     ? { path: '/govt-job-tools', name: 'Government Job Tools' }

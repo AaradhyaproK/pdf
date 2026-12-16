@@ -12,6 +12,7 @@ export interface BlogFaq {
 export interface BlogPostSummary {
   slug: string;
   title: string;
+  metaTitle?: string;
   description: string;
   date: string;
   tags: string[];
@@ -67,17 +68,10 @@ const DEFAULT_POST_IMAGES: Record<string, string> = {
   'how-to-combine-10th-and-12th-marksheets-into-one-pdf-under-500kb': '/blog/pdf-merge.webp',
   'how-to-mask-aadhaar-card-online-offline-protect-privacy': '/blog/aadhaar-card-print.webp',
   'ctet-photo-and-signature-size-guidelines-2026': '/blog/exam-guide.webp',
-  'how-to-create-printable-habit-tracker-planner-pdf': '/blog/pdf-compression.webp',
   'how-to-convert-pdf-to-excel-spreadsheet-free': '/blog/pdf-to-excel-guide.webp',
-  'upsc-prelims-2026-exam-date-otr-registration-result-guide': '/blog/upsc-prelims-2026-guide.webp',
-  'rrb-group-d-exam-date-2026-ntpc-apply-result-guide': '/blog/rrb-ntpc-group-d-guide.webp',
   'rrb-ntpc-photo-signature-guidelines-2026': '/blog/rrb-ntpc-group-d-guide.webp',
   'ssc-cgl-photo-signature-upload-rules-2026': '/blog/exam-guide.webp',
   'how-to-split-pdf-pages-online-free-privately': '/blog/pdf-merge.webp',
-  'maharashtra-7-12-digital-satbara-utara-guide': '/blog/maharashtra-7-12-digital-satbara-guide.webp',
-  'indian-army-agniveer-result-photo-guidelines-2026': '/blog/indian-army-agniveer-2026-guide.webp',
-  'eway-bill-login-gst-portal-rules-pdf-download-guide': '/blog/eway-bill-guide.webp',
-  'uppcl-view-bill-apdcl-bill-online-check-download-guide': '/blog/uppcl-apdcl-electricity-bill-guide.webp',
 };
 
 function preferWebpImage(imagePath: string): string {
@@ -213,6 +207,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
     return {
       slug,
       title: data.title || 'Untitled Post',
+      ...(data.metaTitle ? { metaTitle: String(data.metaTitle) } : {}),
       description: data.description || '',
       date: data.date ? new Date(data.date).toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
       tags: Array.isArray(data.tags) ? data.tags : [],

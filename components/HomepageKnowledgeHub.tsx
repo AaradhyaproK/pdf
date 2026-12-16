@@ -73,19 +73,11 @@ const KNOWLEDGE_CLUSTERS = [
     guides: [
       { slug: 'ssc-gd-constable-photo-signature-resizer-guide-2026', title: 'SSC GD Constable & CGL Photo/Signature Rules 2026-27', readTime: '7 min' },
       { slug: 'pan-card-photo-and-signature-size-guidelines-2026', title: 'PAN Card Photo & Signature Size Rules (213x213 px 300 DPI)', readTime: '6 min' },
-      { slug: 'ctet-photo-and-signature-size-guidelines-2026', title: 'CTET 2026 Photo & Signature Requirements (Dimensions & KB)', readTime: '6 min' },
-      { slug: 'ssc-photo-size-requirements', title: 'SSC Photo & Signature Size Requirements (Official Rules)', readTime: '5 min' },
-      { slug: 'rrb-ntpc-photo-signature-guidelines-2026', title: 'RRB NTPC & Group D Photo, Signature & Travel Pass Size', readTime: '7 min' },
-      { slug: 'rrb-photo-size-requirements', title: 'RRB Railway Exam Photo & Signature Rules (NTPC, ALP)', readTime: '4 min' },
-      { slug: 'ibps-sbi-po-photo-signature-guidelines', title: 'IBPS & SBI PO / Clerk Photo, Signature & Declaration', readTime: '6 min' },
       { slug: 'upsc-photo-size-requirements', title: 'UPSC Civil Services & OTR Photo & Signature Requirements', readTime: '4 min' },
-      { slug: 'jee-main-cuet-photo-signature-requirements', title: 'JEE Main & CUET Photo & Signature Guidelines (DOP Stamp)', readTime: '6 min' },
-      { slug: 'neet-photo-size-requirements', title: 'NTA NEET UG Photo & Postcard (4x6) Photo Requirements', readTime: '4 min' },
-      { slug: 'passport-size-photo-maker-guide', title: 'Passport Size Photo Maker Guide: US Visa, Schengen & India', readTime: '6 min' },
+      { slug: 'ibps-sbi-po-photo-signature-guidelines', title: 'IBPS & SBI PO / Clerk Photo, Signature & Declaration', readTime: '6 min' },
+      { slug: 'rrb-ntpc-photo-signature-guidelines-2026', title: 'RRB NTPC & Group D Photo, Signature & Travel Pass Size', readTime: '7 min' },
       { slug: 'aadhaar-card-print-size-guide', title: 'Aadhaar Card PVC & Paper Print Size Guide (DPI & CM)', readTime: '7 min' },
       { slug: 'how-to-mask-aadhaar-card-online-offline-protect-privacy', title: 'How to Mask Aadhaar Card Online (Hide First 8 Digits for KYC)', readTime: '6 min' },
-      { slug: 'how-to-resize-photo-for-online-application', title: 'How to Resize Photo for Online Application Forms', readTime: '5 min' },
-      { slug: 'how-to-resize-signature-online', title: 'How to Resize Signature Online (10KB to 20KB & B&W)', readTime: '5 min' },
     ],
   },
   {
@@ -96,16 +88,12 @@ const KNOWLEDGE_CLUSTERS = [
     badgeColor: 'bg-rose-50 text-rose-700 border-rose-200',
     iconBg: 'bg-rose-50 text-rose-600',
     guides: [
-      { slug: 'how-to-create-printable-habit-tracker-planner-pdf', title: 'How to Create a Printable Habit Tracker PDF (A4 & Letter)', readTime: '5 min' },
-      { slug: 'how-to-combine-10th-and-12th-marksheets-into-one-pdf-under-500kb', title: 'Combine 10th & 12th Marksheets into Single PDF (<500KB)', readTime: '6 min' },
       { slug: 'how-to-compress-pdf-to-200kb-online', title: 'How to Compress PDF to 200KB Online (Without Blurry Text)', readTime: '6 min' },
-      { slug: 'how-to-compress-pdf-to-50kb-online', title: 'How to Compress PDF to 50KB Online Free (Job Portals)', readTime: '6 min' },
       { slug: 'how-to-compress-pdf-to-100kb-without-losing-quality', title: 'Compress PDF to 100KB Without Quality or Text Blur', readTime: '5 min' },
-      { slug: 'how-to-compress-pdf-to-1mb-without-losing-quality', title: 'Compress PDF to 1MB Free for Email & Job Portals', readTime: '5 min' },
-      { slug: 'compress-pdf-without-losing-quality', title: 'Compress PDF Without Losing Quality: 4 Pro Tricks', readTime: '4 min' },
-      { slug: 'how-to-convert-jpg-to-pdf-online', title: 'How to Convert Multiple JPG Images into One PDF', readTime: '6 min' },
+      { slug: 'how-to-combine-10th-and-12th-marksheets-into-one-pdf-under-500kb', title: 'Combine 10th & 12th Marksheets into Single PDF (<500KB)', readTime: '6 min' },
       { slug: 'how-to-merge-pdf-files-free', title: 'How to Merge Multiple PDF Files into One Document Free', readTime: '3 min' },
       { slug: 'how-to-remove-password-from-pdf', title: 'How to Remove Password from Bank Statements & Payslips', readTime: '5 min' },
+      { slug: 'how-to-convert-pdf-to-excel-spreadsheet-free', title: 'Convert PDF Tables to Excel (.xlsx) Spreadsheet Free', readTime: '5 min' },
       { slug: 'how-to-convert-scanned-pdf-to-editable-word', title: 'Convert Scanned PDF to Editable Word (Preserve Layout)', readTime: '5 min' },
     ],
   },
@@ -119,13 +107,10 @@ const KNOWLEDGE_CLUSTERS = [
     guides: [
       { slug: 'how-to-compress-image-to-20kb', title: 'How to Compress Image to 20KB for Signature & Photo Uploads', readTime: '5 min' },
       { slug: 'how-to-compress-image-to-50kb', title: 'How to Compress Image to 50KB Without Losing Face Clarity', readTime: '5 min' },
-      { slug: 'how-to-compress-image-to-100kb', title: 'How to Compress Image to 100KB for Official Identity Forms', readTime: '4 min' },
-      { slug: 'how-to-reduce-image-size-without-losing-quality', title: 'Reduce Image File Size Without Losing Visual Quality', readTime: '5 min' },
       { slug: 'how-to-convert-heic-to-jpg-free', title: 'Convert iPhone HEIC Photos to JPG Online Free (Batch)', readTime: '5 min' },
       { slug: 'how-to-convert-webp-to-jpg-online-free', title: 'Convert WebP to JPG Online Free (Lossless Quality)', readTime: '5 min' },
       { slug: 'how-to-remove-background-from-image-free', title: 'Remove Background from Image Free in HD (No Watermark)', readTime: '5 min' },
-      { slug: 'jpeg-vs-png-for-online-forms', title: 'JPEG vs PNG for Online Application Forms: Which to Pick?', readTime: '4 min' },
-      { slug: 'photo-size-and-file-size-explained', title: 'Photo Dimensions (Pixels/CM) vs File Size (KB/MB) Explained', readTime: '4 min' },
+      { slug: 'passport-size-photo-maker-guide', title: 'Passport Size Photo Maker Guide: US Visa, Schengen & India', readTime: '6 min' },
     ],
   },
   {
@@ -141,8 +126,6 @@ const KNOWLEDGE_CLUSTERS = [
       { slug: 'ctc-to-in-hand-salary-calculator-guide', title: 'CTC to In-Hand Salary Calculator Guide (PF, Gratuity, Tax)', readTime: '7 min' },
       { slug: 'how-to-calculate-electricity-bill-from-meter-reading', title: 'How to Calculate Electricity Bill from Meter Reading (Units & Slabs)', readTime: '7 min' },
       { slug: 'how-to-calculate-sip-returns-wealth-guide', title: 'How to Calculate SIP Returns (Mutual Fund Wealth Guide)', readTime: '6 min' },
-      { slug: 'emi-calculator-guide', title: 'Home & Car Loan EMI Calculation Formula & Prepayment Guide', readTime: '3 min' },
-      { slug: 'age-calculator-india', title: 'Age Calculator: Exact Years, Months, Days & Next Birthday', readTime: '3 min' },
       { slug: 'cgpa-to-percentage-conversion-guide', title: 'CGPA to Percentage Conversion Guide (CBSE, AICTE & Mumbai Univ)', readTime: '6 min' },
     ],
   },
@@ -184,7 +167,7 @@ export function HomepageKnowledgeHub() {
             <h3 className="text-sm font-black uppercase tracking-wider text-slate-500">
               Featured In-Depth Walkthroughs
             </h3>
-            <span className="text-xs font-bold text-slate-400">
+            <span className="text-xs font-bold text-slate-600">
               {TOTAL_GUIDES_COUNT} Comprehensive Articles Available
             </span>
           </div>
@@ -213,7 +196,7 @@ export function HomepageKnowledgeHub() {
                   <div className="space-y-2">
                     <div className="flex items-center justify-between text-[11px] font-bold text-slate-500">
                       <span className="text-indigo-600 font-extrabold">{post.category}</span>
-                      <span className="text-slate-400">{post.readTime}</span>
+                      <span className="text-slate-600">{post.readTime}</span>
                     </div>
 
                     <h4 className="text-sm font-black text-slate-900 group-hover:text-indigo-600 transition-colors leading-snug line-clamp-2">
@@ -230,7 +213,7 @@ export function HomepageKnowledgeHub() {
                   </div>
 
                   <div className="pt-3 border-t border-slate-200/60 flex items-center justify-between text-xs">
-                    <span className="text-[11px] font-medium text-slate-400">{post.updatedDate}</span>
+                    <span className="text-[11px] font-medium text-slate-600">{post.updatedDate}</span>
                     <a
                       href={`/blog/${post.slug}`}
                       className="font-extrabold text-indigo-600 group-hover:text-indigo-700"

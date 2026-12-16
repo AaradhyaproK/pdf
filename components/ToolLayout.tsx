@@ -135,7 +135,7 @@ export function ToolLayout({
   const hubLink = normSlug.startsWith('/image')
     ? { href: '/image-tools', label: 'Image Tools' }
     : normSlug.startsWith('/social')
-    ? { href: '/social-tools', label: 'Social Tools' }
+    ? { href: '/image-tools', label: 'Image Tools' }
     : normSlug.startsWith('/tools')
     ? { href: '/govt-job-tools', label: 'Government Exam Tools' }
     : normSlug.startsWith('/utility')

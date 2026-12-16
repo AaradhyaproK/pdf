@@ -5,6 +5,7 @@ import { SEO_REGISTRY, NOINDEX_SLUGS } from '@/lib/seo-config';
 import { PRESET_REGISTRY } from '@/lib/presets-data';
 import { CATEGORY_REGISTRY } from '@/lib/categories-data';
 import { getAllPosts } from '@/lib/blog';
+import { getAllRegionalPages } from '@/lib/regional-pages';
 
 const FALLBACK_DATE = new Date('2026-12-08T00:00:00.000Z');
 
@@ -20,9 +21,15 @@ function escapeXmlUrl(url: string): string {
 
 function getFileMtime(relPath: string, fallback = FALLBACK_DATE): Date {
   try {
-    const abs = path.join(/*turbopackIgnore: true*/ process.cwd(), relPath);
-    if (fs.existsSync(abs)) {
-      return fs.statSync(abs).mtime;
+    const direct = path.join(/*turbopackIgnore: true*/ process.cwd(), relPath);
+    if (fs.existsSync(direct)) {
+      return fs.statSync(direct).mtime;
+    }
+    if (relPath.startsWith('app/')) {
+      const grouped = path.join(/*turbopackIgnore: true*/ process.cwd(), 'app/(en)', relPath.slice(4));
+      if (fs.existsSync(grouped)) {
+        return fs.statSync(grouped).mtime;
+      }
     }
   } catch {
     // Fallback if inspected outside standard filesystem context
@@ -32,14 +39,19 @@ function getFileMtime(relPath: string, fallback = FALLBACK_DATE): Date {
 
 function getToolLastModified(slug: string, configMtime: Date): Date {
   const clean = slug.replace(/^\/+/, '');
-  const candidate = path.join(/*turbopackIgnore: true*/ process.cwd(), 'app', clean, 'page.tsx');
-  try {
-    if (fs.existsSync(candidate)) {
-      const mtime = fs.statSync(candidate).mtime;
-      return mtime > configMtime ? mtime : configMtime;
+  const candidates = [
+    path.join(/*turbopackIgnore: true*/ process.cwd(), 'app', clean, 'page.tsx'),
+    path.join(/*turbopackIgnore: true*/ process.cwd(), 'app', '(en)', clean, 'page.tsx'),
+  ];
+  for (const candidate of candidates) {
+    try {
+      if (fs.existsSync(candidate)) {
+        const mtime = fs.statSync(candidate).mtime;
+        return mtime > configMtime ? mtime : configMtime;
+      }
+    } catch {
+      // Ignore fs errors
     }
-  } catch {
-    // Ignore fs errors
   }
   return configMtime;
 }
@@ -119,11 +131,41 @@ export default function sitemap(): MetadataRoute.Sitemap {
     images: [post.image ? `${baseUrl}${post.image}` : defaultOgImage],
   }));
 
+  const regionalMtime = getFileMtime('lib/regional-pages.ts');
+  const regionalRoutes = [
+    {
+      url: `${baseUrl}/hi`,
+      lastModified: regionalMtime,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      images: [defaultOgImage],
+    },
+    {
+      url: `${baseUrl}/mr`,
+      lastModified: regionalMtime,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+      images: [defaultOgImage],
+    },
+    ...getAllRegionalPages().map((rp) => ({
+      url: `${baseUrl}${rp.path}`,
+      lastModified: regionalMtime,
+      changeFrequency: 'weekly' as const,
+      priority: 0.88,
+      images: [defaultOgImage],
+    })),
+  ];
+
   const REDIRECTED_SLUGS = new Set([
     '/pdf',
     '/image',
     '/utility',
     '/social',
+    '/ai-tools',
+    '/developer-tools',
+    '/text-tools',
+    '/productivity-tools',
+    '/social-tools',
     '/pdf/compress-to-50kb',
     '/tools/railway-rrb-photo-resizer',
     '/tools/ibps-photo-resizer',
@@ -154,7 +196,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/presets/upsc-pdf-300kb',
   ]);
 
-  const allRoutes = [...staticRoutes, ...categoryRoutes, ...toolRoutes, ...presetRoutes, ...blogRoutes].filter((item) => {
+  const allRoutes = [...staticRoutes, ...categoryRoutes, ...toolRoutes, ...presetRoutes, ...blogRoutes, ...regionalRoutes].filter((item) => {
     const slug = item.url.replace(baseUrl, '');
     return !REDIRECTED_SLUGS.has(slug) && !NOINDEX_SLUGS.has(slug);
   });

@@ -69,18 +69,10 @@ export function HomepageTrustSection() {
               href="https://www.producthunt.com/products/filezenith/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-filezenith"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block hover:opacity-95 transition-opacity"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-orange-50 text-orange-700 border border-orange-200 text-xs font-extrabold hover:bg-orange-100 transition-colors"
             >
-              <img
-                src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1336391&theme=light"
-                alt="FileZenith - 100% private in-browser PDF, image & document studio | Product Hunt"
-                style={{ width: '250px', height: '54px' }}
-                width={250}
-                height={54}
-                loading="lazy"
-                decoding="async"
-                className="w-[190px] sm:w-[210px] h-auto rounded-lg shadow-2xs"
-              />
+              <span>Review FileZenith on Product Hunt</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </a>
           </div>
         </div>

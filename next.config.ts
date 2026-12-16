@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   transpilePackages: ["lucide-react"],
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion", "sonner"],
+    globalNotFound: true,
   },
   images: {
     formats: ['image/avif', 'image/webp'],
@@ -266,7 +267,32 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/social',
-        destination: '/social-tools',
+        destination: '/image-tools',
+        permanent: true,
+      },
+      {
+        source: '/ai-tools',
+        destination: '/image-tools',
+        permanent: true,
+      },
+      {
+        source: '/social-tools',
+        destination: '/image-tools',
+        permanent: true,
+      },
+      {
+        source: '/developer-tools',
+        destination: '/utility-tools',
+        permanent: true,
+      },
+      {
+        source: '/text-tools',
+        destination: '/utility-tools',
+        permanent: true,
+      },
+      {
+        source: '/productivity-tools',
+        destination: '/utility-tools',
         permanent: true,
       },
 
@@ -368,7 +394,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/utility/love-calculator',
-        destination: '/image/greeting-card-maker',
+        destination: '/image-tools',
         permanent: true,
       },
       {
@@ -402,35 +428,72 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
 
-      // 7. Retired Social Video Downloaders -> Social Tools Hub (1 hop, no chain)
+      // 7. Retired Social Video Downloaders -> Image Tools Hub (1 hop, no chain)
       {
         source: '/social/youtube-downloader',
-        destination: '/social-tools',
+        destination: '/image-tools',
         permanent: true,
       },
       {
         source: '/social/youtube-shorts-downloader',
-        destination: '/social-tools',
+        destination: '/image-tools',
         permanent: true,
       },
       {
         source: '/social/twitter-downloader',
-        destination: '/social-tools',
+        destination: '/image-tools',
         permanent: true,
       },
       {
         source: '/social/linkedin-downloader',
-        destination: '/social-tools',
+        destination: '/image-tools',
         permanent: true,
       },
       {
         source: '/social/instagram-downloader',
-        destination: '/social-tools',
+        destination: '/image-tools',
         permanent: true,
       },
       {
         source: '/social/instagram-reels-downloader',
-        destination: '/social-tools',
+        destination: '/image-tools',
+        permanent: true,
+      },
+
+      // 8. Pruned Clickbait / Off-Niche Portal Blogs -> Core Tool Hubs / Regional Pages (1 hop)
+      {
+        source: '/blog/maharashtra-7-12-digital-satbara-utara-guide',
+        destination: '/mr/satbara-utara-pdf',
+        permanent: true,
+      },
+      {
+        source: '/blog/indian-army-agniveer-result-photo-guidelines-2026',
+        destination: '/tools/ssc-photo-resizer',
+        permanent: true,
+      },
+      {
+        source: '/blog/rrb-group-d-exam-date-2026-ntpc-apply-result-guide',
+        destination: '/tools/rrb-railway-photo-resizer',
+        permanent: true,
+      },
+      {
+        source: '/blog/upsc-prelims-2026-exam-date-otr-registration-result-guide',
+        destination: '/tools/upsc-photo-resizer',
+        permanent: true,
+      },
+      {
+        source: '/blog/eway-bill-login-gst-portal-rules-pdf-download-guide',
+        destination: '/pdf/compress-to-200kb',
+        permanent: true,
+      },
+      {
+        source: '/blog/uppcl-view-bill-apdcl-bill-online-check-download-guide',
+        destination: '/utility/electricity-bill-calculator',
+        permanent: true,
+      },
+      {
+        source: '/blog/how-to-create-printable-habit-tracker-planner-pdf',
+        destination: '/pdf-tools',
         permanent: true,
       },
     ];

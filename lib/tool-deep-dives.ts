@@ -29,6 +29,7 @@ export interface ToolDeepDive {
 }
 
 import { FINANCIAL_TOOL_DEEP_DIVES } from './tool-deep-dives-financial';
+import { HUB_AND_PRESET_DEEP_DIVES } from './hub-deep-dives';
 
 export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> = 
 {
@@ -5293,7 +5294,6 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> =
           "Mode 1 calculates the proportional value: Value = (P / 100) \u00d7 Base (e.g., What is 18% of 5,000?). Mode 2 calculates the ratio percentage: Percentage = (Part / Whole) \u00d7 100 (e.g., 450 is what percent of 600?). Mode 3 calculates relative change: Percentage Change = ((New Value - Original Value) / Original Value) \u00d7 100. FileZenith unifies all three modalities into a single responsive interface."
         ],
         "bullets": [
-          "Mode 1 (Percentage of a Number): Value = (P / 100) \u00d7 Base for sales tax, tips, and financial commissions.",
           "Mode 2 (Fractional Ratio): Percentage = (Part / Whole) \u00d7 100 for academic exam scores and survey statistics.",
           "Mode 3 (Relative Growth/Decline): Change % = ((New - Old) / Old) \u00d7 100 for stock returns and inflation rates."
         ]
@@ -9954,5 +9954,5 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> =
   }
 };
 
-// Merge the dedicated financial-tool deep dives into the main registry.
-Object.assign(TOOL_DEEP_DIVES, FINANCIAL_TOOL_DEEP_DIVES);
+// Merge the dedicated financial-tool and hub/preset deep dives into the main registry.
+Object.assign(TOOL_DEEP_DIVES, FINANCIAL_TOOL_DEEP_DIVES, HUB_AND_PRESET_DEEP_DIVES);

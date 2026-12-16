@@ -67,7 +67,7 @@ export function HomepageCSCBanner() {
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-amber-500 text-white shadow-xs">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-amber-700 text-white shadow-xs">
                   <Printer className="w-3.5 h-3.5" />
                   CSC VLE &amp; Cyber Cafe Workstation
                 </span>

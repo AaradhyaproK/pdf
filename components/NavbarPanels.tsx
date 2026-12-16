@@ -131,10 +131,10 @@ export function NavbarDropdownPanel({
           tools: UTILITY_TOOLS,
         }
       : {
-          href: '/social-tools',
-          label: 'Social Media Tools Studio →',
+          href: '/image-tools',
+          label: 'Social & Creator Helpers →',
           Icon: Share2,
-          badgeText: 'Reels & Chat Helpers',
+          badgeText: 'YouTube & WhatsApp Tools',
           badgeClass: 'bg-pink-100 text-pink-700 border-pink-200',
           widthClass: 'w-[760px]',
           tools: SOCIAL_TOOLS,
@@ -295,16 +295,16 @@ export function NavbarMobileMenuPanel({
 
         <div className="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-2.5">
           <div className="flex items-center justify-between">
-            <Link prefetch={false} href="/social-tools" onClick={closeAllNavbars} className="flex items-center gap-2 group cursor-pointer">
+            <Link prefetch={false} href="/image-tools" onClick={closeAllNavbars} className="flex items-center gap-2 group cursor-pointer">
               <div className="p-2 rounded-xl bg-pink-50 text-pink-600 border border-pink-100">
                 <Share2 className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-xs font-black text-slate-900 group-hover:text-pink-600 transition-colors">Social Tools</h4>
+                <h4 className="text-xs font-black text-slate-900 group-hover:text-pink-600 transition-colors">Creator &amp; WhatsApp Helpers</h4>
                 <p className="text-[10px] text-slate-500 font-medium">WhatsApp direct, YouTube covers</p>
               </div>
             </Link>
-            <Link prefetch={false} href="/social-tools" onClick={closeAllNavbars} className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white text-pink-600 border border-pink-200 shadow-2xs hover:bg-pink-50">
+            <Link prefetch={false} href="/image-tools" onClick={closeAllNavbars} className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white text-pink-600 border border-pink-200 shadow-2xs hover:bg-pink-50">
               Open Hub →
             </Link>
           </div>

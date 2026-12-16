@@ -49,7 +49,7 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
     fixedWidth: 400,
     fixedHeight: 200,
     isSignature: true,
-    title: 'Signature Resizer 10 to 20KB Online Free (Paper Scan) | FileZenith',
+    title: 'Signature Resizer 10 to 20KB (Paper Scan Tool) | FileZenith',
     metaTitle: 'Signature Resizer 10 to 20KB Online Free | FileZenith',
     metaDescription: 'Resize uploaded paper signature scans to 10KB–20KB with Magic B&W cleanup for SSC, IBPS, SBI, and RRB portals locally in your browser.',
     h1: 'Signature Resizer 10 to 20KB (Paper Scan Optimizer)',
@@ -97,8 +97,8 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
     relatedTools: [
       { name: 'Online Signature Maker (Draw & Type)', slug: '/tools/online-signature-maker', desc: 'Draw signature with mouse/finger or type in cursive.' },
       { name: 'Clean B&W Signature', slug: '/tools/clean-black-white-signature', desc: 'Remove gray paper background noise.' },
-      { name: 'Army Agniveer 2026 Guidelines', slug: '/blog/indian-army-agniveer-result-photo-guidelines-2026', desc: 'Agniveer photo, signature & CEE result.' },
-      { name: 'RRB NTPC & Group D 2026 Guide', slug: '/blog/rrb-group-d-exam-date-2026-ntpc-apply-result-guide', desc: 'Railway signature & photo rules.' },
+      { name: 'SSC Photo Size Guide', slug: '/blog/ssc-photo-size-requirements', desc: 'Official SSC CGL, CHSL & GD photo and signature rules.' },
+      { name: 'RRB Railway Photo Guide', slug: '/blog/rrb-ntpc-photo-signature-guidelines-2026', desc: 'Railway signature & photo rules.' },
       { name: 'SSC Photo Resizer', slug: '/tools/ssc-photo-resizer', desc: 'SSC photo with name & date stamp.' },
       { name: 'Compress Image to 20KB', slug: '/image/compress-to-20kb', desc: 'Generic 20KB file size compressor.' },
       { name: 'GATE Signature Resizer', slug: '/tools/gate-signature-resizer', desc: 'GATE 560x160 px signature format.' }
@@ -263,7 +263,7 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
       { question: 'Can I upload photo with spectacles in UPSC OTR?', answer: 'UPSC advises against spectacles or tinted glasses to prevent flash reflection over the eyes. If you wear prescription spectacles regularly, ensure eyes are clearly visible without glare.' }
     ],
     relatedTools: [
-      { name: 'UPSC Prelims 2026 Guide', slug: '/blog/upsc-prelims-2026-exam-date-otr-registration-result-guide', desc: 'Exam date, OTR portal & result guide.' },
+      { name: 'UPSC Photo & OTR Guide', slug: '/blog/upsc-photo-size-requirements', desc: 'UPSC 350×350 px photo and OTR upload requirements.' },
       { name: 'Signature Resizer (10-20KB)', slug: '/tools/signature-resizer-10-to-20kb', desc: 'Resize signature file.' },
       { name: 'Photo & Signature Joiner', slug: '/tools/photo-signature-joiner', desc: 'Combine photo & signature.' },
       { name: 'Compress Image to 100KB', slug: '/image/compress-to-100kb', desc: 'Target 100KB compressor.' },
@@ -396,7 +396,7 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
       { question: 'Can I use photo with cap or dark glasses?', answer: 'No, Railway board strictly rejects photographs with caps, goggles, or heavy shadows.' }
     ],
     relatedTools: [
-      { name: 'RRB NTPC & Group D 2026 Guide', slug: '/blog/rrb-group-d-exam-date-2026-ntpc-apply-result-guide', desc: 'Exam schedule, apply portal & results.' },
+      { name: 'RRB NTPC Photo & Signature Guide', slug: '/blog/rrb-ntpc-photo-signature-guidelines-2026', desc: 'Official Railway NTPC/ALP photo & signature rules.' },
       { name: 'Signature Resizer (10-20KB)', slug: '/tools/signature-resizer-10-to-20kb', desc: 'Format RRB signature.' },
       { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', desc: 'Shrink photo under 50KB.' }
     ],
@@ -493,17 +493,17 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
   'bpsc-photo-resizer': {
     slug: 'bpsc-photo-resizer',
     portalName: 'Bihar Public Service Commission (BPSC)',
-    defaultTargetKB: 45,
+    defaultTargetKB: 42,
     minKB: 20,
     maxKB: 50,
     fixedWidth: 250,
     fixedHeight: 250,
     title: 'BPSC Photo & Signature Resizer 20 to 50KB | FileZenith',
     metaTitle: 'BPSC Photo & Signature Resizer (20 to 50KB) | FileZenith',
-    metaDescription: 'Resize photo and signature for BPSC Bihar Teacher & CCE exam applications (20KB - 50KB, 250x250 pixels) 100% free online.',
+    metaDescription: 'Resize photo and Hindi/English signatures for BPSC TRE Teacher & CCE forms (250x250 px, 20-50KB) locally in your browser.',
     h1: 'BPSC Photo & Signature Resizer (Bihar PSC Guidelines)',
-    shortDescription: 'Resize photo and signature (20KB–50KB) for BPSC Bihar Teacher (TRE) & CCE prelims/mains forms.',
-    longDescription: 'Bihar Public Service Commission (BPSC) online application system mandates photo and signature file weights between 20KB and 50KB.',
+    shortDescription: 'Format candidate photograph (250×250 px, 20–50KB) plus separate Hindi & English signature scans for BPSC Bihar Teacher (TRE) & CCE portals.',
+    longDescription: 'Bihar Public Service Commission (BPSC OTR and TRE recruitment portals) enforces distinct image rules: candidate photographs must be crisp 250×250 px JPEGs within 20KB–50KB alongside separately uploaded Hindi (Devanagari) and English signatures capped between 10KB and 20KB.',
     targetSize: '20 KB to 50 KB',
     minimumSize: '20 KB',
     maximumSize: '50 KB',
@@ -511,73 +511,110 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
     height: '250 px',
     allowedFormats: ['JPG', 'JPEG'],
     instructions: [
-      'Upload BPSC photo or signature file.',
-      'Process to target ~45KB.',
-      'Download JPEG file.'
+      'Upload your passport photograph or cropped BPSC signature scan into the local canvas studio.',
+      'Align eyes within the upper-third guide and keep a neutral expression on a clean white backdrop.',
+      'Select ~42 KB for BPSC candidate photos or switch target size to ~15 KB for Hindi/English signatures.',
+      'Click Download JPEG to save your verified image file without uploading to remote servers.'
     ],
-    requirements: ['File size 20KB to 50KB.'],
-    tips: ['Clear background with legible signature.'],
-    officialGuidelines: 'BPSC requires photograph and signature images to be between 20KB and 50KB in JPEG format with a clear background.',
-    lastVerifiedDate: 'Verified September 2026',
+    requirements: [
+      'BPSC candidate photograph must measure 250 × 250 px in JPG format (20KB to 50KB).',
+      'Separate English signature and Hindi Devanagari signature boxes (10KB to 20KB each, 220×100 px recommended).',
+      'Recent colour photograph with clear white or off-white background; caps and dark glasses prohibited.',
+      'Signature must use black or dark blue ballpoint ink on unruled white paper without horizontal crop cuts.'
+    ],
+    tips: [
+      'Take live webcam capture in well-lit indoor daylight during BPSC OTR if your portal step prompts camera verification.',
+      'Sign Hindi and English signatures separately on clean white A4 paper and process each through Magic B&W cleanup.',
+      'Avoid renaming files with spaces or special symbols before uploading to onlinebpsc.bihar.gov.in.'
+    ],
+    officialGuidelines: 'Bihar Public Service Commission (onlinebpsc.bihar.gov.in) specifies JPEG photographs sized 250×250 pixels within 20KB–50KB and clean Hindi and English signature images under 20KB for CCE Prelims/Mains and BPSC TRE teacher exams.',
+    lastVerifiedDate: 'Verified October 2026',
+    officialPortals: [
+      { name: 'BPSC Application Portal', url: 'https://onlinebpsc.bihar.gov.in' },
+      { name: 'BPSC Official Website', url: 'https://www.bpsc.bihar.gov.in' },
+    ],
     faq: [
-      { question: 'What are BPSC signature requirements in Hindi and English?', answer: 'BPSC requires both English and Hindi signatures in separate boxes between 10KB and 20KB.' }
+      { question: 'What are BPSC signature requirements in Hindi and English?', answer: 'BPSC OTR requires two separate signature uploads: one signed in English and one signed in Hindi (Devanagari). Keep each JPEG clean on a white sheet under 20KB (15KB ideal).' },
+      { question: 'Why does onlinebpsc.bihar.gov.in show dimension mismatch?', answer: 'BPSC forms enforce an exact 250 × 250 pixel square frame for uploaded passport photographs. Standard vertical 3.5×4.5cm crops get rejected unless resized here.' },
+      { question: 'Can I compress my BPSC domicile and caste certificate PDF too?', answer: 'Yes — use FileZenith Compress PDF to 100KB or 200KB for BPSC document upload slots (100KB ceiling per PDF).' },
+      { question: 'Is my BPSC photo uploaded to any external server?', answer: 'No. Every crop and binary-search JPEG export happens purely inside HTML5 Canvas in your browser memory.' }
     ],
     relatedTools: [
-      { name: 'Signature Resizer (10-20KB)', slug: '/tools/signature-resizer-10-to-20kb', desc: 'BPSC signature size tool.' },
-      { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', desc: 'Compress image under 50KB.' }
+      { name: 'Signature Resizer (10-20KB)', slug: '/tools/signature-resizer-10-to-20kb', desc: 'BPSC Hindi & English signature tool.' },
+      { name: 'Compress PDF to 100KB', slug: '/pdf/compress-to-100kb', desc: 'Shrink BPSC certificates under 100KB.' },
+      { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', desc: 'Compress portrait under 50KB.' }
     ],
     keywords: [
       'bpsc photo resizer 20 to 50kb',
       'bihar bpsc teacher photo size',
       'bpsc signature resizer',
-      'bpsc tre 3 photo and signature size converter',
+      'bpsc tre photo and signature size converter',
       'bpsc hindi and english signature resizer 10 to 20 kb',
       'bihar public service commission photo compressor',
-      'bpsc cce prelims photo size 250x250',
-      'sarkari result bpsc photo resizer',
-      'bpsc form photo format in kb'
+      'bpsc cce prelims photo size 250x250'
     ]
   },
 
   'mpsc-photo-resizer': {
     slug: 'mpsc-photo-resizer',
     portalName: 'Maharashtra Public Service Commission (MPSC)',
-    defaultTargetKB: 45,
+    defaultTargetKB: 42,
     minKB: 20,
     maxKB: 50,
     fixedWidth: 413,
     fixedHeight: 531,
     title: 'MPSC Photo Resizer 20 to 50KB Online Free | FileZenith',
-    metaTitle: 'MPSC Exam Photo Resizer (20 to 50KB) | FileZenith',
-    metaDescription: 'Resize photo for Maharashtra MPSC Rajyaseva exam portal (20KB - 50KB, 3.5cm x 4.5cm). Fast, free, 100% in-browser privacy.',
-    h1: 'MPSC Exam Photo Resizer (20 to 50KB)',
-    shortDescription: 'Format passport photo (3.5 × 4.5 cm, 20KB–50KB) for Maharashtra MPSC Rajyaseva application portal.',
-    longDescription: 'MPSC online application portal specifies photo weight between 20KB and 50KB with dimensions 3.5 cm × 4.5 cm.',
+    metaTitle: 'MPSC Photo & Signature Resizer (20 to 50KB) | FileZenith',
+    metaDescription: 'Format Maharashtra MPSC Rajyaseva & Combine photos (3.5×4.5 cm, 413×531 px, 20-50KB) and signatures cleanly in your browser.',
+    h1: 'MPSC Exam Photo & Signature Resizer (20 to 50KB)',
+    shortDescription: 'Format candidate photograph (3.5 × 4.5 cm, 413×531 px, 20–50KB) and white-paper signature for MPSC Rajyaseva & Combine profiles.',
+    longDescription: 'Maharashtra Public Service Commission (mpsconline.gov.in) profile registration requires high-contrast passport photos matching 3.5 cm × 4.5 cm (413 × 531 px at 300 DPI) strictly between 20KB and 50KB alongside a black-ink signature scan between 10KB and 50KB.',
     targetSize: '20 KB to 50 KB',
     minimumSize: '20 KB',
     maximumSize: '50 KB',
     width: '413 px',
     height: '531 px',
     allowedFormats: ['JPG', 'JPEG'],
-    instructions: ['Upload passport photo.', 'Target ~45KB file size.', 'Download output.'],
-    requirements: ['Size 20KB–50KB, 3.5cm x 4.5cm.'],
-    tips: ['Use clean light background.'],
-    officialGuidelines: 'MPSC online application portal specifies photo weight between 20KB and 50KB with dimensions 3.5 cm × 4.5 cm (413 × 531 pixels).',
-    lastVerifiedDate: 'Verified September 2026',
+    instructions: [
+      'Select your portrait photo captured against a plain off-white or pale background.',
+      'Center shoulders and head inside the 3.5 × 4.5 cm (413 × 531 px) Maharashtra PSC crop box.',
+      'Keep target weight around 35–45 KB in JPEG format for reliable mpsconline.gov.in validation.',
+      'Download the finished photo and pair it with our Marathi signature cleanup tool if creating an MPSC profile.'
+    ],
+    requirements: [
+      'Photograph file size between 20 KB and 50 KB in .jpg/.jpeg format (no PNG uploads).',
+      'Exact 3.5 cm width × 4.5 cm height framing (413 × 531 pixels at 300 DPI).',
+      'Face should occupy roughly 70% of the frame with both ears clearly visible and no shadows.',
+      'Signature must be written in black ink on plain white paper and cropped neatly without borders.'
+    ],
+    tips: [
+      'Need guidance in Marathi? Visit our dedicated Marathi MPSC & Police Bharti Resizer (/mr/mpsc-police-bharti-photo-resizer).',
+      'Avoid heavy studio retouching filters that alter facial contours during Aadhaar/OTP profile matching.',
+      'Keep scanned domicile, non-creamy layer (NCL), and degree certificates under 500KB using Compress PDF.'
+    ],
+    officialGuidelines: 'MPSC Online profile portal (mpsconline.gov.in) specifies JPG photographs sized 3.5 cm × 4.5 cm within 20KB–50KB alongside clean white-paper signatures for Rajyaseva, PSI-STI-ASO Combine, and Engineering Services.',
+    lastVerifiedDate: 'Verified October 2026',
+    officialPortals: [
+      { name: 'MPSC Online Application', url: 'https://mpsconline.gov.in' },
+      { name: 'MPSC Official Portal', url: 'https://mpsc.gov.in' },
+    ],
     faq: [
-      { question: 'What is MPSC photo aspect ratio?', answer: 'Standard 3.5 cm width to 4.5 cm height (approx 1:1.28 ratio).' }
+      { question: 'What is MPSC photo pixel dimension in 300 DPI?', answer: 'At 300 DPI, 3.5 cm × 4.5 cm converts cleanly to 413 × 531 pixels in JPG format between 20 KB and 50 KB.' },
+      { question: 'Can I also format Maharashtra Police Bharti photos with this preset?', answer: 'Yes — Maharashtra Police Bharti / MahaIT forms also typically accept 3.5 × 4.5 cm JPEGs under 50KB; always check the active district recruitment PDF.' },
+      { question: 'Why does MPSC Online reject phone photos even under 50KB?', answer: 'Mobile cameras shoot in 4:3 or 16:9 aspect ratios with embedded EXIF rotation flags. This tool re-encodes pixels cleanly to upright 413×531 JPEG.' },
+      { question: 'Where is the Marathi version of this MPSC resizer?', answer: 'Use our native Marathi guide & resizer at /mr/mpsc-police-bharti-photo-resizer for instructions in Marathi.' }
     ],
     relatedTools: [
+      { name: 'Marathi MPSC Resizer (/mr)', slug: '/mr/mpsc-police-bharti-photo-resizer', desc: 'MPSC व पोलीस भरती मराठी टूल.' },
       { name: 'Signature Resizer (10-20KB)', slug: '/tools/signature-resizer-10-to-20kb', desc: 'MPSC signature resizer.' },
-      { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', desc: 'Shrink photo size.' }
+      { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', desc: 'Shrink photo under 50KB.' }
     ],
     keywords: [
       'mpsc photo resizer 20 to 50kb',
       'maharashtra mpsc rajyaseva photo dimension',
       'mpsc signature resizer 10 to 20 kb',
       'mpsc photo size 3.5cm x 4.5cm in pixels',
-      'maharashtra public service commission photo compressor',
-      'sarkari result mpsc photo maker'
+      'mpsconline profile photo resizer'
     ]
   },
 
@@ -743,93 +780,124 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
 
   'photo-signature-joiner': {
     slug: 'photo-signature-joiner',
-    portalName: 'Photo & Signature Combiner',
-    defaultTargetKB: 50,
+    portalName: 'Photo & Signature Single-Image Combiner',
+    defaultTargetKB: 45,
+    minKB: 15,
+    maxKB: 50,
     isJoinerMode: true,
-    title: 'Photo & Signature Joiner Online Free | FileZenith',
-    metaTitle: 'Photo & Signature Joiner (Single File Merger) | FileZenith',
-    metaDescription: 'Combine passport photo and signature into a single image file online free. Vertical stack for government online registration portals.',
-    h1: 'Photo & Signature Joiner (Single File Merger)',
-    shortDescription: 'Merge candidate photo (top) and signature (bottom) into one single JPEG image file under 50KB.',
-    longDescription: 'Combines passport photo (top) and signature (bottom) into a single unified image file for single-upload job application forms.',
+    title: 'Photo & Signature Joiner — Merge in One JPG | FileZenith',
+    metaTitle: 'Photo & Signature Joiner — Merge in One JPG | FileZenith',
+    metaDescription: 'Combine your passport photo (top) and signature (bottom) into one clean JPEG file under 50KB for university, scholarship & recruitment forms.',
+    h1: 'Photo & Signature Joiner (Single Image Merger)',
+    shortDescription: 'Merge candidate passport photo above and cleaned handwritten signature below into a single unified JPEG file under 50KB.',
+    longDescription: 'Several university admission systems, state scholarship forms, and legacy recruitment portals supply only a single image upload slot instead of separate photo and signature boxes. FileZenith vertically stitches your portrait on top and white-paper signature beneath at uniform width without distortion.',
     targetSize: '20 KB to 50 KB',
+    minimumSize: '15 KB',
+    maximumSize: '50 KB',
+    width: '300 px unified width',
+    height: '450 px stacked frame',
     allowedFormats: ['JPG', 'JPEG', 'PNG'],
     instructions: [
-      'Upload photo in Dropzone 1.',
-      'Upload signature in Dropzone 2.',
-      'Download combined JPEG file.'
+      'Drop or choose your passport photograph inside Dropzone 1 (top half of the combined card).',
+      'Drop or choose your plain white-paper signature inside Dropzone 2 (bottom half of the combined card).',
+      'Adjust the target file size ceiling (usually 30KB–50KB) to satisfy single-upload portal rules.',
+      'Download the flattened white-backed JPEG directly from browser memory.'
     ],
-    requirements: ['Single file combining photo and signature.'],
-    tips: ['Ensure both photo and signature are oriented right side up.'],
-    officialGuidelines: 'Combines passport photo (top) and signature (bottom) into a single unified image file for single-upload job application forms.',
-    lastVerifiedDate: 'Verified September 2026',
+    requirements: [
+      'Single combined JPEG image placing candidate portrait on top and signature directly underneath.',
+      'Uniform white divider/margin with no dark crop lines between portrait and signature panel.',
+      'Combined byte weight normally capped between 20KB and 50KB by single-slot registration forms.',
+      'Readable full-face portrait and clear dark ink stroke at lower resolution.'
+    ],
+    tips: [
+      'Clean shadowed notebook signatures first using Clean B&W Signature so the bottom panel blends cleanly with a white border.',
+      'Check whether your target portal mandates horizontal side-by-side or vertical top-bottom placement in its upload sample image.'
+    ],
+    officialGuidelines: 'Designed for college portals, UP/MP/Rajasthan scholarship forms, and departmental recruitment systems accepting a single combined portrait-plus-signature JPEG sheet.',
+    lastVerifiedDate: 'Verified October 2026',
     officialPortals: [
+      { name: 'National Scholarship Portal', url: 'https://scholarships.gov.in' },
       { name: 'SSC Official Portal', url: 'https://ssc.gov.in' },
-      { name: 'IBPS Portal', url: 'https://www.ibps.in' },
-      { name: 'RRB Apply Portal', url: 'https://www.rrbapply.gov.in' },
     ],
     faq: [
-      { question: 'How does Photo and Signature Joiner work?', answer: 'Upload your photo in dropzone 1 and signature in dropzone 2. The canvas stacks them vertically into one combined JPEG file under 50KB.' }
+      { question: 'How does Photo and Signature Joiner work?', answer: 'Upload your portrait in box 1 and your signature scan in box 2. HTML5 Canvas scales both to equal width, stacks them vertically on a pure white sheet, and compresses to your KB target.' },
+      { question: 'Which portals ask for photo and signature combined into one image?', answer: 'Legacy state university forms, B.Ed entrance applications, polytechnic portals, and certain departmental admit-card regeneration screens use a single combined image slot.' },
+      { question: 'Why is there a white strip below my combined photo and signature?', answer: 'We pad around both elements with clean #FFFFFF margins so neither face chin nor bottom signature loops get clipped by portal crop validators.' },
+      { question: 'Are joined images uploaded to FileZenith servers?', answer: 'Never. Both images are composited inside your browser Canvas and discarded as soon as you close the tab.' }
     ],
     relatedTools: [
-      { name: 'Signature Resizer (10-20KB)', slug: '/tools/signature-resizer-10-to-20kb', desc: 'Signature size tool.' },
-      { name: 'SSC Photo Resizer', slug: '/tools/ssc-photo-resizer', desc: 'SSC photo tool.' }
+      { name: 'Clean B&W Signature', slug: '/tools/clean-black-white-signature', desc: 'Remove gray shadows from paper signature scans first.' },
+      { name: 'Signature Resizer (10-20KB)', slug: '/tools/signature-resizer-10-to-20kb', desc: 'Standalone 10-20KB signature compressor.' },
+      { name: 'SSC Photo Resizer', slug: '/tools/ssc-photo-resizer', desc: 'SSC standalone 3.5×4.5cm photo preset.' }
     ],
     keywords: [
       'photo signature joiner online',
       'combine photo and signature into one image',
-      'photo signature merger',
-      'join passport photo and signature single file',
-      'photo signature joiner under 50kb',
-      'combine photo and signature for online application form',
-      'photo and signature together in one page',
-      'sarkari photo signature joiner online free'
+      'photo signature merger under 50kb',
+      'join passport photo and signature single file'
     ]
   },
 
   'clean-black-white-signature': {
     slug: 'clean-black-white-signature',
-    portalName: 'Online Signature Cleanup',
+    portalName: 'Paper Signature Shadow & Background Cleaner',
     defaultTargetKB: 18,
+    minKB: 10,
+    maxKB: 20,
+    fixedWidth: 400,
+    fixedHeight: 200,
     isSignature: true,
     title: 'Clean Black & White Signature Generator | FileZenith',
-    metaTitle: 'Magic B&W Signature Background Cleaner | FileZenith',
-    metaDescription: 'Remove gray background & shadows from paper signature photos. Convert mobile phone photos of pen signatures into crisp B&W vector-like PNG/JPG.',
-    h1: 'Magic B&W Signature Background Cleaner',
-    shortDescription: 'Convert phone photo signatures on paper into high-contrast black ink on pure white background.',
-    longDescription: 'Applies real-time pixel luminance thresholding (L = 0.299R + 0.587G + 0.114B) to eliminate paper shadows, yellow tone, and background noise.',
+    metaTitle: 'Magic B&W Signature Shadow Cleaner | FileZenith',
+    metaDescription: 'Turn mobile camera photos of paper signatures into pure black ink on solid white background under 20KB locally in browser.',
+    h1: 'Magic B&W Signature Shadow & Paper Cleaner',
+    shortDescription: 'Strip gray shadows, yellow paper tint, and camera noise from phone-captured signatures to output crisp black ink on #FFFFFF white.',
+    longDescription: 'Taking a photo of a paper signature on a desk with a smartphone almost always creates a muddy yellow/grey background tint that fails portal optical scanners. Our luminance-thresholding engine (L = 0.299R + 0.587G + 0.114B) isolates pen strokes onto pure white paper without blurry halos.',
     targetSize: '10 KB to 20 KB',
+    minimumSize: '10 KB',
+    maximumSize: '20 KB',
+    width: '400 px',
+    height: '200 px',
     allowedFormats: ['JPG', 'JPEG', 'PNG', 'WEBP'],
     instructions: [
-      'Upload phone photo of signature on paper.',
-      'Toggle Magic B&W enhancement.',
-      'Download clean high-contrast signature.'
+      'Photograph your signature written on unruled white paper in steady overhead light.',
+      'Drop the raw camera photo above and toggle Magic B&W Thresholding.',
+      'Adjust contrast threshold slider until all grey paper grain turns pure white while thin loops stay solid black.',
+      'Export the crisp 10–20KB JPEG (or transparent PNG if placing on a PDF document).'
     ],
-    requirements: ['Black ink on pure white background.'],
-    tips: ['Avoid shadows across signature when taking phone photo.'],
-    officialGuidelines: 'Applies real-time pixel luminance thresholding (L = 0.299R + 0.587G + 0.114B) to eliminate paper shadows, yellow tone, and background noise.',
-    lastVerifiedDate: 'Verified September 2026',
+    requirements: [
+      'Solid pure #FFFFFF white backdrop with zero thumb shadows or notebook ruling lines.',
+      'Continuous dark pen strokes without broken pixel speckles along curved loops.',
+      'Standard 2:1 landscape aspect ratio (400 × 200 px or portal-specified 140 × 60 px).',
+      'Signed strictly in running handwriting (ALL-CAPS signatures are rejected across central exam portals).'
+    ],
+    tips: [
+      'Write slightly thicker with a smooth blue or black gel/ballpoint pen — faint fine-liners drop pixels when compressed to 12KB.',
+      'Need to draw directly without paper? Open our Online Signature Maker (/tools/online-signature-maker).'
+    ],
+    officialGuidelines: 'Engineered using luminance pixel thresholding inside HTML5 Canvas so smartphone photographs match flat-bed scanner clarity required across Indian recruitment portals.',
+    lastVerifiedDate: 'Verified October 2026',
     officialPortals: [
       { name: 'SSC Official Portal', url: 'https://ssc.gov.in' },
       { name: 'IBPS Portal', url: 'https://www.ibps.in' },
       { name: 'UPSC OTR Portal', url: 'https://upsconline.nic.in' },
     ],
     faq: [
-      { question: 'How to make phone photo signature clean white background?', answer: 'Upload phone photo of signature, enable Magic B&W cleanup toggle, and download crisp black ink on pure white background.' }
+      { question: 'How to make a phone photo signature have a pure white background?', answer: 'Upload the smartphone snapshot, turn on Magic B&W cleanup to snap grey paper pixels to #FFFFFF white, and save as a 10–20KB JPEG.' },
+      { question: 'Does Magic B&W work on blue ink pen signatures?', answer: 'Yes — blue ink has significantly lower luminance than white paper, so luminance thresholding captures the full stroke cleanly.' },
+      { question: 'Why do exam portals reject signatures photographed with flash glare?', answer: 'Camera flash leaves hot spots where one side of the paper washes out thin pen lines while the edge stays dark grey. Overhead diffused light avoids uneven gradients.' },
+      { question: 'Can I save a transparent PNG signature for editing PDFs?', answer: 'Yes — pair cleaned black-on-white strokes with /tools/online-signature-maker or /pdf/edit to place signatures cleanly onto documents.' }
     ],
     relatedTools: [
-      { name: 'Signature Resizer (10-20KB)', slug: '/tools/signature-resizer-10-to-20kb', desc: '10-20KB signature resizer.' },
-      { name: 'GATE Signature Resizer', slug: '/tools/gate-signature-resizer', desc: 'GATE 560x160 signature.' }
+      { name: 'Signature Resizer (10-20KB)', slug: '/tools/signature-resizer-10-to-20kb', desc: 'Exam-calibrated 10–20KB signature resizer.' },
+      { name: 'Online Signature Maker', slug: '/tools/online-signature-maker', desc: 'Draw or type digital signatures without paper.' },
+      { name: 'GATE Signature Resizer', slug: '/tools/gate-signature-resizer', desc: 'GATE 560×160 signature preset.' }
     ],
     keywords: [
       'clean signature photo background online',
       'make signature background white',
       'remove paper shadow from signature',
-      'convert mobile signature photo to black and white',
-      'transparent signature maker online free',
-      'convert phone photo of signature to clear black ink',
-      'signature scanner from mobile camera online',
-      'clean b and w signature for online application'
+      'convert mobile signature photo to black and white'
     ]
   },
 
@@ -945,7 +1013,7 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
       { question: 'Is my photo uploaded to any server?', answer: 'No! All processing runs 100% locally inside your web browser. Your photo is completely private.' }
     ],
     relatedTools: [
-      { name: 'RRB Group D & NTPC 2026 Guide', slug: '/blog/rrb-group-d-exam-date-2026-ntpc-apply-result-guide', desc: 'Exam calendar, apply portal & results.' },
+      { name: 'RRB NTPC Photo Guide', slug: '/blog/rrb-ntpc-photo-signature-guidelines-2026', desc: 'Official Railway photo & signature specs.' },
       { name: 'Signature Resizer (10-20KB)', slug: '/tools/signature-resizer-10-to-20kb', desc: 'Format RRB signature scan.' },
       { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', desc: 'Compress image under 50KB.' },
       { name: 'Aadhaar Card Print Tool', slug: '/tools/aadhaar-card-print', desc: 'Aadhaar print for exam day.' }
@@ -1211,7 +1279,7 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
     metaDescription: 'Resize photos for NTA JEE Main, JEE Advanced, and CUET UG/PG forms to 10KB–200KB on a white background with optional DOP name and date bar.',
     h1: 'NTA JEE & CUET Photo Resizer (10 to 200KB)',
     shortDescription: 'Unified photo resizer for NTA JEE Main, JEE Advanced, and CUET UG/PG entrance exams.',
-    longDescription: 'National Testing Agency (NTA) enforces standardized photo requirements across JEE Main and CUET: 10KB to 200KB file size, 80% face coverage, white background, and optional candidate name & date of photo (DOP). Our tool provides 1-click preset formatting.',
+    longDescription: 'National Testing Agency (NTA) enforces standardized photo criteria across JEE Main and CUET registrations: 10KB to 200KB file size, minimum 80% unmasked face visibility on a plain white backdrop, clear ears, and recent colour or high-contrast portrait rendering.',
     targetSize: '10 KB to 200 KB',
     minimumSize: '10 KB',
     maximumSize: '200 KB',
@@ -1219,30 +1287,38 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
     height: '4.5 cm (500 px)',
     allowedFormats: ['JPG', 'JPEG'],
     instructions: [
-      'Upload your passport photo scan or portrait.',
-      'Optionally enable Name & Date bar at bottom.',
-      'Download NTA-compliant 10–200KB JPEG file.'
+      'Upload your recent passport photograph captured against a clean plain white backdrop.',
+      'Frame your head and shoulders inside the NTA 3.5 × 4.5 cm crop guide with 80% facial visibility.',
+      'Optional: enable the candidate Name & Date of Photograph (DOP) bottom strip if your session bulletin requests it.',
+      'Set target size safely near 80–120 KB (comfortably inside NTA’s 10KB–200KB range) and export JPG.'
     ],
     requirements: [
-      '10 KB to 200 KB file size.',
-      '80% facial coverage on white background.'
+      'Passport photograph strictly between 10 KB and 200 KB in .jpg/.jpeg format.',
+      '80% facial coverage (without mask or dark spectacles) showing both ears cleanly on white background.',
+      'Separate NTA candidate signature scan sized strictly between 4 KB and 30 KB (or 10–20KB safe middle).',
+      'Separate Class 10/Category/PwD certificate PDF uploads capped under 300KB where applicable.'
     ],
     tips: [
-      'Signature: 4 KB to 30 KB with black pen on white paper.'
+      'NTA frequently checks live DigiLocker/Aadhaar photo matching during admit card verification — avoid beauty smoothing filters.',
+      'For NTA CUET / JEE signature, keep a clean 3.5 × 1.5 cm strip signed with black ballpoint pen under 30KB.',
+      'Check JEE Main vs CUET UG Information Bulletins before toggling Name & DOP text on the bottom margin.'
     ],
-    officialGuidelines: 'NTA guidelines for JEE and CUET: 10-200 KB JPG passport photo with 80% face coverage against white background.',
-    lastVerifiedDate: 'Verified September 2026',
+    officialGuidelines: 'NTA guidelines for JEE Main (jeemain.nta.nic.in) and CUET UG/PG (exams.nta.ac.in): 10KB–200KB JPG portrait with 80% face coverage against white backdrop, paired with 4KB–30KB JPG signature.',
+    lastVerifiedDate: 'Verified October 2026',
     officialPortals: [
       { name: 'NTA JEE Main Portal', url: 'https://jeemain.nta.nic.in' },
       { name: 'NTA Exams Portal', url: 'https://exams.nta.ac.in' },
     ],
     faq: [
-      { question: 'Can the same photo be used for both JEE Main and CUET?', answer: 'Both JEE Main and CUET are conducted by NTA with similar photo rules (10–200 KB on white background), though always confirm the current notice bulletin for Name/DOP preferences.' }
+      { question: 'Can the same photo be used for both JEE Main and CUET?', answer: 'Both JEE Main and CUET are conducted by NTA with aligned photo sizing (10–200 KB JPG on white background), though always confirm the current cycle information bulletin before stamping Name/DOP.' },
+      { question: 'What is the NTA JEE / CUET signature KB requirement?', answer: 'NTA specifies candidate signatures in JPG format between 4 KB and 30 KB (running handwriting on white paper, never capital letters).' },
+      { question: 'Is black-and-white photo allowed in JEE Main or CUET?', answer: 'NTA permits either recent colour or black-and-white passport photographs (against white background with 80% face visible), though crisp colour photos are strongly recommended for test-centre match checks.' },
+      { question: 'How do I shrink my NTA Category / EWS certificate PDF under 300KB?', answer: 'Use FileZenith Compress PDF to 300KB locally in your browser without uploading scanned certificates to external servers.' }
     ],
     relatedTools: [
-      { name: 'Signature Resizer (10-20KB)', slug: '/tools/signature-resizer-10-to-20kb', desc: 'Format JEE or CUET signature.' },
-      { name: 'Photo Name & Date Generator', slug: '/tools/photo-name-date-generator', desc: 'Add candidate name and DOP stamp.' },
-      { name: 'NEET Photo Resizer', slug: '/tools/neet-photo-resizer', desc: 'NEET passport & postcard tool.' }
+      { name: 'Signature Resizer (10-20KB)', slug: '/tools/signature-resizer-10-to-20kb', desc: 'Format JEE or CUET signature under 30KB.' },
+      { name: 'Compress PDF to 300KB', slug: '/pdf/compress-to-300kb', desc: 'Compress NTA EWS/OBC certificates under 300KB.' },
+      { name: 'NEET Photo Resizer', slug: '/tools/neet-photo-resizer', desc: 'NEET passport & postcard 4×6 tool.' }
     ],
     keywords: [
       'jee cuet photo resizer',
@@ -1357,7 +1433,7 @@ export const PRESET_REGISTRY: Record<string, PresetConfig> = {
       { question: 'How old can the UPSC photograph be?', answer: 'The photograph must not be more than 10 days old from the commencement of the online application process.' }
     ],
     relatedTools: [
-      { name: 'UPSC Prelims 2026 Guide', slug: '/blog/upsc-prelims-2026-exam-date-otr-registration-result-guide', desc: 'Exam calendar, OTR rules & result updates.' },
+      { name: 'UPSC Photo Size Guide', slug: '/blog/upsc-photo-size-requirements', desc: 'UPSC OTR photo rules & dimensions.' },
       { name: 'SSC CGL Photo Resizer', slug: '/tools/ssc-photo-resizer', desc: 'SSC 3.5x4.5cm photo.' },
       { name: 'Signature Resizer (10-20KB)', slug: '/tools/signature-resizer-10-to-20kb', desc: 'Signature tool.' },
       { name: 'Aadhaar Card Print Tool', slug: '/tools/aadhaar-card-print', desc: 'Print Aadhaar card.' }

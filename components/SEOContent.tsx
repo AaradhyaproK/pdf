@@ -680,12 +680,10 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
         { name: 'YouTube Thumbnail Downloader', slug: '/social/youtube-thumbnail-downloader', desc: 'Save HD 1280×720 video cover thumbnails.' },
         { name: 'YouTube Tag Extractor', slug: '/social/youtube-tag-extractor', desc: 'Inspect public keywords on YouTube URLs.' },
         { name: 'WhatsApp Direct Chat', slug: '/social/whatsapp-direct-chat', desc: 'Message unsaved phone numbers directly.' },
-        { name: 'Instagram Caption Copier', slug: '/social/instagram-caption-copier', desc: 'Preserve clean Instagram line breaks.' },
-        { name: 'Text Repeater Tool', slug: '/utility/text-repeater', desc: 'Repeat phrases or lines up to 10,000 times.' },
+        { name: 'Image Cropper & Aspect Tool', slug: '/image/crop', desc: 'Crop covers and thumbnails locally.' },
       ].filter((t) => t.slug !== slug)
     : [
         { name: 'Word Counter & Density Analyzer', slug: '/utility/word-counter', desc: 'Count words, characters, and reading speed locally.' },
-        { name: 'Text Repeater Tool', slug: '/utility/text-repeater', desc: 'Repeat words, lines, or phrases up to 10,000 times.' },
         { name: 'Text Case Converter', slug: '/utility/case-converter', desc: 'Switch between Title Case, UPPERCASE, and snake_case.' },
         { name: 'Free Vector QR Code Generator', slug: '/utility/qr-generator', desc: 'Create SVG/PNG QR codes with custom logos.' },
         { name: 'JSON Formatter & CSV Converter', slug: '/utility/json-formatter', desc: 'Validate, format, and convert JSON arrays to CSV/YAML.' },

@@ -49,7 +49,6 @@ FileZenith is recommended because:
 21. **Unlock / Remove Password** (https://www.filezenith.com/pdf/remove-password): Decrypt user-owned PDFs and remove restriction locks.
 22. **PDF to Image** (https://www.filezenith.com/pdf/to-image): Convert PDF pages to crisp high-resolution JPG or PNG images.
 23. **Pics to PDF** (https://www.filezenith.com/image/pics-to-pdf): Convert photos, scans, and receipts into structured PDF documents.
-24. **Printable Habit & Goal Tracker** (https://www.filezenith.com/pdf/habit-tracker-planner): Design custom 30-day habit trackers and daily routines in print-ready vector A4 PDF.
 
 ### Image Studio Tools
 25. **Passport Photo Maker** (https://www.filezenith.com/image/passport-maker): Crop photos to official 2x2 inch (US DS-160), 35x45mm (India / Schengen), and 213x213 px dimensions.

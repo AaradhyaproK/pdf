@@ -144,6 +144,7 @@ const posts = mdxFiles
     return {
       slug,
       title: data.title || 'Untitled Post',
+      ...(data.metaTitle ? { metaTitle: String(data.metaTitle) } : {}),
       description: data.description || '',
       date: data.date ? new Date(data.date).toISOString().split('T')[0] : '2026-12-08',
       tags: Array.isArray(data.tags) ? data.tags : [],
