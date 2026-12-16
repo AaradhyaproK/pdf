@@ -105,19 +105,19 @@ export default function SVGConverterPage() {
     >
       <div className="space-y-6">
         {!svgContent ? (
-          <div className="border-2 border-dashed border-slate-300 rounded-3xl p-8 text-center bg-slate-50/60 hover:bg-slate-100/60 transition-all cursor-pointer">
+          <div className="border-2 border-dashed border-[#d6d2ca] rounded-[14px] p-8 text-center bg-[#faf9f7] hover:bg-[#f5f4f1] transition-all cursor-pointer">
             <label className="cursor-pointer space-y-4 flex flex-col items-center">
               <input type="file" accept=".svg,image/svg+xml" onChange={handleFileUpload} className="hidden" />
-              <div className="w-16 h-16 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center border border-sky-100 shadow-xs">
+              <div className="w-16 h-16 rounded-[12px] bg-[#f5f4f1] text-[#242322] flex items-center justify-center border border-[#e6e3dd] shadow-xs">
                 <FileCode className="w-8 h-8" />
               </div>
               <div>
-                <h3 className="text-base font-black text-slate-900">Upload SVG Vector File</h3>
-                <p className="text-xs text-slate-500 mt-1 font-medium">
+                <h3 className="text-base font-black text-[#242322]">Upload SVG Vector File</h3>
+                <p className="text-xs text-[#5c5955] mt-1 font-medium">
                   Instant local rasterization at 100% vector fidelity
                 </p>
               </div>
-              <div className="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-full font-bold text-xs shadow-md transition-all">
+              <div className="px-5 py-2.5 bg-[#1e1d1c] hover:bg-[#141413] text-white rounded-full font-bold text-xs shadow-md transition-all">
                 Browse SVG from Device
               </div>
             </label>
@@ -125,13 +125,13 @@ export default function SVGConverterPage() {
         ) : (
           <div className="space-y-6">
             {/* Options Card */}
-            <div className="p-4 sm:p-6 bg-slate-50 rounded-3xl border border-slate-200 space-y-6">
+            <div className="p-4 sm:p-6 bg-[#faf9f7] rounded-[14px] border border-[#e6e3dd] space-y-6">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <FileCode className="w-5 h-5 text-sky-600" />
-                  <span className="text-sm font-black text-slate-900">{svgFileName}.svg</span>
+                  <FileCode className="w-5 h-5 text-[#242322]" />
+                  <span className="text-sm font-black text-[#242322]">{svgFileName}.svg</span>
                 </div>
-                <label className="px-3 py-1.5 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 rounded-xl text-xs font-bold cursor-pointer active:scale-95 transition-all">
+                <label className="px-3 py-1.5 bg-white text-[#474542] hover:bg-[#f5f4f1] border border-[#e6e3dd] rounded-xl text-xs font-bold cursor-pointer active:scale-95 transition-all">
                   <span>Change File</span>
                   <input type="file" accept=".svg,image/svg+xml" onChange={handleFileUpload} className="hidden" />
                 </label>
@@ -140,7 +140,7 @@ export default function SVGConverterPage() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-semibold">
                 {/* Scale Selector */}
                 <div className="space-y-1.5">
-                  <label className="text-slate-700 font-bold block">Resolution Scale</label>
+                  <label className="text-[#474542] font-bold block">Resolution Scale</label>
                   <div className="grid grid-cols-4 gap-1">
                     {[1, 2, 4, 8].map((s) => (
                       <button
@@ -148,8 +148,8 @@ export default function SVGConverterPage() {
                         onClick={() => setScale(s as ScaleFactor)}
                         className={`py-2 rounded-xl text-xs font-black border transition-all cursor-pointer ${
                           scale === s
-                            ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
-                            : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                            ? 'bg-[#1e1d1c] text-white border-slate-900 shadow-xs'
+                            : 'bg-white text-[#474542] border-[#e6e3dd] hover:bg-[#f5f4f1]'
                         }`}
                       >
                         {s}x
@@ -160,11 +160,11 @@ export default function SVGConverterPage() {
 
                 {/* Output Format */}
                 <div className="space-y-1.5">
-                  <label className="text-slate-700 font-bold block">Target Format</label>
+                  <label className="text-[#474542] font-bold block">Target Format</label>
                   <select
                     value={format}
                     onChange={(e) => setFormat(e.target.value as OutputFormat)}
-                    className="w-full p-2.5 bg-white border border-slate-200 rounded-xl font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+                    className="w-full p-2.5 bg-white border border-[#e6e3dd] rounded-xl font-medium text-[#242322] focus:outline-none focus:ring-2 focus:ring-sky-500/20"
                   >
                     <option value="png">PNG (Supports Transparency)</option>
                     <option value="jpeg">JPG (Solid Background)</option>
@@ -173,20 +173,20 @@ export default function SVGConverterPage() {
 
                 {/* Background Fill Color */}
                 <div className="space-y-1.5">
-                  <label className="text-slate-700 font-bold block">Background Fill</label>
+                  <label className="text-[#474542] font-bold block">Background Fill</label>
                   <div className="flex items-center gap-2">
                     <input
                       type="color"
                       value={bgColor === 'transparent' ? '#ffffff' : bgColor}
                       onChange={(e) => setBgColor(e.target.value)}
-                      className="w-10 h-10 rounded-xl border border-slate-200 cursor-pointer p-0.5"
+                      className="w-10 h-10 rounded-xl border border-[#e6e3dd] cursor-pointer p-0.5"
                     />
                     <button
                       onClick={() => setBgColor(bgColor === 'transparent' ? '#ffffff' : 'transparent')}
                       className={`px-3 py-2 rounded-xl border text-xs font-bold cursor-pointer transition-all ${
                         bgColor === 'transparent'
-                          ? 'bg-sky-50 text-sky-700 border-sky-200'
-                          : 'bg-white text-slate-700 border-slate-200'
+                          ? 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]'
+                          : 'bg-white text-[#474542] border-[#e6e3dd]'
                       }`}
                     >
                       {bgColor === 'transparent' ? 'Transparent' : 'Solid Color'}
@@ -198,7 +198,7 @@ export default function SVGConverterPage() {
               <button
                 onClick={handleConvert}
                 disabled={isProcessing}
-                className="w-full py-3.5 bg-sky-600 hover:bg-sky-700 active:scale-[0.99] text-white font-extrabold text-xs sm:text-sm rounded-full flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
+                className="w-full py-3.5 bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-xs sm:text-sm rounded-full flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Convert & Render SVG</span>
@@ -207,16 +207,16 @@ export default function SVGConverterPage() {
 
             {/* Output Preview */}
             {outputUrl && (
-              <div className="p-6 bg-slate-50 border border-slate-200 rounded-3xl text-center space-y-4 animate-in zoom-in-95 duration-200">
-                <div className="w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center mx-auto shadow-md">
+              <div className="p-6 bg-[#faf9f7] border border-[#e6e3dd] rounded-[14px] text-center space-y-4 animate-in zoom-in-95 duration-200">
+                <div className="w-12 h-12 rounded-full bg-[#242322] text-white flex items-center justify-center mx-auto shadow-md">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-base font-black text-slate-900">Raster Image Rendered!</h3>
-                  <p className="text-xs text-slate-600 mt-0.5 font-medium">Exported at {scale}x resolution ({format.toUpperCase()})</p>
+                  <h3 className="text-base font-black text-[#242322]">Raster Image Rendered!</h3>
+                  <p className="text-xs text-[#474542] mt-0.5 font-medium">Exported at {scale}x resolution ({format.toUpperCase()})</p>
                 </div>
 
-                <div className="flex justify-center p-3 bg-white rounded-2xl border border-slate-200 shadow-inner">
+                <div className="flex justify-center p-3 bg-white rounded-[12px] border border-[#e6e3dd] shadow-inner">
                   <img src={outputUrl} alt="Converted PNG/JPG" className="max-h-64 object-contain rounded-xl shadow-md" />
                 </div>
 
@@ -227,7 +227,7 @@ export default function SVGConverterPage() {
                       triggerBrowserDownload(outputUrl, `${svgFileName}-${scale}x.${format}`);
                     }
                   }}
-                  className="inline-flex items-center gap-2 px-8 py-3.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black text-xs sm:text-sm rounded-full shadow-lg transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs sm:text-sm rounded-full shadow-lg transition-all cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   <span>Download Converted Image</span>

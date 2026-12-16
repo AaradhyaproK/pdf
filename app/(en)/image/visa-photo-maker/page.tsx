@@ -324,23 +324,23 @@ export default function VisaPhotoMakerPage() {
       subtitle="Generate compliant passport and visa photos for US DS-160, Schengen, UK, Canada & India. Includes biometric head guide and 4x6 printable grid."
       badgeText="Official Embassy Specs"
     >
-      <div className="space-y-6 text-slate-800">
+      <div className="space-y-6 text-[#242322]">
         {/* Embassy Guarantee Banner */}
-        <div className="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-start gap-3">
-          <ShieldCheck className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
-          <div className="text-xs text-indigo-950 space-y-1">
+        <div className="p-4 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] flex items-start gap-3">
+          <ShieldCheck className="w-5 h-5 text-[#b8322c] shrink-0 mt-0.5" />
+          <div className="text-xs text-[#242322] space-y-1">
             <p className="font-bold">
               Standardized Embassy &amp; ICAO Preset Proportions
             </p>
-            <p className="text-indigo-800 leading-relaxed">
+            <p className="text-[#242322] leading-relaxed">
               Calibrated pixel dimensions, aspect ratios, and head-to-chin oval guides help format your photo to published visa specifications. Always verify the latest country portal rules before uploading.
             </p>
           </div>
         </div>
 
         {/* Preset Selector Bar */}
-        <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3">
-          <label className="text-xs font-black text-slate-900 block uppercase tracking-wider">
+        <div className="bg-white p-5 rounded-[14px] border border-[#e6e3dd] shadow-sm space-y-3">
+          <label className="text-xs font-black text-[#242322] block uppercase tracking-wider">
             1. Select Destination Country / Visa Type:
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -353,19 +353,19 @@ export default function VisaPhotoMakerPage() {
                     setSelectedPreset(preset);
                     setBgColor(preset.bgDefault);
                   }}
-                  className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
+                  className={`p-3.5 rounded-[12px] border text-left transition-all cursor-pointer ${
                     isSelected
-                      ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 shadow-xs'
-                      : 'border-slate-200 hover:border-slate-300 text-slate-700 bg-white'
+                      ? 'border-[#242322] bg-[#f5f4f1] text-[#242322] shadow-xs'
+                      : 'border-[#e6e3dd] hover:border-[#d6d2ca] text-[#474542] bg-white'
                   }`}
                 >
                   <div className="flex items-center justify-between font-black text-xs">
                     <span>{preset.name}</span>
-                    <span className="px-2 py-0.5 rounded-full bg-slate-100 text-[10px] text-slate-600 font-bold">
+                    <span className="px-2 py-0.5 rounded-full bg-[#f5f4f1] text-[10px] text-[#474542] font-bold">
                       {preset.widthMm}x{preset.heightMm} mm
                     </span>
                   </div>
-                  <div className="text-[11px] text-slate-500 mt-1 line-clamp-2 leading-relaxed">
+                  <div className="text-[11px] text-[#5c5955] mt-1 line-clamp-2 leading-relaxed">
                     {preset.description}
                   </div>
                 </button>
@@ -376,7 +376,7 @@ export default function VisaPhotoMakerPage() {
 
         {/* Upload or Editor */}
         {!file ? (
-          <div className="border-2 border-dashed border-slate-300 rounded-3xl p-8 sm:p-14 text-center bg-white hover:border-indigo-400 transition-colors cursor-pointer relative shadow-sm">
+          <div className="border-2 border-dashed border-[#d6d2ca] rounded-[14px] p-8 sm:p-14 text-center bg-white hover:border-[#242322] transition-colors cursor-pointer relative shadow-sm">
             <input
               type="file"
               accept="image/png, image/jpeg, image/jpg, image/webp"
@@ -384,13 +384,13 @@ export default function VisaPhotoMakerPage() {
               className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
             />
             <div className="max-w-md mx-auto space-y-3">
-              <div className="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <div className="w-14 h-14 mx-auto rounded-[12px] bg-[#f5f4f1] text-[#b8322c] flex items-center justify-center">
                 <UploadCloud className="w-7 h-7" />
               </div>
-              <h3 className="text-base sm:text-lg font-bold text-slate-900">
+              <h3 className="text-base sm:text-lg font-bold text-[#242322]">
                 Upload Portrait Photo or Selfie
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#5c5955]">
                 Look straight into camera with neutral expression. We will crop, zoom, center, and verify it against {selectedPreset.name} dimensions.
               </p>
             </div>
@@ -398,9 +398,9 @@ export default function VisaPhotoMakerPage() {
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Left Column: Sliders & Adjustments (lg:col-span-5) */}
-            <div className="lg:col-span-5 bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-5">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <div className="text-xs font-black text-slate-900">
+            <div className="lg:col-span-5 bg-white p-5 rounded-[14px] border border-[#e6e3dd] shadow-sm space-y-5">
+              <div className="flex items-center justify-between border-b border-[#e6e3dd] pb-3">
+                <div className="text-xs font-black text-[#242322]">
                   Biometric Framing &amp; Filters
                 </div>
                 <button
@@ -415,7 +415,7 @@ export default function VisaPhotoMakerPage() {
               {/* Zoom & Positioning */}
               <div className="space-y-3">
                 <div className="space-y-1">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-700">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#474542]">
                     <span>Face Scale / Zoom:</span>
                     <span>{Math.round(zoom * 100)}%</span>
                   </div>
@@ -426,13 +426,13 @@ export default function VisaPhotoMakerPage() {
                     step={0.05}
                     value={zoom}
                     onChange={(e) => setZoom(Number(e.target.value))}
-                    className="w-full accent-indigo-600"
+                    className="w-full accent-[#c93b35]"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 pt-1">
                   <div className="space-y-1">
-                    <div className="flex items-center justify-between text-xs font-bold text-slate-700">
+                    <div className="flex items-center justify-between text-xs font-bold text-[#474542]">
                       <span>Horizontal Shift:</span>
                       <span>{panX}px</span>
                     </div>
@@ -442,12 +442,12 @@ export default function VisaPhotoMakerPage() {
                       max={200}
                       value={panX}
                       onChange={(e) => setPanX(Number(e.target.value))}
-                      className="w-full accent-indigo-600"
+                      className="w-full accent-[#c93b35]"
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <div className="flex items-center justify-between text-xs font-bold text-slate-700">
+                    <div className="flex items-center justify-between text-xs font-bold text-[#474542]">
                       <span>Vertical Shift:</span>
                       <span>{panY}px</span>
                     </div>
@@ -457,16 +457,16 @@ export default function VisaPhotoMakerPage() {
                       max={200}
                       value={panY}
                       onChange={(e) => setPanY(Number(e.target.value))}
-                      className="w-full accent-indigo-600"
+                      className="w-full accent-[#c93b35]"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Lighting & Contrast */}
-              <div className="space-y-3 border-t border-slate-100 pt-3">
+              <div className="space-y-3 border-t border-[#e6e3dd] pt-3">
                 <div className="space-y-1">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-700">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#474542]">
                     <span>Brightness:</span>
                     <span>{brightness}%</span>
                   </div>
@@ -476,12 +476,12 @@ export default function VisaPhotoMakerPage() {
                     max={140}
                     value={brightness}
                     onChange={(e) => setBrightness(Number(e.target.value))}
-                    className="w-full accent-indigo-600"
+                    className="w-full accent-[#c93b35]"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-700">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#474542]">
                     <span>Contrast:</span>
                     <span>{contrast}%</span>
                   </div>
@@ -491,14 +491,14 @@ export default function VisaPhotoMakerPage() {
                     max={140}
                     value={contrast}
                     onChange={(e) => setContrast(Number(e.target.value))}
-                    className="w-full accent-indigo-600"
+                    className="w-full accent-[#c93b35]"
                   />
                 </div>
               </div>
 
               {/* Background Color Picker */}
-              <div className="space-y-2 border-t border-slate-100 pt-3">
-                <label className="text-xs font-bold text-slate-700 block">
+              <div className="space-y-2 border-t border-[#e6e3dd] pt-3">
+                <label className="text-xs font-bold text-[#474542] block">
                   Background Color:
                 </label>
                 <div className="flex items-center gap-2">
@@ -512,7 +512,7 @@ export default function VisaPhotoMakerPage() {
                       key={bg.hex}
                       onClick={() => setBgColor(bg.hex)}
                       className={`w-7 h-7 rounded-full border-2 transition-transform cursor-pointer ${
-                        bgColor === bg.hex ? 'border-indigo-600 scale-110 shadow-sm' : 'border-slate-300'
+                        bgColor === bg.hex ? 'border-[#242322] scale-110 shadow-sm' : 'border-[#d6d2ca]'
                       }`}
                       style={{ backgroundColor: bg.hex }}
                       title={bg.label}
@@ -522,12 +522,12 @@ export default function VisaPhotoMakerPage() {
               </div>
 
               {/* Guide Overlay Toggle */}
-              <div className="flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-bold text-slate-700">
+              <div className="flex items-center justify-between border-t border-[#e6e3dd] pt-3 text-xs font-bold text-[#474542]">
                 <span>Show Biometric Guide Oval:</span>
                 <button
                   onClick={() => setShowGuides(!showGuides)}
                   className={`px-3 py-1 rounded-full text-[11px] font-black transition-colors ${
-                    showGuides ? 'bg-indigo-100 text-indigo-700' : 'bg-slate-100 text-slate-500'
+                    showGuides ? 'bg-[#f5f4f1] text-[#b8322c]' : 'bg-[#f5f4f1] text-[#5c5955]'
                   }`}
                 >
                   {showGuides ? 'Enabled' : 'Hidden'}
@@ -538,7 +538,7 @@ export default function VisaPhotoMakerPage() {
               <div className="space-y-2.5 pt-2">
                 <button
                   onClick={handleDownloadSingle}
-                  className="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   Download Single Visa Photo ({selectedPreset.widthMm}x{selectedPreset.heightMm}mm)
@@ -546,7 +546,7 @@ export default function VisaPhotoMakerPage() {
 
                 <button
                   onClick={handleDownloadSheet}
-                  className="w-full py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-black text-xs shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3 rounded-[12px] bg-[#1e1d1c] hover:bg-[#141413] text-white font-black text-xs shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Layers className="w-4 h-4" />
                   Download 6-Photo Printable Sheet (4x6 Inch)
@@ -555,24 +555,24 @@ export default function VisaPhotoMakerPage() {
             </div>
 
             {/* Right Column: Live Visual Canvas (lg:col-span-7) */}
-            <div className="lg:col-span-7 bg-slate-900 p-6 rounded-3xl border border-slate-800 shadow-xl space-y-4 text-center">
-              <div className="flex items-center justify-between text-xs text-slate-300 font-bold">
+            <div className="lg:col-span-7 bg-[#1e1d1c] p-6 rounded-[14px] border border-[#353431] shadow-xl space-y-4 text-center">
+              <div className="flex items-center justify-between text-xs text-[#d6d3ce] font-bold">
                 <span>Official Sizing Preview: {selectedPreset.widthMm} x {selectedPreset.heightMm} mm</span>
-                <span className="text-[11px] text-emerald-400 font-mono">
+                <span className="text-[11px] text-[#4ade80] font-mono">
                   {selectedPreset.widthPx} x {selectedPreset.heightPx} px @ 300 DPI
                 </span>
               </div>
 
-              <div className="flex items-center justify-center p-4 bg-slate-950/70 rounded-2xl border border-slate-800 min-h-[380px]">
+              <div className="flex items-center justify-center p-4 bg-[#1e1d1c]/70 rounded-[12px] border border-[#353431] min-h-[380px]">
                 <canvas
                   ref={canvasRef}
-                  className="rounded-lg shadow-2xl max-w-full max-h-[460px] border border-slate-700"
+                  className="rounded-lg shadow-2xl max-w-full max-h-[460px] border border-[#353431]"
                 />
               </div>
 
-              <div className="text-left bg-slate-800/60 p-3.5 rounded-2xl border border-slate-700/60 text-[11px] text-slate-300 space-y-1">
+              <div className="text-left bg-[#292826]/60 p-3.5 rounded-[12px] border border-[#353431]/60 text-[11px] text-[#d6d3ce] space-y-1">
                 <div className="font-bold text-white flex items-center gap-1.5">
-                  <Info className="w-3.5 h-3.5 text-indigo-400" />
+                  <Info className="w-3.5 h-3.5 text-[#d6d3ce]" />
                   Biometric Guideline Legend:
                 </div>
                 <p>• <span className="text-indigo-400 font-bold">Purple Oval:</span> Fit your entire head and hair inside this perimeter.</p>

@@ -674,19 +674,19 @@ export default function HabitTrackerPlannerPage() {
     >
       <div className="space-y-6">
         {/* Top Feature Notice Banner */}
-        <div className="p-4 rounded-2xl bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-pink-500/10 border border-indigo-200/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-2xs bg-white">
+        <div className="p-4 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-2xs bg-white">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-indigo-600 text-white shadow-xs">
+            <div className="p-2.5 rounded-xl bg-[#242322] text-white shadow-xs">
               <Calendar className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs font-black text-slate-900 flex items-center gap-1.5">
+              <div className="text-xs font-black text-[#242322] flex items-center gap-1.5">
                 <span>{isFullYear ? `Full Year ${year} (All 12 Months)` : 'Single Month / Custom Timeframe'}</span>
-                <span className="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-[#f5f4f1] text-[#b8322c] text-[10px] font-bold">
                   {isFullYear ? '12 Pages Bundle' : '300 DPI Vector'}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-600">
+              <p className="text-[11px] text-[#474542]">
                 100% client-side vector compilation. Zero cloud storage, clean typography, perfectly calibrated for home &amp; office printers.
               </p>
             </div>
@@ -694,7 +694,7 @@ export default function HabitTrackerPlannerPage() {
           <button
             onClick={handleGeneratePdf}
             disabled={isGenerating}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 shrink-0"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#242322] hover:bg-[#141413] text-white font-black text-xs shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 shrink-0"
           >
             {isGenerating ? (
               <>
@@ -711,21 +711,21 @@ export default function HabitTrackerPlannerPage() {
         </div>
 
         {/* 1. Full-Width Configuration & Content Box */}
-        <div className="p-5 sm:p-7 rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-6">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-            <span className="text-xs font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
-              <Sliders className="w-4 h-4 text-indigo-600" />
+        <div className="p-5 sm:p-7 rounded-[12px] sm:rounded-[14px] bg-white border border-[#e6e3dd] shadow-sm space-y-6">
+          <div className="flex items-center justify-between border-b border-[#e6e3dd] pb-4">
+            <span className="text-xs font-black text-[#242322] uppercase tracking-wider flex items-center gap-2">
+              <Sliders className="w-4 h-4 text-[#b8322c]" />
               Planner Details &amp; Habits Setup
             </span>
-            <span className="text-[11px] font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">
+            <span className="text-[11px] font-bold text-[#b8322c] bg-[#f5f4f1] px-2.5 py-1 rounded-full">
               {isFullYear ? 'Annual 12-Month Edition' : 'Custom Month Edition'}
             </span>
           </div>
 
           {/* Scope Selector: Single Month vs Full Year Pack */}
           <div className="space-y-1.5">
-            <label className="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
-              <Layers className="w-3.5 h-3.5 text-indigo-600" />
+            <label className="text-[11px] font-bold text-[#474542] flex items-center gap-1.5">
+              <Layers className="w-3.5 h-3.5 text-[#b8322c]" />
               Planner Scope &amp; Page Count
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -734,15 +734,15 @@ export default function HabitTrackerPlannerPage() {
                 onClick={() => setIsFullYear(false)}
                 className={`py-3 px-4 rounded-xl border text-left transition-all flex items-center justify-between cursor-pointer ${
                   !isFullYear
-                    ? 'border-indigo-600 ring-2 ring-indigo-500/20 bg-indigo-50/40 text-indigo-950 shadow-2xs'
-                    : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+                    ? 'border-[#242322] ring-2 ring-[#242322]/15 bg-[#f5f4f1] text-[#242322] shadow-2xs'
+                    : 'border-[#e6e3dd] bg-white text-[#474542] hover:border-[#d6d2ca]'
                 }`}
               >
                 <div>
-                  <div className="text-xs font-bold text-slate-900">Single Month Sheet</div>
-                  <div className="text-[10px] text-slate-500">Generate 1 printable page for selected month</div>
+                  <div className="text-xs font-bold text-[#242322]">Single Month Sheet</div>
+                  <div className="text-[10px] text-[#5c5955]">Generate 1 printable page for selected month</div>
                 </div>
-                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-[#f5f4f1] text-[#474542] text-[10px] font-bold">
                   1 Page
                 </span>
               </button>
@@ -752,18 +752,18 @@ export default function HabitTrackerPlannerPage() {
                 onClick={() => setIsFullYear(true)}
                 className={`py-3 px-4 rounded-xl border text-left transition-all flex items-center justify-between cursor-pointer ${
                   isFullYear
-                    ? 'border-indigo-600 ring-2 ring-indigo-500/20 bg-indigo-50/40 text-indigo-950 shadow-2xs'
-                    : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+                    ? 'border-[#242322] ring-2 ring-[#242322]/15 bg-[#f5f4f1] text-[#242322] shadow-2xs'
+                    : 'border-[#e6e3dd] bg-white text-[#474542] hover:border-[#d6d2ca]'
                 }`}
               >
                 <div>
-                  <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                  <div className="text-xs font-bold text-[#242322] flex items-center gap-1.5">
                     <span>Full Year {year} (All 12 Months Pack)</span>
                     <span className="text-[10px] text-amber-700 font-extrabold">12-Month Pack</span>
                   </div>
-                  <div className="text-[10px] text-slate-500">Complete Jan–Dec calendar bundle in 1 master PDF</div>
+                  <div className="text-[10px] text-[#5c5955]">Complete Jan–Dec calendar bundle in 1 master PDF</div>
                 </div>
-                <span className="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-[#242322] text-white text-[10px] font-bold">
                   12 Pages
                 </span>
               </button>
@@ -773,27 +773,27 @@ export default function HabitTrackerPlannerPage() {
           {/* Row 1: Title, Month, Year */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="space-y-1.5 md:col-span-1">
-              <label className="text-[11px] font-bold text-slate-700">Planner Title</label>
+              <label className="text-[11px] font-bold text-[#474542]">Planner Title</label>
               <input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-xs font-semibold rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600"
+                className="w-full px-3.5 py-2.5 text-xs font-semibold rounded-xl border border-[#d6d2ca] focus:outline-none focus:ring-2 focus:ring-[#242322]/15 focus:border-[#242322]"
                 placeholder="e.g. 2027 HABIT TRACKER"
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-[11px] font-bold text-slate-700">Timeframe / Month</label>
+              <label className="text-[11px] font-bold text-[#474542]">Timeframe / Month</label>
               {isFullYear ? (
-                <div className="w-full px-3.5 py-2.5 text-xs font-bold rounded-xl border border-indigo-200 bg-indigo-50/50 text-indigo-800 flex items-center justify-between">
+                <div className="w-full px-3.5 py-2.5 text-xs font-bold rounded-xl border border-[#e6e3dd] bg-[#f5f4f1] text-[#242322] flex items-center justify-between">
                   <span>All 12 Months Included (Jan–Dec)</span>
-                  <span className="text-[10px] font-semibold text-indigo-600">Bundle Active</span>
+                  <span className="text-[10px] font-semibold text-[#b8322c]">Bundle Active</span>
                 </div>
               ) : (
                 <select
                   value={month}
                   onChange={(e) => setMonth(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs font-semibold rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600"
+                  className="w-full px-3.5 py-2.5 text-xs font-semibold rounded-xl border border-[#d6d2ca] bg-white focus:outline-none focus:ring-2 focus:ring-[#242322]/15 focus:border-[#242322]"
                 >
                   {MONTH_DROPDOWN_OPTIONS.map((m) => (
                     <option key={m} value={m}>
@@ -804,12 +804,12 @@ export default function HabitTrackerPlannerPage() {
               )}
             </div>
             <div className="space-y-1.5">
-              <label className="text-[11px] font-bold text-slate-700">Target Year</label>
+              <label className="text-[11px] font-bold text-[#474542]">Target Year</label>
               <input
                 type="text"
                 value={year}
                 onChange={(e) => setYear(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-xs font-semibold rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600"
+                className="w-full px-3.5 py-2.5 text-xs font-semibold rounded-xl border border-[#d6d2ca] focus:outline-none focus:ring-2 focus:ring-[#242322]/15 focus:border-[#242322]"
                 placeholder="2027"
               />
             </div>
@@ -818,16 +818,16 @@ export default function HabitTrackerPlannerPage() {
           {/* Row 2: Paper Size & Checkbox Style */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
             <div className="space-y-1.5">
-              <label className="text-[11px] font-bold text-slate-700 flex items-center gap-1">
-                <Printer className="w-3.5 h-3.5 text-slate-400" />
+              <label className="text-[11px] font-bold text-[#474542] flex items-center gap-1">
+                <Printer className="w-3.5 h-3.5 text-[#5c5955]" />
                 Paper Format
               </label>
-              <div className="flex rounded-xl border border-slate-200 p-1 bg-slate-50">
+              <div className="flex rounded-xl border border-[#e6e3dd] p-1 bg-[#faf9f7]">
                 <button
                   type="button"
                   onClick={() => setPaperSize('A4')}
                   className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
-                    paperSize === 'A4' ? 'bg-white text-indigo-600 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+                    paperSize === 'A4' ? 'bg-white text-[#b8322c] shadow-2xs' : 'text-[#474542] hover:text-[#242322]'
                   }`}
                 >
                   ISO A4 (210 × 297 mm)
@@ -836,7 +836,7 @@ export default function HabitTrackerPlannerPage() {
                   type="button"
                   onClick={() => setPaperSize('Letter')}
                   className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
-                    paperSize === 'Letter' ? 'bg-white text-indigo-600 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+                    paperSize === 'Letter' ? 'bg-white text-[#b8322c] shadow-2xs' : 'text-[#474542] hover:text-[#242322]'
                   }`}
                 >
                   US Letter (8.5 × 11 in)
@@ -845,16 +845,16 @@ export default function HabitTrackerPlannerPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[11px] font-bold text-slate-700 flex items-center gap-1">
-                <LayoutGrid className="w-3.5 h-3.5 text-slate-400" />
+              <label className="text-[11px] font-bold text-[#474542] flex items-center gap-1">
+                <LayoutGrid className="w-3.5 h-3.5 text-[#5c5955]" />
                 Checkbox Style
               </label>
-              <div className="flex rounded-xl border border-slate-200 p-1 bg-slate-50">
+              <div className="flex rounded-xl border border-[#e6e3dd] p-1 bg-[#faf9f7]">
                 <button
                   type="button"
                   onClick={() => setGridStyle('boxes')}
                   className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
-                    gridStyle === 'boxes' ? 'bg-white text-indigo-600 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+                    gridStyle === 'boxes' ? 'bg-white text-[#b8322c] shadow-2xs' : 'text-[#474542] hover:text-[#242322]'
                   }`}
                 >
                   Square Boxes
@@ -863,7 +863,7 @@ export default function HabitTrackerPlannerPage() {
                   type="button"
                   onClick={() => setGridStyle('circles')}
                   className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
-                    gridStyle === 'circles' ? 'bg-white text-indigo-600 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+                    gridStyle === 'circles' ? 'bg-white text-[#b8322c] shadow-2xs' : 'text-[#474542] hover:text-[#242322]'
                   }`}
                 >
                   Circular Bubbles
@@ -874,8 +874,8 @@ export default function HabitTrackerPlannerPage() {
 
           {/* Row 3: Aesthetic Color Themes */}
           <div className="space-y-2 pt-1">
-            <label className="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
-              <Palette className="w-3.5 h-3.5 text-slate-400" />
+            <label className="text-[11px] font-bold text-[#474542] flex items-center gap-1.5">
+              <Palette className="w-3.5 h-3.5 text-[#5c5955]" />
               Aesthetic Color Palette
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -889,15 +889,15 @@ export default function HabitTrackerPlannerPage() {
                     onClick={() => setTheme(tKey)}
                     className={`p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 cursor-pointer ${
                       isSelected
-                        ? 'border-indigo-600 ring-2 ring-indigo-500/20 bg-indigo-50/40'
-                        : 'border-slate-200 hover:border-slate-300 bg-white'
+                        ? 'border-[#242322] ring-2 ring-[#242322]/15 bg-[#f5f4f1]'
+                        : 'border-[#e6e3dd] hover:border-[#d6d2ca] bg-white'
                     }`}
                   >
                     <span
                       className="w-4 h-4 rounded-full shrink-0 shadow-2xs border border-white"
                       style={{ backgroundColor: cfg.hexHeader }}
                     />
-                    <span className="text-xs font-bold text-slate-800 truncate">{cfg.name}</span>
+                    <span className="text-xs font-bold text-[#242322] truncate">{cfg.name}</span>
                   </button>
                 );
               })}
@@ -905,13 +905,13 @@ export default function HabitTrackerPlannerPage() {
           </div>
 
           {/* Row 4: Habits List Customizer */}
-          <div className="space-y-3 pt-2 border-t border-slate-100">
+          <div className="space-y-3 pt-2 border-t border-[#e6e3dd]">
             <div className="flex items-center justify-between">
-              <label className="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+              <label className="text-[11px] font-bold text-[#474542] flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-[#b8322c]" />
                 Habits to Track Across All Pages ({habits.length}/14)
               </label>
-              <span className="text-[10px] text-slate-400">Press Enter or click Add</span>
+              <span className="text-[10px] text-[#5c5955]">Press Enter or click Add</span>
             </div>
 
             {/* Input & Add Button */}
@@ -922,12 +922,12 @@ export default function HabitTrackerPlannerPage() {
                 onChange={(e) => setNewHabitInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleAddHabit()}
                 placeholder="Type habit name (e.g. Read 20 mins, 10k Steps)..."
-                className="flex-1 px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600"
+                className="flex-1 px-3.5 py-2.5 text-xs rounded-xl border border-[#d6d2ca] focus:outline-none focus:ring-2 focus:ring-[#242322]/15 focus:border-[#242322]"
               />
               <button
                 type="button"
                 onClick={() => handleAddHabit()}
-                className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer shrink-0"
+                className="px-5 py-2.5 bg-[#242322] hover:bg-[#141413] text-white rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer shrink-0"
               >
                 <Plus className="w-4 h-4" />
                 Add Habit
@@ -936,13 +936,13 @@ export default function HabitTrackerPlannerPage() {
 
             {/* Quick Suggestions */}
             <div className="flex flex-wrap items-center gap-1.5 pt-1">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mr-1">Suggestions:</span>
+              <span className="text-[10px] font-bold text-[#5c5955] uppercase tracking-wider mr-1">Suggestions:</span>
               {QUICK_HABIT_IDEAS.map((idea) => (
                 <button
                   key={idea}
                   type="button"
                   onClick={() => handleAddHabit(idea)}
-                  className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-600 text-[10px] font-semibold transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-[#f5f4f1] hover:bg-[#f5f4f1] hover:text-[#b8322c] text-[#474542] text-[10px] font-semibold transition-colors cursor-pointer"
                 >
                   + {idea}
                 </button>
@@ -954,14 +954,14 @@ export default function HabitTrackerPlannerPage() {
               {habits.map((item, idx) => (
                 <div
                   key={item.id}
-                  className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2 text-xs"
+                  className="p-2.5 rounded-xl bg-[#faf9f7] border border-[#e6e3dd] flex items-center justify-between gap-2 text-xs"
                 >
-                  <span className="font-mono text-[10px] text-slate-400 w-5">{idx + 1}.</span>
-                  <span className="font-semibold text-slate-800 flex-1 truncate">{item.name}</span>
+                  <span className="font-mono text-[10px] text-[#5c5955] w-5">{idx + 1}.</span>
+                  <span className="font-semibold text-[#242322] flex-1 truncate">{item.name}</span>
                   <button
                     type="button"
                     onClick={() => handleRemoveHabit(item.id)}
-                    className="text-slate-400 hover:text-red-500 p-1 transition-colors cursor-pointer"
+                    className="text-[#5c5955] hover:text-red-500 p-1 transition-colors cursor-pointer"
                     title="Delete habit"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -972,36 +972,36 @@ export default function HabitTrackerPlannerPage() {
           </div>
 
           {/* Row 5: Motivational Quote */}
-          <div className="space-y-1.5 pt-2 border-t border-slate-100">
-            <label className="text-[11px] font-bold text-slate-700">Footer Motivational Quote / Mantra</label>
+          <div className="space-y-1.5 pt-2 border-t border-[#e6e3dd]">
+            <label className="text-[11px] font-bold text-[#474542]">Footer Motivational Quote / Mantra</label>
             <input
               type="text"
               value={quote}
               onChange={(e) => setQuote(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600"
+              className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#d6d2ca] focus:outline-none focus:ring-2 focus:ring-[#242322]/15 focus:border-[#242322]"
               placeholder="e.g. We are what we repeatedly do. Excellence, then, is not an act, but a habit."
             />
           </div>
         </div>
 
         {/* 2. Visual Live Preview Box — DIRECTLY BELOW the text and content box */}
-        <div className="p-5 sm:p-7 rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-4">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-slate-100 pb-3 gap-2">
+        <div className="p-5 sm:p-7 rounded-[12px] sm:rounded-[14px] bg-white border border-[#e6e3dd] shadow-sm space-y-4">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-[#e6e3dd] pb-3 gap-2">
             <div className="flex items-center gap-2">
-              <FileText className="w-4 h-4 text-indigo-600" />
-              <span className="text-xs font-black text-slate-900 uppercase tracking-wider">
+              <FileText className="w-4 h-4 text-[#b8322c]" />
+              <span className="text-xs font-black text-[#242322] uppercase tracking-wider">
                 Live Printable PDF Preview ({paperSize} • {isFullYear ? 'Page ' + (previewMonthIdx + 1) + ' of 12' : 'Single Page'})
               </span>
             </div>
-            <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#f0fdf4] text-[#15803d] border border-[#bbf7d0]">
               {isFullYear ? `Full Year ${year} Bundle (${activePreviewDays} Days in ${activePreviewMonth})` : 'Exact Printable Output'}
             </span>
           </div>
 
           {/* Month Preview Strip when Full Year is active */}
           {isFullYear && (
-            <div className="space-y-1.5 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">
+            <div className="space-y-1.5 bg-[#faf9f7] p-2.5 rounded-xl border border-[#e6e3dd]">
+              <span className="text-[10px] font-bold text-[#5c5955] uppercase tracking-wider block">
                 Preview Any Month (Click month tab to inspect each of the 12 pages):
               </span>
               <div className="flex gap-1 overflow-x-auto pb-0.5">
@@ -1014,8 +1014,8 @@ export default function HabitTrackerPlannerPage() {
                       onClick={() => setPreviewMonthIdx(idx)}
                       className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer shrink-0 ${
                         isSelected
-                          ? 'bg-indigo-600 text-white shadow-2xs'
-                          : 'bg-white text-slate-600 hover:bg-slate-200 border border-slate-200'
+                          ? 'bg-[#242322] text-white shadow-2xs'
+                          : 'bg-white text-[#474542] hover:bg-[#e6e3dd] border border-[#e6e3dd]'
                       }`}
                     >
                       {mName.slice(0, 3)}
@@ -1027,9 +1027,9 @@ export default function HabitTrackerPlannerPage() {
           )}
 
           {/* Realistic Rendered A4 Sheet Simulation */}
-          <div className="w-full bg-slate-100/80 p-3 sm:p-8 rounded-2xl flex items-center justify-center overflow-x-auto">
+          <div className="w-full bg-[#f5f4f1] p-3 sm:p-8 rounded-[12px] flex items-center justify-center overflow-x-auto">
             <div
-              className="w-full max-w-2xl bg-white rounded-xl shadow-lg border border-slate-200 p-6 sm:p-8 space-y-4 font-sans select-none"
+              className="w-full max-w-2xl bg-white rounded-xl shadow-lg border border-[#e6e3dd] p-6 sm:p-8 space-y-4 font-sans select-none"
               style={{ minHeight: '560px' }}
             >
               {/* Top Accent Line */}
@@ -1047,7 +1047,7 @@ export default function HabitTrackerPlannerPage() {
                   >
                     {title || 'HABIT TRACKER'}
                   </h3>
-                  <p className="text-[9px] text-slate-400 font-semibold uppercase tracking-wider">
+                  <p className="text-[9px] text-[#5c5955] font-semibold uppercase tracking-wider">
                     Monthly Consistency Matrix • Track Daily Actions &amp; Momentum
                   </p>
                 </div>
@@ -1065,14 +1065,14 @@ export default function HabitTrackerPlannerPage() {
               </div>
 
               {/* 31-Day Habit Grid Simulation */}
-              <div className="border border-slate-300 rounded-lg overflow-hidden text-[9px] shadow-2xs">
+              <div className="border border-[#d6d2ca] rounded-lg overflow-hidden text-[9px] shadow-2xs">
                 {/* Header Row */}
                 <div
                   className="flex items-center text-white font-bold py-1.5 px-2"
                   style={{ backgroundColor: THEME_CONFIG[theme].hexHeader }}
                 >
                   <div className="w-36 sm:w-44 truncate">HABIT / ROUTINE</div>
-                  <div className="flex-1 flex justify-between px-1 text-[8px] text-slate-100 font-mono">
+                  <div className="flex-1 flex justify-between px-1 text-[8px] text-[#d6d3ce] font-mono">
                     {Array.from({ length: 31 }, (_, i) => {
                       const dayNum = i + 1;
                       const isPast = dayNum > activePreviewDays;
@@ -1092,11 +1092,11 @@ export default function HabitTrackerPlannerPage() {
                 {habits.map((h, idx) => (
                   <div
                     key={h.id}
-                    className={`flex items-center py-1.5 px-2 border-t border-slate-200 ${
-                      idx % 2 === 0 ? 'bg-slate-50/70' : 'bg-white'
+                    className={`flex items-center py-1.5 px-2 border-t border-[#e6e3dd] ${
+                      idx % 2 === 0 ? 'bg-[#faf9f7]' : 'bg-white'
                     }`}
                   >
-                    <div className="w-36 sm:w-44 truncate font-semibold text-slate-800 pr-1">{h.name}</div>
+                    <div className="w-36 sm:w-44 truncate font-semibold text-[#242322] pr-1">{h.name}</div>
                     <div className="flex-1 flex justify-between px-1">
                       {Array.from({ length: 31 }, (_, i) => {
                         const dayNum = i + 1;
@@ -1105,7 +1105,7 @@ export default function HabitTrackerPlannerPage() {
                           return (
                             <span
                               key={i}
-                              className="w-2.5 h-2.5 bg-slate-200/70 rounded-xs inline-flex items-center justify-center text-[7px] text-slate-400 font-mono"
+                              className="w-2.5 h-2.5 bg-[#e6e3dd] rounded-xs inline-flex items-center justify-center text-[7px] text-[#5c5955] font-mono"
                             >
                               -
                             </span>
@@ -1114,7 +1114,7 @@ export default function HabitTrackerPlannerPage() {
                         return (
                           <span
                             key={i}
-                            className={`w-2 h-2 border border-slate-300 ${
+                            className={`w-2 h-2 border border-[#d6d2ca] ${
                               gridStyle === 'circles' ? 'rounded-full' : 'rounded-xs'
                             } bg-white inline-block shrink-0`}
                           />
@@ -1127,41 +1127,41 @@ export default function HabitTrackerPlannerPage() {
 
               {/* Bottom 3 Boxes */}
               <div className="grid grid-cols-3 gap-3 pt-2 text-[8px]">
-                <div className="border border-slate-200 rounded-lg p-2.5 space-y-1 bg-slate-50/60">
-                  <span className="font-bold text-slate-800 block border-b border-slate-200 pb-1">
+                <div className="border border-[#e6e3dd] rounded-lg p-2.5 space-y-1 bg-[#faf9f7]">
+                  <span className="font-bold text-[#242322] block border-b border-[#e6e3dd] pb-1">
                     Weekly Audits
                   </span>
-                  <div className="text-slate-500 space-y-0.5 font-mono text-[7.5px]">
+                  <div className="text-[#5c5955] space-y-0.5 font-mono text-[7.5px]">
                     <div>Week 1: ____ / 100%</div>
                     <div>Week 2: ____ / 100%</div>
                     <div>Week 3: ____ / 100%</div>
                     <div>Week 4: ____ / 100%</div>
                   </div>
                 </div>
-                <div className="border border-slate-200 rounded-lg p-2.5 space-y-1 bg-slate-50/60">
-                  <span className="font-bold text-slate-800 block border-b border-slate-200 pb-1">
+                <div className="border border-[#e6e3dd] rounded-lg p-2.5 space-y-1 bg-[#faf9f7]">
+                  <span className="font-bold text-[#242322] block border-b border-[#e6e3dd] pb-1">
                     Milestone Reward
                   </span>
-                  <p className="text-slate-500 text-[7px] leading-tight">If I hit 80%+ consistency, my reward is:</p>
-                  <div className="h-0.5 bg-slate-200 rounded w-full mt-2" />
-                  <div className="h-0.5 bg-slate-200 rounded w-full mt-1.5" />
+                  <p className="text-[#5c5955] text-[7px] leading-tight">If I hit 80%+ consistency, my reward is:</p>
+                  <div className="h-0.5 bg-[#e6e3dd] rounded w-full mt-2" />
+                  <div className="h-0.5 bg-[#e6e3dd] rounded w-full mt-1.5" />
                 </div>
-                <div className="border border-slate-200 rounded-lg p-2.5 space-y-1 bg-slate-50/60">
-                  <span className="font-bold text-slate-800 block border-b border-slate-200 pb-1">
+                <div className="border border-[#e6e3dd] rounded-lg p-2.5 space-y-1 bg-[#faf9f7]">
+                  <span className="font-bold text-[#242322] block border-b border-[#e6e3dd] pb-1">
                     Two-Day Rule
                   </span>
-                  <p className="text-slate-500 text-[7px] leading-tight">Never miss twice. Missing once is an accident.</p>
-                  <div className="h-0.5 bg-slate-200 rounded w-full mt-2" />
-                  <div className="h-0.5 bg-slate-200 rounded w-full mt-1.5" />
+                  <p className="text-[#5c5955] text-[7px] leading-tight">Never miss twice. Missing once is an accident.</p>
+                  <div className="h-0.5 bg-[#e6e3dd] rounded w-full mt-2" />
+                  <div className="h-0.5 bg-[#e6e3dd] rounded w-full mt-1.5" />
                 </div>
               </div>
 
               {/* Quote Footer */}
               {quote && (
-                <div className="text-center pt-2 border-t border-slate-100 flex items-center justify-between">
-                  <p className="text-[8.5px] italic text-slate-400 flex-1 truncate text-left">{quote}</p>
+                <div className="text-center pt-2 border-t border-[#e6e3dd] flex items-center justify-between">
+                  <p className="text-[8.5px] italic text-[#5c5955] flex-1 truncate text-left">{quote}</p>
                   {isFullYear && (
-                    <span className="text-[8px] font-mono text-slate-400 shrink-0 ml-2">
+                    <span className="text-[8px] font-mono text-[#5c5955] shrink-0 ml-2">
                       Page {previewMonthIdx + 1} of 12 ({activePreviewMonth})
                     </span>
                   )}
@@ -1175,7 +1175,7 @@ export default function HabitTrackerPlannerPage() {
             <button
               onClick={handleGeneratePdf}
               disabled={isGenerating}
-              className="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm sm:text-base shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full py-4 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-black text-sm sm:text-base shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {isGenerating ? (
                 <>
@@ -1194,10 +1194,10 @@ export default function HabitTrackerPlannerPage() {
           </div>
 
           {/* Printer Setup Callout */}
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-            <Printer className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
-            <div className="text-xs text-slate-600 leading-relaxed">
-              <strong className="text-slate-900 font-bold">Printer Setup Tip:</strong> In your browser or PDF viewer
+          <div className="p-4 rounded-xl bg-[#faf9f7] border border-[#e6e3dd] flex items-start gap-3">
+            <Printer className="w-4 h-4 text-[#b8322c] shrink-0 mt-0.5" />
+            <div className="text-xs text-[#474542] leading-relaxed">
+              <strong className="text-[#242322] font-bold">Printer Setup Tip:</strong> In your browser or PDF viewer
               print dialog, set Scale to <strong>&quot;100% (Actual Size)&quot;</strong>. Safe non-clipping hardware margins
               (12.7mm) are mathematically embedded in every page of this vector PDF.
             </div>

@@ -36,7 +36,7 @@ export default function QRGeneratorPage() {
   const [contentType, setContentType] = useState<ContentType>('url');
 
   // Input states
-  const [url, setUrl] = useState('https://omnitoolsuite.com');
+  const [url, setUrl] = useState('https://www.filezenith.com');
   const [plainText, setPlainText] = useState('Welcome to FileZenith ToolSuite!');
 
   // Wi-Fi inputs
@@ -65,7 +65,7 @@ export default function QRGeneratorPage() {
 
   // Compute final QR text string based on selected content type
   const getComputedText = (): string => {
-    if (contentType === 'url') return url.trim() || 'https://omnitoolsuite.com';
+    if (contentType === 'url') return url.trim() || 'https://www.filezenith.com';
     if (contentType === 'text') return plainText.trim() || 'Hello World';
     if (contentType === 'wifi') {
       return `WIFI:T:${wifiType};S:${wifiSsid};P:${wifiPassword};;`;
@@ -137,71 +137,71 @@ export default function QRGeneratorPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pb-24 md:pb-6">
         {/* Configuration Controls (Left Column) */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-md space-y-6 text-slate-900">
+          <div className="bg-white p-5 sm:p-6 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-6 text-[#242322]">
             {/* 1. Content Type Switcher */}
             <div className="space-y-2">
-              <label className="text-xs font-black uppercase tracking-wider text-slate-900 block">
+              <label className="text-xs font-black uppercase tracking-wider text-[#242322] block">
                 1. Select QR Content Type
               </label>
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 bg-[#f5f4f1] p-1.5 rounded-[12px] border border-[#e6e3dd]">
                 <button
                   onClick={() => setContentType('url')}
                   className={`py-2 px-2 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1 cursor-pointer ${
-                    contentType === 'url' ? 'bg-white text-indigo-900 shadow-sm border border-slate-200/80' : 'text-slate-600 hover:text-slate-900'
+                    contentType === 'url' ? 'bg-white text-[#242322] shadow-sm border border-[#e6e3dd]' : 'text-[#474542] hover:text-[#242322]'
                   }`}
                 >
-                  <Globe className="w-3.5 h-3.5 text-indigo-600" />
+                  <Globe className="w-3.5 h-3.5 text-[#b8322c]" />
                   <span>URL</span>
                 </button>
 
                 <button
                   onClick={() => setContentType('text')}
                   className={`py-2 px-2 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1 cursor-pointer ${
-                    contentType === 'text' ? 'bg-white text-indigo-900 shadow-sm border border-slate-200/80' : 'text-slate-600 hover:text-slate-900'
+                    contentType === 'text' ? 'bg-white text-[#242322] shadow-sm border border-[#e6e3dd]' : 'text-[#474542] hover:text-[#242322]'
                   }`}
                 >
-                  <FileText className="w-3.5 h-3.5 text-indigo-600" />
+                  <FileText className="w-3.5 h-3.5 text-[#b8322c]" />
                   <span>Text</span>
                 </button>
 
                 <button
                   onClick={() => setContentType('wifi')}
                   className={`py-2 px-2 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1 cursor-pointer ${
-                    contentType === 'wifi' ? 'bg-white text-indigo-900 shadow-sm border border-slate-200/80' : 'text-slate-600 hover:text-slate-900'
+                    contentType === 'wifi' ? 'bg-white text-[#242322] shadow-sm border border-[#e6e3dd]' : 'text-[#474542] hover:text-[#242322]'
                   }`}
                 >
-                  <Wifi className="w-3.5 h-3.5 text-indigo-600" />
+                  <Wifi className="w-3.5 h-3.5 text-[#b8322c]" />
                   <span>Wi-Fi</span>
                 </button>
 
                 <button
                   onClick={() => setContentType('whatsapp')}
                   className={`py-2 px-2 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1 cursor-pointer ${
-                    contentType === 'whatsapp' ? 'bg-white text-indigo-900 shadow-sm border border-slate-200/80' : 'text-slate-600 hover:text-slate-900'
+                    contentType === 'whatsapp' ? 'bg-white text-[#242322] shadow-sm border border-[#e6e3dd]' : 'text-[#474542] hover:text-[#242322]'
                   }`}
                 >
-                  <MessageSquare className="w-3.5 h-3.5 text-indigo-600" />
+                  <MessageSquare className="w-3.5 h-3.5 text-[#b8322c]" />
                   <span>WhatsApp</span>
                 </button>
 
                 <button
                   onClick={() => setContentType('vcard')}
                   className={`py-2 px-2 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1 cursor-pointer ${
-                    contentType === 'vcard' ? 'bg-white text-indigo-900 shadow-sm border border-slate-200/80' : 'text-slate-600 hover:text-slate-900'
+                    contentType === 'vcard' ? 'bg-white text-[#242322] shadow-sm border border-[#e6e3dd]' : 'text-[#474542] hover:text-[#242322]'
                   }`}
                 >
-                  <User className="w-3.5 h-3.5 text-indigo-600" />
+                  <User className="w-3.5 h-3.5 text-[#b8322c]" />
                   <span>VCard</span>
                 </button>
               </div>
             </div>
 
             {/* 2. QR Content Inputs in Pure Day Mode (White BG & Black Text) */}
-            <div className="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <div className="space-y-3 bg-[#faf9f7] p-4 rounded-[12px] border border-[#e6e3dd]">
               {contentType === 'url' && (
                 <div className="space-y-1.5">
-                  <label className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
-                    <Globe className="w-4 h-4 text-indigo-600" />
+                  <label className="text-xs font-black uppercase tracking-wider text-[#242322] flex items-center gap-1.5">
+                    <Globe className="w-4 h-4 text-[#b8322c]" />
                     <span>Website URL Link</span>
                   </label>
                   <input
@@ -209,15 +209,15 @@ export default function QRGeneratorPage() {
                     value={url}
                     onChange={(e) => setUrl(e.target.value)}
                     placeholder="https://example.com"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-2xs"
+                    className="w-full px-4 py-3 rounded-xl border border-[#d6d2ca] bg-white text-[#242322] font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#242322]/15 shadow-2xs"
                   />
                 </div>
               )}
 
               {contentType === 'text' && (
                 <div className="space-y-1.5">
-                  <label className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
-                    <FileText className="w-4 h-4 text-indigo-600" />
+                  <label className="text-xs font-black uppercase tracking-wider text-[#242322] flex items-center gap-1.5">
+                    <FileText className="w-4 h-4 text-[#b8322c]" />
                     <span>Plain Text Content</span>
                   </label>
                   <textarea
@@ -225,36 +225,36 @@ export default function QRGeneratorPage() {
                     value={plainText}
                     onChange={(e) => setPlainText(e.target.value)}
                     placeholder="Enter custom message, note, or code..."
-                    className="w-full p-4 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-2xs"
+                    className="w-full p-4 rounded-xl border border-[#d6d2ca] bg-white text-[#242322] font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#242322]/15 shadow-2xs"
                   />
                 </div>
               )}
 
               {contentType === 'wifi' && (
                 <div className="space-y-3">
-                  <label className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
-                    <Wifi className="w-4 h-4 text-indigo-600" />
+                  <label className="text-xs font-black uppercase tracking-wider text-[#242322] flex items-center gap-1.5">
+                    <Wifi className="w-4 h-4 text-[#b8322c]" />
                     <span>Wi-Fi Network Credentials</span>
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <span className="text-xs font-bold text-slate-700">Network Name (SSID):</span>
+                      <span className="text-xs font-bold text-[#474542]">Network Name (SSID):</span>
                       <input
                         type="text"
                         value={wifiSsid}
                         onChange={(e) => setWifiSsid(e.target.value)}
                         placeholder="MyHomeWiFi"
-                        className="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold text-xs focus:ring-2 focus:ring-indigo-500"
+                        className="w-full px-3 py-2.5 rounded-xl border border-[#d6d2ca] bg-white text-[#242322] font-bold text-xs focus:ring-2 focus:ring-[#242322]/15"
                       />
                     </div>
                     <div className="space-y-1">
-                      <span className="text-xs font-bold text-slate-700">Password:</span>
+                      <span className="text-xs font-bold text-[#474542]">Password:</span>
                       <input
                         type="text"
                         value={wifiPassword}
                         onChange={(e) => setWifiPassword(e.target.value)}
                         placeholder="WiFiPassword123"
-                        className="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold text-xs focus:ring-2 focus:ring-indigo-500"
+                        className="w-full px-3 py-2.5 rounded-xl border border-[#d6d2ca] bg-white text-[#242322] font-bold text-xs focus:ring-2 focus:ring-[#242322]/15"
                       />
                     </div>
                   </div>
@@ -263,8 +263,8 @@ export default function QRGeneratorPage() {
 
               {contentType === 'whatsapp' && (
                 <div className="space-y-3">
-                  <label className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
-                    <MessageSquare className="w-4 h-4 text-indigo-600" />
+                  <label className="text-xs font-black uppercase tracking-wider text-[#242322] flex items-center gap-1.5">
+                    <MessageSquare className="w-4 h-4 text-[#b8322c]" />
                     <span>WhatsApp Direct Chat Link</span>
                   </label>
                   <div className="space-y-2">
@@ -273,14 +273,14 @@ export default function QRGeneratorPage() {
                       value={waPhone}
                       onChange={(e) => setWaPhone(e.target.value)}
                       placeholder="Phone Number with Country Code (e.g. 919876543210)"
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold text-xs focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-2.5 rounded-xl border border-[#d6d2ca] bg-white text-[#242322] font-bold text-xs focus:ring-2 focus:ring-[#242322]/15"
                     />
                     <input
                       type="text"
                       value={waMessage}
                       onChange={(e) => setWaMessage(e.target.value)}
                       placeholder="Default message text"
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold text-xs focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-2.5 rounded-xl border border-[#d6d2ca] bg-white text-[#242322] font-bold text-xs focus:ring-2 focus:ring-[#242322]/15"
                     />
                   </div>
                 </div>
@@ -288,8 +288,8 @@ export default function QRGeneratorPage() {
 
               {contentType === 'vcard' && (
                 <div className="space-y-3">
-                  <label className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
-                    <User className="w-4 h-4 text-indigo-600" />
+                  <label className="text-xs font-black uppercase tracking-wider text-[#242322] flex items-center gap-1.5">
+                    <User className="w-4 h-4 text-[#b8322c]" />
                     <span>Contact VCard Details</span>
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -298,21 +298,21 @@ export default function QRGeneratorPage() {
                       value={vName}
                       onChange={(e) => setVName(e.target.value)}
                       placeholder="Full Name"
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold text-xs"
+                      className="w-full px-3 py-2 rounded-xl border border-[#d6d2ca] bg-white text-[#242322] font-bold text-xs"
                     />
                     <input
                       type="text"
                       value={vPhone}
                       onChange={(e) => setVPhone(e.target.value)}
                       placeholder="Phone Number"
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold text-xs"
+                      className="w-full px-3 py-2 rounded-xl border border-[#d6d2ca] bg-white text-[#242322] font-bold text-xs"
                     />
                     <input
                       type="email"
                       value={vEmail}
                       onChange={(e) => setVEmail(e.target.value)}
                       placeholder="Email Address"
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold text-xs"
+                      className="w-full px-3 py-2 rounded-xl border border-[#d6d2ca] bg-white text-[#242322] font-bold text-xs"
                     />
                   </div>
                 </div>
@@ -320,9 +320,9 @@ export default function QRGeneratorPage() {
             </div>
 
             {/* 3. Color Customization & Presets */}
-            <div className="space-y-3 pt-4 border-t border-slate-200">
-              <label className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
-                <Palette className="w-4 h-4 text-indigo-600" />
+            <div className="space-y-3 pt-4 border-t border-[#e6e3dd]">
+              <label className="text-xs font-black uppercase tracking-wider text-[#242322] flex items-center gap-1.5">
+                <Palette className="w-4 h-4 text-[#b8322c]" />
                 <span>3. QR Colors & Theme Presets</span>
               </label>
 
@@ -335,14 +335,14 @@ export default function QRGeneratorPage() {
                       setFgColor(preset.fg);
                       setBgColor(preset.bg);
                     }}
-                    className={`p-2.5 rounded-2xl border text-left transition-all flex items-center gap-2 cursor-pointer ${
+                    className={`p-2.5 rounded-[12px] border text-left transition-all flex items-center gap-2 cursor-pointer ${
                       fgColor === preset.fg && bgColor === preset.bg
-                        ? 'border-indigo-600 bg-indigo-50 font-black text-indigo-950 shadow-2xs'
-                        : 'border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800'
+                        ? 'border-[#242322] bg-[#f5f4f1] font-black text-[#242322] shadow-2xs'
+                        : 'border-[#e6e3dd] bg-[#faf9f7] hover:bg-[#f5f4f1] text-[#242322]'
                     }`}
                   >
                     <span
-                      className="w-4 h-4 rounded-full border border-slate-300 shadow-2xs shrink-0"
+                      className="w-4 h-4 rounded-full border border-[#d6d2ca] shadow-2xs shrink-0"
                       style={{ backgroundColor: preset.fg }}
                     />
                     <span className="text-[11px] font-bold truncate">{preset.name}</span>
@@ -350,51 +350,51 @@ export default function QRGeneratorPage() {
                 ))}
               </div>
 
-              <div className="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+              <div className="grid grid-cols-2 gap-4 bg-[#faf9f7] p-4 rounded-[12px] border border-[#e6e3dd]">
                 <div className="space-y-1">
-                  <label className="text-xs font-extrabold text-slate-700 block">Foreground Color:</label>
+                  <label className="text-xs font-extrabold text-[#474542] block">Foreground Color:</label>
                   <div className="flex items-center gap-2">
                     <input
                       type="color"
                       value={fgColor}
                       onChange={(e) => setFgColor(e.target.value)}
-                      className="w-10 h-10 rounded-xl cursor-pointer bg-white border border-slate-300 p-0.5"
+                      className="w-10 h-10 rounded-xl cursor-pointer bg-white border border-[#d6d2ca] p-0.5"
                     />
-                    <span className="text-xs font-bold text-slate-900 uppercase font-mono">{fgColor}</span>
+                    <span className="text-xs font-bold text-[#242322] uppercase font-mono">{fgColor}</span>
                   </div>
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-extrabold text-slate-700 block">Background Color:</label>
+                  <label className="text-xs font-extrabold text-[#474542] block">Background Color:</label>
                   <div className="flex items-center gap-2">
                     <input
                       type="color"
                       value={bgColor}
                       onChange={(e) => setBgColor(e.target.value)}
-                      className="w-10 h-10 rounded-xl cursor-pointer bg-white border border-slate-300 p-0.5"
+                      className="w-10 h-10 rounded-xl cursor-pointer bg-white border border-[#d6d2ca] p-0.5"
                     />
-                    <span className="text-xs font-bold text-slate-900 uppercase font-mono">{bgColor}</span>
+                    <span className="text-xs font-bold text-[#242322] uppercase font-mono">{bgColor}</span>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* 4. Center Logo Overlay & HD Resolution */}
-            <div className="space-y-4 pt-4 border-t border-slate-200">
-              <label className="text-xs font-black uppercase tracking-wider text-slate-900 flex flex-wrap items-center justify-between gap-1">
+            <div className="space-y-4 pt-4 border-t border-[#e6e3dd]">
+              <label className="text-xs font-black uppercase tracking-wider text-[#242322] flex flex-wrap items-center justify-between gap-1">
                 <span>4. Center Logo Overlay & HD Resolution</span>
-                <span className="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-100 shrink-0">
+                <span className="text-[10px] font-bold text-[#b8322c] bg-[#f5f4f1] px-2.5 py-0.5 rounded-full border border-[#e6e3dd] shrink-0">
                   PNG / JPG Overlay
                 </span>
               </label>
 
-              <div className="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+              <div className="space-y-3 bg-[#faf9f7] p-4 rounded-[12px] border border-[#e6e3dd]">
                 {/* Logo Upload Sub-Block */}
                 <div className="space-y-1.5">
-                  <span className="text-xs font-extrabold text-slate-700 block">Center Logo Overlay (Optional):</span>
+                  <span className="text-xs font-extrabold text-[#474542] block">Center Logo Overlay (Optional):</span>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-extrabold text-slate-900 shadow-2xs cursor-pointer">
-                      <UploadCloud className="w-4 h-4 text-indigo-600 shrink-0" />
+                    <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#d6d2ca] bg-white hover:bg-[#f5f4f1] text-xs font-extrabold text-[#242322] shadow-2xs cursor-pointer">
+                      <UploadCloud className="w-4 h-4 text-[#b8322c] shrink-0" />
                       <span>{logoUrl ? 'Change Center Logo' : 'Upload PNG Logo'}</span>
                       <input type="file" accept="image/png,image/jpeg" onChange={handleLogoUpload} className="hidden" />
                     </label>
@@ -412,12 +412,12 @@ export default function QRGeneratorPage() {
                 </div>
 
                 {/* Resolution Selector Sub-Block */}
-                <div className="space-y-1.5 pt-3 border-t border-slate-200/80">
-                  <span className="text-xs font-extrabold text-slate-700 block">Export HD Resolution:</span>
+                <div className="space-y-1.5 pt-3 border-t border-[#e6e3dd]">
+                  <span className="text-xs font-extrabold text-[#474542] block">Export HD Resolution:</span>
                   <select
                     value={exportWidth}
                     onChange={(e) => setExportWidth(Number(e.target.value))}
-                    className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs font-extrabold text-slate-900 shadow-2xs focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+                    className="w-full bg-white border border-[#d6d2ca] rounded-xl px-3 py-2.5 text-xs font-extrabold text-[#242322] shadow-2xs focus:ring-2 focus:ring-[#242322]/15 cursor-pointer"
                   >
                     <option value="512">512 × 512 px (Standard Web)</option>
                     <option value="1024">1024 × 1024 px (High Definition Print)</option>
@@ -430,23 +430,23 @@ export default function QRGeneratorPage() {
         </div>
 
         {/* Live Canvas Preview Card (Right Column) */}
-        <div className="lg:col-span-5 bg-white p-6 rounded-3xl border border-slate-200 shadow-md space-y-5 text-center text-slate-900">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <span className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-indigo-600" /> Live Vector Preview
+        <div className="lg:col-span-5 bg-white p-6 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-5 text-center text-[#242322]">
+          <div className="flex items-center justify-between border-b border-[#e6e3dd] pb-3">
+            <span className="text-xs font-black uppercase tracking-wider text-[#242322] flex items-center gap-1.5">
+              <Sparkles className="w-4 h-4 text-[#b8322c]" /> Live Vector Preview
             </span>
-            <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+            <span className="text-[10px] font-bold text-[#15803d] bg-[#f0fdf4] px-2 py-0.5 rounded-full border border-[#bbf7d0]">
               Ready to Scan
             </span>
           </div>
 
-          <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-center min-h-[240px]">
+          <div className="p-6 bg-[#faf9f7] rounded-[12px] border border-[#e6e3dd] flex items-center justify-center min-h-[240px]">
             {qrDataUrl ? (
-              <div className="p-3 bg-white rounded-2xl shadow-md border border-slate-200">
+              <div className="p-3 bg-white rounded-[12px] shadow-md border border-[#e6e3dd]">
                 <img src={qrDataUrl} alt="Generated QR Code" className="w-56 h-56 object-contain" />
               </div>
             ) : (
-              <div className="w-56 h-56 flex flex-col items-center justify-center text-slate-400 text-xs font-bold gap-2">
+              <div className="w-56 h-56 flex flex-col items-center justify-center text-[#5c5955] text-xs font-bold gap-2">
                 <QrCode className="w-8 h-8 opacity-40" />
                 <span>Enter text above to preview QR code</span>
               </div>
@@ -457,7 +457,7 @@ export default function QRGeneratorPage() {
             <button
               onClick={downloadPNG}
               disabled={!qrDataUrl}
-              className="py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-extrabold text-xs shadow-md flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95"
+              className="py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] disabled:opacity-40 text-white font-extrabold text-xs shadow-md flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95"
             >
               <Download className="w-4 h-4" />
               <span>Download PNG</span>
@@ -465,7 +465,7 @@ export default function QRGeneratorPage() {
             <button
               onClick={downloadSVG}
               disabled={!qrSvg}
-              className="py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white font-extrabold text-xs shadow-md flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95"
+              className="py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] disabled:opacity-40 text-white font-extrabold text-xs shadow-md flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95"
             >
               <Download className="w-4 h-4" />
               <span>Vector SVG</span>
@@ -476,16 +476,16 @@ export default function QRGeneratorPage() {
 
       {/* Floating Mobile Action Navbar */}
       {qrDataUrl && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[94vw] max-w-lg bg-white/95 backdrop-blur-xl border border-slate-200 shadow-2xl rounded-3xl p-2.5 flex items-center justify-between gap-2 md:hidden text-slate-900">
+        <div className="fixed bottom-[6.75rem] left-1/2 -translate-x-1/2 z-40 w-[94vw] max-w-lg bg-white/95 backdrop-blur-xl border border-[#e6e3dd] shadow-2xl rounded-[14px] p-2.5 flex items-center justify-between gap-2 md:hidden text-[#242322]">
           <div className="flex items-center gap-2 pl-2">
-            <QrCode className="w-4 h-4 text-indigo-600" />
-            <span className="text-xs font-black text-slate-900">QR Code Ready</span>
+            <QrCode className="w-4 h-4 text-[#b8322c]" />
+            <span className="text-xs font-black text-[#242322]">QR Code Ready</span>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               onClick={downloadPNG}
-              className="px-3.5 py-2 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs flex items-center gap-1.5 shrink-0 shadow-md cursor-pointer"
+              className="px-3.5 py-2 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-xs flex items-center gap-1.5 shrink-0 shadow-md cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>PNG</span>
@@ -493,7 +493,7 @@ export default function QRGeneratorPage() {
 
             <button
               onClick={downloadSVG}
-              className="px-3.5 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs flex items-center gap-1.5 shrink-0 shadow-md cursor-pointer"
+              className="px-3.5 py-2 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-xs flex items-center gap-1.5 shrink-0 shadow-md cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>SVG</span>

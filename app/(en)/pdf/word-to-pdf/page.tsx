@@ -124,16 +124,16 @@ export default function WordToPdfPage() {
         )}
 
         {downloadUrl && (
-          <div className="p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-emerald-500/10 via-emerald-500/15 to-emerald-500/10 border border-emerald-500/30 text-emerald-950 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md animate-in fade-in duration-200">
+          <div className="p-5 sm:p-6 rounded-[12px] sm:rounded-[14px] bg-[#f0fdf4] border border-[#bbf7d0] text-[#15803d] flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md animate-in fade-in duration-200">
             <div className="flex items-center gap-3 text-left w-full sm:w-auto">
-              <div className="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+              <div className="w-10 h-10 rounded-[12px] bg-[#242322] text-white flex items-center justify-center shrink-0 shadow-sm">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="font-black text-sm sm:text-base text-slate-900 flex items-center gap-1.5">
+                <h4 className="font-black text-sm sm:text-base text-[#242322] flex items-center gap-1.5">
                   <span>PDF Document Ready!</span>
                 </h4>
-                <p className="text-xs text-slate-600 font-medium">
+                <p className="text-xs text-[#474542] font-medium">
                   {stats
                     ? `${stats.pageCount} page(s) • ${stats.fileSizeKB} KB`
                     : 'Converted 100% locally with zero server file uploads.'}
@@ -145,7 +145,7 @@ export default function WordToPdfPage() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="px-4 py-3.5 rounded-2xl border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5"
+                className="px-4 py-3.5 rounded-[12px] border border-[#e6e3dd] hover:bg-[#f5f4f1] text-[#474542] font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5"
                 title="Convert another Word file"
               >
                 <RefreshCw className="w-4 h-4" />
@@ -159,7 +159,7 @@ export default function WordToPdfPage() {
                     triggerBrowserDownload(downloadUrl, downloadName);
                   }
                 }}
-                className="flex-1 sm:flex-initial px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 sm:flex-initial px-6 py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>Download PDF File</span>

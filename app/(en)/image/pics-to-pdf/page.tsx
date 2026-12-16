@@ -669,16 +669,16 @@ export default function PicsToPDFPage() {
       <div className="max-w-4xl mx-auto space-y-4 pb-20 sm:pb-6">
         {!items.length ? (
           /* Upload Hero Box */
-          <div className="p-6 sm:p-12 border border-slate-200 hover:border-slate-800 rounded-3xl bg-slate-50/70 hover:bg-slate-50 transition-all text-center space-y-4 shadow-2xs">
-            <div className="w-14 h-14 sm:w-18 sm:h-18 rounded-2xl bg-slate-900 text-white flex items-center justify-center mx-auto shadow-md">
+          <div className="p-6 sm:p-12 border border-[#e6e3dd] hover:border-[#353431] rounded-[14px] bg-[#faf9f7] hover:bg-[#faf9f7] transition-all text-center space-y-4 shadow-2xs">
+            <div className="w-14 h-14 sm:w-18 sm:h-18 rounded-[12px] bg-[#1e1d1c] text-white flex items-center justify-center mx-auto shadow-md">
               <Camera className="w-7 h-7 sm:w-9 sm:h-9" />
             </div>
 
             <div>
-              <h3 className="text-lg sm:text-2xl font-black text-slate-900 tracking-tight">
+              <h3 className="text-lg sm:text-2xl font-black text-[#242322] tracking-tight">
                 Upload JPG, PNG, WebP Images or Snap Camera Document
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-lg mx-auto font-medium">
+              <p className="text-xs sm:text-sm text-[#474542] mt-1 max-w-lg mx-auto font-medium">
                 Combine JPG, PNG, WebP, HEIC photos, receipts & document pages into a clean PDF document.
               </p>
             </div>
@@ -687,7 +687,7 @@ export default function PicsToPDFPage() {
               <button
                 onClick={() => fileInputRef.current?.click()}
                 disabled={loadingFiles}
-                className="w-full sm:w-auto px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm shadow-sm active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-5 py-3 rounded-[12px] bg-[#1e1d1c] hover:bg-[#141413] text-white font-extrabold text-xs sm:text-sm shadow-sm active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 {loadingFiles ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
                 <span>Select Photos & PDFs</span>
@@ -696,9 +696,9 @@ export default function PicsToPDFPage() {
               <button
                 onClick={() => cameraInputRef.current?.click()}
                 disabled={loadingFiles}
-                className="w-full sm:w-auto px-5 py-3 rounded-2xl bg-white border border-slate-300 hover:border-slate-800 text-slate-900 font-extrabold text-xs sm:text-sm shadow-2xs active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-5 py-3 rounded-[12px] bg-white border border-[#d6d2ca] hover:border-[#353431] text-[#242322] font-extrabold text-xs sm:text-sm shadow-2xs active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Camera className="w-4 h-4 text-slate-800" />
+                <Camera className="w-4 h-4 text-[#242322]" />
                 <span>Snap Camera Document</span>
               </button>
             </div>
@@ -706,18 +706,18 @@ export default function PicsToPDFPage() {
         ) : (
           <div className="space-y-4">
             {/* Frameless App-Style Controls Bar */}
-            <div className="space-y-3 bg-white p-3.5 sm:p-5 rounded-3xl border border-slate-200/80 shadow-xs">
+            <div className="space-y-3 bg-white p-3.5 sm:p-5 rounded-[14px] border border-[#e6e3dd] shadow-xs">
               {/* Direct Access Settings Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-slate-50 border border-slate-200/90 rounded-2xl p-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-[#faf9f7] border border-[#e6e3dd] rounded-[12px] p-3">
                 {/* 1. Paper Size Select */}
                 <div className="space-y-1">
-                  <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 block">
+                  <label className="text-[10px] font-black uppercase tracking-wider text-[#5c5955] block">
                     1. Paper Size
                   </label>
                   <select
                     value={pageSize}
                     onChange={(e) => setPageSize(e.target.value as PageSizeType)}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-black text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 cursor-pointer shadow-2xs"
+                    className="w-full bg-white border border-[#e6e3dd] rounded-xl px-2.5 py-1.5 text-xs font-black text-[#242322] focus:outline-none focus:ring-2 focus:ring-slate-900 cursor-pointer shadow-2xs"
                   >
                     <option value="a4">A4 Standard (210 × 297 mm)</option>
                     <option value="letter">US Letter (8.5 × 11 in)</option>
@@ -729,14 +729,14 @@ export default function PicsToPDFPage() {
 
                 {/* 2. Orientation Select */}
                 <div className="space-y-1">
-                  <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 block">
+                  <label className="text-[10px] font-black uppercase tracking-wider text-[#5c5955] block">
                     2. Orientation
                   </label>
                   <select
                     value={orientation}
                     disabled={pageSize === 'fit'}
                     onChange={(e) => setOrientation(e.target.value as OrientationType)}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-black text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 disabled:opacity-40 cursor-pointer shadow-2xs"
+                    className="w-full bg-white border border-[#e6e3dd] rounded-xl px-2.5 py-1.5 text-xs font-black text-[#242322] focus:outline-none focus:ring-2 focus:ring-slate-900 disabled:opacity-40 cursor-pointer shadow-2xs"
                   >
                     <option value="portrait">Portrait (Vertical)</option>
                     <option value="auto">Auto Ratio (Match Photo)</option>
@@ -746,13 +746,13 @@ export default function PicsToPDFPage() {
 
                 {/* 3. Margin Select */}
                 <div className="space-y-1">
-                  <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 block">
+                  <label className="text-[10px] font-black uppercase tracking-wider text-[#5c5955] block">
                     3. Page Margin
                   </label>
                   <select
                     value={margin}
                     onChange={(e) => setMargin(Number(e.target.value))}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-black text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 cursor-pointer shadow-2xs"
+                    className="w-full bg-white border border-[#e6e3dd] rounded-xl px-2.5 py-1.5 text-xs font-black text-[#242322] focus:outline-none focus:ring-2 focus:ring-slate-900 cursor-pointer shadow-2xs"
                   >
                     <option value={0}>0px (No Margin)</option>
                     <option value={10}>10px (Small)</option>
@@ -764,14 +764,14 @@ export default function PicsToPDFPage() {
 
               {/* 2. Quality Segmented Tabs */}
               <div className="space-y-1">
-                <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-black uppercase text-slate-500 tracking-wider">
+                <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-black uppercase text-[#5c5955] tracking-wider">
                   <span>Quality / Size Preset:</span>
-                  <span className="text-[9px] font-bold text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded-md">
+                  <span className="text-[9px] font-bold text-[#474542] bg-[#f5f4f1] px-1.5 py-0.5 rounded-md">
                     {QUALITY_PRESETS[qualityPreset].badge}
                   </span>
                 </div>
 
-                <div className="bg-slate-100/90 p-1 rounded-2xl flex items-center gap-1 overflow-x-auto scrollbar-none">
+                <div className="bg-[#f5f4f1] p-1 rounded-[12px] flex items-center gap-1 overflow-x-auto scrollbar-none">
                   {(Object.keys(QUALITY_PRESETS) as QualityPreset[]).map((key) => {
                     const preset = QUALITY_PRESETS[key];
                     const isSelected = qualityPreset === key;
@@ -781,12 +781,12 @@ export default function PicsToPDFPage() {
                         onClick={() => setQualityPreset(key)}
                         className={`py-1.5 px-2 sm:px-3 rounded-xl text-center transition-all cursor-pointer shrink-0 flex-1 min-w-[75px] ${
                           isSelected
-                            ? 'bg-slate-900 text-white shadow-xs font-black'
-                            : 'text-slate-700 hover:text-slate-900 font-bold hover:bg-slate-200/50'
+                            ? 'bg-[#1e1d1c] text-white shadow-xs font-black'
+                            : 'text-[#474542] hover:text-[#242322] font-bold hover:bg-[#e6e3dd]'
                         }`}
                       >
                         <div className="text-[10px] sm:text-xs truncate">{preset.label}</div>
-                        <div className={`text-[8px] sm:text-[9px] font-semibold leading-none ${isSelected ? 'text-amber-300' : 'text-slate-400'}`}>
+                        <div className={`text-[8px] sm:text-[9px] font-semibold leading-none ${isSelected ? 'text-amber-300' : 'text-[#5c5955]'}`}>
                           {preset.badge}
                         </div>
                       </button>
@@ -797,11 +797,11 @@ export default function PicsToPDFPage() {
 
               {/* 3. Document Scan Filter Segmented Tabs */}
               <div className="space-y-1">
-                <span className="text-[10px] sm:text-[11px] font-black uppercase text-slate-500 tracking-wider block">
+                <span className="text-[10px] sm:text-[11px] font-black uppercase text-[#5c5955] tracking-wider block">
                   Document Scan Filter:
                 </span>
 
-                <div className="bg-slate-100/90 p-1 rounded-2xl flex items-center gap-1 overflow-x-auto scrollbar-none">
+                <div className="bg-[#f5f4f1] p-1 rounded-[12px] flex items-center gap-1 overflow-x-auto scrollbar-none">
                   {SCAN_FILTERS.map((sf) => {
                     const isSelected = globalFilter === sf.id;
                     const IconComponent = sf.icon;
@@ -811,11 +811,11 @@ export default function PicsToPDFPage() {
                         onClick={() => handleGlobalFilterChange(sf.id)}
                         className={`py-1.5 px-2.5 sm:px-3 rounded-xl text-center transition-all cursor-pointer flex items-center justify-center gap-1.5 shrink-0 flex-1 min-w-[85px] ${
                           isSelected
-                            ? 'bg-slate-900 text-white shadow-xs font-black'
-                            : 'text-slate-700 hover:text-slate-900 font-bold hover:bg-slate-200/50'
+                            ? 'bg-[#1e1d1c] text-white shadow-xs font-black'
+                            : 'text-[#474542] hover:text-[#242322] font-bold hover:bg-[#e6e3dd]'
                         }`}
                       >
-                        <IconComponent className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-amber-300' : 'text-slate-500'}`} />
+                        <IconComponent className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-amber-300' : 'text-[#5c5955]'}`} />
                         <span className="text-[10px] sm:text-xs truncate">{sf.label}</span>
                       </button>
                     );
@@ -824,8 +824,8 @@ export default function PicsToPDFPage() {
               </div>
 
               {/* Toolbar Header Row */}
-              <div className="flex items-center justify-between pt-1 border-t border-slate-100 flex-wrap gap-2">
-                <span className="text-xs font-black text-slate-900">
+              <div className="flex items-center justify-between pt-1 border-t border-[#e6e3dd] flex-wrap gap-2">
+                <span className="text-xs font-black text-[#242322]">
                   {items.length} Page(s) Selected
                 </span>
 
@@ -852,7 +852,7 @@ export default function PicsToPDFPage() {
                   <button
                     onClick={() => fileInputRef.current?.click()}
                     disabled={loadingFiles}
-                    className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-[11px] sm:text-xs font-extrabold flex items-center gap-1 cursor-pointer transition-all"
+                    className="px-2.5 py-1.5 rounded-xl bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] text-[11px] sm:text-xs font-extrabold flex items-center gap-1 cursor-pointer transition-all"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span className="hidden sm:inline">Add Pages</span>
@@ -861,7 +861,7 @@ export default function PicsToPDFPage() {
                   <button
                     onClick={() => cameraInputRef.current?.click()}
                     disabled={loadingFiles}
-                    className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-[11px] sm:text-xs font-extrabold flex items-center gap-1 cursor-pointer transition-all"
+                    className="px-2.5 py-1.5 rounded-xl bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] text-[11px] sm:text-xs font-extrabold flex items-center gap-1 cursor-pointer transition-all"
                   >
                     <Camera className="w-3.5 h-3.5" />
                     <span className="hidden sm:inline">Camera</span>
@@ -883,12 +883,12 @@ export default function PicsToPDFPage() {
                       onDragOver={(e) => handleDragOver(e, index)}
                       onDrop={(e) => handleDrop(e, index)}
                       onDragEnd={handleDragEnd}
-                      className={`p-2 rounded-2xl transition-all cursor-grab active:cursor-grabbing relative group bg-white ${
+                      className={`p-2 rounded-[12px] transition-all cursor-grab active:cursor-grabbing relative group bg-white ${
                         isDragging
-                          ? 'opacity-40 border-dashed border-slate-400 bg-slate-50'
+                          ? 'opacity-40 border-dashed border-slate-400 bg-[#faf9f7]'
                           : isDragOver
-                          ? 'ring-2 ring-slate-900 bg-slate-100 scale-[1.02] shadow-md'
-                          : 'border border-slate-200/80 hover:shadow-md'
+                          ? 'ring-2 ring-slate-900 bg-[#f5f4f1] scale-[1.02] shadow-md'
+                          : 'border border-[#e6e3dd] hover:shadow-md'
                       }`}
                     >
                       {/* Image Preview Container */}
@@ -903,7 +903,7 @@ export default function PicsToPDFPage() {
                           }
                         }}
                         onClick={() => openPreview(index)}
-                        className="relative w-full h-32 sm:h-36 bg-slate-50 rounded-xl overflow-hidden flex items-center justify-center cursor-pointer group/prev"
+                        className="relative w-full h-32 sm:h-36 bg-[#faf9f7] rounded-xl overflow-hidden flex items-center justify-center cursor-pointer group/prev"
                       >
                         {item.previewUrl ? (
                           <img
@@ -916,17 +916,17 @@ export default function PicsToPDFPage() {
                             }}
                           />
                         ) : (
-                          <FileText className="w-8 h-8 text-slate-400" />
+                          <FileText className="w-8 h-8 text-[#5c5955]" />
                         )}
 
                         {/* Hover Overlay */}
-                        <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover/prev:opacity-100 transition-opacity flex items-center justify-center gap-1 text-white font-bold text-xs backdrop-blur-[1px]">
-                          <Sun className="w-4 h-4 text-amber-300" />
+                        <div className="absolute inset-0 bg-[#1e1d1c]/40 opacity-0 group-hover/prev:opacity-100 transition-opacity flex items-center justify-center gap-1 text-white font-bold text-xs backdrop-blur-[1px]">
+                          <Sun className="w-4 h-4 text-[#fcd34d]" />
                           <span>Preview</span>
                         </div>
 
                         {/* Page Index Badge */}
-                        <span className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-md bg-slate-900/85 backdrop-blur-md text-white font-black text-[9px] shadow-2xs pointer-events-none">
+                        <span className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-md bg-[#1e1d1c]/85 backdrop-blur-md text-white font-black text-[9px] shadow-2xs pointer-events-none">
                           Page {index + 1}
                         </span>
 
@@ -936,7 +936,7 @@ export default function PicsToPDFPage() {
                             e.stopPropagation();
                             handleRotate(item.id);
                           }}
-                          className="absolute top-1.5 right-1.5 p-1 rounded-lg bg-white/90 text-slate-800 hover:bg-white shadow-2xs active:scale-90 transition-all cursor-pointer z-10"
+                          className="absolute top-1.5 right-1.5 p-1 rounded-lg bg-white/90 text-[#242322] hover:bg-white shadow-2xs active:scale-90 transition-all cursor-pointer z-10"
                           title="Rotate 90°"
                         >
                           <RotateCw className="w-3.5 h-3.5" />
@@ -946,10 +946,10 @@ export default function PicsToPDFPage() {
                       {/* Card Controls */}
                       <div className="space-y-1 pt-1.5">
                         <div className="flex items-center justify-between gap-1">
-                          <p className="text-[10px] font-bold text-slate-900 truncate flex-1" title={item.name}>
+                          <p className="text-[10px] font-bold text-[#242322] truncate flex-1" title={item.name}>
                             {item.name}
                           </p>
-                          <span className="text-[8px] font-extrabold text-slate-400">
+                          <span className="text-[8px] font-extrabold text-[#5c5955]">
                             {item.rotation !== 0 ? `${item.rotation}°` : ''}
                           </span>
                         </div>
@@ -958,7 +958,7 @@ export default function PicsToPDFPage() {
                         <select
                           value={item.filter}
                           onChange={(e) => handleItemFilterChange(item.id, e.target.value as FilterType)}
-                          className="w-full bg-slate-50 border border-slate-200 rounded-lg px-1.5 py-0.5 text-[9px] font-bold text-slate-800 focus:outline-none"
+                          className="w-full bg-[#faf9f7] border border-[#e6e3dd] rounded-lg px-1.5 py-0.5 text-[9px] font-bold text-[#242322] focus:outline-none"
                         >
                           <option value="original">Original</option>
                           <option value="bw_scan">B&W Scan</option>
@@ -971,7 +971,7 @@ export default function PicsToPDFPage() {
                             <button
                               disabled={index === 0}
                               onClick={() => handleMove(index, 'up')}
-                              className="p-1 rounded-md hover:bg-slate-100 text-slate-700 disabled:opacity-20 transition-colors cursor-pointer"
+                              className="p-1 rounded-md hover:bg-[#f5f4f1] text-[#474542] disabled:opacity-20 transition-colors cursor-pointer"
                               title="Move Up"
                             >
                               <MoveUp className="w-3 h-3" />
@@ -979,7 +979,7 @@ export default function PicsToPDFPage() {
                             <button
                               disabled={index === items.length - 1}
                               onClick={() => handleMove(index, 'down')}
-                              className="p-1 rounded-md hover:bg-slate-100 text-slate-700 disabled:opacity-20 transition-colors cursor-pointer"
+                              className="p-1 rounded-md hover:bg-[#f5f4f1] text-[#474542] disabled:opacity-20 transition-colors cursor-pointer"
                               title="Move Down"
                             >
                               <MoveDown className="w-3 h-3" />
@@ -1011,19 +1011,19 @@ export default function PicsToPDFPage() {
               <div className="hidden sm:flex flex-row items-center gap-2.5 pt-3">
                 <button
                   onClick={() => setIsPageSizeModalOpen(true)}
-                  className="px-4 py-3.5 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-800 font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-2xs active:scale-95"
+                  className="px-4 py-3.5 rounded-[12px] bg-white hover:bg-[#faf9f7] border border-[#e6e3dd] text-[#242322] font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-2xs active:scale-95"
                 >
-                  <SlidersHorizontal className="w-4 h-4 text-slate-700" />
+                  <SlidersHorizontal className="w-4 h-4 text-[#474542]" />
                   <span>Page Size Options</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleResetAll}
-                  className="px-4 py-3.5 rounded-2xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 border border-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 shadow-2xs shrink-0"
+                  className="px-4 py-3.5 rounded-[12px] bg-[#f5f4f1] hover:bg-rose-50 hover:text-rose-700 border border-[#e6e3dd] text-[#474542] font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 shadow-2xs shrink-0"
                   title="Clear all pages and reset workspace"
                 >
-                  <RotateCcw className="w-4 h-4 text-slate-500 hover:text-rose-600" />
+                  <RotateCcw className="w-4 h-4 text-[#5c5955] hover:text-rose-600" />
                   <span>Reset</span>
                 </button>
 
@@ -1072,7 +1072,7 @@ export default function PicsToPDFPage() {
           <button
             onClick={() => fileInputRef.current?.click()}
             disabled={loadingFiles}
-            className="p-2 rounded-full luma-glass-pill text-slate-800 shrink-0 active:scale-95 transition-all cursor-pointer"
+            className="p-2 rounded-full luma-glass-pill text-[#242322] shrink-0 active:scale-95 transition-all cursor-pointer"
             title="Add Pages"
           >
             <Plus className="w-4 h-4" />
@@ -1081,7 +1081,7 @@ export default function PicsToPDFPage() {
           <button
             onClick={handleGeneratePDF}
             disabled={isGenerating || loadingFiles}
-            className="flex-1 py-2.5 px-4 rounded-full bg-slate-900 text-white font-black text-xs shadow-md flex items-center justify-center gap-1.5 disabled:opacity-50 active:scale-95 transition-all cursor-pointer"
+            className="flex-1 py-2.5 px-4 rounded-full bg-[#1e1d1c] text-white font-black text-xs shadow-md flex items-center justify-center gap-1.5 disabled:opacity-50 active:scale-95 transition-all cursor-pointer"
           >
             {isGenerating && <RefreshCw className="w-3.5 h-3.5 animate-spin text-white" />}
             <span>Create PDF ({items.length === 1 ? '1 Page' : `${items.length} Pages`})</span>
@@ -1091,29 +1091,29 @@ export default function PicsToPDFPage() {
 
       {/* DEDICATED PAGE SIZE POPUP MODAL */}
       {isPageSizeModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 bg-[#1e1d1c]/60 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-200">
           <div
-            className="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border border-slate-200 shadow-2xl overflow-hidden animate-in slide-in-from-bottom-6 sm:zoom-in-95 duration-200 flex flex-col max-h-[90vh]"
+            className="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-[14px] border border-[#e6e3dd] shadow-2xl overflow-hidden animate-in slide-in-from-bottom-6 sm:zoom-in-95 duration-200 flex flex-col max-h-[90vh]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Mobile Grab Handle */}
-            <div className="sm:hidden w-12 h-1.5 bg-slate-300 rounded-full mx-auto my-2 shrink-0" />
+            <div className="sm:hidden w-12 h-1.5 bg-[#d6d2ca] rounded-full mx-auto my-2 shrink-0" />
 
             {/* Modal Header */}
-            <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0 bg-slate-50/80">
+            <div className="px-5 py-4 border-b border-[#e6e3dd] flex items-center justify-between shrink-0 bg-[#faf9f7]">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-xs">
-                  <SlidersHorizontal className="w-4 h-4 text-amber-300" />
+                <div className="w-8 h-8 rounded-xl bg-[#1e1d1c] text-white flex items-center justify-center shadow-xs">
+                  <SlidersHorizontal className="w-4 h-4 text-[#fcd34d]" />
                 </div>
                 <div>
-                  <h3 className="text-base font-black text-slate-900">Page Size & Settings</h3>
-                  <p className="text-xs text-slate-500 font-medium">Configure document output geometry</p>
+                  <h3 className="text-base font-black text-[#242322]">Page Size & Settings</h3>
+                  <p className="text-xs text-[#d6d3ce] font-medium">Configure document output geometry</p>
                 </div>
               </div>
 
               <button
                 onClick={() => setIsPageSizeModalOpen(false)}
-                className="p-2 rounded-full hover:bg-slate-200/70 text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
+                className="p-2 rounded-full hover:bg-[#e6e3dd] text-[#d6d3ce] hover:text-[#242322] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1123,7 +1123,7 @@ export default function PicsToPDFPage() {
             <div className="p-5 space-y-5 overflow-y-auto custom-scrollbar">
               {/* 1. Page Size Selection Cards */}
               <div className="space-y-2">
-                <label className="text-xs font-black uppercase tracking-wider text-slate-500 block">
+                <label className="text-xs font-black uppercase tracking-wider text-[#d6d3ce] block">
                   1. Paper Size
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1133,21 +1133,21 @@ export default function PicsToPDFPage() {
                       <button
                         key={opt.id}
                         onClick={() => setPageSize(opt.id)}
-                        className={`p-3 rounded-2xl text-left border transition-all cursor-pointer flex items-start justify-between gap-2 ${
+                        className={`p-3 rounded-[12px] text-left border transition-all cursor-pointer flex items-start justify-between gap-2 ${
                           isSelected
-                            ? 'bg-slate-900 text-white border-slate-900 shadow-md'
-                            : 'bg-white text-slate-900 border-slate-200 hover:border-slate-400 hover:bg-slate-50'
+                            ? 'bg-[#1e1d1c] text-white border-slate-900 shadow-md'
+                            : 'bg-white text-[#242322] border-[#e6e3dd] hover:border-slate-400 hover:bg-[#faf9f7]'
                         }`}
                       >
                         <div className="space-y-0.5 min-w-0">
                           <div className="flex items-center gap-1.5">
                             <span className="text-xs font-black">{opt.name}</span>
-                            {isSelected && <Check className="w-3.5 h-3.5 text-amber-300 shrink-0" />}
+                            {isSelected && <Check className="w-3.5 h-3.5 text-[#fcd34d] shrink-0" />}
                           </div>
-                          <span className={`text-[10px] font-bold block ${isSelected ? 'text-amber-300' : 'text-slate-500'}`}>
+                          <span className={`text-[10px] font-bold block ${isSelected ? 'text-[#fcd34d]' : 'text-[#d6d3ce]'}`}>
                             {opt.dimensions}
                           </span>
-                          <span className={`text-[10px] line-clamp-2 ${isSelected ? 'text-slate-300' : 'text-slate-500'}`}>
+                          <span className={`text-[10px] line-clamp-2 ${isSelected ? 'text-[#d6d3ce]' : 'text-[#d6d3ce]'}`}>
                             {opt.desc}
                           </span>
                         </div>
@@ -1159,7 +1159,7 @@ export default function PicsToPDFPage() {
 
               {/* 2. Orientation Options */}
               <div className="space-y-2">
-                <label className="text-xs font-black uppercase tracking-wider text-slate-500 block">
+                <label className="text-xs font-black uppercase tracking-wider text-[#d6d3ce] block">
                   2. Orientation
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -1177,14 +1177,14 @@ export default function PicsToPDFPage() {
                         onClick={() => setOrientation(o.id as OrientationType)}
                         className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
                           disabled
-                            ? 'opacity-40 border-slate-200 bg-slate-50 cursor-not-allowed'
+                            ? 'opacity-40 border-[#e6e3dd] bg-[#faf9f7] cursor-not-allowed'
                             : isSelected
-                            ? 'bg-slate-900 text-white border-slate-900 font-black shadow-xs'
-                            : 'bg-white text-slate-800 border-slate-200 hover:bg-slate-50 font-bold'
+                            ? 'bg-[#1e1d1c] text-white border-slate-900 font-black shadow-xs'
+                            : 'bg-white text-[#242322] border-[#e6e3dd] hover:bg-[#faf9f7] font-bold'
                         }`}
                       >
                         <div className="text-xs truncate">{o.label}</div>
-                        <div className={`text-[9px] ${isSelected ? 'text-amber-300' : 'text-slate-400'}`}>
+                        <div className={`text-[9px] ${isSelected ? 'text-[#fcd34d]' : 'text-[#d6d3ce]'}`}>
                           {o.desc}
                         </div>
                       </button>
@@ -1192,7 +1192,7 @@ export default function PicsToPDFPage() {
                   })}
                 </div>
                 {pageSize === 'fit' && (
-                  <p className="text-[10px] font-semibold text-slate-500 italic">
+                  <p className="text-[10px] font-semibold text-[#d6d3ce] italic">
                     * Orientation auto-matches photo dimensions when "Fit to Photo" is selected.
                   </p>
                 )}
@@ -1200,10 +1200,10 @@ export default function PicsToPDFPage() {
 
               {/* 3. Margins */}
               <div className="space-y-2">
-                <label className="text-xs font-black uppercase tracking-wider text-slate-500 block">
+                <label className="text-xs font-black uppercase tracking-wider text-[#d6d3ce] block">
                   3. Page Padding / Margin
                 </label>
-                <div className="grid grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-2xl">
+                <div className="grid grid-cols-4 gap-1.5 bg-[#f5f4f1] p-1 rounded-[12px]">
                   {[
                     { value: 0, label: '0px', badge: 'No Margin' },
                     { value: 10, label: '10px', badge: 'Small' },
@@ -1217,12 +1217,12 @@ export default function PicsToPDFPage() {
                         onClick={() => setMargin(m.value)}
                         className={`py-2 px-1 rounded-xl text-center transition-all cursor-pointer ${
                           isSelected
-                            ? 'bg-slate-900 text-white font-black shadow-xs'
-                            : 'text-slate-700 hover:text-slate-900 font-bold hover:bg-slate-200/60'
+                            ? 'bg-[#1e1d1c] text-white font-black shadow-xs'
+                            : 'text-[#242322] hover:text-[#242322] font-bold hover:bg-[#e6e3dd]'
                         }`}
                       >
                         <div className="text-xs">{m.label}</div>
-                        <div className={`text-[8px] ${isSelected ? 'text-amber-300' : 'text-slate-400'}`}>
+                        <div className={`text-[8px] ${isSelected ? 'text-[#fcd34d]' : 'text-[#d6d3ce]'}`}>
                           {m.badge}
                         </div>
                       </button>
@@ -1233,15 +1233,15 @@ export default function PicsToPDFPage() {
             </div>
 
             {/* Modal Footer */}
-            <div className="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2 shrink-0">
+            <div className="p-4 bg-[#faf9f7] border-t border-[#e6e3dd] flex items-center justify-end gap-2 shrink-0">
               <button
                 onClick={() => {
                   setIsPageSizeModalOpen(false);
                   toast.success(`Page size set to ${activePageSizeLabel}!`);
                 }}
-                className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-black text-xs sm:text-sm shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-6 py-3 rounded-[12px] bg-[#1e1d1c] hover:bg-[#141413] text-white font-black text-xs sm:text-sm shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Check className="w-4 h-4 text-amber-300" />
+                <Check className="w-4 h-4 text-[#fcd34d]" />
                 <span>Apply Page Settings</span>
               </button>
             </div>
@@ -1251,19 +1251,19 @@ export default function PicsToPDFPage() {
 
           {/* SEAMLESS DOC SCANNER PREVIEW POPUP */}
       {isPreviewOpen && items.length > 0 && (
-        <div className="fixed inset-0 z-[200] bg-slate-900/60 backdrop-blur-md flex items-center justify-center p-0 sm:p-4 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-[200] bg-[#1e1d1c]/60 backdrop-blur-md flex items-center justify-center p-0 sm:p-4 animate-in fade-in duration-200">
           <div
-            className="bg-white w-full max-w-[700px] h-full sm:h-[92vh] rounded-none sm:rounded-3xl shadow-2xl border-0 sm:border border-slate-200/80 overflow-hidden flex flex-col animate-in zoom-in-95 duration-200"
+            className="bg-white w-full max-w-[700px] h-full sm:h-[92vh] rounded-none sm:rounded-[14px] shadow-2xl border-0 sm:border border-[#e6e3dd] overflow-hidden flex flex-col animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Minimal Header */}
-            <div className="px-4 sm:px-5 pt-[calc(env(safe-area-inset-top,0px)+12px)] pb-3 bg-white border-b border-slate-100 flex items-center justify-between gap-2 shrink-0 z-20">
+            <div className="px-4 sm:px-5 pt-[calc(env(safe-area-inset-top,0px)+12px)] pb-3 bg-white border-b border-[#e6e3dd] flex items-center justify-between gap-2 shrink-0 z-20">
               <div className="flex items-center gap-2 min-w-0">
-                <span className="px-3 py-1 rounded-full bg-slate-900 text-white font-black text-xs shrink-0 flex items-center gap-1.5 shadow-2xs">
-                  <FileText className="w-3.5 h-3.5 text-amber-300" />
+                <span className="px-3 py-1 rounded-full bg-[#1e1d1c] text-white font-black text-xs shrink-0 flex items-center gap-1.5 shadow-2xs">
+                  <FileText className="w-3.5 h-3.5 text-[#fcd34d]" />
                   <span>Doc Preview</span>
                 </span>
-                <span className="text-xs font-bold text-slate-500 truncate">
+                <span className="text-xs font-bold text-[#d6d3ce] truncate">
                   ({items.length} Pages)
                 </span>
               </div>
@@ -1280,7 +1280,7 @@ export default function PicsToPDFPage() {
 
                 <button
                   onClick={() => setIsPreviewOpen(false)}
-                  className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 active:scale-90 text-slate-900 flex items-center justify-center font-bold transition-all cursor-pointer shrink-0 shadow-2xs"
+                  className="w-9 h-9 rounded-full bg-[#f5f4f1] hover:bg-[#e6e3dd] active:scale-90 text-[#242322] flex items-center justify-center font-bold transition-all cursor-pointer shrink-0 shadow-2xs"
                   aria-label="Close preview"
                 >
                   <X className="w-5 h-5 stroke-[2.5]" />
@@ -1289,8 +1289,8 @@ export default function PicsToPDFPage() {
             </div>
 
             {/* Compact Jump Bar */}
-            <div className="px-4 py-2 bg-slate-50/80 border-b border-slate-100 flex items-center gap-1.5 overflow-x-auto shrink-0 scrollbar-none">
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider shrink-0 mr-1">
+            <div className="px-4 py-2 bg-[#faf9f7] border-b border-[#e6e3dd] flex items-center gap-1.5 overflow-x-auto shrink-0 scrollbar-none">
+              <span className="text-[10px] font-black text-[#d6d3ce] uppercase tracking-wider shrink-0 mr-1">
                 Jump to:
               </span>
               {items.map((it, idx) => (
@@ -1304,8 +1304,8 @@ export default function PicsToPDFPage() {
                   }}
                   className={`px-2 py-0.5 rounded-md text-[11px] font-black transition-all shrink-0 cursor-pointer ${
                     previewIndex === idx
-                      ? 'bg-slate-900 text-white shadow-2xs'
-                      : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'
+                      ? 'bg-[#1e1d1c] text-white shadow-2xs'
+                      : 'bg-white border border-[#e6e3dd] text-[#242322] hover:bg-[#f5f4f1]'
                   }`}
                 >
                   #{idx + 1}
@@ -1325,12 +1325,12 @@ export default function PicsToPDFPage() {
                     className="w-full space-y-2 group"
                   >
                     {/* Floating Page Toolbar (No Box) */}
-                    <div className="flex items-center justify-between px-1 text-slate-700">
+                    <div className="flex items-center justify-between px-1 text-[#242322]">
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="px-2 py-0.5 rounded-md bg-slate-900 text-white font-black text-[11px] shrink-0">
+                        <span className="px-2 py-0.5 rounded-md bg-[#1e1d1c] text-white font-black text-[11px] shrink-0">
                           Page {index + 1} of {items.length}
                         </span>
-                        <span className="text-xs font-bold text-slate-700 truncate max-w-[200px] sm:max-w-md">
+                        <span className="text-xs font-bold text-[#242322] truncate max-w-[200px] sm:max-w-md">
                           {item.name}
                         </span>
                       </div>
@@ -1383,8 +1383,8 @@ export default function PicsToPDFPage() {
                           }}
                         />
                       ) : (
-                        <div className="py-20 text-slate-400 flex flex-col items-center gap-2">
-                          <FileText className="w-10 h-10 text-indigo-500 animate-pulse" />
+                        <div className="py-20 text-[#d6d3ce] flex flex-col items-center gap-2">
+                          <FileText className="w-10 h-10 text-[#d6d3ce] animate-pulse" />
                           <span className="text-xs font-bold">Rendering Page...</span>
                         </div>
                       )}
@@ -1392,7 +1392,7 @@ export default function PicsToPDFPage() {
 
                     {/* Subtle Separator Divider between pages */}
                     {index < items.length - 1 && (
-                      <div className="pt-4 border-b border-slate-100" />
+                      <div className="pt-4 border-b border-[#e6e3dd]" />
                     )}
                   </div>
                 );

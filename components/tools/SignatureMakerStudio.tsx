@@ -1329,7 +1329,7 @@ export function SignatureMakerStudio() {
                 type="button"
                 onClick={handleUndo}
                 disabled={strokes.length === 0}
-                className="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 disabled:opacity-40 text-slate-700 border border-slate-200 text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95 flex items-center gap-1"
+                className="px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#f5f4f1] disabled:opacity-40 text-[#474542] border border-[#e6e3dd] text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95 flex items-center gap-1"
                 title="Undo last stroke"
               >
                 <Undo2 className="w-3.5 h-3.5" />
@@ -1339,7 +1339,7 @@ export function SignatureMakerStudio() {
                 type="button"
                 onClick={handleClear}
                 disabled={strokes.length === 0}
-                className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
+                className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-[#474542] hover:text-rose-700 border border-[#e6e3dd] text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
               >
                 <Trash2 className="w-3.5 h-3.5 text-rose-500" />
                 <span>Clear</span>
@@ -1354,7 +1354,7 @@ export function SignatureMakerStudio() {
                 setUploadedImg(null);
                 toast.info('Uploaded paper signature removed.');
               }}
-              className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
+              className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-[#474542] hover:text-rose-700 border border-[#e6e3dd] text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
             >
               <Trash2 className="w-3.5 h-3.5 text-rose-500" />
               <span>Remove</span>
@@ -1368,13 +1368,13 @@ export function SignatureMakerStudio() {
       {/* ========================================================================= */}
       {activeTab === 'draw' && (
         <div className="space-y-3 sm:space-y-4">
-          <div className="relative rounded-3xl bg-white border-2 border-slate-300 shadow-md overflow-hidden flex flex-col">
+          <div className="relative rounded-[14px] bg-white border-2 border-[#d6d2ca] shadow-md overflow-hidden flex flex-col">
             {/* Mobile-Optimized Responsive Drawing Controls Header */}
-            <div className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-slate-50 border-b border-slate-200 space-y-2.5">
+            <div className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-[#faf9f7] border-b border-[#e6e3dd] space-y-2.5">
               {/* Row 1: Swatches + Straight Line Toggle */}
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] sm:text-[11px] font-black text-slate-500 uppercase tracking-wider">
+                  <span className="text-[10px] sm:text-[11px] font-black text-[#5c5955] uppercase tracking-wider">
                     Ink:
                   </span>
                   {INK_COLORS.map((c) => (
@@ -1383,7 +1383,7 @@ export function SignatureMakerStudio() {
                       type="button"
                       onClick={() => setPenColor(c.hex)}
                       className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full transition-transform cursor-pointer relative shadow-xs flex items-center justify-center ${
-                        penColor === c.hex ? 'scale-115 ring-2 ring-blue-500 ring-offset-2' : 'hover:scale-105 opacity-90'
+                        penColor === c.hex ? 'scale-115 ring-2 ring-[#242322]/15 ring-offset-2' : 'hover:scale-105 opacity-90'
                       }`}
                       style={{ backgroundColor: c.hex }}
                       title={c.name}
@@ -1392,7 +1392,7 @@ export function SignatureMakerStudio() {
                     </button>
                   ))}
 
-                  <label className="w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-slate-300 bg-gradient-to-tr from-pink-500 via-amber-400 to-indigo-500 cursor-pointer flex items-center justify-center ml-0.5 shadow-2xs hover:scale-105 transition-transform" title="Custom color picker">
+                  <label className="w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-[#d6d2ca] bg-gradient-to-tr from-pink-500 via-amber-400 to-indigo-500 cursor-pointer flex items-center justify-center ml-0.5 shadow-2xs hover:scale-105 transition-transform" title="Custom color picker">
                     <input
                       type="color"
                       value={penColor}
@@ -1407,7 +1407,7 @@ export function SignatureMakerStudio() {
                   type="button"
                   onClick={() => setShowGuideLine(!showGuideLine)}
                   className={`px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold border transition-all cursor-pointer ${
-                    showGuideLine ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-white text-slate-500 border-slate-200'
+                    showGuideLine ? 'bg-[#f5f4f1] text-[#b8322c] border-[#e6e3dd]' : 'bg-white text-[#5c5955] border-[#e6e3dd]'
                   }`}
                 >
                   Baseline Guide: {showGuideLine ? 'ON' : 'OFF'}
@@ -1415,8 +1415,8 @@ export function SignatureMakerStudio() {
               </div>
 
               {/* Row 2: Pen Style + Thickness Slider */}
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200/60">
-                <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-slate-200 shadow-2xs overflow-x-auto max-w-full">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#e6e3dd]">
+                <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-[#e6e3dd] shadow-2xs overflow-x-auto max-w-full">
                   {(['fountain', 'ballpoint', 'calligraphy', 'marker'] as PenStyle[]).map((st) => {
                     const cfg = PEN_STYLE_CONFIG[st];
                     const Icon = cfg.icon;
@@ -1449,24 +1449,24 @@ export function SignatureMakerStudio() {
                 </div>
 
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  <span className="text-[11px] sm:text-xs font-bold text-slate-600">Stroke:</span>
+                  <span className="text-[11px] sm:text-xs font-bold text-[#474542]">Stroke:</span>
                   <input
                     type="range"
                     min="1"
                     max="8"
                     value={penWidth}
                     onChange={(e) => setPenWidth(parseInt(e.target.value))}
-                    className="w-20 sm:w-28 accent-blue-600 cursor-pointer"
+                    className="w-20 sm:w-28 accent-[#c93b35] cursor-pointer"
                   />
-                  <span className="text-[11px] sm:text-xs font-black text-blue-900 w-4">{penWidth}px</span>
+                  <span className="text-[11px] sm:text-xs font-black text-[#242322] w-4">{penWidth}px</span>
                 </div>
               </div>
 
               {/* Row 3: Pen Style Helper Description Pill */}
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/70 text-[11px] text-slate-600">
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#faf9f7] border border-[#e6e3dd] text-[11px] text-[#474542]">
                 <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                 <span>
-                  <strong className="text-slate-900 font-extrabold">{PEN_STYLE_CONFIG[penStyle].name} Pen:</strong>{' '}
+                  <strong className="text-[#242322] font-extrabold">{PEN_STYLE_CONFIG[penStyle].name} Pen:</strong>{' '}
                   {PEN_STYLE_CONFIG[penStyle].description}
                 </span>
               </div>
@@ -1484,12 +1484,12 @@ export function SignatureMakerStudio() {
 
             {/* Empty Canvas Guidance */}
             {strokes.length === 0 && (
-              <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-center text-slate-400 gap-1.5 pt-16 sm:pt-20 px-4 text-center">
-                <PenTool className="w-7 h-7 sm:w-8 sm:h-8 text-slate-300 stroke-[1.5]" />
-                <p className="text-xs sm:text-sm font-semibold text-slate-400">
+              <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-center text-[#5c5955] gap-1.5 pt-16 sm:pt-20 px-4 text-center">
+                <PenTool className="w-7 h-7 sm:w-8 sm:h-8 text-[#d6d3ce] stroke-[1.5]" />
+                <p className="text-xs sm:text-sm font-semibold text-[#5c5955]">
                   Sign here using your finger, stylus, or mouse
                 </p>
-                <p className="text-[10px] sm:text-xs text-slate-300">
+                <p className="text-[10px] sm:text-xs text-[#d6d3ce]">
                   High-DPI Retina curves &bull; Pressure sensitivity automatically active
                 </p>
               </div>
@@ -1503,10 +1503,10 @@ export function SignatureMakerStudio() {
       {/* ========================================================================= */}
       {activeTab === 'type' && (
         <div className="space-y-6">
-          <div className="p-4 sm:p-6 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-4">
+          <div className="p-4 sm:p-6 rounded-[14px] bg-white border border-[#e6e3dd] shadow-sm space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
               <div className="sm:col-span-6 space-y-1">
-                <label className="text-xs font-black uppercase text-slate-600 tracking-wider">
+                <label className="text-xs font-black uppercase text-[#474542] tracking-wider">
                   Type Your Name or Initials
                 </label>
                 <input
@@ -1515,12 +1515,12 @@ export function SignatureMakerStudio() {
                   onChange={(e) => setTypedName(e.target.value)}
                   placeholder="e.g. Aaradhya Pathak"
                   maxLength={40}
-                  className="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-300 focus:border-blue-500 focus:bg-white text-slate-900 font-bold text-base outline-none shadow-xs transition-all"
+                  className="w-full px-4 py-3 rounded-[12px] bg-[#faf9f7] border border-[#d6d2ca] focus:border-[#242322] focus:bg-white text-[#242322] font-bold text-base outline-none shadow-xs transition-all"
                 />
               </div>
 
               <div className="sm:col-span-6 space-y-1">
-                <label className="text-xs font-black uppercase text-slate-600 tracking-wider">
+                <label className="text-xs font-black uppercase text-[#474542] tracking-wider">
                   Signature Ink Color
                 </label>
                 <div className="flex items-center gap-2 pt-1">
@@ -1530,7 +1530,7 @@ export function SignatureMakerStudio() {
                       type="button"
                       onClick={() => setPenColor(c.hex)}
                       className={`w-8 h-8 rounded-full transition-transform cursor-pointer relative shadow-xs flex items-center justify-center ${
-                        penColor === c.hex ? 'scale-115 ring-2 ring-blue-500 ring-offset-2' : 'hover:scale-105 opacity-90'
+                        penColor === c.hex ? 'scale-115 ring-2 ring-[#242322]/15 ring-offset-2' : 'hover:scale-105 opacity-90'
                       }`}
                       style={{ backgroundColor: c.hex }}
                     >
@@ -1541,18 +1541,18 @@ export function SignatureMakerStudio() {
                     type="color"
                     value={penColor}
                     onChange={(e) => setPenColor(e.target.value)}
-                    className="w-8 h-8 rounded-full border border-slate-300 cursor-pointer"
+                    className="w-8 h-8 rounded-full border border-[#d6d2ca] cursor-pointer"
                     title="Custom color"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-100">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-[#e6e3dd]">
               <div className="space-y-1">
-                <div className="flex items-center justify-between text-xs font-bold text-slate-700">
+                <div className="flex items-center justify-between text-xs font-bold text-[#474542]">
                   <span>Font Size</span>
-                  <span className="text-blue-900 font-black">{typeFontSize}px</span>
+                  <span className="text-[#242322] font-black">{typeFontSize}px</span>
                 </div>
                 <input
                   type="range"
@@ -1560,14 +1560,14 @@ export function SignatureMakerStudio() {
                   max="72"
                   value={typeFontSize}
                   onChange={(e) => setTypeFontSize(parseInt(e.target.value))}
-                  className="w-full accent-blue-600 cursor-pointer"
+                  className="w-full accent-[#c93b35] cursor-pointer"
                 />
               </div>
 
               <div className="space-y-1">
-                <div className="flex items-center justify-between text-xs font-bold text-slate-700">
+                <div className="flex items-center justify-between text-xs font-bold text-[#474542]">
                   <span>Signature Slant (Italic Angle)</span>
-                  <span className="text-blue-900 font-black">{typeSlant}°</span>
+                  <span className="text-[#242322] font-black">{typeSlant}°</span>
                 </div>
                 <input
                   type="range"
@@ -1575,7 +1575,7 @@ export function SignatureMakerStudio() {
                   max="15"
                   value={typeSlant}
                   onChange={(e) => setTypeSlant(parseInt(e.target.value))}
-                  className="w-full accent-blue-600 cursor-pointer"
+                  className="w-full accent-[#c93b35] cursor-pointer"
                 />
               </div>
             </div>
@@ -1627,7 +1627,7 @@ export function SignatureMakerStudio() {
                     {typedName || 'Your Signature'}
                   </div>
 
-                  <span className="text-[10px] font-semibold text-slate-400 truncate">
+                  <span className="text-[10px] font-semibold text-[#5c5955] truncate">
                     {font.author}
                   </span>
                 </div>
@@ -1641,7 +1641,7 @@ export function SignatureMakerStudio() {
       {/* TAB 3: CLEAN PAPER SIGNATURE WORKSPACE                                     */}
       {/* ========================================================================= */}
       {activeTab === 'upload' && (
-        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-6">
+        <div className="p-6 sm:p-8 rounded-[14px] bg-white border border-[#e6e3dd] shadow-sm space-y-6">
           <input
             id="paper-signature-upload-input"
             ref={uploadInputRef}
@@ -1692,7 +1692,7 @@ export function SignatureMakerStudio() {
                 >
                   Select Photo File
                 </button>
-                <span className="text-[11px] font-semibold text-slate-400">
+                <span className="text-[11px] font-semibold text-[#5c5955]">
                   or drag &amp; drop here (JPG, PNG, WebP)
                 </span>
               </div>
@@ -1700,16 +1700,16 @@ export function SignatureMakerStudio() {
           ) : (
             <div className="space-y-5">
               {/* Top Action Bar */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#e6e3dd]">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-xl bg-blue-100 text-blue-700 shrink-0">
+                  <div className="p-2 rounded-xl bg-[#f5f4f1] text-[#b8322c] shrink-0">
                     <Sparkles className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-black text-slate-900">
+                    <h4 className="text-sm font-black text-[#242322]">
                       Paper Shadow Stripper &amp; Transparency Tuning
                     </h4>
-                    <p className="text-[11px] text-slate-500 font-medium">
+                    <p className="text-[11px] text-[#5c5955] font-medium">
                       Real-time live preview • Moving the slider strips paper yellowing instantly
                     </p>
                   </div>
@@ -1719,7 +1719,7 @@ export function SignatureMakerStudio() {
                   <button
                     type="button"
                     onClick={() => setPaperRotation((r) => (r + 90) % 360)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition-all cursor-pointer active:scale-95"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#f5f4f1] hover:bg-[#e6e3dd] text-xs font-bold text-[#474542] transition-all cursor-pointer active:scale-95"
                     title="Rotate 90 degrees clockwise"
                   >
                     <RotateCw className="w-3.5 h-3.5" />
@@ -1728,7 +1728,7 @@ export function SignatureMakerStudio() {
                   <button
                     type="button"
                     onClick={() => uploadInputRef.current?.click()}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-xs font-bold text-blue-700 transition-all cursor-pointer active:scale-95"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#f5f4f1] hover:bg-[#f5f4f1] text-xs font-bold text-[#b8322c] transition-all cursor-pointer active:scale-95"
                   >
                     <FileUp className="w-3.5 h-3.5" />
                     <span>Replace Photo</span>
@@ -1750,26 +1750,26 @@ export function SignatureMakerStudio() {
 
               {/* LIVE PREVIEW CANVAS CONTAINER */}
               <div className="space-y-2">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-bold text-slate-600 px-1">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-bold text-[#474542] px-1">
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-[#15803d] border border-[#bbf7d0]">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                       Live Cleaned Preview
                     </span>
-                    <span className="text-[11px] text-slate-400 font-medium">
+                    <span className="text-[11px] text-[#5c5955] font-medium">
                       ({paperRotation % 180 !== 0 ? uploadedImg.naturalHeight : uploadedImg.naturalWidth} × {paperRotation % 180 !== 0 ? uploadedImg.naturalWidth : uploadedImg.naturalHeight} px)
                     </span>
                   </div>
 
                   {/* Background Mode Selector */}
-                  <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80 self-start sm:self-auto">
+                  <div className="flex items-center gap-1 bg-[#f5f4f1] p-1 rounded-xl border border-[#e6e3dd] self-start sm:self-auto">
                     <button
                       type="button"
                       onClick={() => setPaperPreviewBg('transparent')}
                       className={`px-2.5 py-1 rounded-lg text-[10px] font-black transition-all cursor-pointer ${
                         paperPreviewBg === 'transparent'
-                          ? 'bg-white text-blue-900 shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'bg-white text-[#242322] shadow-xs'
+                          : 'text-[#474542] hover:text-[#242322]'
                       }`}
                     >
                       Transparent PNG
@@ -1779,8 +1779,8 @@ export function SignatureMakerStudio() {
                       onClick={() => setPaperPreviewBg('white')}
                       className={`px-2.5 py-1 rounded-lg text-[10px] font-black transition-all cursor-pointer ${
                         paperPreviewBg === 'white'
-                          ? 'bg-white text-blue-900 shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'bg-white text-[#242322] shadow-xs'
+                          : 'text-[#474542] hover:text-[#242322]'
                       }`}
                     >
                       White Paper
@@ -1790,8 +1790,8 @@ export function SignatureMakerStudio() {
                       onClick={() => setPaperPreviewBg('original')}
                       className={`px-2.5 py-1 rounded-lg text-[10px] font-black transition-all cursor-pointer ${
                         paperPreviewBg === 'original'
-                          ? 'bg-white text-blue-900 shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'bg-white text-[#242322] shadow-xs'
+                          : 'text-[#474542] hover:text-[#242322]'
                       }`}
                     >
                       Original Photo
@@ -1801,7 +1801,7 @@ export function SignatureMakerStudio() {
 
                 {/* THE CANVAS CARD */}
                 <div
-                  className={`min-h-[220px] sm:min-h-[260px] max-h-[360px] rounded-2xl border-2 border-slate-200/90 flex items-center justify-center p-4 relative overflow-hidden transition-all shadow-inner ${
+                  className={`min-h-[220px] sm:min-h-[260px] max-h-[360px] rounded-[12px] border-2 border-[#e6e3dd] flex items-center justify-center p-4 relative overflow-hidden transition-all shadow-inner ${
                     paperPreviewBg === 'transparent'
                       ? 'bg-[linear-gradient(45deg,#f1f5f9_25%,transparent_25%),linear-gradient(-45deg,#f1f5f9_25%,transparent_25%),linear-gradient(45deg,transparent_75%,#f1f5f9_75%),linear-gradient(-45deg,transparent_75%,#f1f5f9_75%)] [background-size:16px_16px] [background-position:0_0,0_8px,8px_-8px,-8px_0px] bg-white'
                       : paperPreviewBg === 'white'
@@ -1817,18 +1817,18 @@ export function SignatureMakerStudio() {
               </div>
 
               {/* THRESHOLD SLIDER & PRESETS */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-3.5">
+              <div className="p-4 sm:p-5 rounded-[12px] bg-[#faf9f7] border border-[#e6e3dd] space-y-3.5">
                 <div className="flex items-center justify-between">
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-black text-slate-800">
+                      <span className="text-xs font-black text-[#242322]">
                         Paper Whiteness Cleanup Threshold
                       </span>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-blue-100 text-blue-800 border border-blue-200">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd]">
                         {bwThreshold} / 255
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-500 font-medium">
+                    <p className="text-[11px] text-[#5c5955] font-medium">
                       Slide right to eliminate remaining grey shadows. Slide left if ink lines appear too thin.
                     </p>
                   </div>
@@ -1842,12 +1842,12 @@ export function SignatureMakerStudio() {
                     step="1"
                     value={bwThreshold}
                     onChange={(e) => setBwThreshold(parseInt(e.target.value))}
-                    className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                    className="w-full h-2 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
                   />
 
                   {/* Preset Threshold Buttons */}
                   <div className="flex items-center gap-1.5 flex-wrap pt-1">
-                    <span className="text-[10px] font-bold text-slate-400 mr-1">Quick Presets:</span>
+                    <span className="text-[10px] font-bold text-[#5c5955] mr-1">Quick Presets:</span>
                     {[
                       { label: 'Light Paper (145)', val: 145 },
                       { label: 'Standard Clean (165)', val: 165 },
@@ -1939,20 +1939,20 @@ export function SignatureMakerStudio() {
           </div>
 
           {/* Card 2: Sarkari / SSC / UPSC Format */}
-          <div className="bg-slate-50/70 hover:bg-white border border-slate-200 hover:border-amber-400 rounded-2xl p-4 sm:p-5 transition-all shadow-2xs hover:shadow-sm flex flex-col justify-between space-y-4">
+          <div className="bg-[#faf9f7] hover:bg-white border border-[#e6e3dd] hover:border-[#242322] rounded-[12px] p-4 sm:p-5 transition-all shadow-2xs hover:shadow-sm flex flex-col justify-between space-y-4">
             <div className="space-y-1.5">
-              <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-200">
+              <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#f5f4f1] text-[#b8322c] border border-[#e6e3dd]">
                 Govt 10–20KB Safe
               </span>
-              <h4 className="font-bold text-slate-900 text-sm sm:text-base">Sarkari / SSC Format</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <h4 className="font-bold text-[#242322] text-sm sm:text-base">Sarkari / SSC Format</h4>
+              <p className="text-xs text-[#474542] leading-relaxed">
                 Exact 140 × 60 px, solid white `#FFFFFF` background, file size locked strictly between 10 KB and 20 KB.
               </p>
             </div>
             <button
               type="button"
               onClick={handleDownloadGovtFormat}
-              className="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-700 active:scale-95 text-white font-black text-xs shadow-md shadow-amber-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3 rounded-xl bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>Download 10–20KB</span>
@@ -1960,20 +1960,20 @@ export function SignatureMakerStudio() {
           </div>
 
           {/* Card 3: PAN Card Format */}
-          <div className="bg-slate-50/70 hover:bg-white border border-slate-200 hover:border-emerald-400 rounded-2xl p-4 sm:p-5 transition-all shadow-2xs hover:shadow-sm flex flex-col justify-between space-y-4">
+          <div className="bg-[#faf9f7] hover:bg-white border border-[#e6e3dd] hover:border-emerald-400 rounded-[12px] p-4 sm:p-5 transition-all shadow-2xs hover:shadow-sm flex flex-col justify-between space-y-4">
             <div className="space-y-1.5">
-              <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 border border-emerald-200">
+              <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-emerald-100 text-[#15803d] border border-[#bbf7d0]">
                 300 DPI Embedded
               </span>
-              <h4 className="font-bold text-slate-900 text-sm sm:text-base">PAN Card (NSDL / UTI)</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <h4 className="font-bold text-[#242322] text-sm sm:text-base">PAN Card (NSDL / UTI)</h4>
+              <p className="text-xs text-[#474542] leading-relaxed">
                 Exact 444 × 205 px, white background, binary JFIF 300 DPI header, under 50 KB for Form 49A/49AA.
               </p>
             </div>
             <button
               type="button"
               onClick={handleDownloadPanFormat}
-              className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black text-xs shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3 rounded-xl bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>Download PAN Sign</span>
@@ -1981,20 +1981,20 @@ export function SignatureMakerStudio() {
           </div>
 
           {/* Card 4: Scalable Vector SVG */}
-          <div className="bg-slate-50/70 hover:bg-white border border-slate-200 hover:border-purple-400 rounded-2xl p-4 sm:p-5 transition-all shadow-2xs hover:shadow-sm flex flex-col justify-between space-y-4">
+          <div className="bg-[#faf9f7] hover:bg-white border border-[#e6e3dd] hover:border-[#242322] rounded-[12px] p-4 sm:p-5 transition-all shadow-2xs hover:shadow-sm flex flex-col justify-between space-y-4">
             <div className="space-y-1.5">
-              <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-purple-100 text-purple-900 border border-purple-200">
+              <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd]">
                 Infinite Resolution
               </span>
-              <h4 className="font-bold text-slate-900 text-sm sm:text-base">Vector SVG Format</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <h4 className="font-bold text-[#242322] text-sm sm:text-base">Vector SVG Format</h4>
+              <p className="text-xs text-[#474542] leading-relaxed">
                 Mathematical vector paths. Scales to any size for high-DPI laser printing and rubber stamps with zero blur.
               </p>
             </div>
             <button
               type="button"
               onClick={handleDownloadSvg}
-              className="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-700 active:scale-95 text-white font-black text-xs shadow-md shadow-purple-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3 rounded-xl bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>Download Vector</span>
@@ -2008,18 +2008,18 @@ export function SignatureMakerStudio() {
       {/* ========================================================================= */}
       {successModal.isOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#1e1d1c]/70 backdrop-blur-md animate-in fade-in duration-200"
           onClick={() => setSuccessModal((prev) => ({ ...prev, isOpen: false }))}
         >
           <div
-            className="relative w-full max-w-[460px] bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col animate-in zoom-in-95 duration-200"
+            className="relative w-full max-w-[460px] bg-white rounded-[14px] border border-[#e6e3dd] shadow-2xl overflow-hidden flex flex-col animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Close Button */}
             <button
               type="button"
               onClick={() => setSuccessModal((prev) => ({ ...prev, isOpen: false }))}
-              className="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors z-10 cursor-pointer"
+              className="absolute top-4 right-4 p-2 rounded-full text-[#5c5955] hover:text-[#474542] hover:bg-[#f5f4f1] transition-colors z-10 cursor-pointer"
               aria-label="Close"
             >
               <X className="w-5 h-5" />
@@ -2027,21 +2027,21 @@ export function SignatureMakerStudio() {
 
             {/* Header Content */}
             <div className="p-6 text-center space-y-3">
-              <div className="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-xs">
+              <div className="w-14 h-14 rounded-[12px] bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-xs">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
 
               <div>
-                <h3 className="text-xl font-black text-slate-900 tracking-tight">
+                <h3 className="text-xl font-black text-[#242322] tracking-tight">
                   Signature Downloaded Successfully!
                 </h3>
-                <p className="text-xs text-slate-500 font-medium mt-1">
+                <p className="text-xs text-[#5c5955] font-medium mt-1">
                   100% private in-browser generation &bull; Zero server upload
                 </p>
               </div>
 
               {/* Visual Signature Output Preview Box (With Checkerboard Background) */}
-              <div className="relative w-full h-32 rounded-2xl overflow-hidden border border-slate-200 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:12px_12px] bg-slate-50 flex items-center justify-center p-4">
+              <div className="relative w-full h-32 rounded-[12px] overflow-hidden border border-[#e6e3dd] bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:12px_12px] bg-[#faf9f7] flex items-center justify-center p-4">
                 {successModal.downloadUrl && (
                   <img
                     src={successModal.downloadUrl}
@@ -2049,18 +2049,18 @@ export function SignatureMakerStudio() {
                     className="max-h-full max-w-full object-contain pointer-events-none drop-shadow-sm"
                   />
                 )}
-                <span className="absolute bottom-2 right-2 text-[10px] font-black px-2 py-0.5 rounded-md bg-slate-900/80 text-white backdrop-blur-xs">
+                <span className="absolute bottom-2 right-2 text-[10px] font-black px-2 py-0.5 rounded-md bg-[#1e1d1c]/80 text-white backdrop-blur-xs">
                   {successModal.formatBadge}
                 </span>
               </div>
 
               {/* File Specs Pill */}
-              <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                <span className="font-bold text-slate-700 truncate max-w-[240px]">
+              <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#faf9f7] border border-[#e6e3dd] text-xs">
+                <span className="font-bold text-[#474542] truncate max-w-[240px]">
                   {successModal.fileName}
                 </span>
                 {successModal.fileSizeKb !== null && (
-                  <span className="font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200 shrink-0">
+                  <span className="font-black text-[#15803d] bg-[#f0fdf4] px-2 py-0.5 rounded-md border border-[#bbf7d0] shrink-0">
                     {successModal.fileSizeKb} KB
                   </span>
                 )}
@@ -2082,9 +2082,9 @@ export function SignatureMakerStudio() {
                   <button
                     type="button"
                     onClick={handleCopyToClipboard}
-                    className="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="py-2.5 rounded-xl bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] font-bold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                   >
-                    <Copy className="w-3.5 h-3.5 text-slate-600" />
+                    <Copy className="w-3.5 h-3.5 text-[#474542]" />
                     <span>Copy to Clipboard</span>
                   </button>
 
@@ -2096,9 +2096,9 @@ export function SignatureMakerStudio() {
                         toast.success('Downloaded again!');
                       }
                     }}
-                    className="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="py-2.5 rounded-xl bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] font-bold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                   >
-                    <Download className="w-3.5 h-3.5 text-slate-600" />
+                    <Download className="w-3.5 h-3.5 text-[#474542]" />
                     <span>Download Again</span>
                   </button>
                 </div>

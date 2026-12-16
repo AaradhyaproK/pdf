@@ -142,16 +142,16 @@ export default function PDFToImagePage() {
         )}
 
         {zipUrl && renderedImages.length > 0 && (
-          <div className="space-y-6 pt-4 border-t border-slate-100 dark:border-slate-800 animate-in fade-in duration-200">
-            <div className="p-6 rounded-3xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-900 dark:text-emerald-300 flex items-center justify-between gap-4">
+          <div className="space-y-6 pt-4 border-t border-[#e6e3dd] animate-in fade-in duration-200">
+            <div className="p-6 rounded-[14px] bg-[#f0fdf4] border border-[#bbf7d0] text-[#15803d] flex items-center justify-between gap-4">
               <div>
                 <h4 className="font-bold">Rendered {renderedImages.length} Pages!</h4>
-                <p className="text-xs text-emerald-700 dark:text-emerald-400">Download single page images or complete ZIP archive.</p>
+                <p className="text-xs text-[#15803d]">Download single page images or complete ZIP archive.</p>
               </div>
               <a
                 href={zipUrl}
                 download="pdf-page-images.zip"
-                className="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md flex items-center gap-2"
+                className="px-6 py-3 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-bold text-sm shadow-md flex items-center gap-2"
               >
                 <Download className="w-4 h-4" />
                 <span>Download ZIP Archive</span>

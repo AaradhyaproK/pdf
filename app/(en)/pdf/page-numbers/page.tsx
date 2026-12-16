@@ -232,18 +232,18 @@ export default function PDFPageNumbersPage() {
         />
 
         {isLoadingPages && (
-          <div className="py-12 text-center space-y-3 bg-slate-50 rounded-3xl border border-slate-200">
+          <div className="py-12 text-center space-y-3 bg-[#faf9f7] rounded-[14px] border border-[#e6e3dd]">
             <Loader2 className="w-8 h-8 text-rose-600 animate-spin mx-auto" />
-            <p className="text-xs font-bold text-slate-700">Rendering High-Res PDF Page Previews...</p>
+            <p className="text-xs font-bold text-[#474542]">Rendering High-Res PDF Page Previews...</p>
           </div>
         )}
 
         {files.length > 0 && !downloadUrl && pages.length > 0 && (
           <div className="space-y-6">
             {/* Options Control Box */}
-            <div className="p-4 sm:p-6 bg-slate-50 rounded-3xl border border-slate-200 space-y-5">
+            <div className="p-4 sm:p-6 bg-[#faf9f7] rounded-[14px] border border-[#e6e3dd] space-y-5">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs sm:text-sm font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
+                <h3 className="text-xs sm:text-sm font-black text-[#242322] uppercase tracking-wider flex items-center gap-2">
                   <Hash className="w-4 h-4 text-rose-600" />
                   <span>Numbering Options</span>
                 </h3>
@@ -255,11 +255,11 @@ export default function PDFPageNumbersPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-semibold">
                 {/* Format Selector */}
                 <div className="space-y-1.5">
-                  <label className="text-slate-700 font-bold block">Number Format</label>
+                  <label className="text-[#474542] font-bold block">Number Format</label>
                   <select
                     value={format}
                     onChange={(e) => setFormat(e.target.value as Format)}
-                    className="w-full p-2.5 bg-white border border-slate-200 rounded-xl font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500/20 active:scale-[0.99] transition-transform"
+                    className="w-full p-2.5 bg-white border border-[#e6e3dd] rounded-xl font-medium text-[#242322] focus:outline-none focus:ring-2 focus:ring-rose-500/20 transition-transform"
                   >
                     <option value="page-x-of-y">Page X of Y (e.g. Page 1 of {pages.length})</option>
                     <option value="page-x">Page X (e.g. Page 1)</option>
@@ -270,11 +270,11 @@ export default function PDFPageNumbersPage() {
 
                 {/* Position Selector */}
                 <div className="space-y-1.5">
-                  <label className="text-slate-700 font-bold block">Position on Page</label>
+                  <label className="text-[#474542] font-bold block">Position on Page</label>
                   <select
                     value={position}
                     onChange={(e) => setPosition(e.target.value as Position)}
-                    className="w-full p-2.5 bg-white border border-slate-200 rounded-xl font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500/20 active:scale-[0.99] transition-transform"
+                    className="w-full p-2.5 bg-white border border-[#e6e3dd] rounded-xl font-medium text-[#242322] focus:outline-none focus:ring-2 focus:ring-rose-500/20 transition-transform"
                   >
                     <option value="bottom-center">Bottom Center (Default)</option>
                     <option value="bottom-right">Bottom Right</option>
@@ -287,7 +287,7 @@ export default function PDFPageNumbersPage() {
 
                 {/* Text Color Selector */}
                 <div className="space-y-1.5">
-                  <label className="text-slate-700 font-bold block">Text Color</label>
+                  <label className="text-[#474542] font-bold block">Text Color</label>
                   <div className="flex items-center gap-2">
                     {[
                       { hex: '#1e293b', label: 'Dark Slate' },
@@ -311,21 +311,21 @@ export default function PDFPageNumbersPage() {
                       type="color"
                       value={textColor}
                       onChange={(e) => setTextColor(e.target.value)}
-                      className="w-7 h-7 rounded-full border border-slate-200 cursor-pointer p-0"
+                      className="w-7 h-7 rounded-full border border-[#e6e3dd] cursor-pointer p-0"
                     />
                   </div>
                 </div>
 
                 {/* Font Size */}
                 <div className="space-y-1.5">
-                  <label className="text-slate-700 font-bold block">Font Size ({fontSize}pt)</label>
+                  <label className="text-[#474542] font-bold block">Font Size ({fontSize}pt)</label>
                   <input
                     type="range"
                     min={8}
                     max={24}
                     value={fontSize}
                     onChange={(e) => setFontSize(parseInt(e.target.value))}
-                    className="w-full accent-rose-600 cursor-pointer"
+                    className="w-full accent-[#c93b35] cursor-pointer"
                   />
                 </div>
               </div>
@@ -334,7 +334,7 @@ export default function PDFPageNumbersPage() {
               <button
                 onClick={handleProcess}
                 disabled={isProcessing}
-                className="hidden sm:flex w-full py-3.5 bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white font-extrabold text-xs sm:text-sm rounded-full items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
+                className="hidden sm:flex w-full py-3.5 bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs sm:text-sm rounded-full items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Add Page Numbers to {pages.length} Pages</span>
@@ -342,12 +342,12 @@ export default function PDFPageNumbersPage() {
             </div>
 
             {/* Floating Mobile Sticky Action Dock (App shell floating above bottom navbar) */}
-            <div className="sm:hidden fixed bottom-[72px] inset-x-3 z-30 p-3 bg-white/95 backdrop-blur-xl border border-slate-200/90 rounded-2xl shadow-xl flex items-center justify-between gap-2.5 animate-in slide-in-from-bottom-3 duration-200">
+            <div className="sm:hidden fixed bottom-[72px] inset-x-3 z-30 p-3 bg-white/95 backdrop-blur-xl border border-[#e6e3dd] rounded-[12px] shadow-xl flex items-center justify-between gap-2.5 animate-in slide-in-from-bottom-3 duration-200">
               <div className="min-w-0">
-                <span className="text-[11px] font-black text-slate-900 block truncate">
+                <span className="text-[11px] font-black text-[#242322] block truncate">
                   Ready to Number
                 </span>
-                <span className="text-[10px] text-slate-500 font-semibold block truncate">
+                <span className="text-[10px] text-[#5c5955] font-semibold block truncate">
                   {pages.length} Pages • {format}
                 </span>
               </div>
@@ -364,11 +364,11 @@ export default function PDFPageNumbersPage() {
             {/* Live PDF Page Grid Preview */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-black uppercase text-slate-500 tracking-wider flex items-center gap-1.5">
+                <span className="text-xs font-black uppercase text-[#5c5955] tracking-wider flex items-center gap-1.5">
                   <LayoutGrid className="w-4 h-4 text-rose-600" />
                   <span>Exact PDF Page Previews (Showing All {pages.length} Pages)</span>
                 </span>
-                <span className="text-[10px] sm:text-[11px] font-bold text-slate-400">
+                <span className="text-[10px] sm:text-[11px] font-bold text-[#5c5955]">
                   Tap Any Page to Zoom
                 </span>
               </div>
@@ -377,10 +377,10 @@ export default function PDFPageNumbersPage() {
                 {pages.map((p, idx) => (
                   <div
                     key={p.pageNumber}
-                    className="relative bg-white rounded-2xl border border-slate-200 p-2 sm:p-2.5 shadow-xs hover:shadow-md transition-all group flex flex-col items-center"
+                    className="relative bg-white rounded-[12px] border border-[#e6e3dd] p-2 sm:p-2.5 shadow-xs hover:shadow-md transition-all group flex flex-col items-center"
                   >
                     {/* Header Page Index Badge & Preview Button */}
-                    <div className="w-full flex items-center justify-between text-[10px] font-black text-slate-500 pb-1.5 px-0.5 border-b border-slate-100">
+                    <div className="w-full flex items-center justify-between text-[10px] font-black text-[#5c5955] pb-1.5 px-0.5 border-b border-[#e6e3dd]">
                       <span>PAGE {p.pageNumber}</span>
                       <button
                         onClick={() => setPreviewPageIndex(idx)}
@@ -403,7 +403,7 @@ export default function PDFPageNumbersPage() {
                         }
                       }}
                       onClick={() => setPreviewPageIndex(idx)}
-                      className="relative w-full aspect-[1/1.3] bg-white rounded-xl overflow-hidden mt-2 flex items-center justify-center border border-slate-200/80 cursor-pointer group-hover:border-rose-400 transition-colors shadow-2xs"
+                      className="relative w-full aspect-[1/1.3] bg-white rounded-xl overflow-hidden mt-2 flex items-center justify-center border border-[#e6e3dd] cursor-pointer group-hover:border-rose-400 transition-colors shadow-2xs"
                     >
                       <img
                         src={p.dataUrl}
@@ -412,8 +412,8 @@ export default function PDFPageNumbersPage() {
                       />
 
                       {/* Hover Fullscreen Cue */}
-                      <div className="absolute inset-0 bg-slate-900/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
-                        <span className="px-3 py-1.5 bg-white text-slate-900 rounded-full font-black text-[11px] flex items-center gap-1 shadow-lg">
+                      <div className="absolute inset-0 bg-[#1e1d1c]/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                        <span className="px-3 py-1.5 bg-white text-[#242322] rounded-full font-black text-[11px] flex items-center gap-1 shadow-lg">
                           <Maximize2 className="w-3.5 h-3.5 text-rose-600" />
                           <span>Zoom Preview</span>
                         </span>
@@ -440,9 +440,9 @@ export default function PDFPageNumbersPage() {
 
         {/* FULLSCREEN EXACT DESIGN PAGE PREVIEW MODAL */}
         {previewPageIndex !== null && pages[previewPageIndex] && (
-          <div className="fixed inset-0 z-[150] bg-slate-950/85 backdrop-blur-md flex flex-col items-center justify-between p-3 sm:p-6 pt-[calc(env(safe-area-inset-top,0px)+12px)] pb-[calc(env(safe-area-inset-bottom,0px)+76px)] sm:pb-6 animate-in fade-in duration-200">
+          <div className="fixed inset-0 z-[150] bg-[#1e1d1c]/85 backdrop-blur-md flex flex-col items-center justify-between p-3 sm:p-6 pt-[calc(env(safe-area-inset-top,0px)+12px)] pb-[calc(env(safe-area-inset-bottom,0px)+76px)] sm:pb-6 animate-in fade-in duration-200">
             {/* Modal Header */}
-            <div className="w-full max-w-4xl flex items-center justify-between p-3 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 text-white shrink-0">
+            <div className="w-full max-w-4xl flex items-center justify-between p-3 bg-white/10 backdrop-blur-md rounded-[12px] border border-white/20 text-white shrink-0">
               <div className="flex items-center gap-2 sm:gap-3 min-w-0">
                 <span className="text-xs sm:text-sm font-black uppercase tracking-wider truncate">
                   Page {pages[previewPageIndex].pageNumber} Output Preview
@@ -463,7 +463,7 @@ export default function PDFPageNumbersPage() {
 
             {/* Modal Body: High-Res Paper Card with Exact PDF Print Styling */}
             <div className="relative flex-1 my-3 max-w-4xl w-full flex items-center justify-center overflow-hidden">
-              <div className="relative max-h-full max-w-full bg-white rounded-xl shadow-2xl p-2 sm:p-3 border border-slate-200 flex items-center justify-center overflow-hidden">
+              <div className="relative max-h-full max-w-full bg-white rounded-xl shadow-2xl p-2 sm:p-3 border border-[#e6e3dd] flex items-center justify-center overflow-hidden">
                 <img
                   src={pages[previewPageIndex].dataUrl}
                   alt={`Page ${pages[previewPageIndex].pageNumber}`}
@@ -516,18 +516,18 @@ export default function PDFPageNumbersPage() {
         )}
 
         {downloadUrl && (
-          <div className="p-6 bg-emerald-50/70 border border-emerald-200 rounded-3xl text-center space-y-4 animate-in zoom-in-95 duration-200">
-            <div className="w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center mx-auto shadow-md">
+          <div className="p-6 bg-[#f0fdf4] border border-[#bbf7d0] rounded-[14px] text-center space-y-4 animate-in zoom-in-95 duration-200">
+            <div className="w-12 h-12 rounded-full bg-[#242322] text-white flex items-center justify-center mx-auto shadow-md">
               <CheckCircle2 className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-base font-black text-slate-900">Your Numbered PDF is Ready!</h3>
-              <p className="text-xs text-slate-600 mt-0.5 font-medium">100% Private local rendering completed for all pages.</p>
+              <h3 className="text-base font-black text-[#242322]">Your Numbered PDF is Ready!</h3>
+              <p className="text-xs text-[#474542] mt-0.5 font-medium">100% Private local rendering completed for all pages.</p>
             </div>
             <a
               href={downloadUrl}
               download={downloadName}
-              className="inline-flex items-center gap-2 px-8 py-3.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black text-xs sm:text-sm rounded-full shadow-lg transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs sm:text-sm rounded-full shadow-lg transition-all cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>Download Numbered PDF</span>

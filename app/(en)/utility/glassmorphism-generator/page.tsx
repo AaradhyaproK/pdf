@@ -59,10 +59,10 @@ box-shadow: 0 8px 32px 0 rgba(0, 0, 0, ${shadow});`;
           
           {/* Left: Preview Area */}
           <div className="w-full lg:w-3/5">
-            <div className="bg-slate-900 rounded-3xl overflow-hidden shadow-sm relative min-h-[500px] h-full flex items-center justify-center p-8 group">
+            <div className="bg-[#1e1d1c] rounded-[14px] overflow-hidden shadow-sm relative min-h-[500px] h-full flex items-center justify-center p-8 group">
             
             {/* Background Decorations */}
-            <div className="absolute top-10 left-10 w-48 h-48 bg-purple-500 rounded-full mix-blend-screen filter blur-2xl opacity-70 animate-blob" />
+            <div className="absolute top-10 left-10 w-48 h-48 bg-[#242322] rounded-full mix-blend-screen filter blur-2xl opacity-70 animate-blob" />
             <div className="absolute top-10 right-10 w-48 h-48 bg-yellow-400 rounded-full mix-blend-screen filter blur-2xl opacity-70 animate-blob animation-delay-2000" />
             <div className="absolute -bottom-8 left-20 w-48 h-48 bg-pink-500 rounded-full mix-blend-screen filter blur-2xl opacity-70 animate-blob animation-delay-4000" />
             <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20" />
@@ -103,15 +103,15 @@ box-shadow: 0 8px 32px 0 rgba(0, 0, 0, ${shadow});`;
 
         {/* Right: Controls Area */}
         <div className="w-full lg:w-2/5 flex flex-col gap-6">
-          <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex-1">
+          <div className="bg-white p-6 rounded-[14px] border border-[#e6e3dd] shadow-sm flex-1">
             <div className="flex items-center justify-between mb-6">
-              <h3 className="font-bold text-slate-800 flex items-center gap-2">
-                <Sliders className="w-5 h-5 text-indigo-500" />
+              <h3 className="font-bold text-[#242322] flex items-center gap-2">
+                <Sliders className="w-5 h-5 text-[#d6d3ce]" />
                 Effect Controls
               </h3>
               <button 
                 onClick={resetSettings}
-                className="text-slate-400 hover:text-indigo-600 transition-colors p-2 rounded-lg hover:bg-indigo-50"
+                className="text-[#d6d3ce] hover:text-indigo-600 transition-colors p-2 rounded-lg hover:bg-[#f5f4f1]"
                 title="Reset All"
               >
                 <RefreshCcw className="w-4 h-4" />
@@ -122,7 +122,7 @@ box-shadow: 0 8px 32px 0 rgba(0, 0, 0, ${shadow});`;
               {/* Blur Control */}
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
-                  <label className="font-semibold text-slate-600">Blur ({blur}px)</label>
+                  <label className="font-semibold text-[#242322]">Blur ({blur}px)</label>
                 </div>
                 <input
                   type="range"
@@ -131,14 +131,14 @@ box-shadow: 0 8px 32px 0 rgba(0, 0, 0, ${shadow});`;
                   step="1"
                   value={blur}
                   onChange={(e) => setBlur(parseInt(e.target.value))}
-                  className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                  className="w-full h-2 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
                 />
               </div>
 
               {/* Transparency Control */}
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
-                  <label className="font-semibold text-slate-600">Transparency ({(transparency * 100).toFixed(0)}%)</label>
+                  <label className="font-semibold text-[#242322]">Transparency ({(transparency * 100).toFixed(0)}%)</label>
                 </div>
                 <input
                   type="range"
@@ -147,13 +147,13 @@ box-shadow: 0 8px 32px 0 rgba(0, 0, 0, ${shadow});`;
                   step="0.05"
                   value={transparency}
                   onChange={(e) => setTransparency(parseFloat(e.target.value))}
-                  className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                  className="w-full h-2 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
                 />
               </div>
 
               {/* Color Control */}
               <div className="space-y-2">
-                <label className="font-semibold text-slate-600 text-sm">Glass Color</label>
+                <label className="font-semibold text-[#242322] text-sm">Glass Color</label>
                 <div className="flex gap-3">
                   <input
                     type="color"
@@ -161,7 +161,7 @@ box-shadow: 0 8px 32px 0 rgba(0, 0, 0, ${shadow});`;
                     onChange={(e) => setColor(e.target.value)}
                     className="w-12 h-12 rounded-xl cursor-pointer border-0 bg-transparent p-0"
                   />
-                  <div className="flex-1 px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-mono text-slate-600 font-bold uppercase flex items-center">
+                  <div className="flex-1 px-4 py-3 bg-[#faf9f7] border border-[#e6e3dd] rounded-xl font-mono text-[#242322] font-bold uppercase flex items-center">
                     {color}
                   </div>
                 </div>
@@ -170,7 +170,7 @@ box-shadow: 0 8px 32px 0 rgba(0, 0, 0, ${shadow});`;
               {/* Outline Control */}
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
-                  <label className="font-semibold text-slate-600">Border Outline</label>
+                  <label className="font-semibold text-[#242322]">Border Outline</label>
                 </div>
                 <input
                   type="range"
@@ -179,14 +179,14 @@ box-shadow: 0 8px 32px 0 rgba(0, 0, 0, ${shadow});`;
                   step="0.05"
                   value={outline}
                   onChange={(e) => setOutline(parseFloat(e.target.value))}
-                  className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                  className="w-full h-2 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
                 />
               </div>
 
               {/* Shadow Control */}
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
-                  <label className="font-semibold text-slate-600">Box Shadow Depth</label>
+                  <label className="font-semibold text-[#242322]">Box Shadow Depth</label>
                 </div>
                 <input
                   type="range"
@@ -195,14 +195,14 @@ box-shadow: 0 8px 32px 0 rgba(0, 0, 0, ${shadow});`;
                   step="0.05"
                   value={shadow}
                   onChange={(e) => setShadow(parseFloat(e.target.value))}
-                  className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                  className="w-full h-2 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
                 />
               </div>
 
               {/* Border Radius Control */}
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
-                  <label className="font-semibold text-slate-600">Border Radius ({borderRadius}px)</label>
+                  <label className="font-semibold text-[#242322]">Border Radius ({borderRadius}px)</label>
                 </div>
                 <input
                   type="range"
@@ -211,7 +211,7 @@ box-shadow: 0 8px 32px 0 rgba(0, 0, 0, ${shadow});`;
                   step="1"
                   value={borderRadius}
                   onChange={(e) => setBorderRadius(parseInt(e.target.value))}
-                  className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                  className="w-full h-2 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
                 />
               </div>
 
@@ -221,10 +221,10 @@ box-shadow: 0 8px 32px 0 rgba(0, 0, 0, ${shadow});`;
       </div>
 
         {/* Code Output (Full Width Below) */}
-        <div className="w-full bg-slate-900 p-6 md:p-8 rounded-3xl shadow-sm border border-slate-800">
+        <div className="w-full bg-[#1e1d1c] p-6 md:p-8 rounded-[14px] shadow-sm border border-[#353431]">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-4">
-            <h3 className="font-bold text-slate-200 flex items-center gap-2 text-sm md:text-base">
-              <Layers className="w-5 h-5 text-emerald-400" />
+            <h3 className="font-bold text-[#d6d3ce] flex items-center gap-2 text-sm md:text-base">
+              <Layers className="w-5 h-5 text-[#4ade80]" />
               CSS Code
             </h3>
             <button
@@ -235,7 +235,7 @@ box-shadow: 0 8px 32px 0 rgba(0, 0, 0, ${shadow});`;
               COPY CSS
             </button>
           </div>
-          <pre className="text-emerald-400 font-mono text-sm md:text-base leading-relaxed overflow-x-auto p-4 md:p-6 bg-black/50 rounded-2xl shadow-inner border border-white/5">
+          <pre className="text-[#4ade80] font-mono text-sm md:text-base leading-relaxed overflow-x-auto p-4 md:p-6 bg-black/50 rounded-[12px] shadow-inner border border-white/5">
             <code>{getCssCode()}</code>
           </pre>
         </div>

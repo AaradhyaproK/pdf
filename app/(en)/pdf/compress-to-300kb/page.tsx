@@ -244,24 +244,24 @@ export default function CompressPDFTo300KBPage() {
 
         {/* Compression Result Banner */}
         {resultInfo && downloadUrl && (
-          <div className="p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-emerald-500/10 via-emerald-500/15 to-emerald-500/10 border border-emerald-500/30 text-emerald-950 space-y-4 shadow-md animate-in fade-in duration-200">
+          <div className="p-5 sm:p-6 rounded-[12px] sm:rounded-[14px] bg-[#f0fdf4] border border-[#bbf7d0] text-[#15803d] space-y-4 shadow-md animate-in fade-in duration-200">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-3 text-left w-full sm:w-auto">
-                <div className="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                <div className="w-10 h-10 rounded-[12px] bg-[#242322] text-white flex items-center justify-center shrink-0 shadow-sm">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="text-sm sm:text-base font-black text-slate-900 flex items-center gap-1.5">
+                  <h4 className="text-sm sm:text-base font-black text-[#242322] flex items-center gap-1.5">
                     <span>PDF Ready ({formatBytes(resultInfo.compSize)})</span>
                     {getSavedPercent() > 0 && (
-                      <span className="text-[10px] font-black bg-emerald-600 text-white px-2 py-0.5 rounded-md shadow-2xs">
+                      <span className="text-[10px] font-black bg-[#242322] text-white px-2 py-0.5 rounded-md shadow-2xs">
                         {getSavedPercent()}% Saved
                       </span>
                     )}
                   </h4>
-                  <p className="text-xs text-emerald-800 font-bold mt-0.5">
+                  <p className="text-xs text-[#15803d] font-bold mt-0.5">
                     Compliant with UPSC and portal size rules! Reduced from {formatBytes(resultInfo.origSize)} to{' '}
-                    <strong className="text-emerald-950 font-black">{formatBytes(resultInfo.compSize)}</strong>
+                    <strong className="text-[#15803d] font-black">{formatBytes(resultInfo.compSize)}</strong>
                   </p>
                 </div>
               </div>
@@ -269,7 +269,7 @@ export default function CompressPDFTo300KBPage() {
               <a
                 href={downloadUrl}
                 download={`compressed-${targetVal}${targetUnit.toLowerCase()}-${files[0]?.file.name || 'document.pdf'}`}
-                className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-6 py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Download className="w-4 h-4 text-white" />
                 <span>Download PDF</span>

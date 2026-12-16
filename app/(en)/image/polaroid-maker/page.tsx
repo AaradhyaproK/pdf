@@ -746,19 +746,19 @@ export default function PolaroidMakerPage() {
     >
       <div className="space-y-6">
         {/* Top Feature Notice Banner */}
-        <div className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-rose-500/10 via-pink-500/10 to-purple-500/10 border border-rose-200/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-2xs bg-white">
+        <div className="p-4 sm:p-5 rounded-[14px] bg-[#f5f4f1] border border-[#e6e3dd] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3.5">
-            <div className="p-3 rounded-2xl bg-rose-600 text-white shadow-xs">
-              <Heart className="w-5 h-5 fill-rose-600 text-white" />
+            <div className="p-3 rounded-[10px] bg-[#c93b35] text-white">
+              <Heart className="w-5 h-5 fill-white text-white" />
             </div>
             <div>
-              <div className="text-xs sm:text-sm font-black text-slate-900 flex items-center gap-2">
+              <div className="text-xs sm:text-sm font-semibold text-[#242322] flex items-center gap-2">
                 <span>Trending Aesthetic &amp; Memory Studio</span>
-                <span className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded-[5px] bg-[#fdf2f2] border border-[#f5d0ce] text-[#b8322c] text-[10px] font-mono">
                   Zero Server Upload
                 </span>
               </div>
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-[#474542]">
                 Processed 100% locally in browser RAM. Your intimate couple photos never leave your device.
               </p>
             </div>
@@ -767,7 +767,7 @@ export default function PolaroidMakerPage() {
             <button
               onClick={handleDownloadPng}
               disabled={isProcessing}
-              className="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="flex-1 sm:flex-none fz-btn-primary text-xs disabled:opacity-50"
             >
               <Download className="w-4 h-4" />
               Download PNG
@@ -775,7 +775,7 @@ export default function PolaroidMakerPage() {
             <button
               onClick={handleDownloadPdf}
               disabled={isProcessing}
-              className="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black text-xs shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="flex-1 sm:flex-none fz-btn-secondary text-xs disabled:opacity-50"
             >
               <Printer className="w-4 h-4" />
               Print-Ready A4 PDF
@@ -787,20 +787,20 @@ export default function PolaroidMakerPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: Design Studio & Customization Controls */}
           <div className="lg:col-span-7 space-y-6 min-w-0">
-            <div className="p-5 sm:p-7 rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-6">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-                <span className="text-xs font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
+            <div className="p-5 sm:p-7 rounded-[12px] sm:rounded-[14px] bg-white border border-[#e6e3dd] shadow-sm space-y-6">
+              <div className="flex items-center justify-between border-b border-[#e6e3dd] pb-4">
+                <span className="text-xs font-black text-[#242322] uppercase tracking-wider flex items-center gap-2">
                   <Sliders className="w-4 h-4 text-rose-600" />
                   Design Studio &amp; Customization
                 </span>
-                <span className="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full flex items-center gap-1">
+                <span className="text-[11px] font-bold text-emerald-600 bg-[#f0fdf4] px-2.5 py-1 rounded-full flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5" /> 100% Private In-Browser
                 </span>
               </div>
 
               {/* Upload Dropzone */}
               <div className="space-y-2">
-                <label className="border-2 border-dashed border-slate-200 hover:border-rose-400 rounded-2xl p-6 flex flex-col items-center justify-center gap-2.5 cursor-pointer transition-colors bg-slate-50/50 hover:bg-rose-50/20">
+                <label className="border-2 border-dashed border-[#e6e3dd] hover:border-rose-400 rounded-[12px] p-6 flex flex-col items-center justify-center gap-2.5 cursor-pointer transition-colors bg-[#faf9f7] hover:bg-rose-50/20">
                   <input
                     type="file"
                     accept="image/png,image/jpeg,image/webp,image/heic"
@@ -812,10 +812,10 @@ export default function PolaroidMakerPage() {
                     <Camera className="w-6 h-6" />
                   </div>
                   <div className="text-center space-y-0.5">
-                    <span className="text-xs sm:text-sm font-bold text-slate-800 block">
+                    <span className="text-xs sm:text-sm font-bold text-[#242322] block">
                       Click or Drag &amp; Drop couple &amp; memory photos here
                     </span>
-                    <span className="text-[11px] text-slate-500 block">
+                    <span className="text-[11px] text-[#5c5955] block">
                       Supports JPG, PNG, WebP &amp; iPhone HEIC • Select up to 4 photos for multi-frame strips
                     </span>
                   </div>
@@ -825,7 +825,7 @@ export default function PolaroidMakerPage() {
                 {photos.length > 0 && (
                   <div className="flex items-center gap-2.5 overflow-x-auto pt-2 pb-1">
                     {photos.map((p, idx) => (
-                      <div key={p.id} className="relative w-16 h-16 rounded-xl overflow-hidden border border-slate-300 shadow-2xs shrink-0">
+                      <div key={p.id} className="relative w-16 h-16 rounded-xl overflow-hidden border border-[#d6d2ca] shadow-2xs shrink-0">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={p.url} alt={`Preview ${idx + 1}`} className="w-full h-full object-cover" />
                         <button
@@ -843,7 +843,7 @@ export default function PolaroidMakerPage() {
 
               {/* Section: Trending Designs & Silhouettes */}
               <div className="space-y-2.5 pt-1">
-                <label className="text-[11px] font-bold text-slate-700 flex items-center justify-between">
+                <label className="text-[11px] font-bold text-[#474542] flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
                     <Layout className="w-3.5 h-3.5 text-rose-600" />
                     Select Aesthetic Silhouette (6 Trending Designs)
@@ -866,15 +866,15 @@ export default function PolaroidMakerPage() {
                         key={des.id}
                         type="button"
                         onClick={() => setMode(des.id as PolaroidMode)}
-                        className={`p-3 rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center gap-1.5 ${
+                        className={`p-3 rounded-[12px] border text-center transition-all cursor-pointer flex flex-col items-center gap-1.5 ${
                           isSelected
                             ? 'border-rose-600 bg-rose-50/50 text-rose-900 shadow-2xs ring-2 ring-rose-500/20'
-                            : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+                            : 'border-[#e6e3dd] bg-white text-[#474542] hover:border-[#d6d2ca]'
                         }`}
                       >
-                        <Icon className={`w-4 h-4 ${isSelected ? 'text-rose-600' : 'text-slate-400'}`} />
+                        <Icon className={`w-4 h-4 ${isSelected ? 'text-rose-600' : 'text-[#5c5955]'}`} />
                         <span className="text-xs font-bold block truncate">{des.label}</span>
-                        <span className="text-[9px] text-slate-400 font-medium block">{des.sub}</span>
+                        <span className="text-[9px] text-[#5c5955] font-medium block">{des.sub}</span>
                       </button>
                     );
                   })}
@@ -885,8 +885,8 @@ export default function PolaroidMakerPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                 {/* Analog Filters & Lighting FX */}
                 <div className="space-y-2">
-                  <label className="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-slate-400" /> Analog Film Filter &amp; Light Leak
+                  <label className="text-[11px] font-bold text-[#474542] flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-[#5c5955]" /> Analog Film Filter &amp; Light Leak
                   </label>
                   <div className="grid grid-cols-4 gap-1.5 text-center">
                     {(
@@ -907,7 +907,7 @@ export default function PolaroidMakerPage() {
                         className={`py-2 px-1 text-[10px] font-bold rounded-xl border transition-all cursor-pointer truncate ${
                           filter === f.id
                             ? 'border-rose-600 bg-rose-50 text-rose-700 shadow-2xs ring-2 ring-rose-500/20'
-                            : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+                            : 'border-[#e6e3dd] bg-white text-[#474542] hover:border-[#d6d2ca]'
                         }`}
                       >
                         {f.label}
@@ -918,8 +918,8 @@ export default function PolaroidMakerPage() {
 
                 {/* Frame Color Themes */}
                 <div className="space-y-2">
-                  <label className="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
-                    <Palette className="w-3.5 h-3.5 text-slate-400" /> Frame Palette
+                  <label className="text-[11px] font-bold text-[#474542] flex items-center gap-1.5">
+                    <Palette className="w-3.5 h-3.5 text-[#5c5955]" /> Frame Palette
                   </label>
                   <div className="grid grid-cols-2 gap-2">
                     {(Object.keys(FRAME_THEMES) as FrameTheme[]).slice(0, 4).map((themeKey) => {
@@ -933,14 +933,14 @@ export default function PolaroidMakerPage() {
                           className={`p-2 rounded-xl border flex items-center gap-2 transition-all cursor-pointer ${
                             isSelected
                               ? 'border-rose-600 ring-2 ring-rose-500/20 bg-rose-50/20'
-                              : 'border-slate-200 bg-white hover:border-slate-300'
+                              : 'border-[#e6e3dd] bg-white hover:border-[#d6d2ca]'
                           }`}
                         >
                           <span
-                            className="w-3.5 h-3.5 rounded-full border border-slate-300 shrink-0"
+                            className="w-3.5 h-3.5 rounded-full border border-[#d6d2ca] shrink-0"
                             style={{ backgroundColor: t.bgHex }}
                           />
-                          <span className="text-[11px] font-bold text-slate-800 truncate">{t.name.split(' ')[0]}</span>
+                          <span className="text-[11px] font-bold text-[#242322] truncate">{t.name.split(' ')[0]}</span>
                         </button>
                       );
                     })}
@@ -952,9 +952,9 @@ export default function PolaroidMakerPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                 {/* Photo Zoom & Pan */}
                 <div className="space-y-2">
-                  <div className="flex justify-between items-center text-[11px] font-bold text-slate-700">
+                  <div className="flex justify-between items-center text-[11px] font-bold text-[#474542]">
                     <span className="flex items-center gap-1">
-                      <ZoomIn className="w-3.5 h-3.5 text-slate-400" /> Framing &amp; Zoom
+                      <ZoomIn className="w-3.5 h-3.5 text-[#5c5955]" /> Framing &amp; Zoom
                     </span>
                     <span className="text-rose-600 font-bold">{zoom.toFixed(1)}x Scale</span>
                   </div>
@@ -965,14 +965,14 @@ export default function PolaroidMakerPage() {
                     step="0.1"
                     value={zoom}
                     onChange={(e) => setZoom(parseFloat(e.target.value))}
-                    className="w-full accent-rose-600 cursor-pointer pt-1"
+                    className="w-full accent-[#c93b35] cursor-pointer pt-1"
                   />
                 </div>
 
                 {/* Mood Stamp / Sticker */}
                 <div className="space-y-2">
-                  <label className="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
-                    <Smile className="w-3.5 h-3.5 text-slate-400" /> Corner Mood Stamp
+                  <label className="text-[11px] font-bold text-[#474542] flex items-center gap-1.5">
+                    <Smile className="w-3.5 h-3.5 text-[#5c5955]" /> Corner Mood Stamp
                   </label>
                   <div className="flex gap-1.5 overflow-x-auto pb-1">
                     {STAMP_OPTIONS.map((st) => (
@@ -983,7 +983,7 @@ export default function PolaroidMakerPage() {
                         className={`px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition-all cursor-pointer shrink-0 ${
                           stamp === st.id
                             ? 'border-rose-600 bg-rose-50 text-rose-700 shadow-2xs'
-                            : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+                            : 'border-[#e6e3dd] bg-white text-[#474542] hover:border-[#d6d2ca]'
                         }`}
                       >
                         {st.label}
@@ -994,10 +994,10 @@ export default function PolaroidMakerPage() {
               </div>
 
               {/* Inscriptions, Typography & Date */}
-              <div className="space-y-3 pt-2 border-t border-slate-100">
+              <div className="space-y-3 pt-2 border-t border-[#e6e3dd]">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-slate-700">
+                    <label className="text-[11px] font-bold text-[#474542]">
                       {mode === 'spotify' ? 'Song Title' : 'Handwritten Caption'}
                     </label>
                     <input
@@ -1005,12 +1005,12 @@ export default function PolaroidMakerPage() {
                       value={caption}
                       onChange={(e) => setCaption(e.target.value)}
                       placeholder="e.g. Since October 14, 2024 ❤️"
-                      className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
+                      className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-[#d6d2ca] focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-slate-700">
+                    <label className="text-[11px] font-bold text-[#474542]">
                       {mode === 'spotify' ? 'Artist / Album' : 'Date Stamp'}
                     </label>
                     <input
@@ -1018,16 +1018,16 @@ export default function PolaroidMakerPage() {
                       value={dateStamp}
                       onChange={(e) => setDateStamp(e.target.value)}
                       placeholder="2027.02.14"
-                      className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
+                      className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-[#d6d2ca] focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-slate-700">Typography Font</label>
+                    <label className="text-[11px] font-bold text-[#474542]">Typography Font</label>
                     <select
                       value={fontStyle}
                       onChange={(e) => setFontStyle(e.target.value as FontStyle)}
-                      className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
+                      className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-[#d6d2ca] bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
                     >
                       <option value="handwriting">Cursive Signature</option>
                       <option value="typewriter">Vintage Typewriter</option>
@@ -1040,13 +1040,13 @@ export default function PolaroidMakerPage() {
 
                 {/* Caption Suggestions */}
                 <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mr-1">Suggestions:</span>
+                  <span className="text-[10px] font-bold text-[#5c5955] uppercase tracking-wider mr-1">Suggestions:</span>
                   {SUGGESTED_CAPTIONS.map((sug) => (
                     <button
                       key={sug}
                       type="button"
                       onClick={() => setCaption(sug)}
-                      className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-600 text-[10px] font-semibold transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-[#f5f4f1] hover:bg-rose-50 hover:text-rose-700 text-[#474542] text-[10px] font-semibold transition-colors cursor-pointer"
                     >
                       {sug}
                     </button>
@@ -1058,11 +1058,11 @@ export default function PolaroidMakerPage() {
 
           {/* Right Column: Live Studio Canvas Preview (Sticky alongside controls) */}
           <div className="lg:col-span-5 space-y-4 lg:sticky lg:top-20 min-w-0">
-            <div className="p-5 rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="p-5 rounded-[12px] sm:rounded-[14px] bg-white border border-[#e6e3dd] shadow-sm space-y-4">
+              <div className="flex items-center justify-between border-b border-[#e6e3dd] pb-3">
                 <div className="flex items-center gap-2">
                   <Camera className="w-4 h-4 text-rose-600" />
-                  <span className="text-xs font-black text-slate-900 uppercase tracking-wider truncate">
+                  <span className="text-xs font-black text-[#242322] uppercase tracking-wider truncate">
                     Live Preview ({FRAME_THEMES[frameTheme].name.split(' ')[0]} • {mode.toUpperCase()})
                   </span>
                 </div>
@@ -1075,18 +1075,18 @@ export default function PolaroidMakerPage() {
               <canvas ref={canvasRef} className="hidden" />
 
               {/* Realistic Rendered Card Display */}
-              <div className="w-full bg-slate-100/90 p-4 sm:p-6 rounded-2xl flex items-center justify-center overflow-x-auto min-h-[420px]">
+              <div className="w-full bg-[#f5f4f1] p-4 sm:p-6 rounded-[12px] flex items-center justify-center overflow-x-auto min-h-[420px]">
                 {previewDataUrl ? (
                   <div className="max-w-xs sm:max-w-sm w-full transition-transform hover:scale-[1.01] duration-200">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={previewDataUrl}
                       alt="Polaroid Memory Preview"
-                      className="w-full h-auto rounded-xl shadow-xl border border-slate-200/90 mx-auto"
+                      className="w-full h-auto rounded-xl shadow-xl border border-[#e6e3dd] mx-auto"
                     />
                   </div>
                 ) : (
-                  <div className="text-center space-y-2 text-slate-400">
+                  <div className="text-center space-y-2 text-[#5c5955]">
                     <RefreshCw className="w-6 h-6 animate-spin mx-auto text-rose-500" />
                     <p className="text-xs">Rendering vintage frame...</p>
                   </div>
@@ -1098,7 +1098,7 @@ export default function PolaroidMakerPage() {
                 <button
                   onClick={handleDownloadPng}
                   disabled={isProcessing}
-                  className="py-3.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="fz-btn-primary text-xs disabled:opacity-50"
                 >
                   <Download className="w-4 h-4" />
                   Download PNG
@@ -1106,7 +1106,7 @@ export default function PolaroidMakerPage() {
                 <button
                   onClick={handleDownloadPdf}
                   disabled={isProcessing}
-                  className="py-3.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black text-xs shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="fz-btn-secondary text-xs disabled:opacity-50"
                 >
                   <Printer className="w-4 h-4" />
                   Print A4 PDF
@@ -1114,10 +1114,10 @@ export default function PolaroidMakerPage() {
               </div>
 
               {/* Physical Gifting Suggestion */}
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-2.5">
+              <div className="p-3.5 rounded-xl bg-[#faf9f7] border border-[#e6e3dd] flex items-start gap-2.5">
                 <Printer className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-                <div className="text-[11px] text-slate-600 leading-relaxed">
-                  <strong className="text-slate-900 font-bold">Physical Gifting:</strong> Export as{' '}
+                <div className="text-[11px] text-[#474542] leading-relaxed">
+                  <strong className="text-[#242322] font-bold">Physical Gifting:</strong> Export as{' '}
                   <strong>Print-Ready A4 PDF</strong> and print on <strong>240–300 GSM photo paper</strong> with scissor cut guides.
                 </div>
               </div>

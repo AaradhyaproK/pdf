@@ -745,40 +745,40 @@ export function PanCardResizerStudio() {
                   PAN Card Photograph Cropper &amp; Resizer
                 </h3>
               </div>
-              <p className="text-xs text-slate-500 font-medium mt-0.5">
-                Exact <strong className="text-slate-800">213 × 213 pixels</strong> (2.5 × 2.5 cm) at <strong className="text-slate-800">300 DPI</strong> &bull; Under 50 KB JPG
+              <p className="text-xs text-[#5c5955] font-medium mt-0.5">
+                Exact <strong className="text-[#242322]">213 × 213 pixels</strong> (2.5 × 2.5 cm) at <strong className="text-[#242322]">300 DPI</strong> &bull; Under 50 KB JPG
               </p>
             </div>
 
             {/* Live Compliance Badges & File Actions */}
             <div className="flex flex-wrap items-center gap-2">
               <div className="flex items-center gap-1.5">
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200">
+                <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-[#f0fdf4] text-[#15803d] border border-[#bbf7d0]">
                   ✓ 213 × 213 px
                 </span>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200">
+                <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-[#f0fdf4] text-[#15803d] border border-[#bbf7d0]">
                   ✓ 300 DPI Header
                 </span>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200">
+                <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-[#f0fdf4] text-[#15803d] border border-[#bbf7d0]">
                   ✓ &lt; 50 KB Safe
                 </span>
               </div>
 
               {photoState.img && (
-                <div className="flex items-center gap-1.5 pl-1 sm:border-l sm:border-slate-200">
+                <div className="flex items-center gap-1.5 pl-1 sm:border-l sm:border-[#e6e3dd]">
                   <button
                     type="button"
                     onClick={() => photoInputRef.current?.click()}
-                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] border border-[#e6e3dd] text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
                     title="Replace with another photo"
                   >
-                    <FileUp className="w-3.5 h-3.5 text-amber-700" />
+                    <FileUp className="w-3.5 h-3.5 text-[#b8322c]" />
                     <span>Replace Photo</span>
                   </button>
                   <button
                     type="button"
                     onClick={resetPhoto}
-                    className="flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-50 hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 hover:border-rose-300 text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
+                    className="flex items-center gap-1 px-2 py-1 rounded-lg bg-[#faf9f7] hover:bg-rose-50 text-[#474542] hover:text-rose-700 border border-[#e6e3dd] hover:border-rose-300 text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
                     title="Remove current photo"
                   >
                     <Trash2 className="w-3.5 h-3.5 text-rose-500" />
@@ -847,7 +847,7 @@ export function PanCardResizerStudio() {
                   onMouseMove={onMouseMovePhoto}
                   onMouseUp={onMouseUpPhoto}
                   onMouseLeave={onMouseUpPhoto}
-                  className="relative w-[240px] h-[240px] sm:w-[280px] sm:h-[280px] rounded-2xl overflow-hidden border-2 border-amber-500/80 bg-slate-900 shadow-md cursor-grab active:cursor-grabbing select-none flex items-center justify-center"
+                  className="relative w-[240px] h-[240px] sm:w-[280px] sm:h-[280px] rounded-[12px] overflow-hidden border-2 border-[#353431] bg-[#1e1d1c] shadow-md cursor-grab active:cursor-grabbing select-none flex items-center justify-center"
                 >
                   {/* Visual Rendered Canvas Output Preview */}
                   {photoState.outputUrl && (
@@ -860,19 +860,19 @@ export function PanCardResizerStudio() {
 
                   {/* Oval Face Guide Overlay */}
                   {showFaceGuide && (
-                    <div className="absolute inset-0 pointer-events-none border-2 border-dashed border-amber-400/70 rounded-full scale-[0.72] flex items-center justify-center">
-                      <span className="text-[10px] font-black text-amber-300/80 bg-slate-900/60 px-2 py-0.5 rounded-full">
+                    <div className="absolute inset-0 pointer-events-none border-2 border-dashed border-white/75 rounded-full scale-[0.72] flex items-center justify-center">
+                      <span className="text-[10px] font-black text-white/90 bg-[#1e1d1c]/75 px-2 py-0.5 rounded-full">
                         Center Face Here
                       </span>
                     </div>
                   )}
 
                   {/* Corner dimension indicator badge */}
-                  <span className="absolute bottom-2 right-2 text-[10px] font-black bg-slate-900/80 text-white px-2 py-0.5 rounded-md pointer-events-none backdrop-blur-xs">
+                  <span className="absolute bottom-2 right-2 text-[10px] font-black bg-[#1e1d1c]/80 text-white px-2 py-0.5 rounded-md pointer-events-none backdrop-blur-xs">
                     213 × 213 px
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-500 font-semibold text-center">
+                <p className="text-[11px] text-[#5c5955] font-semibold text-center">
                   💡 Drag image to center face. Use zoom slider to fit within frame.
                 </p>
 
@@ -881,15 +881,15 @@ export function PanCardResizerStudio() {
                   <button
                     type="button"
                     onClick={() => photoInputRef.current?.click()}
-                    className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-amber-100 hover:text-amber-950 border border-slate-200 hover:border-amber-300 text-xs font-bold text-slate-700 flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs active:scale-95"
+                    className="px-3 py-1.5 rounded-xl bg-[#f5f4f1] hover:bg-[#e6e3dd] border border-[#e6e3dd] text-xs font-bold text-[#474542] flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs active:scale-95"
                   >
-                    <FileUp className="w-3.5 h-3.5 text-amber-600" />
+                    <FileUp className="w-3.5 h-3.5 text-[#b8322c]" />
                     <span>Replace with New File</span>
                   </button>
                   <button
                     type="button"
                     onClick={resetPhoto}
-                    className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 border border-slate-200 hover:border-rose-300 text-xs font-bold text-slate-600 flex items-center gap-1 transition-all cursor-pointer shadow-2xs active:scale-95"
+                    className="px-2.5 py-1.5 rounded-xl bg-[#f5f4f1] hover:bg-rose-50 hover:text-rose-700 border border-[#e6e3dd] hover:border-rose-300 text-xs font-bold text-[#474542] flex items-center gap-1 transition-all cursor-pointer shadow-2xs active:scale-95"
                     title="Clear photo to upload fresh file"
                   >
                     <Trash2 className="w-3.5 h-3.5 text-rose-500" />
@@ -901,15 +901,15 @@ export function PanCardResizerStudio() {
               {/* Controls & Output Panel (7 Cols) */}
               <div className="lg:col-span-7 space-y-4">
                 {/* Control Sliders Box */}
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-3.5">
+                <div className="p-4 rounded-[12px] bg-[#faf9f7] border border-[#e6e3dd] space-y-3.5">
                   {/* Zoom Slider */}
                   <div className="space-y-1">
-                    <div className="flex items-center justify-between text-xs font-bold text-slate-700">
+                    <div className="flex items-center justify-between text-xs font-bold text-[#474542]">
                       <span className="flex items-center gap-1.5">
-                        <ZoomIn className="w-3.5 h-3.5 text-amber-600" />
+                        <ZoomIn className="w-3.5 h-3.5 text-[#b8322c]" />
                         Zoom Scale
                       </span>
-                      <span className="text-amber-900 font-extrabold">{Math.round(photoState.zoom * 100)}%</span>
+                      <span className="text-[#242322] font-extrabold">{Math.round(photoState.zoom * 100)}%</span>
                     </div>
                     <input
                       type="range"
@@ -918,7 +918,7 @@ export function PanCardResizerStudio() {
                       step="0.05"
                       value={photoState.zoom}
                       onChange={(e) => setPhotoState((p) => ({ ...p, zoom: parseFloat(e.target.value) }))}
-                      className="w-full accent-amber-600 cursor-pointer"
+                      className="w-full accent-[#c93b35] cursor-pointer"
                     />
                   </div>
 
@@ -927,7 +927,7 @@ export function PanCardResizerStudio() {
                     <button
                       type="button"
                       onClick={() => setPhotoState((p) => ({ ...p, rotation: (p.rotation + 90) % 360 }))}
-                      className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700 flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs active:scale-95"
+                      className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#f5f4f1] border border-[#e6e3dd] text-xs font-bold text-[#474542] flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs active:scale-95"
                     >
                       <RotateCw className="w-3.5 h-3.5 text-[#242322]" />
                       <span>Rotate 90°</span>
@@ -937,28 +937,28 @@ export function PanCardResizerStudio() {
                       type="button"
                       onClick={() => setShowFaceGuide(!showFaceGuide)}
                       className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs active:scale-95 ${
-                        showFaceGuide ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-white text-slate-600 border-slate-200'
+                        showFaceGuide ? 'bg-[#242322] text-white border-[#242322]' : 'bg-white text-[#474542] border-[#e6e3dd]'
                       }`}
                     >
-                      <Crop className="w-3.5 h-3.5 text-amber-700" />
+                      <Crop className={`w-3.5 h-3.5 ${showFaceGuide ? 'text-white' : 'text-[#5c5955]'}`} />
                       <span>Face Oval Guide</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setPhotoState((p) => ({ ...p, zoom: 1.0, rotation: 0, offsetX: 0, offsetY: 0, brightness: 0, contrast: 0 }))}
-                      className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600 flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs active:scale-95 ml-auto"
+                      className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#f5f4f1] border border-[#e6e3dd] text-xs font-bold text-[#474542] flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs active:scale-95 ml-auto"
                       title="Reset zoom, rotation, and brightness without removing image"
                     >
-                      <RefreshCw className="w-3.5 h-3.5 text-slate-500" />
+                      <RefreshCw className="w-3.5 h-3.5 text-[#5c5955]" />
                       <span>Reset Sliders</span>
                     </button>
                   </div>
 
                   {/* Image Color Fine-Tuning */}
-                  <div className="grid grid-cols-2 gap-3 pt-2 border-t border-slate-200/60">
+                  <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#e6e3dd]">
                     <div className="space-y-1">
-                      <div className="flex items-center justify-between text-[11px] font-bold text-slate-600">
+                      <div className="flex items-center justify-between text-[11px] font-bold text-[#474542]">
                         <span>Brightness</span>
                         <span>{photoState.brightness > 0 ? `+${photoState.brightness}` : photoState.brightness}</span>
                       </div>
@@ -968,11 +968,11 @@ export function PanCardResizerStudio() {
                         max="50"
                         value={photoState.brightness}
                         onChange={(e) => setPhotoState((p) => ({ ...p, brightness: parseInt(e.target.value) }))}
-                        className="w-full accent-amber-600 cursor-pointer"
+                        className="w-full accent-[#c93b35] cursor-pointer"
                       />
                     </div>
                     <div className="space-y-1">
-                      <div className="flex items-center justify-between text-[11px] font-bold text-slate-600">
+                      <div className="flex items-center justify-between text-[11px] font-bold text-[#474542]">
                         <span>Contrast</span>
                         <span>{photoState.contrast > 0 ? `+${photoState.contrast}` : photoState.contrast}</span>
                       </div>
@@ -982,14 +982,14 @@ export function PanCardResizerStudio() {
                         max="50"
                         value={photoState.contrast}
                         onChange={(e) => setPhotoState((p) => ({ ...p, contrast: parseInt(e.target.value) }))}
-                        className="w-full accent-amber-600 cursor-pointer"
+                        className="w-full accent-[#c93b35] cursor-pointer"
                       />
                     </div>
                   </div>
 
                   {/* Target KB slider */}
-                  <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between gap-3">
-                    <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                  <div className="pt-2 border-t border-[#e6e3dd] flex items-center justify-between gap-3">
+                    <span className="text-xs font-bold text-[#474542] flex items-center gap-1.5">
                       <Sliders className="w-3.5 h-3.5 text-[#b8322c]" />
                       Target KB: <strong className="text-amber-900">{photoTargetKB} KB</strong>
                     </span>
@@ -999,20 +999,20 @@ export function PanCardResizerStudio() {
                       max="48"
                       value={photoTargetKB}
                       onChange={(e) => setPhotoTargetKB(parseInt(e.target.value))}
-                      className="w-40 accent-amber-600 cursor-pointer"
+                      className="w-40 accent-[#c93b35] cursor-pointer"
                     />
                   </div>
                 </div>
 
                 {/* Ready Download Box */}
                 {photoState.outputUrl && (
-                  <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-emerald-500/15 to-emerald-500/10 border border-emerald-500/30 flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <div className="p-4 rounded-[12px] bg-[#f0fdf4] border border-[#bbf7d0] flex flex-col sm:flex-row items-center justify-between gap-3">
                     <div>
-                      <h4 className="text-xs sm:text-sm font-black text-slate-900 flex items-center gap-1.5">
+                      <h4 className="text-xs sm:text-sm font-black text-[#242322] flex items-center gap-1.5">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                         <span>Ready: 213 × 213 px ({photoState.outputKB} KB)</span>
                       </h4>
-                      <p className="text-[11px] text-emerald-800 font-bold mt-0.5">
+                      <p className="text-[11px] text-[#15803d] font-bold mt-0.5">
                         300 DPI Embedded &bull; Compliant for NSDL &amp; UTIITSL upload
                       </p>
                     </div>
@@ -1020,7 +1020,7 @@ export function PanCardResizerStudio() {
                     <a
                       href={photoState.outputUrl}
                       download="pan-card-photo-213x213.jpg"
-                      className="w-full sm:w-auto px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black text-xs shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <Download className="w-4 h-4 text-white" />
                       <span>Download Photo (213×213)</span>
@@ -1037,51 +1037,51 @@ export function PanCardResizerStudio() {
       {/* TAB 2: SIGNATURE RESIZER (444 x 205 px, 300 DPI, <50KB)                    */}
       {/* ========================================================================= */}
       {(activeTab === 'signature' || activeTab === 'dual') && (
-        <div className="p-4 sm:p-7 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div className="p-4 sm:p-7 rounded-[14px] bg-white border border-[#e6e3dd] shadow-sm space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#e6e3dd] pb-3">
             <div>
               <div className="flex items-center gap-2">
-                <span className="p-1.5 rounded-lg bg-amber-100 text-amber-800">
+                <span className="p-1.5 rounded-lg bg-[#f5f4f1] border border-[#e6e3dd] text-[#b8322c]">
                   <Stamp className="w-4 h-4" />
                 </span>
-                <h3 className="text-base sm:text-lg font-black text-slate-900">
+                <h3 className="text-base sm:text-lg font-black text-[#242322]">
                   PAN Card Signature Resizer &amp; Background Cleaner
                 </h3>
               </div>
-              <p className="text-xs text-slate-500 font-medium mt-0.5">
-                Exact <strong className="text-slate-800">444 × 205 pixels</strong> (4.5 × 2 cm) at <strong className="text-slate-800">300 DPI</strong> &bull; Under 50 KB JPG
+              <p className="text-xs text-[#5c5955] font-medium mt-0.5">
+                Exact <strong className="text-[#242322]">444 × 205 pixels</strong> (4.5 × 2 cm) at <strong className="text-[#242322]">300 DPI</strong> &bull; Under 50 KB JPG
               </p>
             </div>
 
             {/* Live Compliance Badges & File Actions */}
             <div className="flex flex-wrap items-center gap-2">
               <div className="flex items-center gap-1.5">
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200">
+                <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-[#f0fdf4] text-[#15803d] border border-[#bbf7d0]">
                   ✓ 444 × 205 px
                 </span>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200">
+                <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-[#f0fdf4] text-[#15803d] border border-[#bbf7d0]">
                   ✓ 300 DPI Header
                 </span>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200">
+                <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-[#f0fdf4] text-[#15803d] border border-[#bbf7d0]">
                   ✓ Magic B&amp;W Clean
                 </span>
               </div>
 
               {sigState.img && (
-                <div className="flex items-center gap-1.5 pl-1 sm:border-l sm:border-slate-200">
+                <div className="flex items-center gap-1.5 pl-1 sm:border-l sm:border-[#e6e3dd]">
                   <button
                     type="button"
                     onClick={() => sigInputRef.current?.click()}
-                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] border border-[#e6e3dd] text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
                     title="Replace with another signature"
                   >
-                    <FileUp className="w-3.5 h-3.5 text-amber-700" />
+                    <FileUp className="w-3.5 h-3.5 text-[#b8322c]" />
                     <span>Replace Signature</span>
                   </button>
                   <button
                     type="button"
                     onClick={resetSignature}
-                    className="flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-50 hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 hover:border-rose-300 text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
+                    className="flex items-center gap-1 px-2 py-1 rounded-lg bg-[#faf9f7] hover:bg-rose-50 text-[#474542] hover:text-rose-700 border border-[#e6e3dd] hover:border-rose-300 text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
                     title="Remove current signature"
                   >
                     <Trash2 className="w-3.5 h-3.5 text-rose-500" />
@@ -1150,7 +1150,7 @@ export function PanCardResizerStudio() {
                   onMouseMove={onMouseMoveSig}
                   onMouseUp={onMouseUpSig}
                   onMouseLeave={onMouseUpSig}
-                  className="relative w-full max-w-[444px] h-[190px] sm:h-[205px] rounded-2xl overflow-hidden border-2 border-amber-500/80 bg-slate-900 shadow-md cursor-grab active:cursor-grabbing select-none flex items-center justify-center"
+                  className="relative w-full max-w-[444px] h-[190px] sm:h-[205px] rounded-[12px] overflow-hidden border-2 border-[#353431] bg-[#1e1d1c] shadow-md cursor-grab active:cursor-grabbing select-none flex items-center justify-center"
                 >
                   {sigState.outputUrl && (
                     <img
@@ -1160,11 +1160,11 @@ export function PanCardResizerStudio() {
                     />
                   )}
 
-                  <span className="absolute bottom-2 right-2 text-[10px] font-black bg-slate-900/80 text-white px-2 py-0.5 rounded-md pointer-events-none backdrop-blur-xs">
+                  <span className="absolute bottom-2 right-2 text-[10px] font-black bg-[#1e1d1c]/80 text-white px-2 py-0.5 rounded-md pointer-events-none backdrop-blur-xs">
                     444 × 205 px
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-500 font-semibold text-center">
+                <p className="text-[11px] text-[#5c5955] font-semibold text-center">
                   💡 Drag to center signature strokes. Toggle Magic B&amp;W to erase grey paper tint.
                 </p>
 
@@ -1173,15 +1173,15 @@ export function PanCardResizerStudio() {
                   <button
                     type="button"
                     onClick={() => sigInputRef.current?.click()}
-                    className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-amber-100 hover:text-amber-950 border border-slate-200 hover:border-amber-300 text-xs font-bold text-slate-700 flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs active:scale-95"
+                    className="px-3 py-1.5 rounded-xl bg-[#f5f4f1] hover:bg-[#e6e3dd] border border-[#e6e3dd] text-xs font-bold text-[#474542] flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs active:scale-95"
                   >
-                    <FileUp className="w-3.5 h-3.5 text-amber-600" />
+                    <FileUp className="w-3.5 h-3.5 text-[#b8322c]" />
                     <span>Replace with New File</span>
                   </button>
                   <button
                     type="button"
                     onClick={resetSignature}
-                    className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 border border-slate-200 hover:border-rose-300 text-xs font-bold text-slate-600 flex items-center gap-1 transition-all cursor-pointer shadow-2xs active:scale-95"
+                    className="px-2.5 py-1.5 rounded-xl bg-[#f5f4f1] hover:bg-rose-50 hover:text-rose-700 border border-[#e6e3dd] hover:border-rose-300 text-xs font-bold text-[#474542] flex items-center gap-1 transition-all cursor-pointer shadow-2xs active:scale-95"
                     title="Clear signature to upload fresh file"
                   >
                     <Trash2 className="w-3.5 h-3.5 text-rose-500" />
@@ -1192,15 +1192,15 @@ export function PanCardResizerStudio() {
 
               {/* Controls (6 Cols) */}
               <div className="lg:col-span-6 space-y-4">
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-3.5">
+                <div className="p-4 rounded-[12px] bg-[#faf9f7] border border-[#e6e3dd] space-y-3.5">
                   {/* Zoom Slider */}
                   <div className="space-y-1">
-                    <div className="flex items-center justify-between text-xs font-bold text-slate-700">
+                    <div className="flex items-center justify-between text-xs font-bold text-[#474542]">
                       <span className="flex items-center gap-1.5">
-                        <ZoomIn className="w-3.5 h-3.5 text-amber-600" />
+                        <ZoomIn className="w-3.5 h-3.5 text-[#b8322c]" />
                         Signature Zoom Scale
                       </span>
-                      <span className="text-amber-900 font-extrabold">{Math.round(sigState.zoom * 100)}%</span>
+                      <span className="text-[#242322] font-extrabold">{Math.round(sigState.zoom * 100)}%</span>
                     </div>
                     <input
                       type="range"
@@ -1209,7 +1209,7 @@ export function PanCardResizerStudio() {
                       step="0.05"
                       value={sigState.zoom}
                       onChange={(e) => setSigState((s) => ({ ...s, zoom: parseFloat(e.target.value) }))}
-                      className="w-full accent-amber-600 cursor-pointer"
+                      className="w-full accent-[#c93b35] cursor-pointer"
                     />
                   </div>
 
@@ -1218,7 +1218,7 @@ export function PanCardResizerStudio() {
                     <button
                       type="button"
                       onClick={() => setSigState((s) => ({ ...s, rotation: (s.rotation + 90) % 360 }))}
-                      className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700 flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs active:scale-95"
+                      className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#f5f4f1] border border-[#e6e3dd] text-xs font-bold text-[#474542] flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs active:scale-95"
                     >
                       <RotateCw className="w-3.5 h-3.5 text-[#242322]" />
                       <span>Rotate 90°</span>
@@ -1228,28 +1228,28 @@ export function PanCardResizerStudio() {
                       type="button"
                       onClick={() => setSigState((s) => ({ ...s, magicBW: !s.magicBW }))}
                       className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs active:scale-95 ${
-                        sigState.magicBW ? 'bg-amber-100 text-amber-950 border-amber-300 font-black' : 'bg-white text-slate-600 border-slate-200'
+                        sigState.magicBW ? 'bg-[#242322] text-white border-[#242322]' : 'bg-white text-[#474542] border-[#e6e3dd]'
                       }`}
                     >
-                      <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                      <Sparkles className={`w-3.5 h-3.5 ${sigState.magicBW ? 'text-white' : 'text-[#b8322c]'}`} />
                       <span>Magic B&amp;W Cleanup: {sigState.magicBW ? 'ON' : 'OFF'}</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setSigState((s) => ({ ...s, zoom: 1.0, rotation: 0, offsetX: 0, offsetY: 0, magicBW: true, bwThreshold: 160 }))}
-                      className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600 flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs active:scale-95 ml-auto"
+                      className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#f5f4f1] border border-[#e6e3dd] text-xs font-bold text-[#474542] flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs active:scale-95 ml-auto"
                       title="Reset signature zoom and rotation"
                     >
-                      <RefreshCw className="w-3.5 h-3.5 text-slate-500" />
+                      <RefreshCw className="w-3.5 h-3.5 text-[#5c5955]" />
                       <span>Reset Sliders</span>
                     </button>
                   </div>
 
                   {/* Threshold Slider */}
                   {sigState.magicBW && (
-                    <div className="pt-2 border-t border-slate-200/60 space-y-1">
-                      <div className="flex items-center justify-between text-[11px] font-bold text-slate-600">
+                    <div className="pt-2 border-t border-[#e6e3dd] space-y-1">
+                      <div className="flex items-center justify-between text-[11px] font-bold text-[#474542]">
                         <span>Background Whiteness Threshold</span>
                         <span>{sigState.bwThreshold}</span>
                       </div>
@@ -1259,15 +1259,15 @@ export function PanCardResizerStudio() {
                         max="220"
                         value={sigState.bwThreshold}
                         onChange={(e) => setSigState((s) => ({ ...s, bwThreshold: parseInt(e.target.value) }))}
-                        className="w-full accent-amber-600 cursor-pointer"
+                        className="w-full accent-[#c93b35] cursor-pointer"
                       />
-                      <p className="text-[10px] text-slate-400">Increase slider if dark paper shadows remain. Decrease if ink strokes fade.</p>
+                      <p className="text-[10px] text-[#5c5955]">Increase slider if dark paper shadows remain. Decrease if ink strokes fade.</p>
                     </div>
                   )}
 
                   {/* Target KB slider */}
-                  <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between gap-3">
-                    <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                  <div className="pt-2 border-t border-[#e6e3dd] flex items-center justify-between gap-3">
+                    <span className="text-xs font-bold text-[#474542] flex items-center gap-1.5">
                       <Sliders className="w-3.5 h-3.5 text-[#b8322c]" />
                       Target KB: <strong className="text-amber-900">{sigTargetKB} KB</strong>
                     </span>
@@ -1277,20 +1277,20 @@ export function PanCardResizerStudio() {
                       max="48"
                       value={sigTargetKB}
                       onChange={(e) => setSigTargetKB(parseInt(e.target.value))}
-                      className="w-40 accent-amber-600 cursor-pointer"
+                      className="w-40 accent-[#c93b35] cursor-pointer"
                     />
                   </div>
                 </div>
 
                 {/* Ready Download Box */}
                 {sigState.outputUrl && (
-                  <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-emerald-500/15 to-emerald-500/10 border border-emerald-500/30 flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <div className="p-4 rounded-[12px] bg-[#f0fdf4] border border-[#bbf7d0] flex flex-col sm:flex-row items-center justify-between gap-3">
                     <div>
-                      <h4 className="text-xs sm:text-sm font-black text-slate-900 flex items-center gap-1.5">
+                      <h4 className="text-xs sm:text-sm font-black text-[#242322] flex items-center gap-1.5">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                         <span>Ready: 444 × 205 px ({sigState.outputKB} KB)</span>
                       </h4>
-                      <p className="text-[11px] text-emerald-800 font-bold mt-0.5">
+                      <p className="text-[11px] text-[#15803d] font-bold mt-0.5">
                         300 DPI Embedded &bull; Black ink on clean pure white background
                       </p>
                     </div>
@@ -1298,7 +1298,7 @@ export function PanCardResizerStudio() {
                     <a
                       href={sigState.outputUrl}
                       download="pan-card-signature-444x205.jpg"
-                      className="w-full sm:w-auto px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black text-xs shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <Download className="w-4 h-4 text-white" />
                       <span>Download Signature (444×205)</span>
@@ -1315,16 +1315,16 @@ export function PanCardResizerStudio() {
       {/* TAB 3: DUAL MODE ONE-CLICK DOWNLOAD PACKAGE                                */}
       {/* ========================================================================= */}
       {activeTab === 'dual' && photoState.outputUrl && sigState.outputUrl && (
-        <div className="p-5 sm:p-6 rounded-3xl bg-amber-500/15 border-2 border-amber-400 text-amber-950 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+        <div className="p-5 sm:p-6 rounded-[14px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322] flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-amber-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+            <div className="w-11 h-11 rounded-[12px] bg-[#15803d] text-white flex items-center justify-center shrink-0 shadow-xs">
               <CheckCircle2 className="w-6 h-6" />
             </div>
             <div>
-              <h4 className="text-sm sm:text-base font-black text-slate-900">
+              <h4 className="text-sm sm:text-base font-black text-[#242322]">
                 Complete PAN Card Application Package Ready!
               </h4>
-              <p className="text-xs text-amber-900 font-bold mt-0.5">
+              <p className="text-xs text-[#474542] font-bold mt-0.5">
                 Photo (213×213, {photoState.outputKB} KB) + Signature (444×205, {sigState.outputKB} KB) at 300 DPI
               </p>
             </div>
@@ -1343,7 +1343,7 @@ export function PanCardResizerStudio() {
               }, 400);
               toast.success('Downloaded both Photo & Signature for NSDL/UTIITSL!');
             }}
-            className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-amber-600 hover:bg-amber-700 active:scale-95 text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full sm:w-auto px-6 py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <Download className="w-4 h-4 text-white" />
             <span>Download Both Files</span>
@@ -1355,43 +1355,43 @@ export function PanCardResizerStudio() {
       {/* TAB 4: SUPPORTING DOCUMENTS PDF COMPRESSOR (<300KB)                         */}
       {/* ========================================================================= */}
       {activeTab === 'pdf' && (
-        <div className="p-5 sm:p-8 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div className="p-5 sm:p-8 rounded-[14px] bg-white border border-[#e6e3dd] shadow-sm space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#e6e3dd] pb-3">
             <div>
               <div className="flex items-center gap-2">
-                <span className="p-1.5 rounded-lg bg-amber-100 text-amber-800">
+                <span className="p-1.5 rounded-lg bg-[#f5f4f1] border border-[#e6e3dd] text-[#b8322c]">
                   <FileText className="w-4 h-4" />
                 </span>
-                <h3 className="text-base sm:text-lg font-black text-slate-900">
+                <h3 className="text-base sm:text-lg font-black text-[#242322]">
                   PAN Supporting Document PDF Compressor (Under 300 KB)
                 </h3>
               </div>
-              <p className="text-xs text-slate-500 font-medium mt-0.5">
+              <p className="text-xs text-[#5c5955] font-medium mt-0.5">
                 NSDL and UTIITSL mandate all Aadhaar, POI, POA, and DOB proofs combined into 1 PDF strictly under 300 KB.
               </p>
             </div>
 
             {/* Target Badge & Actions */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[10px] font-black px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200">
+              <span className="text-[10px] font-black px-2.5 py-1 rounded-md bg-[#f0fdf4] text-[#15803d] border border-[#bbf7d0]">
                 Target: &lt; 300 KB
               </span>
 
               {pdfFile && (
-                <div className="flex items-center gap-1.5 pl-1 sm:border-l sm:border-slate-200">
+                <div className="flex items-center gap-1.5 pl-1 sm:border-l sm:border-[#e6e3dd]">
                   <button
                     type="button"
                     onClick={() => pdfInputRef.current?.click()}
-                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] border border-[#e6e3dd] text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
                     title="Replace with another PDF"
                   >
-                    <FileUp className="w-3.5 h-3.5 text-amber-700" />
+                    <FileUp className="w-3.5 h-3.5 text-[#b8322c]" />
                     <span>Replace PDF</span>
                   </button>
                   <button
                     type="button"
                     onClick={resetPdf}
-                    className="flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-50 hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 hover:border-rose-300 text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
+                    className="flex items-center gap-1 px-2 py-1 rounded-lg bg-[#faf9f7] hover:bg-rose-50 text-[#474542] hover:text-rose-700 border border-[#e6e3dd] hover:border-rose-300 text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
                     title="Remove current PDF"
                   >
                     <Trash2 className="w-3.5 h-3.5 text-rose-500" />
@@ -1426,18 +1426,18 @@ export function PanCardResizerStudio() {
                   pdfInputRef.current?.click();
                 }
               }}
-              className={`flex flex-col items-center justify-center p-8 sm:p-12 border-2 border-dashed rounded-3xl transition-all cursor-pointer group text-center space-y-3 ${
+              className={`flex flex-col items-center justify-center p-8 sm:p-12 border-2 border-dashed rounded-[14px] transition-all cursor-pointer group text-center space-y-3 ${
                 isDragOverPdf
-                  ? 'border-amber-600 bg-amber-100/70 scale-[1.01] ring-4 ring-amber-500/10 shadow-md'
-                  : 'border-amber-300 hover:border-amber-500 bg-amber-50/30 hover:bg-amber-50/70'
+                  ? 'border-[#c93b35] bg-[#fdf2f2] scale-[1.01]'
+                  : 'border-[#d6d2ca] hover:border-[#242322] bg-[#faf9f7] hover:bg-[#f5f4f1]'
               }`}
             >
-              <div className="w-14 h-14 rounded-2xl bg-amber-100 group-hover:bg-amber-200 text-amber-700 flex items-center justify-center shadow-xs transition-colors">
+              <div className="w-14 h-14 rounded-[12px] bg-white border border-[#e6e3dd] text-[#b8322c] flex items-center justify-center shadow-xs transition-colors">
                 <UploadCloud className="w-7 h-7" />
               </div>
               <div>
-                <p className="text-sm font-black text-slate-900">Upload Supporting Document PDF</p>
-                <p className="text-xs text-slate-500 font-medium mt-0.5">Drag &amp; drop or click to browse &bull; Aadhaar card copy, voter ID, driving license, or passport scan</p>
+                <p className="text-sm font-black text-[#242322]">Upload Supporting Document PDF</p>
+                <p className="text-xs text-[#5c5955] font-medium mt-0.5">Drag &amp; drop or click to browse &bull; Aadhaar card copy, voter ID, driving license, or passport scan</p>
               </div>
               <button
                 type="button"
@@ -1453,14 +1453,14 @@ export function PanCardResizerStudio() {
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="p-4 rounded-[12px] bg-[#faf9f7] border border-[#e6e3dd] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-[10px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#b8322c] flex items-center justify-center font-mono text-xs">
                     PDF
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-slate-900 truncate max-w-[240px] sm:max-w-md">{pdfFile.name}</p>
-                    <p className="text-[11px] text-slate-500">Original Size: {(pdfFile.size / 1024).toFixed(1)} KB</p>
+                    <p className="text-xs font-bold text-[#242322] truncate max-w-[240px] sm:max-w-md">{pdfFile.name}</p>
+                    <p className="text-[11px] text-[#5c5955]">Original Size: {(pdfFile.size / 1024).toFixed(1)} KB</p>
                   </div>
                 </div>
 
@@ -1468,15 +1468,15 @@ export function PanCardResizerStudio() {
                   <button
                     type="button"
                     onClick={() => pdfInputRef.current?.click()}
-                    className="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-bold text-amber-900 flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs active:scale-95"
+                    className="px-3 py-1.5 rounded-xl bg-[#f5f4f1] hover:bg-[#e6e3dd] border border-[#e6e3dd] text-xs font-bold text-[#242322] flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs active:scale-95"
                   >
-                    <FileUp className="w-3.5 h-3.5 text-amber-700" />
+                    <FileUp className="w-3.5 h-3.5 text-[#b8322c]" />
                     <span>Replace File</span>
                   </button>
                   <button
                     type="button"
                     onClick={resetPdf}
-                    className="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-300 text-xs font-bold text-slate-600 hover:text-rose-700 flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs active:scale-95"
+                    className="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 border border-[#e6e3dd] hover:border-rose-300 text-xs font-bold text-[#474542] hover:text-rose-700 flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs active:scale-95"
                   >
                     <Trash2 className="w-3.5 h-3.5 text-rose-500" />
                     <span>Remove</span>
@@ -1488,7 +1488,7 @@ export function PanCardResizerStudio() {
                 type="button"
                 onClick={handleCompressPdf}
                 disabled={isPdfProcessing}
-                className="w-full py-4 rounded-2xl bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white font-extrabold text-sm shadow-md shadow-amber-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                className="w-full py-4 rounded-[12px] bg-[#242322] hover:bg-[#141413] disabled:opacity-50 text-white font-extrabold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
               >
                 {isPdfProcessing ? (
                   <>
@@ -1504,13 +1504,13 @@ export function PanCardResizerStudio() {
               </button>
 
               {pdfOutputUrl && (
-                <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between gap-3">
+                <div className="p-4 rounded-[12px] bg-[#f0fdf4] border border-[#bbf7d0] flex items-center justify-between gap-3">
                   <div>
-                    <h4 className="text-xs sm:text-sm font-black text-slate-900 flex items-center gap-1.5">
+                    <h4 className="text-xs sm:text-sm font-black text-[#242322] flex items-center gap-1.5">
                       <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                       <span>PDF Ready: {pdfOutputKB} KB</span>
                     </h4>
-                    <p className="text-[11px] text-emerald-800 font-bold mt-0.5">
+                    <p className="text-[11px] text-[#15803d] font-bold mt-0.5">
                       Safely compressed under the 300 KB ceiling! Ready for portal upload.
                     </p>
                   </div>
@@ -1518,7 +1518,7 @@ export function PanCardResizerStudio() {
                   <a
                     href={pdfOutputUrl}
                     download="pan-supporting-document-under-300kb.pdf"
-                    className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
                   >
                     <Download className="w-4 h-4 text-white" />
                     <span>Download PDF</span>

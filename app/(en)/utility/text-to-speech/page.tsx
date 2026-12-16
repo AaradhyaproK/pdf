@@ -628,22 +628,22 @@ export default function TextToSpeechPage() {
     const after = text.slice(charIndex + (charLength || 6));
 
     return (
-      <div className="absolute inset-0 p-5 overflow-y-auto bg-slate-900/95 text-slate-100 text-base leading-relaxed rounded-2xl select-none z-10 backdrop-blur-md">
-        <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-700/60">
-          <div className="flex items-center gap-2 text-indigo-400 font-semibold text-xs">
-            <Radio className="w-3.5 h-3.5 animate-pulse text-rose-400" />
+      <div className="absolute inset-0 p-5 overflow-y-auto bg-[#1e1d1c]/95 text-[#d6d3ce] text-base leading-relaxed rounded-[12px] select-none z-10 backdrop-blur-md">
+        <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-[#353431]/60">
+          <div className="flex items-center gap-2 text-[#d6d3ce] font-semibold text-xs">
+            <Radio className="w-3.5 h-3.5 animate-pulse text-[#fca5a5]" />
             <span>Prompter Tracking</span>
           </div>
           <button
             onClick={() => setPrompterMode(false)}
-            className="text-xs text-slate-400 hover:text-white px-2 py-0.5 rounded-lg bg-slate-800 transition-colors"
+            className="text-xs text-[#d6d3ce] hover:text-white px-2 py-0.5 rounded-lg bg-[#292826] transition-colors"
           >
             Editor View
           </button>
         </div>
-        <p className="font-normal text-slate-300">
+        <p className="font-normal text-[#d6d3ce]">
           <span>{before}</span>
-          <span className="bg-indigo-600 text-white font-bold px-1.5 py-0.5 rounded shadow inline-block mx-0.5">
+          <span className="bg-[#242322] text-white font-bold px-1.5 py-0.5 rounded shadow inline-block mx-0.5">
             {active}
           </span>
           <span>{after}</span>
@@ -661,13 +661,13 @@ export default function TextToSpeechPage() {
     >
       <div className="max-w-6xl mx-auto space-y-6">
         {/* Clean Quick-Start Templates Bar (No Emojis, No Heavy Dark Box) */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-sm">
+        <div className="bg-white rounded-[12px] border border-[#e6e3dd] p-4 sm:p-5 shadow-sm">
           <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-2 text-slate-800 font-bold text-sm">
-              <Sparkles className="w-4 h-4 text-indigo-600" />
+            <div className="flex items-center gap-2 text-[#242322] font-bold text-sm">
+              <Sparkles className="w-4 h-4 text-[#b8322c]" />
               <span>Voiceover Script Presets</span>
             </div>
-            <span className="text-xs text-slate-500 font-medium">Click to load script with calibrated speed</span>
+            <span className="text-xs text-[#5c5955] font-medium">Click to load script with calibrated speed</span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
@@ -677,20 +677,20 @@ export default function TextToSpeechPage() {
                 <button
                   key={p.id}
                   onClick={() => applyPreset(p)}
-                  className="flex flex-col items-start p-3 rounded-xl border border-slate-200/80 bg-slate-50/60 hover:bg-indigo-50/50 hover:border-indigo-300 transition-all text-left group"
+                  className="flex flex-col items-start p-3 rounded-xl border border-[#e6e3dd] bg-[#faf9f7] hover:bg-[#f5f4f1] hover:border-[#242322] transition-all text-left group"
                 >
                   <div className="flex items-center justify-between w-full mb-1">
-                    <span className="p-1 rounded-md bg-white border border-slate-200 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                    <span className="p-1 rounded-md bg-white border border-[#e6e3dd] text-[#b8322c] group-hover:bg-[#242322] group-hover:text-white transition-colors">
                       <IconComp className="w-3.5 h-3.5" />
                     </span>
-                    <span className="text-[10px] font-bold text-slate-600 bg-white border border-slate-200 px-1.5 py-0.5 rounded">
+                    <span className="text-[10px] font-bold text-[#474542] bg-white border border-[#e6e3dd] px-1.5 py-0.5 rounded">
                       {p.rate}x
                     </span>
                   </div>
-                  <div className="font-bold text-xs text-slate-800 group-hover:text-indigo-600 transition-colors line-clamp-1">
+                  <div className="font-bold text-xs text-[#242322] group-hover:text-[#b8322c] transition-colors line-clamp-1">
                     {p.title}
                   </div>
-                  <div className="text-[10px] text-slate-500 line-clamp-1">{p.badge}</div>
+                  <div className="text-[10px] text-[#5c5955] line-clamp-1">{p.badge}</div>
                 </button>
               );
             })}
@@ -701,31 +701,31 @@ export default function TextToSpeechPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left Column: Script Editor & Controls (7 Cols) */}
           <div className="lg:col-span-7 flex flex-col gap-4">
-            <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col">
+            <div className="bg-white rounded-[12px] border border-[#e6e3dd] shadow-sm overflow-hidden flex flex-col">
               {/* Editor Top Bar with Metrics & Tools */}
-              <div className="p-3 sm:p-4 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2.5">
+              <div className="p-3 sm:p-4 bg-[#faf9f7] border-b border-[#e6e3dd] flex flex-wrap items-center justify-between gap-2.5">
                 <div className="flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-indigo-600" />
-                  <span className="font-bold text-slate-800 text-sm">Script Editor</span>
+                  <FileText className="w-4 h-4 text-[#b8322c]" />
+                  <span className="font-bold text-[#242322] text-sm">Script Editor</span>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-slate-600 bg-white border border-slate-200 px-2 py-1 rounded-lg">
+                  <span className="text-xs font-semibold text-[#474542] bg-white border border-[#e6e3dd] px-2 py-1 rounded-lg">
                     {metrics.words} Words
                   </span>
-                  <span className="text-xs text-slate-500 bg-white border border-slate-200 px-2 py-1 rounded-lg hidden sm:inline">
+                  <span className="text-xs text-[#5c5955] bg-white border border-[#e6e3dd] px-2 py-1 rounded-lg hidden sm:inline">
                     {metrics.chars} Chars
                   </span>
-                  <span className="text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2 py-1 rounded-lg flex items-center gap-1">
+                  <span className="text-xs font-semibold text-[#b8322c] bg-[#f5f4f1] border border-[#e6e3dd] px-2 py-1 rounded-lg flex items-center gap-1">
                     <Clock className="w-3 h-3" />
                     ~{metrics.durationFormatted}
                   </span>
 
-                  <div className="h-4 w-[1px] bg-slate-300 mx-1 hidden sm:block" />
+                  <div className="h-4 w-[1px] bg-[#d6d2ca] mx-1 hidden sm:block" />
 
                   <button
                     onClick={() => setText('')}
-                    className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors text-xs flex items-center gap-1"
+                    className="p-1.5 text-[#5c5955] hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors text-xs flex items-center gap-1"
                     title="Clear text"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -733,7 +733,7 @@ export default function TextToSpeechPage() {
                   </button>
                   <button
                     onClick={copyText}
-                    className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200 rounded-lg transition-colors text-xs flex items-center gap-1"
+                    className="p-1.5 text-[#5c5955] hover:text-[#474542] hover:bg-[#e6e3dd] rounded-lg transition-colors text-xs flex items-center gap-1"
                     title="Copy text"
                   >
                     <Copy className="w-3.5 h-3.5" />
@@ -750,15 +750,15 @@ export default function TextToSpeechPage() {
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                   placeholder="Type or paste your text here... Zero character caps. Perfect for video voiceovers, audiobooks, presentations, and language learning."
-                  className="w-full h-full min-h-[260px] sm:min-h-[290px] p-5 focus:outline-none resize-none text-slate-800 text-base leading-relaxed placeholder:text-slate-300 font-normal bg-transparent"
+                  className="w-full h-full min-h-[260px] sm:min-h-[290px] p-5 focus:outline-none resize-none text-[#242322] text-base leading-relaxed placeholder:text-[#d6d3ce] font-normal bg-transparent"
                 />
               </div>
 
               {/* Animated Equalizer Wave (Active during playback/recording) */}
               {(isSpeaking || isRecording) && (
-                <div className="px-5 py-2.5 bg-indigo-50/80 border-t border-indigo-100 flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-indigo-700 text-xs font-bold">
-                    <Activity className="w-3.5 h-3.5 animate-spin text-indigo-600" />
+                <div className="px-5 py-2.5 bg-[#f5f4f1] border-t border-[#e6e3dd] flex items-center justify-between">
+                  <div className="flex items-center gap-2 text-[#b8322c] text-xs font-bold">
+                    <Activity className="w-3.5 h-3.5 animate-spin text-[#b8322c]" />
                     <span>
                       {isRecording ? `Recording Audio (${formatSeconds(recordingDuration)})` : 'Playing Speech...'}
                     </span>
@@ -767,7 +767,7 @@ export default function TextToSpeechPage() {
                     {[10, 20, 14, 28, 16, 24, 12, 26, 18, 14, 22, 12, 28, 16, 10].map((h, i) => (
                       <span
                         key={i}
-                        className="w-1 bg-indigo-600 rounded-full animate-pulse"
+                        className="w-1 bg-[#242322] rounded-full animate-pulse"
                         style={{
                           height: `${h}px`,
                           animationDelay: `${i * 70}ms`,
@@ -780,14 +780,14 @@ export default function TextToSpeechPage() {
               )}
 
               {/* Main Action Bar (Always Visible, Well-Spaced, Never Cut Off) */}
-              <div className="p-3 sm:p-4 bg-slate-50 border-t border-slate-200/90 flex flex-wrap items-center justify-between gap-3">
+              <div className="p-3 sm:p-4 bg-[#faf9f7] border-t border-[#e6e3dd] flex flex-wrap items-center justify-between gap-3">
                 {/* Prompter Toggle */}
                 <button
                   onClick={() => setPrompterMode(!prompterMode)}
                   className={`px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                     prompterMode
-                      ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'
+                      ? 'bg-[#242322] text-white shadow-sm'
+                      : 'bg-white border border-[#e6e3dd] text-[#474542] hover:bg-[#f5f4f1]'
                   }`}
                 >
                   <Radio className="w-3.5 h-3.5" />
@@ -799,7 +799,7 @@ export default function TextToSpeechPage() {
                   <button
                     onClick={handleStop}
                     disabled={!isSpeaking && !isPaused && !isRecording}
-                    className="p-2.5 rounded-xl bg-slate-200 text-slate-700 hover:bg-rose-100 hover:text-rose-600 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="p-2.5 rounded-xl bg-[#e6e3dd] text-[#474542] hover:bg-rose-100 hover:text-rose-600 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                     title="Stop playback"
                   >
                     <Square className="w-4 h-4 fill-current" />
@@ -809,7 +809,7 @@ export default function TextToSpeechPage() {
                   {isSpeaking ? (
                     <button
                       onClick={handlePause}
-                      className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm flex items-center gap-2 shadow-sm transition-all active:scale-95"
+                      className="px-5 py-2.5 rounded-xl bg-[#b8322c] hover:bg-[#a12a25] text-white font-bold text-sm flex items-center gap-2 shadow-sm transition-all active:scale-95 cursor-pointer"
                     >
                       <Pause className="w-4 h-4 fill-current" />
                       <span>Pause</span>
@@ -818,7 +818,7 @@ export default function TextToSpeechPage() {
                     <button
                       onClick={handlePlay}
                       disabled={!text.trim()}
-                      className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm flex items-center gap-2 shadow-sm transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="px-6 py-2.5 rounded-xl bg-[#242322] hover:bg-[#141413] text-white font-bold text-sm flex items-center gap-2 shadow-sm transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <Play className="w-4 h-4 fill-current" />
                       <span>{isPaused ? 'Resume' : 'Play Audio'}</span>
@@ -838,7 +838,7 @@ export default function TextToSpeechPage() {
                     <button
                       onClick={() => setShowRecordModal(true)}
                       disabled={!text.trim() || isProcessingAudio}
-                      className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center gap-2 shadow-sm transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="px-5 py-2.5 rounded-xl bg-[#242322] hover:bg-[#141413] text-white font-bold text-sm flex items-center gap-2 shadow-sm transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <Download className="w-4 h-4" />
                       <span>Download Audio</span>
@@ -853,20 +853,20 @@ export default function TextToSpeechPage() {
 
             {/* Generated Audio Card (Appears after recording) */}
             {recordedWavUrl && (
-              <div className="bg-emerald-50/70 border border-emerald-300 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+              <div className="bg-[#f0fdf4] border border-[#bbf7d0] rounded-[12px] p-4 sm:p-5 shadow-sm space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="p-2.5 bg-emerald-600 text-white rounded-xl shadow-sm">
+                    <div className="p-2.5 bg-[#242322] text-white rounded-xl shadow-sm">
                       <Music2 className="w-5 h-5" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <h4 className="font-bold text-emerald-950 text-sm">Audio File Ready</h4>
-                        <span className="text-[11px] font-bold bg-emerald-200 text-emerald-900 px-2 py-0.5 rounded-md">
+                        <h4 className="font-bold text-[#15803d] text-sm">Audio File Ready</h4>
+                        <span className="text-[11px] font-bold bg-emerald-200 text-[#15803d] px-2 py-0.5 rounded-md">
                           {recordedAudioSize}
                         </span>
                       </div>
-                      <p className="text-xs text-emerald-800">
+                      <p className="text-xs text-[#15803d]">
                         Universal 16-bit PCM WAV. Compatible with CapCut, Premiere, DaVinci & phone editors.
                       </p>
                     </div>
@@ -875,7 +875,7 @@ export default function TextToSpeechPage() {
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => triggerDownload(recordedWavUrl, 'wav')}
-                      className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all active:scale-95"
+                      className="px-4 py-2 rounded-xl bg-[#242322] hover:bg-[#141413] text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all active:scale-95"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>Save WAV</span>
@@ -883,7 +883,7 @@ export default function TextToSpeechPage() {
                     {recordedWebmUrl && (
                       <button
                         onClick={() => triggerDownload(recordedWebmUrl, 'webm')}
-                        className="px-3 py-2 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-100 text-emerald-900 font-semibold text-xs flex items-center gap-1 transition-colors"
+                        className="px-3 py-2 rounded-xl bg-white border border-[#bbf7d0] hover:bg-emerald-100 text-[#15803d] font-semibold text-xs flex items-center gap-1 transition-colors"
                         title="Download WebM format"
                       >
                         <Download className="w-3 h-3" />
@@ -893,12 +893,12 @@ export default function TextToSpeechPage() {
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-emerald-200">
+                <div className="pt-2 border-t border-[#bbf7d0]">
                   <audio
                     ref={audioPreviewRef}
                     src={recordedWavUrl}
                     controls
-                    className="w-full h-10 rounded-lg accent-emerald-600"
+                    className="w-full h-10 rounded-lg accent-[#c93b35]"
                   />
                 </div>
               </div>
@@ -907,22 +907,22 @@ export default function TextToSpeechPage() {
 
           {/* Right Column: Voice & Audio Settings (5 Cols) */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm space-y-5">
+            <div className="bg-white p-5 rounded-[12px] border border-[#e6e3dd] shadow-sm space-y-5">
               {/* Header */}
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                <h3 className="font-bold text-slate-800 flex items-center gap-2 text-sm">
-                  <Volume2 className="w-4 h-4 text-indigo-600" />
+              <div className="flex items-center justify-between pb-3 border-b border-[#e6e3dd]">
+                <h3 className="font-bold text-[#242322] flex items-center gap-2 text-sm">
+                  <Volume2 className="w-4 h-4 text-[#b8322c]" />
                   Voice & Accent Engine
                 </h3>
-                <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                <span className="text-xs font-semibold text-[#5c5955] bg-[#f5f4f1] px-2 py-0.5 rounded-md">
                   {voices.length} Voices Detected
                 </span>
               </div>
 
               {/* Accent / Region Filter Tabs (No Emojis) */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
-                  <Globe className="w-3 h-3 text-slate-400" />
+                <label className="text-xs font-bold text-[#5c5955] uppercase tracking-wider flex items-center gap-1">
+                  <Globe className="w-3 h-3 text-[#5c5955]" />
                   Filter by Accent / Region
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -940,8 +940,8 @@ export default function TextToSpeechPage() {
                       onClick={() => setLanguageFilter(tab.id)}
                       className={`text-xs px-2.5 py-1 rounded-lg font-semibold transition-all ${
                         languageFilter === tab.id
-                          ? 'bg-indigo-600 text-white shadow-sm'
-                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                          ? 'bg-[#242322] text-white shadow-sm'
+                          : 'bg-[#f5f4f1] text-[#474542] hover:bg-[#e6e3dd]'
                       }`}
                     >
                       {tab.label}
@@ -953,13 +953,13 @@ export default function TextToSpeechPage() {
               {/* Voice Search & Selector */}
               <div className="space-y-2">
                 <div className="relative">
-                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Search className="w-3.5 h-3.5 text-[#5c5955] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     value={searchVoiceQuery}
                     onChange={(e) => setSearchVoiceQuery(e.target.value)}
                     placeholder="Search voice name (e.g. Google, Natural, Siri)..."
-                    className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-indigo-500 bg-slate-50"
+                    className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-[#e6e3dd] text-xs focus:outline-none focus:border-[#242322] bg-[#faf9f7]"
                   />
                 </div>
 
@@ -967,7 +967,7 @@ export default function TextToSpeechPage() {
                   <select
                     value={selectedVoice}
                     onChange={(e) => setSelectedVoice(e.target.value)}
-                    className="w-full p-2.5 pr-8 rounded-xl border border-slate-200 focus:border-indigo-500 appearance-none bg-slate-50 font-medium text-slate-800 text-xs cursor-pointer"
+                    className="w-full p-2.5 pr-8 rounded-xl border border-[#e6e3dd] focus:border-[#242322] appearance-none bg-[#faf9f7] font-medium text-[#242322] text-xs cursor-pointer"
                   >
                     {filteredVoices.map((voice) => (
                       <option key={voice.name} value={voice.name}>
@@ -980,13 +980,13 @@ export default function TextToSpeechPage() {
                       </option>
                     )}
                   </select>
-                  <ChevronDown className="w-4 h-4 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <ChevronDown className="w-4 h-4 text-[#5c5955] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>
 
                 <button
                   onClick={handleTestVoice}
                   disabled={isTestingVoice || !selectedVoice}
-                  className="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-600 font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 border border-slate-200/80"
+                  className="w-full py-2 px-3 rounded-xl bg-[#f5f4f1] hover:bg-[#f5f4f1] hover:text-[#b8322c] text-[#474542] font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 border border-[#e6e3dd]"
                 >
                   <Headphones className="w-3.5 h-3.5" />
                   <span>{isTestingVoice ? 'Speaking sample...' : 'Test Selected Voice (1-sec sample)'}</span>
@@ -994,13 +994,13 @@ export default function TextToSpeechPage() {
               </div>
 
               {/* Speed / Rate */}
-              <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 space-y-2.5">
+              <div className="bg-[#faf9f7] p-3.5 rounded-xl border border-[#e6e3dd] space-y-2.5">
                 <div className="flex justify-between items-center text-xs">
-                  <label className="font-bold text-slate-700 flex items-center gap-1">
+                  <label className="font-bold text-[#474542] flex items-center gap-1">
                     <Zap className="w-3.5 h-3.5 text-amber-500" />
                     Reading Speed
                   </label>
-                  <span className="font-bold text-indigo-600 bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded text-xs">
+                  <span className="font-bold text-[#b8322c] bg-[#f5f4f1] border border-[#e6e3dd] px-2 py-0.5 rounded text-xs">
                     {rate.toFixed(2)}x
                   </span>
                 </div>
@@ -1012,7 +1012,7 @@ export default function TextToSpeechPage() {
                   step="0.05"
                   value={rate}
                   onChange={(e) => setRate(parseFloat(e.target.value))}
-                  className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                  className="w-full h-1.5 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
                 />
 
                 <div className="flex items-center justify-between gap-1 pt-0.5">
@@ -1022,8 +1022,8 @@ export default function TextToSpeechPage() {
                       onClick={() => setRate(s)}
                       className={`text-[11px] px-2 py-0.5 rounded font-bold transition-colors ${
                         rate === s
-                          ? 'bg-indigo-600 text-white'
-                          : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'
+                          ? 'bg-[#242322] text-white'
+                          : 'bg-white border border-[#e6e3dd] text-[#474542] hover:bg-[#f5f4f1]'
                       }`}
                     >
                       {s}x
@@ -1033,13 +1033,13 @@ export default function TextToSpeechPage() {
               </div>
 
               {/* Pitch */}
-              <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 space-y-2">
+              <div className="bg-[#faf9f7] p-3.5 rounded-xl border border-[#e6e3dd] space-y-2">
                 <div className="flex justify-between items-center text-xs">
-                  <label className="font-bold text-slate-700 flex items-center gap-1">
-                    <Sliders className="w-3.5 h-3.5 text-indigo-500" />
+                  <label className="font-bold text-[#474542] flex items-center gap-1">
+                    <Sliders className="w-3.5 h-3.5 text-[#b8322c]" />
                     Pitch Modulation
                   </label>
-                  <span className="font-bold text-indigo-600 text-xs">
+                  <span className="font-bold text-[#b8322c] text-xs">
                     {pitch < 0.9 ? 'Deeper' : pitch > 1.1 ? 'Higher' : 'Balanced'} ({pitch.toFixed(1)})
                   </span>
                 </div>
@@ -1051,21 +1051,21 @@ export default function TextToSpeechPage() {
                   step="0.1"
                   value={pitch}
                   onChange={(e) => setPitch(parseFloat(e.target.value))}
-                  className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                  className="w-full h-1.5 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
                 />
               </div>
 
               {/* Volume & Mute */}
-              <div className="flex items-center gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+              <div className="flex items-center gap-2.5 bg-[#faf9f7] p-3 rounded-xl border border-[#e6e3dd]">
                 <button
                   onClick={() => setIsMuted(!isMuted)}
-                  className="p-1.5 bg-white rounded-lg border border-slate-200 text-slate-600 hover:text-indigo-600 transition-colors"
+                  className="p-1.5 bg-white rounded-lg border border-[#e6e3dd] text-[#474542] hover:text-[#b8322c] transition-colors"
                   title={isMuted ? 'Unmute' : 'Mute'}
                 >
                   {isMuted ? <VolumeX className="w-4 h-4 text-rose-500" /> : <Volume2 className="w-4 h-4" />}
                 </button>
                 <div className="flex-1">
-                  <div className="flex justify-between text-[11px] font-semibold text-slate-500 mb-1">
+                  <div className="flex justify-between text-[11px] font-semibold text-[#5c5955] mb-1">
                     <span>Volume</span>
                     <span>{isMuted ? 'Muted' : `${Math.round(volume * 100)}%`}</span>
                   </div>
@@ -1077,7 +1077,7 @@ export default function TextToSpeechPage() {
                     disabled={isMuted}
                     value={volume}
                     onChange={(e) => setVolume(parseFloat(e.target.value))}
-                    className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600 disabled:opacity-40"
+                    className="w-full h-1.5 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35] disabled:opacity-40"
                   />
                 </div>
               </div>
@@ -1091,7 +1091,7 @@ export default function TextToSpeechPage() {
                   setIsMuted(false);
                   toast.success('Settings reset.');
                 }}
-                className="w-full py-2 rounded-xl border border-slate-200 text-slate-500 font-semibold text-xs hover:bg-slate-50 hover:text-slate-700 transition-colors flex items-center justify-center gap-1.5"
+                className="w-full py-2 rounded-xl border border-[#e6e3dd] text-[#5c5955] font-semibold text-xs hover:bg-[#faf9f7] hover:text-[#474542] transition-colors flex items-center justify-center gap-1.5"
               >
                 <RefreshCcw className="w-3.5 h-3.5" />
                 Reset Parameters
@@ -1099,12 +1099,12 @@ export default function TextToSpeechPage() {
             </div>
 
             {/* Quick Benefits */}
-            <div className="bg-slate-50 rounded-2xl border border-slate-200/90 p-4 space-y-2.5">
-              <div className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+            <div className="bg-[#faf9f7] rounded-[12px] border border-[#e6e3dd] p-4 space-y-2.5">
+              <div className="text-xs font-bold text-[#474542] flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
                 <span>Private & Unlimited</span>
               </div>
-              <ul className="space-y-1.5 text-xs text-slate-600">
+              <ul className="space-y-1.5 text-xs text-[#474542]">
                 <li className="flex items-start gap-1.5">
                   <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                   <span>Zero character limits or word caps.</span>
@@ -1125,56 +1125,56 @@ export default function TextToSpeechPage() {
         {/* Modal: Audio Download Instructions */}
         {showRecordModal && (
           <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150">
-            <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-5">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div className="bg-white rounded-[12px] max-w-md w-full p-6 shadow-xl border border-[#e6e3dd] space-y-5">
+              <div className="flex items-center justify-between pb-3 border-b border-[#e6e3dd]">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 bg-emerald-100 text-emerald-700 rounded-xl">
+                  <div className="p-2 bg-emerald-100 text-[#15803d] rounded-xl">
                     <Download className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-slate-900 text-base">Export Audio (.WAV)</h3>
-                    <p className="text-xs text-slate-500">Record high-definition audio directly in browser</p>
+                    <h3 className="font-bold text-[#242322] text-base">Export Audio (.WAV)</h3>
+                    <p className="text-xs text-[#5c5955]">Record high-definition audio directly in browser</p>
                   </div>
                 </div>
                 <button
                   onClick={() => setShowRecordModal(false)}
-                  className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg text-sm"
+                  className="p-1.5 text-[#5c5955] hover:text-[#474542] rounded-lg text-sm"
                 >
                   ✕
                 </button>
               </div>
 
-              <div className="space-y-3 text-xs text-slate-600">
-                <p className="font-semibold text-slate-700">Follow these 2 steps in the browser prompt:</p>
-                <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80 space-y-2">
+              <div className="space-y-3 text-xs text-[#474542]">
+                <p className="font-semibold text-[#474542]">Follow these 2 steps in the browser prompt:</p>
+                <div className="p-3 bg-[#faf9f7] rounded-xl border border-[#e6e3dd] space-y-2">
                   <div className="flex items-start gap-2">
-                    <span className="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">
+                    <span className="w-5 h-5 rounded-full bg-[#242322] text-white flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">
                       1
                     </span>
                     <span>Select <strong>"This Tab"</strong> (or Current Tab).</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <span className="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">
+                    <span className="w-5 h-5 rounded-full bg-[#242322] text-white flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">
                       2
                     </span>
                     <span>Toggle <strong>"Share tab audio"</strong> to ON.</span>
                   </div>
                 </div>
-                <p className="text-[11px] text-slate-500 leading-relaxed">
+                <p className="text-[11px] text-[#5c5955] leading-relaxed">
                   Speech will play and capture automatically. Once finished, your <strong>.WAV</strong> file will download instantly.
                 </p>
               </div>
 
-              <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
+              <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-[#e6e3dd]">
                 <button
                   onClick={() => setShowRecordModal(false)}
-                  className="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 font-semibold text-xs transition-colors"
+                  className="px-4 py-2 rounded-xl text-[#474542] hover:bg-[#f5f4f1] font-semibold text-xs transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={startRecordingSession}
-                  className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all active:scale-95 flex items-center gap-1.5"
+                  className="px-5 py-2 rounded-xl bg-[#242322] hover:bg-[#141413] text-white font-bold text-xs shadow-sm transition-all active:scale-95 flex items-center gap-1.5"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Start & Download</span>
@@ -1185,48 +1185,48 @@ export default function TextToSpeechPage() {
         )}
 
         {/* Creator Guide Section (No Emojis, Clean Layout) */}
-        <div className="mt-8 bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-6">
+        <div className="mt-8 bg-white rounded-[12px] border border-[#e6e3dd] p-6 sm:p-8 shadow-sm space-y-6">
           <div>
-            <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-100">
+            <span className="text-xs font-bold text-[#b8322c] uppercase tracking-wider bg-[#f5f4f1] px-2.5 py-1 rounded-md border border-[#e6e3dd]">
               Creator Workflow
             </span>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#242322] mt-2">
               Using Text to Speech for Video Production & Monetization
             </h2>
-            <p className="text-slate-600 text-xs sm:text-sm mt-1 max-w-3xl leading-relaxed">
+            <p className="text-[#474542] text-xs sm:text-sm mt-1 max-w-3xl leading-relaxed">
               Build faceless YouTube channels, high-retention Shorts, and automated audiobooks with zero external microphone equipment.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-4 bg-slate-50 rounded-xl border border-slate-200/80 space-y-2">
-              <div className="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center">
+            <div className="p-4 bg-[#faf9f7] rounded-xl border border-[#e6e3dd] space-y-2">
+              <div className="w-8 h-8 rounded-lg bg-[#f5f4f1] text-[#b8322c] flex items-center justify-center">
                 <Smartphone className="w-4 h-4" />
               </div>
-              <h3 className="font-bold text-slate-800 text-sm">Short-Form Pacing</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <h3 className="font-bold text-[#242322] text-sm">Short-Form Pacing</h3>
+              <p className="text-xs text-[#474542] leading-relaxed">
                 Short-form video retention drops when narration is slow. Setting the reading speed between{' '}
                 <strong>1.1x and 1.25x</strong> maintains engagement above 75%, helping satisfy algorithmic benchmarks.
               </p>
             </div>
 
-            <div className="p-4 bg-slate-50 rounded-xl border border-slate-200/80 space-y-2">
+            <div className="p-4 bg-[#faf9f7] rounded-xl border border-[#e6e3dd] space-y-2">
               <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">
                 <Video className="w-4 h-4" />
               </div>
-              <h3 className="font-bold text-slate-800 text-sm">Monetization Compliance</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <h3 className="font-bold text-[#242322] text-sm">Monetization Compliance</h3>
+              <p className="text-xs text-[#474542] leading-relaxed">
                 YouTube approves monetization for synthetic voices when accompanied by original scripting, relevant
                 B-roll footage, and dynamic editing rather than static slides.
               </p>
             </div>
 
-            <div className="p-4 bg-slate-50 rounded-xl border border-slate-200/80 space-y-2">
-              <div className="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center">
+            <div className="p-4 bg-[#faf9f7] rounded-xl border border-[#e6e3dd] space-y-2">
+              <div className="w-8 h-8 rounded-lg bg-[#f5f4f1] text-[#b8322c] flex items-center justify-center">
                 <ShieldCheck className="w-4 h-4" />
               </div>
-              <h3 className="font-bold text-slate-800 text-sm">Local Client-Side Privacy</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <h3 className="font-bold text-[#242322] text-sm">Local Client-Side Privacy</h3>
+              <p className="text-xs text-[#474542] leading-relaxed">
                 Unlike cloud TTS vendors that train on user inputs, FileZenith processes everything locally inside your
                 browser sandbox. No manuscripts or proprietary notes leave your machine.
               </p>
@@ -1235,14 +1235,14 @@ export default function TextToSpeechPage() {
         </div>
 
         {/* FAQ Accordion */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-4">
+        <div className="bg-white rounded-[12px] border border-[#e6e3dd] p-6 sm:p-8 shadow-sm space-y-4">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 bg-indigo-100 text-indigo-700 rounded-xl">
+            <div className="p-2 bg-[#f5f4f1] text-[#b8322c] rounded-xl">
               <HelpCircle className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-slate-900">Frequently Asked Questions</h3>
-              <p className="text-xs text-slate-500">Audio export, character limits, and commercial usage</p>
+              <h3 className="text-lg font-bold text-[#242322]">Frequently Asked Questions</h3>
+              <p className="text-xs text-[#5c5955]">Audio export, character limits, and commercial usage</p>
             </div>
           </div>
 
@@ -1271,21 +1271,21 @@ export default function TextToSpeechPage() {
             ].map((faq, idx) => (
               <div
                 key={idx}
-                className="border border-slate-200/80 rounded-xl overflow-hidden transition-colors"
+                className="border border-[#e6e3dd] rounded-xl overflow-hidden transition-colors"
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full p-4 text-left font-bold text-slate-800 text-xs sm:text-sm flex items-center justify-between gap-3 hover:bg-slate-50 transition-colors"
+                  className="w-full p-4 text-left font-bold text-[#242322] text-xs sm:text-sm flex items-center justify-between gap-3 hover:bg-[#faf9f7] transition-colors"
                 >
                   <span>{faq.q}</span>
                   <ChevronDown
-                    className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${
-                      openFaq === idx ? 'rotate-180 text-indigo-600' : ''
+                    className={`w-4 h-4 text-[#5c5955] shrink-0 transition-transform duration-200 ${
+                      openFaq === idx ? 'rotate-180 text-[#b8322c]' : ''
                     }`}
                   />
                 </button>
                 {openFaq === idx && (
-                  <div className="p-4 pt-0 text-slate-600 text-xs leading-relaxed border-t border-slate-100 bg-slate-50/50">
+                  <div className="p-4 pt-0 text-[#474542] text-xs leading-relaxed border-t border-[#e6e3dd] bg-[#faf9f7]">
                     {faq.a}
                   </div>
                 )}

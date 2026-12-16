@@ -85,18 +85,18 @@ export default function JPGToPNGPage() {
     >
       <div className="max-w-4xl mx-auto space-y-8">
         {!files.length ? (
-          <div className="p-8 sm:p-12 border-2 border-dashed border-slate-300 hover:border-indigo-500 rounded-3xl bg-slate-50/50 hover:bg-slate-50 transition-all text-center space-y-4">
-            <div className="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto shadow-sm">
+          <div className="p-8 sm:p-12 border-2 border-dashed border-[#d6d2ca] hover:border-[#242322] rounded-[14px] bg-[#faf9f7] hover:bg-[#faf9f7] transition-all text-center space-y-4">
+            <div className="w-16 h-16 rounded-[12px] bg-[#f5f4f1] text-[#b8322c] flex items-center justify-center mx-auto shadow-sm">
               <Upload className="w-8 h-8" />
             </div>
             <div>
-              <h3 className="text-xl font-black text-slate-900">Upload JPG Images to Convert to PNG</h3>
-              <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+              <h3 className="text-xl font-black text-[#242322]">Upload JPG Images to Convert to PNG</h3>
+              <p className="text-xs text-[#5c5955] mt-1 max-w-sm mx-auto">
                 Select single or multiple JPG files. Convert instantly to lossless PNG format.
               </p>
             </div>
 
-            <label className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-md transition-all cursor-pointer">
+            <label className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-sm shadow-md transition-all cursor-pointer">
               <FileImage className="w-4 h-4" />
               <span>Select Images (All Formats)</span>
               <input type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif,.gif,.bmp,.avif,*" multiple onChange={handleFileChange} className="hidden" />
@@ -104,13 +104,13 @@ export default function JPGToPNGPage() {
           </div>
         ) : (
           <div className="space-y-6">
-            <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-6">
-              <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-                <div className="flex items-center gap-2 text-slate-900 font-extrabold text-sm">
-                  <Layers className="w-4 h-4 text-indigo-600" />
+            <div className="bg-white p-6 rounded-[14px] border border-[#e6e3dd] shadow-sm space-y-6">
+              <div className="flex items-center justify-between pb-4 border-b border-[#e6e3dd]">
+                <div className="flex items-center gap-2 text-[#242322] font-extrabold text-sm">
+                  <Layers className="w-4 h-4 text-[#b8322c]" />
                   <span>Selected {files.length} Image File(s)</span>
                 </div>
-                <label className="text-xs text-indigo-600 hover:text-indigo-700 font-bold cursor-pointer">
+                <label className="text-xs text-[#b8322c] hover:text-[#b8322c] font-bold cursor-pointer">
                   + Add More Files
                   <input type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif,.gif,.bmp,.avif,*" multiple onChange={handleFileChange} className="hidden" />
                 </label>
@@ -119,7 +119,7 @@ export default function JPGToPNGPage() {
               <button
                 onClick={handleConvert}
                 disabled={isProcessing}
-                className="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+                className="w-full py-4 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-sm shadow-md transition-all flex items-center justify-center gap-2"
               >
                 {isProcessing ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                 <span>Convert JPG to PNG Now</span>
@@ -128,24 +128,24 @@ export default function JPGToPNGPage() {
 
             {/* Converted Downloads List */}
             {converted.length > 0 && (
-              <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
-                <h4 className="text-sm font-extrabold text-slate-900">Converted PNG Files ({converted.length})</h4>
+              <div className="bg-white p-6 rounded-[14px] border border-[#e6e3dd] shadow-sm space-y-4">
+                <h4 className="text-sm font-extrabold text-[#242322]">Converted PNG Files ({converted.length})</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {converted.map((item, idx) => (
                     <div
                       key={idx}
-                      className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3"
+                      className="p-4 rounded-[12px] bg-[#faf9f7] border border-[#e6e3dd] flex items-center justify-between gap-3"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <img src={item.dataUrl} alt="Thumbnail" className="w-12 h-12 object-cover rounded-xl border border-slate-200 bg-white" />
+                        <img src={item.dataUrl} alt="Thumbnail" className="w-12 h-12 object-cover rounded-xl border border-[#e6e3dd] bg-white" />
                         <div className="min-w-0">
-                          <p className="text-xs font-bold text-slate-900 truncate">{item.originalName}</p>
-                          <p className="text-[11px] text-slate-500">{(item.size / 1024).toFixed(1)} KB</p>
+                          <p className="text-xs font-bold text-[#242322] truncate">{item.originalName}</p>
+                          <p className="text-[11px] text-[#5c5955]">{(item.size / 1024).toFixed(1)} KB</p>
                         </div>
                       </div>
                       <button
                         onClick={() => handleDownloadSingle(item)}
-                        className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm flex items-center gap-1.5"
+                        className="px-3.5 py-2 rounded-xl bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-xs shadow-sm flex items-center gap-1.5"
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span>Download</span>

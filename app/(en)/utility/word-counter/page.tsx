@@ -146,50 +146,50 @@ export default function WordCounterPage() {
       subtitle="Count words, characters, sentences, paragraphs, reading speed, keyword density, Flesch readability, and social media post limits in real time."
       badgeText="Pro Text Engine"
     >
-      <div className="space-y-6 pb-24 md:pb-6 text-slate-900">
+      <div className="space-y-6 pb-24 md:pb-6 text-[#242322]">
         {/* Metric Cards Banner */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-          <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-md space-y-1">
-            <div className="flex items-center justify-between text-xs font-black uppercase text-slate-500">
-              <span className="flex items-center gap-1.5"><Type className="w-4 h-4 text-indigo-600" /> Words</span>
+          <div className="bg-white p-5 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-1">
+            <div className="flex items-center justify-between text-xs font-black uppercase text-[#5c5955]">
+              <span className="flex items-center gap-1.5"><Type className="w-4 h-4 text-[#b8322c]" /> Words</span>
             </div>
-            <div className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">{stats.words.toLocaleString()}</div>
-            <div className="text-[11px] font-bold text-slate-400">Total Word Tokens</div>
+            <div className="text-3xl sm:text-4xl font-black text-[#242322] tracking-tight">{stats.words.toLocaleString()}</div>
+            <div className="text-[11px] font-bold text-[#5c5955]">Total Word Tokens</div>
           </div>
 
-          <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-md space-y-1">
-            <div className="flex items-center justify-between text-xs font-black uppercase text-slate-500">
+          <div className="bg-white p-5 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-1">
+            <div className="flex items-center justify-between text-xs font-black uppercase text-[#5c5955]">
               <span className="flex items-center gap-1.5"><Hash className="w-4 h-4 text-emerald-600" /> Characters</span>
             </div>
-            <div className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">{stats.charactersWithSpaces.toLocaleString()}</div>
-            <div className="text-[11px] font-bold text-slate-400">No Spaces: {stats.charactersWithoutSpaces.toLocaleString()}</div>
+            <div className="text-3xl sm:text-4xl font-black text-[#242322] tracking-tight">{stats.charactersWithSpaces.toLocaleString()}</div>
+            <div className="text-[11px] font-bold text-[#5c5955]">No Spaces: {stats.charactersWithoutSpaces.toLocaleString()}</div>
           </div>
 
-          <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-md space-y-1">
-            <div className="flex items-center justify-between text-xs font-black uppercase text-slate-500">
+          <div className="bg-white p-5 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-1">
+            <div className="flex items-center justify-between text-xs font-black uppercase text-[#5c5955]">
               <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-amber-500" /> Reading Time</span>
             </div>
-            <div className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">~{stats.readingTimeMinutes} min</div>
-            <div className="text-[11px] font-bold text-slate-400">Speaking: ~{stats.speakingTimeMinutes} min</div>
+            <div className="text-3xl sm:text-4xl font-black text-[#242322] tracking-tight">~{stats.readingTimeMinutes} min</div>
+            <div className="text-[11px] font-bold text-[#5c5955]">Speaking: ~{stats.speakingTimeMinutes} min</div>
           </div>
 
-          <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-md space-y-1">
-            <div className="flex items-center justify-between text-xs font-black uppercase text-slate-500">
-              <span className="flex items-center gap-1.5"><BarChart2 className="w-4 h-4 text-purple-600" /> Readability</span>
+          <div className="bg-white p-5 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-1">
+            <div className="flex items-center justify-between text-xs font-black uppercase text-[#5c5955]">
+              <span className="flex items-center gap-1.5"><BarChart2 className="w-4 h-4 text-[#b8322c]" /> Readability</span>
             </div>
             <div className="text-2xl sm:text-3xl font-black text-rose-600 tracking-tight">{stats.fleschScore} / 100</div>
-            <div className="text-[11px] font-bold text-slate-400 truncate">{stats.readabilityLabel}</div>
+            <div className="text-[11px] font-bold text-[#5c5955] truncate">{stats.readabilityLabel}</div>
           </div>
         </div>
 
         {/* Text Area Main Container */}
-        <div className="bg-white p-4 sm:p-6 rounded-3xl border border-slate-200 shadow-md space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+        <div className="bg-white p-4 sm:p-6 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#e6e3dd]">
             <div className="flex items-center gap-1.5 flex-wrap">
               <button
                 type="button"
                 onClick={handlePaste}
-                className="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-extrabold text-xs flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-[#f5f4f1] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[#b8322c] font-extrabold text-xs flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer"
               >
                 <Clipboard className="w-3.5 h-3.5" />
                 <span>Paste</span>
@@ -198,7 +198,7 @@ export default function WordCounterPage() {
                 type="button"
                 onClick={handleCopy}
                 disabled={!text}
-                className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 border border-slate-200 text-slate-800 font-extrabold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-[#f5f4f1] hover:bg-[#e6e3dd] disabled:opacity-40 border border-[#e6e3dd] text-[#242322] font-extrabold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
               >
                 <Copy className="w-3.5 h-3.5" />
                 <span>Copy</span>
@@ -215,13 +215,13 @@ export default function WordCounterPage() {
             </div>
 
             {/* Extended Case Converters */}
-            <div className="flex items-center gap-1 flex-wrap text-xs font-bold bg-slate-100 p-1 rounded-xl border border-slate-200">
-              <span className="text-[10px] font-black text-slate-500 uppercase px-1">Case:</span>
-              <button type="button" onClick={() => transformCase('upper')} className="px-2 py-0.5 rounded-lg bg-white font-black hover:bg-slate-200 cursor-pointer">UPPER</button>
-              <button type="button" onClick={() => transformCase('lower')} className="px-2 py-0.5 rounded-lg bg-white font-black hover:bg-slate-200 cursor-pointer">lower</button>
-              <button type="button" onClick={() => transformCase('title')} className="px-2 py-0.5 rounded-lg bg-white font-black hover:bg-slate-200 cursor-pointer">Title</button>
-              <button type="button" onClick={() => transformCase('camel')} className="px-2 py-0.5 rounded-lg bg-white font-black hover:bg-slate-200 cursor-pointer">camelCase</button>
-              <button type="button" onClick={() => transformCase('snake')} className="px-2 py-0.5 rounded-lg bg-white font-black hover:bg-slate-200 cursor-pointer">snake_case</button>
+            <div className="flex items-center gap-1 flex-wrap text-xs font-bold bg-[#f5f4f1] p-1 rounded-xl border border-[#e6e3dd]">
+              <span className="text-[10px] font-black text-[#5c5955] uppercase px-1">Case:</span>
+              <button type="button" onClick={() => transformCase('upper')} className="px-2 py-0.5 rounded-lg bg-white font-black hover:bg-[#e6e3dd] cursor-pointer">UPPER</button>
+              <button type="button" onClick={() => transformCase('lower')} className="px-2 py-0.5 rounded-lg bg-white font-black hover:bg-[#e6e3dd] cursor-pointer">lower</button>
+              <button type="button" onClick={() => transformCase('title')} className="px-2 py-0.5 rounded-lg bg-white font-black hover:bg-[#e6e3dd] cursor-pointer">Title</button>
+              <button type="button" onClick={() => transformCase('camel')} className="px-2 py-0.5 rounded-lg bg-white font-black hover:bg-[#e6e3dd] cursor-pointer">camelCase</button>
+              <button type="button" onClick={() => transformCase('snake')} className="px-2 py-0.5 rounded-lg bg-white font-black hover:bg-[#e6e3dd] cursor-pointer">snake_case</button>
             </div>
           </div>
 
@@ -231,13 +231,13 @@ export default function WordCounterPage() {
               value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder="Type or paste your text snippet here to measure words, character breakdown, social media limits, reading speed, and SEO density in real time..."
-              className="w-full p-4 sm:p-5 rounded-2xl border border-slate-300 bg-white text-slate-900 font-bold text-sm sm:text-base leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-2xs placeholder:text-slate-400 font-medium"
+              className="w-full p-4 sm:p-5 rounded-[12px] border border-[#d6d2ca] bg-white text-[#242322] font-bold text-sm sm:text-base leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#242322]/15 shadow-2xs placeholder:text-[#5c5955] font-medium"
             />
             {!text && (
               <button
                 type="button"
                 onClick={handlePaste}
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm shadow-lg flex items-center gap-2 transition-all cursor-pointer"
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-5 py-3 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-xs sm:text-sm shadow-lg flex items-center gap-2 transition-all cursor-pointer"
               >
                 <Clipboard className="w-4 h-4" />
                 <span>Paste Text from Clipboard</span>
@@ -247,58 +247,58 @@ export default function WordCounterPage() {
         </div>
 
         {/* Detailed Character Breakdown Grid */}
-        <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-md space-y-4">
-          <h3 className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
-            <Layers className="w-4 h-4 text-indigo-600" /> Detailed Character & Symbol Breakdown
+        <div className="bg-white p-5 sm:p-6 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-4">
+          <h3 className="text-xs font-black uppercase tracking-wider text-[#242322] flex items-center gap-2">
+            <Layers className="w-4 h-4 text-[#b8322c]" /> Detailed Character & Symbol Breakdown
           </h3>
 
           <div className="grid grid-cols-2 sm:grid-cols-6 gap-3 text-xs">
-            <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 text-center">
-              <span className="text-[10px] font-bold text-slate-500 block uppercase">Letters (A-Z)</span>
-              <strong className="text-base font-black text-slate-900">{stats.letters}</strong>
+            <div className="p-3 bg-[#faf9f7] rounded-[12px] border border-[#e6e3dd] text-center">
+              <span className="text-[10px] font-bold text-[#5c5955] block uppercase">Letters (A-Z)</span>
+              <strong className="text-base font-black text-[#242322]">{stats.letters}</strong>
             </div>
-            <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 text-center">
-              <span className="text-[10px] font-bold text-slate-500 block uppercase">Digits (0-9)</span>
-              <strong className="text-base font-black text-slate-900">{stats.digits}</strong>
+            <div className="p-3 bg-[#faf9f7] rounded-[12px] border border-[#e6e3dd] text-center">
+              <span className="text-[10px] font-bold text-[#5c5955] block uppercase">Digits (0-9)</span>
+              <strong className="text-base font-black text-[#242322]">{stats.digits}</strong>
             </div>
-            <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 text-center">
-              <span className="text-[10px] font-bold text-slate-500 block uppercase">Spaces</span>
-              <strong className="text-base font-black text-slate-900">{stats.spaces}</strong>
+            <div className="p-3 bg-[#faf9f7] rounded-[12px] border border-[#e6e3dd] text-center">
+              <span className="text-[10px] font-bold text-[#5c5955] block uppercase">Spaces</span>
+              <strong className="text-base font-black text-[#242322]">{stats.spaces}</strong>
             </div>
-            <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 text-center">
-              <span className="text-[10px] font-bold text-slate-500 block uppercase">Symbols</span>
-              <strong className="text-base font-black text-slate-900">{stats.symbols}</strong>
+            <div className="p-3 bg-[#faf9f7] rounded-[12px] border border-[#e6e3dd] text-center">
+              <span className="text-[10px] font-bold text-[#5c5955] block uppercase">Symbols</span>
+              <strong className="text-base font-black text-[#242322]">{stats.symbols}</strong>
             </div>
-            <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 text-center">
-              <span className="text-[10px] font-bold text-slate-500 block uppercase">Sentences</span>
-              <strong className="text-base font-black text-slate-900">{stats.sentences}</strong>
+            <div className="p-3 bg-[#faf9f7] rounded-[12px] border border-[#e6e3dd] text-center">
+              <span className="text-[10px] font-bold text-[#5c5955] block uppercase">Sentences</span>
+              <strong className="text-base font-black text-[#242322]">{stats.sentences}</strong>
             </div>
-            <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 text-center">
-              <span className="text-[10px] font-bold text-slate-500 block uppercase">Paragraphs</span>
-              <strong className="text-base font-black text-slate-900">{stats.paragraphs}</strong>
+            <div className="p-3 bg-[#faf9f7] rounded-[12px] border border-[#e6e3dd] text-center">
+              <span className="text-[10px] font-bold text-[#5c5955] block uppercase">Paragraphs</span>
+              <strong className="text-base font-black text-[#242322]">{stats.paragraphs}</strong>
             </div>
           </div>
         </div>
 
         {/* Social Media Character Progress Gauges */}
-        <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-md space-y-4">
-          <h3 className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
+        <div className="bg-white p-5 sm:p-6 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-4">
+          <h3 className="text-xs font-black uppercase tracking-wider text-[#242322] flex items-center gap-2">
             <Share2 className="w-4 h-4 text-rose-600" /> Social Media & SEO Limit Progress
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             {/* Twitter */}
-            <div className="space-y-1 p-3 bg-slate-50 rounded-2xl border border-slate-200">
-              <div className="flex justify-between font-extrabold text-slate-900">
+            <div className="space-y-1 p-3 bg-[#faf9f7] rounded-[12px] border border-[#e6e3dd]">
+              <div className="flex justify-between font-extrabold text-[#242322]">
                 <span>Twitter / X (280 chars)</span>
-                <span className={stats.charactersWithSpaces > 280 ? 'text-rose-600' : 'text-slate-600'}>
+                <span className={stats.charactersWithSpaces > 280 ? 'text-rose-600' : 'text-[#474542]'}>
                   {stats.charactersWithSpaces} / 280
                 </span>
               </div>
-              <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+              <div className="w-full bg-[#e6e3dd] h-2 rounded-full overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all ${
-                    stats.charactersWithSpaces > 280 ? 'bg-rose-600' : 'bg-sky-500'
+                    stats.charactersWithSpaces > 280 ? 'bg-rose-600' : 'bg-[#242322]'
                   }`}
                   style={{ width: `${stats.social.twitterPct}%` }}
                 />
@@ -306,17 +306,17 @@ export default function WordCounterPage() {
             </div>
 
             {/* Instagram Bio */}
-            <div className="space-y-1 p-3 bg-slate-50 rounded-2xl border border-slate-200">
-              <div className="flex justify-between font-extrabold text-slate-900">
+            <div className="space-y-1 p-3 bg-[#faf9f7] rounded-[12px] border border-[#e6e3dd]">
+              <div className="flex justify-between font-extrabold text-[#242322]">
                 <span>Instagram Bio (150 chars)</span>
-                <span className={stats.charactersWithSpaces > 150 ? 'text-rose-600' : 'text-slate-600'}>
+                <span className={stats.charactersWithSpaces > 150 ? 'text-rose-600' : 'text-[#474542]'}>
                   {stats.charactersWithSpaces} / 150
                 </span>
               </div>
-              <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+              <div className="w-full bg-[#e6e3dd] h-2 rounded-full overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all ${
-                    stats.charactersWithSpaces > 150 ? 'bg-rose-600' : 'bg-purple-500'
+                    stats.charactersWithSpaces > 150 ? 'bg-rose-600' : 'bg-[#242322]'
                   }`}
                   style={{ width: `${stats.social.igBioPct}%` }}
                 />
@@ -324,25 +324,25 @@ export default function WordCounterPage() {
             </div>
 
             {/* LinkedIn Post */}
-            <div className="space-y-1 p-3 bg-slate-50 rounded-2xl border border-slate-200">
-              <div className="flex justify-between font-extrabold text-slate-900">
+            <div className="space-y-1 p-3 bg-[#faf9f7] rounded-[12px] border border-[#e6e3dd]">
+              <div className="flex justify-between font-extrabold text-[#242322]">
                 <span>LinkedIn Post (3,000 chars)</span>
                 <span>{stats.charactersWithSpaces} / 3,000</span>
               </div>
-              <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
-                <div className="bg-indigo-600 h-full rounded-full transition-all" style={{ width: `${stats.social.linkedInPct}%` }} />
+              <div className="w-full bg-[#e6e3dd] h-2 rounded-full overflow-hidden">
+                <div className="bg-[#242322] h-full rounded-full transition-all" style={{ width: `${stats.social.linkedInPct}%` }} />
               </div>
             </div>
 
             {/* Meta Description */}
-            <div className="space-y-1 p-3 bg-slate-50 rounded-2xl border border-slate-200">
-              <div className="flex justify-between font-extrabold text-slate-900">
+            <div className="space-y-1 p-3 bg-[#faf9f7] rounded-[12px] border border-[#e6e3dd]">
+              <div className="flex justify-between font-extrabold text-[#242322]">
                 <span>SEO Meta Description (160 chars)</span>
                 <span className={stats.charactersWithSpaces > 160 ? 'text-rose-600' : 'text-emerald-600'}>
                   {stats.charactersWithSpaces} / 160
                 </span>
               </div>
-              <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+              <div className="w-full bg-[#e6e3dd] h-2 rounded-full overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all ${
                     stats.charactersWithSpaces > 160 ? 'bg-amber-500' : 'bg-emerald-500'
@@ -356,19 +356,19 @@ export default function WordCounterPage() {
 
         {/* Keyword Density Table */}
         {stats.topKeywords.length > 0 && (
-          <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-md space-y-4">
-            <h3 className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-indigo-600" /> Top Keyword Density Map
+          <div className="bg-white p-5 sm:p-6 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-4">
+            <h3 className="text-xs font-black uppercase tracking-wider text-[#242322] flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[#b8322c]" /> Top Keyword Density Map
             </h3>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {stats.topKeywords.map((kw, idx) => (
-                <div key={idx} className="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-1 text-xs">
-                  <div className="flex justify-between font-black text-slate-900">
+                <div key={idx} className="p-3 bg-[#faf9f7] rounded-[12px] border border-[#e6e3dd] space-y-1 text-xs">
+                  <div className="flex justify-between font-black text-[#242322]">
                     <span className="capitalize truncate">{kw.word}</span>
-                    <span className="text-indigo-600">{kw.count}×</span>
+                    <span className="text-[#b8322c]">{kw.count}×</span>
                   </div>
-                  <div className="text-[10px] text-slate-500 font-bold">Density: {kw.densityPercentage}%</div>
+                  <div className="text-[10px] text-[#5c5955] font-bold">Density: {kw.densityPercentage}%</div>
                 </div>
               ))}
             </div>

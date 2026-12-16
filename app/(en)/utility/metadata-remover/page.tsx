@@ -140,15 +140,15 @@ export default function MetadataRemoverPage() {
       subtitle="Inspect exact GPS coordinates, camera optics & AI-generated signatures. Scrub all hidden tracking metadata from photos and documents 100% in-browser."
       badgeText="Zero-Leak Metadata Sanitizer"
     >
-      <div className="space-y-6 text-slate-800">
+      <div className="space-y-6 text-[#242322]">
         {/* Privacy Alert Banner */}
-        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
+        <div className="p-4 rounded-[12px] bg-[#f0fdf4] border border-[#bbf7d0] flex items-start gap-3">
           <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-          <div className="text-xs text-emerald-950 space-y-1">
+          <div className="text-xs text-[#15803d] space-y-1">
             <p className="font-bold">
               Why Inspecting &amp; Stripping Metadata Protects Your Identity
             </p>
-            <p className="text-emerald-800 leading-relaxed">
+            <p className="text-[#15803d] leading-relaxed">
               Camera photos and smartphone screenshots embed your exact GPS home coordinates, device model, editing software, and timestamps. FileZenith extracts and displays every hidden byte locally, letting you erase them before sharing online.
             </p>
           </div>
@@ -156,7 +156,7 @@ export default function MetadataRemoverPage() {
 
         {/* Upload Box */}
         {!file ? (
-          <div className="border-2 border-dashed border-slate-300 rounded-3xl p-8 sm:p-14 text-center bg-white hover:border-indigo-400 transition-colors cursor-pointer relative shadow-sm">
+          <div className="border-2 border-dashed border-[#d6d2ca] rounded-[14px] p-8 sm:p-14 text-center bg-white hover:border-[#242322] transition-colors cursor-pointer relative shadow-sm">
             <input
               type="file"
               accept="application/pdf, image/jpeg, image/png, image/webp"
@@ -164,38 +164,38 @@ export default function MetadataRemoverPage() {
               className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
             />
             <div className="max-w-md mx-auto space-y-3">
-              <div className="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <div className="w-14 h-14 mx-auto rounded-[12px] bg-[#f5f4f1] text-[#b8322c] flex items-center justify-center">
                 <UploadCloud className="w-7 h-7" />
               </div>
-              <h3 className="text-base sm:text-lg font-bold text-slate-900">
+              <h3 className="text-base sm:text-lg font-bold text-[#242322]">
                 Select Photo or Document to Inspect Metadata
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#5c5955]">
                 Supports JPG, PNG, WebP photos &amp; PDF files. Scans GPS, Camera EXIF &amp; AI-generation signatures.
               </p>
             </div>
           </div>
         ) : (
           /* File Information Header */
-          <div className="bg-white p-4 rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+          <div className="bg-white p-4 rounded-[12px] border border-[#e6e3dd] flex flex-wrap items-center justify-between gap-3 shadow-xs">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-xs uppercase">
+              <div className="w-10 h-10 rounded-xl bg-[#f5f4f1] text-[#b8322c] flex items-center justify-center font-bold text-xs uppercase">
                 {metaResult?.fileType === 'pdf' ? 'PDF' : 'IMG'}
               </div>
               <div>
-                <div className="font-bold text-xs sm:text-sm text-slate-900 truncate max-w-[240px] sm:max-w-md">
+                <div className="font-bold text-xs sm:text-sm text-[#242322] truncate max-w-[240px] sm:max-w-md">
                   {file.name}
                 </div>
-                <div className="text-[11px] text-slate-500">
+                <div className="text-[11px] text-[#5c5955]">
                   {metaResult?.specs.fileSizeFormatted} • {file.type || 'Binary'} •{' '}
-                  <span className="text-indigo-600 font-bold">
+                  <span className="text-[#b8322c] font-bold">
                     {metaResult?.rawAttributesCount || 0} Attributes Found
                   </span>
                 </div>
               </div>
             </div>
 
-            <label className="text-xs font-bold text-indigo-600 hover:text-indigo-800 cursor-pointer py-1.5 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors">
+            <label className="text-xs font-bold text-[#b8322c] hover:text-[#242322] cursor-pointer py-1.5 px-3 rounded-xl border border-[#e6e3dd] hover:bg-[#faf9f7] transition-colors">
               Upload Different File
               <input
                 type="file"
@@ -214,10 +214,10 @@ export default function MetadataRemoverPage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {/* GPS Stat */}
               <div
-                className={`p-4 rounded-2xl border flex items-center gap-3 ${
+                className={`p-4 rounded-[12px] border flex items-center gap-3 ${
                   metaResult.gps.hasGps
                     ? 'bg-rose-50 border-rose-200 text-rose-950'
-                    : 'bg-emerald-50 border-emerald-200 text-emerald-950'
+                    : 'bg-[#f0fdf4] border-[#bbf7d0] text-[#15803d]'
                 }`}
               >
                 <div
@@ -228,7 +228,7 @@ export default function MetadataRemoverPage() {
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#5c5955]">
                     GPS Geolocation
                   </div>
                   <div className="text-xs font-black">
@@ -239,11 +239,11 @@ export default function MetadataRemoverPage() {
 
               {/* AI Detection Stat */}
               <div
-                className={`p-4 rounded-2xl border flex items-center gap-3 ${
+                className={`p-4 rounded-[12px] border flex items-center gap-3 ${
                   metaResult.aiDetection.verdict === 'ai_generated'
                     ? 'bg-rose-50 border-rose-200 text-rose-950'
                     : metaResult.aiDetection.verdict === 'authentic_camera'
-                    ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+                    ? 'bg-[#f0fdf4] border-[#bbf7d0] text-[#15803d]'
                     : 'bg-amber-50 border-amber-200 text-amber-950'
                 }`}
               >
@@ -265,7 +265,7 @@ export default function MetadataRemoverPage() {
                   )}
                 </div>
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#5c5955]">
                     Authenticity &amp; AI
                   </div>
                   <div className="text-xs font-black truncate max-w-[180px]">
@@ -275,15 +275,15 @@ export default function MetadataRemoverPage() {
               </div>
 
               {/* Camera Hardware Stat */}
-              <div className="p-4 rounded-2xl bg-white border border-slate-200 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+              <div className="p-4 rounded-[12px] bg-white border border-[#e6e3dd] flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#f5f4f1] text-[#474542] flex items-center justify-center shrink-0">
                   <Camera className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#5c5955]">
                     Camera Device
                   </div>
-                  <div className="text-xs font-black text-slate-900 truncate max-w-[180px]">
+                  <div className="text-xs font-black text-[#242322] truncate max-w-[180px]">
                     {metaResult.camera.make
                       ? `${metaResult.camera.make} ${metaResult.camera.model || ''}`
                       : metaResult.origin.software
@@ -295,7 +295,7 @@ export default function MetadataRemoverPage() {
             </div>
 
             {/* Navigation Filter Tabs */}
-            <div className="flex items-center gap-1.5 p-1.5 bg-slate-100 rounded-2xl overflow-x-auto text-xs font-bold text-slate-600">
+            <div className="flex items-center gap-1.5 p-1.5 bg-[#f5f4f1] rounded-[12px] overflow-x-auto text-xs font-bold text-[#474542]">
               {[
                 { id: 'overview', label: 'Overview & Specs' },
                 { id: 'gps', label: `📍 GPS Location ${metaResult.gps.hasGps ? '(!)' : ''}` },
@@ -308,8 +308,8 @@ export default function MetadataRemoverPage() {
                   onClick={() => setActiveTab(tab.id as any)}
                   className={`py-2 px-3.5 rounded-xl transition-all whitespace-nowrap cursor-pointer ${
                     activeTab === tab.id
-                      ? 'bg-white text-indigo-700 shadow-xs font-black'
-                      : 'hover:text-slate-900'
+                      ? 'bg-white text-[#b8322c] shadow-xs font-black'
+                      : 'hover:text-[#242322]'
                   }`}
                 >
                   {tab.label}
@@ -322,62 +322,62 @@ export default function MetadataRemoverPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {/* Visual Preview */}
                 {previewUrl && (
-                  <div className="bg-slate-900 p-4 rounded-3xl border border-slate-800 flex flex-col items-center justify-center space-y-2 min-h-[280px]">
-                    <div className="text-[11px] font-bold text-slate-400 flex items-center gap-1 self-start px-1">
-                      <Eye className="w-3.5 h-3.5 text-indigo-400" />
+                  <div className="bg-[#1e1d1c] p-4 rounded-[14px] border border-[#353431] flex flex-col items-center justify-center space-y-2 min-h-[280px]">
+                    <div className="text-[11px] font-bold text-[#d6d3ce] flex items-center gap-1 self-start px-1">
+                      <Eye className="w-3.5 h-3.5 text-[#d6d3ce]" />
                       Uploaded Image Preview
                     </div>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={previewUrl}
                       alt="Uploaded Preview"
-                      className="max-h-[260px] w-auto max-w-full rounded-xl object-contain shadow-lg border border-slate-700"
+                      className="max-h-[260px] w-auto max-w-full rounded-xl object-contain shadow-lg border border-[#353431]"
                     />
                   </div>
                 )}
 
                 {/* Specs Summary Grid */}
-                <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-4 text-xs">
-                  <div className="font-black text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-3">
-                    <Sliders className="w-4 h-4 text-indigo-600" />
+                <div className="bg-white p-5 rounded-[14px] border border-[#e6e3dd] shadow-sm space-y-4 text-xs">
+                  <div className="font-black text-[#242322] uppercase tracking-wider flex items-center gap-2 border-b border-[#e6e3dd] pb-3">
+                    <Sliders className="w-4 h-4 text-[#b8322c]" />
                     <span>Technical File Dimensions &amp; Format</span>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3.5">
-                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                      <div className="text-[10px] text-slate-500">Dimensions</div>
-                      <div className="font-bold text-slate-900 text-xs">
+                    <div className="p-3 rounded-xl bg-[#faf9f7] border border-[#e6e3dd]">
+                      <div className="text-[10px] text-[#5c5955]">Dimensions</div>
+                      <div className="font-bold text-[#242322] text-xs">
                         {metaResult.specs.width && metaResult.specs.height
                           ? `${metaResult.specs.width} × ${metaResult.specs.height} px`
                           : 'Standard PDF / Vector'}
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                      <div className="text-[10px] text-slate-500">Megapixels &amp; Ratio</div>
-                      <div className="font-bold text-slate-900 text-xs">
+                    <div className="p-3 rounded-xl bg-[#faf9f7] border border-[#e6e3dd]">
+                      <div className="text-[10px] text-[#5c5955]">Megapixels &amp; Ratio</div>
+                      <div className="font-bold text-[#242322] text-xs">
                         {metaResult.specs.megapixels || 'N/A'}{' '}
                         {metaResult.specs.aspectRatio ? `(${metaResult.specs.aspectRatio})` : ''}
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                      <div className="text-[10px] text-slate-500">File Size</div>
-                      <div className="font-bold text-slate-900 text-xs">
+                    <div className="p-3 rounded-xl bg-[#faf9f7] border border-[#e6e3dd]">
+                      <div className="text-[10px] text-[#5c5955]">File Size</div>
+                      <div className="font-bold text-[#242322] text-xs">
                         {metaResult.specs.fileSizeFormatted}
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                      <div className="text-[10px] text-slate-500">Color Profile</div>
-                      <div className="font-bold text-slate-900 text-xs">
+                    <div className="p-3 rounded-xl bg-[#faf9f7] border border-[#e6e3dd]">
+                      <div className="text-[10px] text-[#5c5955]">Color Profile</div>
+                      <div className="font-bold text-[#242322] text-xs">
                         {metaResult.specs.colorSpace || 'sRGB Standard'}
                       </div>
                     </div>
 
-                    <div className="col-span-2 p-3 rounded-xl bg-slate-50 border border-slate-100">
-                      <div className="text-[10px] text-slate-500">Capture / Modification Date</div>
-                      <div className="font-bold text-slate-900 text-xs">
+                    <div className="col-span-2 p-3 rounded-xl bg-[#faf9f7] border border-[#e6e3dd]">
+                      <div className="text-[10px] text-[#5c5955]">Capture / Modification Date</div>
+                      <div className="font-bold text-[#242322] text-xs">
                         {metaResult.origin.createDate || metaResult.origin.modifyDate || 'None embedded'}
                       </div>
                     </div>
@@ -388,9 +388,9 @@ export default function MetadataRemoverPage() {
 
             {/* Tab: GPS & Location */}
             {activeTab === 'gps' && (
-              <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-4 text-xs">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                  <div className="font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
+              <div className="bg-white p-5 rounded-[14px] border border-[#e6e3dd] shadow-sm space-y-4 text-xs">
+                <div className="flex items-center justify-between border-b border-[#e6e3dd] pb-3">
+                  <div className="font-black text-[#242322] uppercase tracking-wider flex items-center gap-2">
                     <MapPin className="w-4 h-4 text-rose-600" />
                     <span>Geographic GPS Coordinates</span>
                   </div>
@@ -399,7 +399,7 @@ export default function MetadataRemoverPage() {
                       High Privacy Risk
                     </span>
                   ) : (
-                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black">
+                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#15803d] text-[10px] font-black">
                       Location Safe
                     </span>
                   )}
@@ -407,7 +407,7 @@ export default function MetadataRemoverPage() {
 
                 {metaResult.gps.hasGps ? (
                   <div className="space-y-4">
-                    <div className="p-4 rounded-2xl bg-rose-50/80 border border-rose-200 text-rose-950 flex items-start gap-3">
+                    <div className="p-4 rounded-[12px] bg-rose-50/80 border border-rose-200 text-rose-950 flex items-start gap-3">
                       <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
                       <div className="space-y-1">
                         <p className="font-black text-xs">
@@ -420,30 +420,30 @@ export default function MetadataRemoverPage() {
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                      <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-                        <div className="text-[11px] text-slate-500 font-bold">Latitude:</div>
-                        <div className="font-mono text-sm font-black text-slate-900">
+                      <div className="p-3.5 rounded-[12px] bg-[#faf9f7] border border-[#e6e3dd] space-y-1">
+                        <div className="text-[11px] text-[#5c5955] font-bold">Latitude:</div>
+                        <div className="font-mono text-sm font-black text-[#242322]">
                           {metaResult.gps.latDisplay}
                         </div>
-                        <div className="text-[10px] text-slate-400 font-mono">
+                        <div className="text-[10px] text-[#5c5955] font-mono">
                           Decimal: {metaResult.gps.latitude}
                         </div>
                       </div>
 
-                      <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-                        <div className="text-[11px] text-slate-500 font-bold">Longitude:</div>
-                        <div className="font-mono text-sm font-black text-slate-900">
+                      <div className="p-3.5 rounded-[12px] bg-[#faf9f7] border border-[#e6e3dd] space-y-1">
+                        <div className="text-[11px] text-[#5c5955] font-bold">Longitude:</div>
+                        <div className="font-mono text-sm font-black text-[#242322]">
                           {metaResult.gps.lonDisplay}
                         </div>
-                        <div className="text-[10px] text-slate-400 font-mono">
+                        <div className="text-[10px] text-[#5c5955] font-mono">
                           Decimal: {metaResult.gps.longitude}
                         </div>
                       </div>
 
                       {metaResult.gps.altitude !== undefined && (
-                        <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-                          <div className="text-[11px] text-slate-500 font-bold">GPS Altitude:</div>
-                          <div className="font-mono text-sm font-black text-slate-900">
+                        <div className="p-3.5 rounded-[12px] bg-[#faf9f7] border border-[#e6e3dd] space-y-1">
+                          <div className="text-[11px] text-[#5c5955] font-bold">GPS Altitude:</div>
+                          <div className="font-mono text-sm font-black text-[#242322]">
                             {metaResult.gps.altitude.toFixed(1)} meters above sea level
                           </div>
                         </div>
@@ -456,7 +456,7 @@ export default function MetadataRemoverPage() {
                           href={metaResult.gps.mapsUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-xs transition-colors"
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1e1d1c] hover:bg-[#141413] text-white font-bold text-xs shadow-xs transition-colors"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                           View Exact Coordinates on Google Maps
@@ -465,12 +465,12 @@ export default function MetadataRemoverPage() {
                     )}
                   </div>
                 ) : (
-                  <div className="p-8 text-center bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+                  <div className="p-8 text-center bg-[#faf9f7] rounded-[12px] border border-[#e6e3dd] space-y-2">
                     <CheckCircle2 className="w-8 h-8 text-emerald-600 mx-auto" />
-                    <p className="text-xs font-bold text-slate-800">
+                    <p className="text-xs font-bold text-[#242322]">
                       No GPS coordinates detected in this file.
                     </p>
-                    <p className="text-[11px] text-slate-500 max-w-sm mx-auto">
+                    <p className="text-[11px] text-[#5c5955] max-w-sm mx-auto">
                       This photo does not contain latitude, longitude, or altitude location headers.
                     </p>
                   </div>
@@ -480,18 +480,18 @@ export default function MetadataRemoverPage() {
 
             {/* Tab: AI Detection */}
             {activeTab === 'ai' && (
-              <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-4 text-xs">
-                <div className="font-black text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-3">
-                  <Bot className="w-4 h-4 text-indigo-600" />
+              <div className="bg-white p-5 rounded-[14px] border border-[#e6e3dd] shadow-sm space-y-4 text-xs">
+                <div className="font-black text-[#242322] uppercase tracking-wider flex items-center gap-2 border-b border-[#e6e3dd] pb-3">
+                  <Bot className="w-4 h-4 text-[#b8322c]" />
                   <span>AI Generation &amp; Authenticity Analysis</span>
                 </div>
 
                 <div
-                  className={`p-4 rounded-2xl border space-y-3 ${
+                  className={`p-4 rounded-[12px] border space-y-3 ${
                     metaResult.aiDetection.verdict === 'ai_generated'
                       ? 'bg-rose-50 border-rose-200 text-rose-950'
                       : metaResult.aiDetection.verdict === 'authentic_camera'
-                      ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+                      ? 'bg-[#f0fdf4] border-[#bbf7d0] text-[#15803d]'
                       : 'bg-amber-50 border-amber-200 text-amber-950'
                   }`}
                 >
@@ -499,7 +499,7 @@ export default function MetadataRemoverPage() {
                     <div className="flex items-center gap-2 font-black text-sm">
                       {metaResult.aiDetection.badgeTitle}
                     </div>
-                    <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-white/80 border border-slate-200">
+                    <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-white/80 border border-[#e6e3dd]">
                       Confidence: {metaResult.aiDetection.confidence}
                     </span>
                   </div>
@@ -517,12 +517,12 @@ export default function MetadataRemoverPage() {
 
                 {/* If extracted prompt is present */}
                 {metaResult.aiDetection.extractedPrompt && (
-                  <div className="p-4 rounded-2xl bg-slate-900 text-slate-200 space-y-2 border border-slate-800">
-                    <div className="text-[11px] font-bold text-indigo-400 flex items-center gap-1.5">
+                  <div className="p-4 rounded-[12px] bg-[#1e1d1c] text-[#d6d3ce] space-y-2 border border-[#353431]">
+                    <div className="text-[11px] font-bold text-[#d6d3ce] flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5" />
                       Extracted AI Prompt &amp; Synthesis Parameters:
                     </div>
-                    <pre className="font-mono text-[11px] whitespace-pre-wrap break-all text-slate-300 max-h-48 overflow-auto bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+                    <pre className="font-mono text-[11px] whitespace-pre-wrap break-all text-[#d6d3ce] max-h-48 overflow-auto bg-[#1e1d1c]/80 p-3 rounded-xl border border-[#353431]">
                       {metaResult.aiDetection.extractedPrompt}
                     </pre>
                   </div>
@@ -532,71 +532,71 @@ export default function MetadataRemoverPage() {
 
             {/* Tab: Camera Optics */}
             {activeTab === 'camera' && (
-              <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-4 text-xs">
-                <div className="font-black text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-3">
-                  <Camera className="w-4 h-4 text-indigo-600" />
+              <div className="bg-white p-5 rounded-[14px] border border-[#e6e3dd] shadow-sm space-y-4 text-xs">
+                <div className="font-black text-[#242322] uppercase tracking-wider flex items-center gap-2 border-b border-[#e6e3dd] pb-3">
+                  <Camera className="w-4 h-4 text-[#b8322c]" />
                   <span>Optical Camera &amp; Sensor Profile</span>
                 </div>
 
                 {metaResult.camera.make || metaResult.camera.fNumber ? (
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                      <div className="text-[10px] text-slate-500">Camera Make</div>
-                      <div className="font-bold text-slate-900 text-xs">
+                    <div className="p-3 rounded-xl bg-[#faf9f7] border border-[#e6e3dd]">
+                      <div className="text-[10px] text-[#5c5955]">Camera Make</div>
+                      <div className="font-bold text-[#242322] text-xs">
                         {metaResult.camera.make || 'None'}
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                      <div className="text-[10px] text-slate-500">Model</div>
-                      <div className="font-bold text-slate-900 text-xs">
+                    <div className="p-3 rounded-xl bg-[#faf9f7] border border-[#e6e3dd]">
+                      <div className="text-[10px] text-[#5c5955]">Model</div>
+                      <div className="font-bold text-[#242322] text-xs">
                         {metaResult.camera.model || 'None'}
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                      <div className="text-[10px] text-slate-500">Aperture (F-Stop)</div>
-                      <div className="font-bold text-slate-900 text-xs">
+                    <div className="p-3 rounded-xl bg-[#faf9f7] border border-[#e6e3dd]">
+                      <div className="text-[10px] text-[#5c5955]">Aperture (F-Stop)</div>
+                      <div className="font-bold text-[#242322] text-xs">
                         {metaResult.camera.fNumber || 'None'}
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                      <div className="text-[10px] text-slate-500">Shutter Speed</div>
-                      <div className="font-bold text-slate-900 text-xs">
+                    <div className="p-3 rounded-xl bg-[#faf9f7] border border-[#e6e3dd]">
+                      <div className="text-[10px] text-[#5c5955]">Shutter Speed</div>
+                      <div className="font-bold text-[#242322] text-xs">
                         {metaResult.camera.exposureTime || 'None'}
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                      <div className="text-[10px] text-slate-500">ISO Speed</div>
-                      <div className="font-bold text-slate-900 text-xs">
+                    <div className="p-3 rounded-xl bg-[#faf9f7] border border-[#e6e3dd]">
+                      <div className="text-[10px] text-[#5c5955]">ISO Speed</div>
+                      <div className="font-bold text-[#242322] text-xs">
                         {metaResult.camera.iso || 'None'}
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                      <div className="text-[10px] text-slate-500">Focal Length</div>
-                      <div className="font-bold text-slate-900 text-xs">
+                    <div className="p-3 rounded-xl bg-[#faf9f7] border border-[#e6e3dd]">
+                      <div className="text-[10px] text-[#5c5955]">Focal Length</div>
+                      <div className="font-bold text-[#242322] text-xs">
                         {metaResult.camera.focalLength || 'None'}
                       </div>
                     </div>
 
                     {metaResult.camera.lensModel && (
-                      <div className="col-span-2 sm:col-span-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
-                        <div className="text-[10px] text-slate-500">Lens Specification</div>
-                        <div className="font-bold text-slate-900 text-xs">
+                      <div className="col-span-2 sm:col-span-3 p-3 rounded-xl bg-[#faf9f7] border border-[#e6e3dd]">
+                        <div className="text-[10px] text-[#5c5955]">Lens Specification</div>
+                        <div className="font-bold text-[#242322] text-xs">
                           {metaResult.camera.lensModel}
                         </div>
                       </div>
                     )}
                   </div>
                 ) : (
-                  <div className="p-8 text-center bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-                    <p className="text-xs font-bold text-slate-800">
+                  <div className="p-8 text-center bg-[#faf9f7] rounded-[12px] border border-[#e6e3dd] space-y-1">
+                    <p className="text-xs font-bold text-[#242322]">
                       No physical camera optics found.
                     </p>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-[11px] text-[#5c5955]">
                       This file does not have physical lens, shutter, or ISO hardware sensor tags.
                     </p>
                   </div>
@@ -606,10 +606,10 @@ export default function MetadataRemoverPage() {
 
             {/* Tab: All Raw Attributes */}
             {activeTab === 'all' && (
-              <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-4 text-xs">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                  <div className="font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                    <Layers className="w-4 h-4 text-indigo-600" />
+              <div className="bg-white p-5 rounded-[14px] border border-[#e6e3dd] shadow-sm space-y-4 text-xs">
+                <div className="flex items-center justify-between border-b border-[#e6e3dd] pb-3">
+                  <div className="font-black text-[#242322] uppercase tracking-wider flex items-center gap-2">
+                    <Layers className="w-4 h-4 text-[#b8322c]" />
                     <span>Every Detected Metadata Tag ({metaResult.allRawFields.length})</span>
                   </div>
                 </div>
@@ -618,15 +618,15 @@ export default function MetadataRemoverPage() {
                   {metaResult.allRawFields.map((f, idx) => (
                     <div
                       key={idx}
-                      className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs"
+                      className="p-3 rounded-xl bg-[#faf9f7] border border-[#e6e3dd] flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 font-mono text-[10px] font-bold">
+                        <span className="px-2 py-0.5 rounded-md bg-[#e6e3dd] text-[#474542] font-mono text-[10px] font-bold">
                           {f.category}
                         </span>
-                        <span className="font-bold text-slate-900">{f.label}:</span>
+                        <span className="font-bold text-[#242322]">{f.label}:</span>
                       </div>
-                      <span className="font-mono text-slate-600 text-right break-all">
+                      <span className="font-mono text-[#474542] text-right break-all">
                         {f.value}
                       </span>
                     </div>
@@ -640,7 +640,7 @@ export default function MetadataRemoverPage() {
               <button
                 onClick={handleStripMetadata}
                 disabled={isStripping}
-                className="w-full py-4 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full py-4 rounded-[12px] bg-rose-600 hover:bg-rose-700 text-white font-black text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {isStripping ? (
                   <>

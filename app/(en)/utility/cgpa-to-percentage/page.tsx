@@ -108,16 +108,16 @@ export default function CGPAToPercentagePage() {
       subtitle="Convert CGPA to Percentage instantly for CBSE, Mumbai University, VTU, DU, GTU, AKTU, SPPU, and all Indian universities for job applications."
       badgeText="Official University Formulas"
     >
-      <div className="space-y-6 pb-24 md:pb-6 text-slate-900">
+      <div className="space-y-6 pb-24 md:pb-6 text-[#242322]">
         {/* Mode Selector */}
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setActiveTab('quick')}
-            className={`px-4 py-2.5 rounded-2xl text-xs font-black transition-all flex items-center gap-2 border cursor-pointer ${
+            className={`px-4 py-2.5 rounded-[12px] text-xs font-black transition-all flex items-center gap-2 border cursor-pointer ${
               activeTab === 'quick'
                 ? 'bg-rose-600 text-white border-rose-600 shadow-md'
-                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                : 'bg-white text-[#474542] border-[#e6e3dd] hover:bg-[#faf9f7]'
             }`}
           >
             <Calculator className="w-4 h-4" />
@@ -126,10 +126,10 @@ export default function CGPAToPercentagePage() {
           <button
             type="button"
             onClick={() => setActiveTab('multi')}
-            className={`px-4 py-2.5 rounded-2xl text-xs font-black transition-all flex items-center gap-2 border cursor-pointer ${
+            className={`px-4 py-2.5 rounded-[12px] text-xs font-black transition-all flex items-center gap-2 border cursor-pointer ${
               activeTab === 'multi'
                 ? 'bg-rose-600 text-white border-rose-600 shadow-md'
-                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                : 'bg-white text-[#474542] border-[#e6e3dd] hover:bg-[#faf9f7]'
             }`}
           >
             <Table className="w-4 h-4" />
@@ -139,17 +139,17 @@ export default function CGPAToPercentagePage() {
 
         {/* Quick Mode Workspace */}
         {activeTab === 'quick' && (
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-md space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* University Select */}
               <div className="space-y-1.5">
-                <label className="block text-xs font-black uppercase text-slate-700">
+                <label className="block text-xs font-black uppercase text-[#474542]">
                   Select University / Grading Standard
                 </label>
                 <select
                   value={university}
                   onChange={(e) => setUniversity(e.target.value as any)}
-                  className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-bold text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                  className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] font-bold text-sm text-[#242322] focus:outline-none focus:ring-2 focus:ring-rose-500"
                 >
                   <option value="cbse">CBSE (CGPA × 9.5)</option>
                   <option value="mumbai">Mumbai University (10 × CGPA - 7.5)</option>
@@ -164,7 +164,7 @@ export default function CGPAToPercentagePage() {
 
               {/* CGPA Input */}
               <div className="space-y-1.5">
-                <label className="block text-xs font-black uppercase text-slate-700">
+                <label className="block text-xs font-black uppercase text-[#474542]">
                   Cumulative CGPA Score (0.0 to 10.0)
                 </label>
                 <input
@@ -175,14 +175,14 @@ export default function CGPAToPercentagePage() {
                   value={cgpaInput}
                   onChange={(e) => setCgpaInput(e.target.value)}
                   placeholder="e.g. 8.5"
-                  className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-black text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                  className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] font-black text-base text-[#242322] focus:outline-none focus:ring-2 focus:ring-rose-500"
                 />
               </div>
 
               {/* Custom Multiplier Input if custom */}
               {university === 'custom' && (
                 <div className="space-y-1.5 sm:col-span-2">
-                  <label className="block text-xs font-black uppercase text-slate-700">
+                  <label className="block text-xs font-black uppercase text-[#474542]">
                     Custom Multiplier Factor (e.g. 9.5 or 10.0)
                   </label>
                   <input
@@ -191,16 +191,16 @@ export default function CGPAToPercentagePage() {
                     value={customMultiplier}
                     onChange={(e) => setCustomMultiplier(e.target.value)}
                     placeholder="9.5"
-                    className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-black text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                    className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] font-black text-base text-[#242322] focus:outline-none focus:ring-2 focus:ring-rose-500"
                   />
                 </div>
               )}
             </div>
 
             {/* Quick Result Highlight Card */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-indigo-900 via-slate-900 to-rose-950 text-white space-y-5 border border-slate-800 shadow-xl">
+            <div className="p-6 sm:p-8 rounded-[14px] bg-[#1e1d1c] border border-[#353431] text-white space-y-5 border border-[#353431] shadow-xl">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-black uppercase tracking-wider text-rose-400 flex items-center gap-1.5">
+                <span className="text-xs font-black uppercase tracking-wider text-[#fca5a5] flex items-center gap-1.5">
                   <Award className="w-4 h-4" /> Official Percentage Result
                 </span>
                 <div className="flex items-center gap-2">
@@ -211,7 +211,7 @@ export default function CGPAToPercentagePage() {
                         `CGPA: ${quickResult.cgpa} = ${quickResult.percentage}% (${quickResult.division})`
                       )
                     }
-                    className="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs flex items-center gap-1 cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-[#242322] text-white font-extrabold text-xs flex items-center gap-1 cursor-pointer"
                   >
                     <Share2 className="w-3.5 h-3.5" />
                     <span>Share</span>
@@ -225,30 +225,30 @@ export default function CGPAToPercentagePage() {
                     }
                     className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-xs flex items-center gap-1 cursor-pointer"
                   >
-                    {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copied ? <Check className="w-3.5 h-3.5 text-[#4ade80]" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copied ? 'Copied' : 'Copy'}</span>
                   </button>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-baseline gap-4">
-                <div className="text-4xl sm:text-6xl font-black text-rose-400 tracking-tight">
+                <div className="text-4xl sm:text-6xl font-black text-[#fca5a5] tracking-tight">
                   {quickResult.percentage}%
                 </div>
-                <div className="text-sm font-bold text-slate-300 bg-white/10 px-3.5 py-1.5 rounded-full border border-white/10">
+                <div className="text-sm font-bold text-[#d6d3ce] bg-white/10 px-3.5 py-1.5 rounded-full border border-white/10">
                   Equivalent Percentage
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
-                <div className="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-1">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase">Formula Used</span>
+                <div className="p-3 rounded-[12px] bg-white/5 border border-white/10 space-y-1">
+                  <span className="text-[10px] font-bold text-[#d6d3ce] uppercase">Formula Used</span>
                   <div className="font-extrabold text-white">{quickResult.formulaUsed}</div>
                 </div>
 
-                <div className="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-1">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase">Grade & Class Division</span>
-                  <div className="font-extrabold text-emerald-400">{quickResult.grade} &bull; {quickResult.division}</div>
+                <div className="p-3 rounded-[12px] bg-white/5 border border-white/10 space-y-1">
+                  <span className="text-[10px] font-bold text-[#d6d3ce] uppercase">Grade & Class Division</span>
+                  <div className="font-extrabold text-[#4ade80]">{quickResult.grade} &bull; {quickResult.division}</div>
                 </div>
               </div>
             </div>
@@ -257,15 +257,15 @@ export default function CGPAToPercentagePage() {
 
         {/* Multi-Semester Mode Workspace */}
         {activeTab === 'multi' && (
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-md space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-sm font-black uppercase text-slate-900 flex items-center gap-2">
+          <div className="bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-6">
+            <div className="flex items-center justify-between border-b border-[#e6e3dd] pb-3">
+              <h3 className="text-sm font-black uppercase text-[#242322] flex items-center gap-2">
                 <BookOpen className="w-4 h-4 text-rose-600" /> Semester-wise SGPA Table
               </h3>
               <button
                 type="button"
                 onClick={addSemester}
-                className="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-extrabold text-xs flex items-center gap-1.5 border border-indigo-200 cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-[#f5f4f1] hover:bg-[#f5f4f1] text-[#b8322c] font-extrabold text-xs flex items-center gap-1.5 border border-[#e6e3dd] cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Semester</span>
@@ -274,8 +274,8 @@ export default function CGPAToPercentagePage() {
 
             <div className="space-y-3">
               {semesters.map((sem, idx) => (
-                <div key={idx} className="flex items-center gap-3 p-3 bg-slate-50 rounded-2xl border border-slate-200">
-                  <span className="text-xs font-black text-slate-900 w-16 shrink-0">Sem {sem.sem}</span>
+                <div key={idx} className="flex items-center gap-3 p-3 bg-[#faf9f7] rounded-[12px] border border-[#e6e3dd]">
+                  <span className="text-xs font-black text-[#242322] w-16 shrink-0">Sem {sem.sem}</span>
                   <div className="flex-1 grid grid-cols-2 gap-2">
                     <div>
                       <input
@@ -284,7 +284,7 @@ export default function CGPAToPercentagePage() {
                         placeholder="SGPA (e.g. 8.5)"
                         value={sem.sgpa}
                         onChange={(e) => updateSemester(idx, 'sgpa', e.target.value)}
-                        className="w-full p-2.5 rounded-xl border border-slate-300 bg-white font-bold text-xs text-slate-900"
+                        className="w-full p-2.5 rounded-xl border border-[#d6d2ca] bg-white font-bold text-xs text-[#242322]"
                       />
                     </div>
                     <div>
@@ -293,7 +293,7 @@ export default function CGPAToPercentagePage() {
                         placeholder="Credits (e.g. 20)"
                         value={sem.credits}
                         onChange={(e) => updateSemester(idx, 'credits', e.target.value)}
-                        className="w-full p-2.5 rounded-xl border border-slate-300 bg-white font-bold text-xs text-slate-900"
+                        className="w-full p-2.5 rounded-xl border border-[#d6d2ca] bg-white font-bold text-xs text-[#242322]"
                       />
                     </div>
                   </div>
@@ -311,38 +311,38 @@ export default function CGPAToPercentagePage() {
             </div>
 
             {/* Cumulative Result Card */}
-            <div className="p-6 rounded-3xl bg-slate-900 text-white space-y-4 border border-slate-800 shadow-xl">
-              <span className="text-xs font-black uppercase tracking-wider text-rose-400 flex items-center gap-1.5">
+            <div className="p-6 rounded-[14px] bg-[#1e1d1c] text-white space-y-4 border border-[#353431] shadow-xl">
+              <span className="text-xs font-black uppercase tracking-wider text-[#fca5a5] flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4" /> Cumulative CGPA & Percentage
               </span>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <span className="text-xs font-bold text-slate-400 block">Cumulative CGPA</span>
+                  <span className="text-xs font-bold text-[#d6d3ce] block">Cumulative CGPA</span>
                   <div className="text-3xl sm:text-5xl font-black text-white">{multiResult.cgpa}</div>
                 </div>
                 <div>
-                  <span className="text-xs font-bold text-slate-400 block">Overall Percentage</span>
-                  <div className="text-3xl sm:text-5xl font-black text-rose-400">{multiResult.conversion.percentage}%</div>
+                  <span className="text-xs font-bold text-[#d6d3ce] block">Overall Percentage</span>
+                  <div className="text-3xl sm:text-5xl font-black text-[#fca5a5]">{multiResult.conversion.percentage}%</div>
                 </div>
               </div>
 
-              <div className="text-xs font-semibold text-slate-300 border-t border-slate-800 pt-2">
-                Class Division: <strong className="text-emerald-400 font-bold">{multiResult.conversion.division}</strong>
+              <div className="text-xs font-semibold text-[#d6d3ce] border-t border-[#353431] pt-2">
+                Class Division: <strong className="text-[#4ade80] font-bold">{multiResult.conversion.division}</strong>
               </div>
             </div>
           </div>
         )}
 
         {/* Quick Reference Conversion Table */}
-        <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-md space-y-4">
-          <h3 className="text-xs font-black uppercase tracking-wider text-slate-900">
+        <div className="bg-white p-6 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-4">
+          <h3 className="text-xs font-black uppercase tracking-wider text-[#242322]">
             Quick Reference CGPA to Percentage Table (CBSE × 9.5)
           </h3>
 
-          <div className="overflow-x-auto rounded-2xl border border-slate-200">
+          <div className="overflow-x-auto rounded-[12px] border border-[#e6e3dd]">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-100 font-black text-slate-900">
+              <thead className="bg-[#f5f4f1] font-black text-[#242322]">
                 <tr>
                   <th className="p-3">CGPA</th>
                   <th className="p-3">Percentage (%)</th>
@@ -350,7 +350,7 @@ export default function CGPAToPercentagePage() {
                   <th className="p-3">Division</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 font-semibold text-slate-700">
+              <tbody className="divide-y divide-[#e6e3dd] font-semibold text-[#474542]">
                 {[
                   { cgpa: 10.0, pct: '95.0%', grade: 'O', div: 'First Class with Distinction' },
                   { cgpa: 9.5, pct: '90.25%', grade: 'O', div: 'First Class with Distinction' },
@@ -362,8 +362,8 @@ export default function CGPAToPercentagePage() {
                   { cgpa: 6.5, pct: '61.75%', grade: 'B+', div: 'First Class' },
                   { cgpa: 6.0, pct: '57.0%', grade: 'B+', div: 'Second Class' },
                 ].map((row, idx) => (
-                  <tr key={idx} className="hover:bg-slate-50">
-                    <td className="p-3 font-black text-slate-900">{row.cgpa}</td>
+                  <tr key={idx} className="hover:bg-[#faf9f7]">
+                    <td className="p-3 font-black text-[#242322]">{row.cgpa}</td>
                     <td className="p-3 font-bold text-rose-600">{row.pct}</td>
                     <td className="p-3">{row.grade}</td>
                     <td className="p-3">{row.div}</td>

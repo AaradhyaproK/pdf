@@ -287,20 +287,20 @@ export default function PassportMakerPage() {
 
       <div className="max-w-5xl mx-auto space-y-8 pb-24 md:pb-6">
         {!filePreview ? (
-          <div className="p-8 sm:p-14 border border-slate-200 hover:border-slate-800 rounded-3xl bg-slate-50/70 hover:bg-slate-50 transition-all text-center space-y-4 shadow-2xs">
-            <div className="w-16 h-16 rounded-2xl bg-slate-900 text-white flex items-center justify-center mx-auto shadow-md">
+          <div className="p-8 sm:p-14 border border-[#e6e3dd] hover:border-[#353431] rounded-[14px] bg-[#faf9f7] hover:bg-[#faf9f7] transition-all text-center space-y-4 shadow-2xs">
+            <div className="w-16 h-16 rounded-[12px] bg-[#1e1d1c] text-white flex items-center justify-center mx-auto shadow-md">
               <UserCheck className="w-8 h-8" />
             </div>
             <div>
-              <h3 className="text-xl font-black text-slate-900 tracking-tight">
+              <h3 className="text-xl font-black text-[#242322] tracking-tight">
                 Upload Front-Facing Portrait Photo
               </h3>
-              <p className="text-xs text-slate-600 mt-1 max-w-md mx-auto font-medium">
+              <p className="text-xs text-[#474542] mt-1 max-w-md mx-auto font-medium">
                 Upload a clear portrait photo taken against a plain wall. Works with smartphone photos, camera rolls, and digital portraits.
               </p>
             </div>
 
-            <label className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm shadow-md active:scale-95 transition-all cursor-pointer">
+            <label className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[12px] bg-[#1e1d1c] hover:bg-[#141413] text-white font-extrabold text-sm shadow-md active:scale-95 transition-all cursor-pointer">
               <Upload className="w-4 h-4" />
               <span>Select Portrait Photo</span>
               <input type="file" accept="image/*" onChange={handleFileChange} className="hidden" />
@@ -322,7 +322,7 @@ export default function PassportMakerPage() {
                     >
                       <Crop className="w-3.5 h-3.5 text-[#b8322c]" /> Crop Photo
                     </button>
-                    <label className="text-[11px] font-bold text-slate-500 hover:text-slate-900 cursor-pointer">
+                    <label className="text-[11px] font-bold text-[#5c5955] hover:text-[#242322] cursor-pointer">
                       Change
                       <input type="file" accept="image/*" onChange={handleFileChange} className="hidden" />
                     </label>
@@ -330,22 +330,22 @@ export default function PassportMakerPage() {
                 </div>
 
                 {/* Canvas Container with Biometric Guide Overlay */}
-                <div className="relative w-full aspect-square bg-slate-100 rounded-2xl overflow-hidden border border-slate-200 flex items-center justify-center shadow-inner">
+                <div className="relative w-full aspect-square bg-[#f5f4f1] rounded-[12px] overflow-hidden border border-[#e6e3dd] flex items-center justify-center shadow-inner">
                   <canvas ref={previewCanvasRef} className="max-w-full max-h-full object-contain" />
 
                   {/* Biometric Face Outline Overlay */}
                   {showBiometricGuide && (
                     <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-center p-4">
                       {/* Head Ellipse */}
-                      <div className="w-[55%] h-[65%] border-2 border-dashed border-emerald-500/90 rounded-full relative shadow-xs">
+                      <div className="w-[55%] h-[65%] border-2 border-dashed border-[#15803d]/90 rounded-full relative shadow-xs">
                         {/* Eye level line */}
-                        <div className="absolute top-[42%] left-0 right-0 border-t border-emerald-500/80" />
-                        <span className="absolute top-[43%] right-1 text-[9px] font-black text-emerald-800 bg-white/90 px-1 rounded border border-emerald-200">
+                        <div className="absolute top-[42%] left-0 right-0 border-t border-[#15803d]/80" />
+                        <span className="absolute top-[43%] right-1 text-[9px] font-black text-[#15803d] bg-white/90 px-1 rounded border border-[#bbf7d0]">
                           EYE LINE
                         </span>
                         {/* Chin level line */}
-                        <div className="absolute bottom-[8%] left-0 right-0 border-b border-emerald-500/80" />
-                        <span className="absolute bottom-[2%] left-1/2 -translate-x-1/2 text-[9px] font-black text-emerald-800 bg-white/90 px-1 rounded border border-emerald-200">
+                        <div className="absolute bottom-[8%] left-0 right-0 border-b border-[#15803d]/80" />
+                        <span className="absolute bottom-[2%] left-1/2 -translate-x-1/2 text-[9px] font-black text-[#15803d] bg-white/90 px-1 rounded border border-[#bbf7d0]">
                           CHIN LINE
                         </span>
                       </div>
@@ -358,8 +358,8 @@ export default function PassportMakerPage() {
                     onClick={() => setShowBiometricGuide(!showBiometricGuide)}
                     className={`px-3 py-1.5 rounded-xl border text-xs font-extrabold transition-all flex items-center gap-1.5 cursor-pointer ${
                       showBiometricGuide
-                        ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                        : 'bg-slate-100 text-slate-700 border-slate-200'
+                        ? 'bg-[#f0fdf4] text-[#15803d] border-[#bbf7d0]'
+                        : 'bg-[#f5f4f1] text-[#474542] border-[#e6e3dd]'
                     }`}
                   >
                     <Eye className="w-3.5 h-3.5" />
@@ -377,7 +377,7 @@ export default function PassportMakerPage() {
                       setContrast(100);
                       setBgColor('#FFFFFF');
                     }}
-                    className="text-slate-500 hover:text-slate-900 text-xs font-bold flex items-center gap-1 cursor-pointer"
+                    className="text-[#5c5955] hover:text-[#242322] text-xs font-bold flex items-center gap-1 cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" /> Reset
                   </button>
@@ -485,22 +485,22 @@ export default function PassportMakerPage() {
                     </div>
 
                     {/* Zoom & Rotation Sliders */}
-                    <div className="space-y-3 pt-2 border-t border-slate-200/80">
+                    <div className="space-y-3 pt-2 border-t border-[#e6e3dd]">
                       <div className="space-y-1">
-                        <div className="flex justify-between text-xs font-bold text-slate-700">
+                        <div className="flex justify-between text-xs font-bold text-[#474542]">
                           <span>Zoom Level ({zoom}%):</span>
                           <div className="flex items-center gap-1">
                             <button
                               type="button"
                               onClick={() => setZoom(Math.max(50, zoom - 10))}
-                              className="px-2 py-0.5 rounded bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-xs cursor-pointer"
+                              className="px-2 py-0.5 rounded bg-[#e6e3dd] hover:bg-[#d6d2ca] text-[#242322] font-black text-xs cursor-pointer"
                             >
                               -
                             </button>
                             <button
                               type="button"
                               onClick={() => setZoom(Math.min(250, zoom + 10))}
-                              className="px-2 py-0.5 rounded bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-xs cursor-pointer"
+                              className="px-2 py-0.5 rounded bg-[#e6e3dd] hover:bg-[#d6d2ca] text-[#242322] font-black text-xs cursor-pointer"
                             >
                               +
                             </button>
@@ -512,12 +512,12 @@ export default function PassportMakerPage() {
                           max="250"
                           value={zoom}
                           onChange={(e) => setZoom(Number(e.target.value))}
-                          className="w-full accent-indigo-600 cursor-pointer"
+                          className="w-full accent-[#c93b35] cursor-pointer"
                         />
                       </div>
 
                       <div className="space-y-1">
-                        <div className="flex justify-between text-xs font-bold text-slate-700">
+                        <div className="flex justify-between text-xs font-bold text-[#474542]">
                           <span>Rotation ({rotation}°):</span>
                         </div>
                         <input
@@ -526,7 +526,7 @@ export default function PassportMakerPage() {
                           max="45"
                           value={rotation}
                           onChange={(e) => setRotation(Number(e.target.value))}
-                          className="w-full accent-indigo-600 cursor-pointer"
+                          className="w-full accent-[#c93b35] cursor-pointer"
                         />
                       </div>
                     </div>
@@ -576,23 +576,23 @@ export default function PassportMakerPage() {
                       ))}
                     </div>
                   ) : (
-                    <div className="grid grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <div className="grid grid-cols-2 gap-3 bg-[#faf9f7] p-4 rounded-[12px] border border-[#e6e3dd]">
                       <div className="space-y-1">
-                        <span className="text-xs font-bold text-slate-700">Width (mm):</span>
+                        <span className="text-xs font-bold text-[#474542]">Width (mm):</span>
                         <input
                           type="number"
                           value={customWidth}
                           onChange={(e) => setCustomWidth(Number(e.target.value))}
-                          className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-900"
+                          className="w-full bg-white border border-[#d6d2ca] rounded-xl px-3 py-2 text-xs font-bold text-[#242322]"
                         />
                       </div>
                       <div className="space-y-1">
-                        <span className="text-xs font-bold text-slate-700">Height (mm):</span>
+                        <span className="text-xs font-bold text-[#474542]">Height (mm):</span>
                         <input
                           type="number"
                           value={customHeight}
                           onChange={(e) => setCustomHeight(Number(e.target.value))}
-                          className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-900"
+                          className="w-full bg-white border border-[#d6d2ca] rounded-xl px-3 py-2 text-xs font-bold text-[#242322]"
                         />
                       </div>
                     </div>
@@ -628,9 +628,9 @@ export default function PassportMakerPage() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#faf9f7] p-4 rounded-[12px] border border-[#e6e3dd]">
                     <div className="space-y-1">
-                      <div className="flex justify-between text-xs font-bold text-slate-700">
+                      <div className="flex justify-between text-xs font-bold text-[#474542]">
                         <span className="flex items-center gap-1">
                           <Sun className="w-3.5 h-3.5 text-amber-500" /> Brightness ({brightness}%):
                         </span>
@@ -713,19 +713,19 @@ export default function PassportMakerPage() {
 
         {/* Results & Download Cards */}
         {singlePhotoUrl && sheetPhotoUrl && (
-          <div className="space-y-6 pt-6 border-t border-slate-200 animate-in fade-in duration-300">
-            <h3 className="text-lg font-black text-slate-900 text-center">🎉 Passport Photos & Print Sheet Ready</h3>
+          <div className="space-y-6 pt-6 border-t border-[#e6e3dd] animate-in fade-in duration-300">
+            <h3 className="text-lg font-black text-[#242322] text-center">🎉 Passport Photos & Print Sheet Ready</h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Single Biometric Photo Card */}
-              <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4 text-center">
-                <span className="text-xs font-extrabold text-slate-500 uppercase tracking-wider block">
+              <div className="bg-white rounded-[14px] p-6 border border-[#e6e3dd] shadow-sm space-y-4 text-center">
+                <span className="text-xs font-extrabold text-[#5c5955] uppercase tracking-wider block">
                   Single Biometric Photo
                 </span>
-                <div className="w-44 h-44 mx-auto rounded-2xl overflow-hidden shadow-md border-2 border-slate-200 bg-slate-50">
+                <div className="w-44 h-44 mx-auto rounded-[12px] overflow-hidden shadow-md border-2 border-[#e6e3dd] bg-[#faf9f7]">
                   <img src={singlePhotoUrl} alt="Passport Single" className="w-full h-full object-contain" />
                 </div>
-                <div className="text-xs font-bold text-slate-700">
+                <div className="text-xs font-bold text-[#474542]">
                   {selectedPreset.name} • {selectedPreset.label}
                 </div>
                 <button
@@ -735,7 +735,7 @@ export default function PassportMakerPage() {
                       triggerBrowserDownload(singlePhotoUrl, `passport-single-${selectedPreset.id}.jpg`);
                     }
                   }}
-                  className="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
+                  className="w-full py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   <span>Download Single Biometric Photo</span>
@@ -743,15 +743,15 @@ export default function PassportMakerPage() {
               </div>
 
               {/* Printable Grid Sheet Card */}
-              <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4 text-center">
-                <span className="text-xs font-extrabold text-slate-500 uppercase tracking-wider block flex items-center justify-center gap-1">
+              <div className="bg-white rounded-[14px] p-6 border border-[#e6e3dd] shadow-sm space-y-4 text-center">
+                <span className="text-xs font-extrabold text-[#5c5955] uppercase tracking-wider block flex items-center justify-center gap-1">
                   <Grid className="w-4 h-4 text-emerald-600" />
                   {selectedSheetLayout.name}
                 </span>
-                <div className="w-44 h-56 mx-auto rounded-2xl overflow-hidden shadow-md border-2 border-slate-200 bg-white p-1">
+                <div className="w-44 h-56 mx-auto rounded-[12px] overflow-hidden shadow-md border-2 border-[#e6e3dd] bg-white p-1">
                   <img src={sheetPhotoUrl} alt="Printable Sheet" className="w-full h-full object-contain" />
                 </div>
-                <div className="text-xs font-bold text-slate-700">
+                <div className="text-xs font-bold text-[#474542]">
                   {selectedSheetLayout.paper} • Ready for Home or Photo Studio Printing
                 </div>
                 <button
@@ -761,7 +761,7 @@ export default function PassportMakerPage() {
                       triggerBrowserDownload(sheetPhotoUrl, `passport-sheet-${selectedSheetLayout.id}.jpg`);
                     }
                   }}
-                  className="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
+                  className="w-full py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   <span>Download Multi-Photo Print Sheet</span>
@@ -774,10 +774,10 @@ export default function PassportMakerPage() {
 
       {/* Floating Mobile Action Navbar for Mobile */}
       {filePreview && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[94vw] max-w-lg bg-white/90 backdrop-blur-xl border border-slate-200 shadow-2xl rounded-3xl p-2.5 flex items-center justify-between gap-2 md:hidden text-slate-900">
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[94vw] max-w-lg bg-white/90 backdrop-blur-xl border border-[#e6e3dd] shadow-2xl rounded-[14px] p-2.5 flex items-center justify-between gap-2 md:hidden text-[#242322]">
           <button
             onClick={() => setIsCropperOpen(true)}
-            className="px-3.5 py-2 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-700 font-extrabold text-xs flex items-center gap-1.5 shrink-0 cursor-pointer"
+            className="px-3.5 py-2 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#b8322c] font-extrabold text-xs flex items-center gap-1.5 shrink-0 cursor-pointer"
           >
             <Crop className="w-3.5 h-3.5" />
             <span>Crop</span>
@@ -789,18 +789,18 @@ export default function PassportMakerPage() {
               setPanY(0);
               setZoom(100);
             }}
-            className="px-3.5 py-2 rounded-2xl bg-slate-100 border border-slate-200 text-slate-800 font-extrabold text-xs flex items-center gap-1.5 shrink-0 cursor-pointer"
+            className="px-3.5 py-2 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322] font-extrabold text-xs flex items-center gap-1.5 shrink-0 cursor-pointer"
           >
-            <Target className="w-3.5 h-3.5 text-indigo-600" />
+            <Target className="w-3.5 h-3.5 text-[#b8322c]" />
             <span>Center Face</span>
           </button>
 
           <button
             onClick={handleGeneratePassport}
             disabled={isGenerating}
-            className="px-3.5 py-2 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs flex items-center gap-1.5 shrink-0 shadow-md cursor-pointer"
+            className="px-3.5 py-2 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-xs flex items-center gap-1.5 shrink-0 shadow-md cursor-pointer"
           >
-            {isGenerating ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-indigo-200" />}
+            {isGenerating ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-[#d6d3ce]" />}
             <span>Generate</span>
           </button>
         </div>

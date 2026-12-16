@@ -1168,19 +1168,19 @@ export default function GreetingCardMakerPage() {
     >
       <div className="space-y-6">
         {/* Top Feature Notice Banner with Quick Surprise Button */}
-        <div className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-rose-500/10 via-pink-500/10 to-amber-500/10 border border-rose-200/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-2xs bg-white">
+        <div className="p-4 sm:p-5 rounded-[14px] bg-[#f5f4f1] border border-[#e6e3dd] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3.5">
-            <div className="p-3 rounded-2xl bg-rose-600 text-white shadow-xs">
+            <div className="p-3 rounded-[10px] bg-[#c93b35] text-white">
               <Heart className="w-5 h-5 fill-white text-white" />
             </div>
             <div>
-              <div className="text-xs sm:text-sm font-black text-slate-900 flex items-center gap-2">
+              <div className="text-xs sm:text-sm font-semibold text-[#242322] flex items-center gap-2">
                 <span>Printable Bi-Fold A4 &amp; Digital E-Card Studio</span>
-                <span className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded-[5px] bg-[#fdf2f2] border border-[#f5d0ce] text-[#b8322c] text-[10px] font-mono">
                   Zero Watermark
                 </span>
               </div>
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-[#474542]">
                 100% private in-browser rendering. Your intimate couple photos and letters never leave your device.
               </p>
             </div>
@@ -1188,24 +1188,24 @@ export default function GreetingCardMakerPage() {
           <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto shrink-0">
             <button
               onClick={handleSurpriseMe}
-              className="px-3.5 py-3 rounded-xl border border-rose-200 bg-rose-50/70 hover:bg-rose-100 text-rose-700 font-bold text-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="fz-btn-secondary text-xs"
               title="Generate a randomized aesthetic design"
             >
-              <Shuffle className="w-3.5 h-3.5" />
+              <Shuffle className="w-3.5 h-3.5 text-[#b8322c]" />
               Surprise Me
             </button>
             <button
               onClick={() => setIsFullPreviewOpen(true)}
-              className="px-3.5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
+              className="fz-btn-secondary text-xs"
               title="Inspect card in full screen"
             >
-              <Eye className="w-3.5 h-3.5 text-rose-600" />
+              <Eye className="w-3.5 h-3.5 text-[#b8322c]" />
               Full Preview
             </button>
             <button
               onClick={handleDownloadPng}
               disabled={isProcessing}
-              className="px-4 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+              className="fz-btn-primary text-xs disabled:opacity-50"
             >
               <Download className="w-4 h-4" />
               PNG
@@ -1213,7 +1213,7 @@ export default function GreetingCardMakerPage() {
             <button
               onClick={handleDownloadPdf}
               disabled={isProcessing}
-              className="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black text-xs shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+              className="fz-btn-secondary text-xs disabled:opacity-50"
             >
               <Printer className="w-4 h-4" />
               A4 PDF
@@ -1225,20 +1225,20 @@ export default function GreetingCardMakerPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: Design Studio Controls */}
           <div className="lg:col-span-7 space-y-6 min-w-0">
-            <div className="p-5 sm:p-7 rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-6">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-                <span className="text-xs font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
+            <div className="p-5 sm:p-7 rounded-[12px] sm:rounded-[14px] bg-white border border-[#e6e3dd] shadow-sm space-y-6">
+              <div className="flex items-center justify-between border-b border-[#e6e3dd] pb-4">
+                <span className="text-xs font-black text-[#242322] uppercase tracking-wider flex items-center gap-2">
                   <Sliders className="w-4 h-4 text-rose-600" />
                   Greeting Card Studio &amp; Customization
                 </span>
-                <span className="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full flex items-center gap-1">
+                <span className="text-[11px] font-bold text-emerald-600 bg-[#f0fdf4] px-2.5 py-1 rounded-full flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5" /> 100% In-Browser Privacy
                 </span>
               </div>
 
               {/* 1. Occasion Presets */}
               <div className="space-y-2">
-                <label className="text-[11px] font-bold text-slate-700 flex items-center justify-between">
+                <label className="text-[11px] font-bold text-[#474542] flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-rose-600" /> Select Card Occasion
                   </span>
@@ -1253,17 +1253,17 @@ export default function GreetingCardMakerPage() {
                         key={occ.id}
                         type="button"
                         onClick={() => handleSelectOccasion(occ.id)}
-                        className={`p-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col gap-1 ${
+                        className={`p-3 rounded-[12px] border text-left transition-all cursor-pointer flex flex-col gap-1 ${
                           isSelected
                             ? 'border-rose-600 bg-rose-50/50 text-rose-900 shadow-2xs ring-2 ring-rose-500/20'
-                            : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+                            : 'border-[#e6e3dd] bg-white text-[#474542] hover:border-[#d6d2ca]'
                         }`}
                       >
                         <div className="flex items-center gap-1.5">
-                          <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-rose-600' : 'text-slate-400'}`} />
+                          <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-rose-600' : 'text-[#5c5955]'}`} />
                           <span className="text-xs font-bold truncate">{occ.label}</span>
                         </div>
-                        <span className="text-[10px] text-slate-500 truncate">{occ.tagline}</span>
+                        <span className="text-[10px] text-[#5c5955] truncate">{occ.tagline}</span>
                       </button>
                     );
                   })}
@@ -1271,10 +1271,10 @@ export default function GreetingCardMakerPage() {
               </div>
 
               {/* 2. Aesthetic Frame & Paper Finish */}
-              <div className="space-y-3 pt-1 border-t border-slate-100">
+              <div className="space-y-3 pt-1 border-t border-[#e6e3dd]">
                 <div className="flex items-center justify-between">
-                  <label className="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
-                    <Palette className="w-3.5 h-3.5 text-slate-400" /> Luxury Card Frame &amp; Finish
+                  <label className="text-[11px] font-bold text-[#474542] flex items-center gap-1.5">
+                    <Palette className="w-3.5 h-3.5 text-[#5c5955]" /> Luxury Card Frame &amp; Finish
                   </label>
                   <span className="text-[10px] text-amber-600 font-bold">Trending Aesthetics</span>
                 </div>
@@ -1293,11 +1293,11 @@ export default function GreetingCardMakerPage() {
                       className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                         frameStyle === f.id
                           ? 'border-rose-600 bg-rose-50/40 text-rose-900 ring-2 ring-rose-500/20'
-                          : 'border-slate-200 bg-white hover:border-slate-300'
+                          : 'border-[#e6e3dd] bg-white hover:border-[#d6d2ca]'
                       }`}
                     >
                       <span className="text-[11px] font-bold block">{f.label}</span>
-                      <span className="text-[9px] text-slate-500 block truncate">{f.desc}</span>
+                      <span className="text-[9px] text-[#5c5955] block truncate">{f.desc}</span>
                     </button>
                   ))}
                 </div>
@@ -1315,14 +1315,14 @@ export default function GreetingCardMakerPage() {
                         className={`p-2 rounded-xl border flex items-center gap-2 transition-all cursor-pointer ${
                           isSelected
                             ? 'border-rose-600 ring-2 ring-rose-500/20 bg-rose-50/20'
-                            : 'border-slate-200 bg-white hover:border-slate-300'
+                            : 'border-[#e6e3dd] bg-white hover:border-[#d6d2ca]'
                         }`}
                       >
                         <span
-                          className="w-3.5 h-3.5 rounded-full border border-slate-300 shrink-0"
+                          className="w-3.5 h-3.5 rounded-full border border-[#d6d2ca] shrink-0"
                           style={{ backgroundColor: t.accentHex }}
                         />
-                        <span className="text-[11px] font-bold text-slate-800 truncate">{t.name.split(' ')[0]}</span>
+                        <span className="text-[11px] font-bold text-[#242322] truncate">{t.name.split(' ')[0]}</span>
                       </button>
                     );
                   })}
@@ -1330,10 +1330,10 @@ export default function GreetingCardMakerPage() {
               </div>
 
               {/* 3. Photo Upload & Framing */}
-              <div className="space-y-3 pt-1 border-t border-slate-100">
+              <div className="space-y-3 pt-1 border-t border-[#e6e3dd]">
                 <div className="flex items-center justify-between">
-                  <label className="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
-                    <Camera className="w-3.5 h-3.5 text-slate-400" /> Photo Framing &amp; Shape Silhouette
+                  <label className="text-[11px] font-bold text-[#474542] flex items-center gap-1.5">
+                    <Camera className="w-3.5 h-3.5 text-[#5c5955]" /> Photo Framing &amp; Shape Silhouette
                   </label>
                   {photoUrl && (
                     <button
@@ -1347,7 +1347,7 @@ export default function GreetingCardMakerPage() {
                 </div>
 
                 {/* Upload Button */}
-                <label className="border-2 border-dashed border-slate-200 hover:border-rose-400 rounded-2xl p-4 flex items-center justify-center gap-3 cursor-pointer transition-colors bg-slate-50/50 hover:bg-rose-50/20">
+                <label className="border-2 border-dashed border-[#e6e3dd] hover:border-rose-400 rounded-[12px] p-4 flex items-center justify-center gap-3 cursor-pointer transition-colors bg-[#faf9f7] hover:bg-rose-50/20">
                   <input
                     type="file"
                     accept="image/png,image/jpeg,image/webp,image/heic"
@@ -1358,10 +1358,10 @@ export default function GreetingCardMakerPage() {
                     <Camera className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-xs font-bold text-slate-800 block">
+                    <span className="text-xs font-bold text-[#242322] block">
                       {photoUrl ? 'Click to replace couple / memory photo' : 'Upload couple / memory photo'}
                     </span>
-                    <span className="text-[10px] text-slate-500 block">
+                    <span className="text-[10px] text-[#5c5955] block">
                       Supports JPG, PNG, WebP &amp; iPhone HEIC • 100% private in-browser
                     </span>
                   </div>
@@ -1383,7 +1383,7 @@ export default function GreetingCardMakerPage() {
                       className={`py-2 px-1 text-[11px] font-bold rounded-xl border text-center transition-all cursor-pointer ${
                         photoShape === s.id
                           ? 'border-rose-600 bg-rose-50 text-rose-700 shadow-2xs ring-2 ring-rose-500/20'
-                          : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+                          : 'border-[#e6e3dd] bg-white text-[#474542] hover:border-[#d6d2ca]'
                       }`}
                     >
                       {s.label}
@@ -1394,9 +1394,9 @@ export default function GreetingCardMakerPage() {
                 {/* Zoom, Filter & Washi Tape */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                   <div className="space-y-1.5">
-                    <div className="flex justify-between items-center text-[11px] font-bold text-slate-700">
+                    <div className="flex justify-between items-center text-[11px] font-bold text-[#474542]">
                       <span className="flex items-center gap-1">
-                        <ZoomIn className="w-3.5 h-3.5 text-slate-400" /> Photo Zoom
+                        <ZoomIn className="w-3.5 h-3.5 text-[#5c5955]" /> Photo Zoom
                       </span>
                       <span className="text-rose-600">{zoom.toFixed(1)}x</span>
                     </div>
@@ -1407,16 +1407,16 @@ export default function GreetingCardMakerPage() {
                       step="0.1"
                       value={zoom}
                       onChange={(e) => setZoom(parseFloat(e.target.value))}
-                      className="w-full accent-rose-600 cursor-pointer"
+                      className="w-full accent-[#c93b35] cursor-pointer"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-slate-700 block">Analog Filter</label>
+                    <label className="text-[11px] font-bold text-[#474542] block">Analog Filter</label>
                     <select
                       value={filter}
                       onChange={(e) => setFilter(e.target.value as typeof filter)}
-                      className="w-full px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
+                      className="w-full px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-[#d6d2ca] bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
                     >
                       <option value="warm">90s Warm Film</option>
                       <option value="romance">Romance Blush</option>
@@ -1427,11 +1427,11 @@ export default function GreetingCardMakerPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-slate-700 block">Washi Tape Accent</label>
+                    <label className="text-[11px] font-bold text-[#474542] block">Washi Tape Accent</label>
                     <select
                       value={washiTape}
                       onChange={(e) => setWashiTape(e.target.value as WashiTape)}
-                      className="w-full px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
+                      className="w-full px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-[#d6d2ca] bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
                     >
                       <option value="gold_foil">Gold Foil Tape</option>
                       <option value="rose_blush">Blush Pink Tape</option>
@@ -1444,9 +1444,9 @@ export default function GreetingCardMakerPage() {
               </div>
 
               {/* 4. HEARTFELT MESSAGE & LOVE NOTE (ADVANCED CONTROLS) */}
-              <div className="space-y-4 pt-2 border-t border-slate-100">
+              <div className="space-y-4 pt-2 border-t border-[#e6e3dd]">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-black text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
+                  <span className="text-xs font-black text-[#242322] uppercase tracking-wider flex items-center gap-1.5">
                     <Feather className="w-4 h-4 text-rose-600" />
                     Heartfelt Message / Love Note Controls
                   </span>
@@ -1455,33 +1455,33 @@ export default function GreetingCardMakerPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-slate-700">Recipient Name</label>
+                    <label className="text-[11px] font-bold text-[#474542]">Recipient Name</label>
                     <input
                       type="text"
                       value={recipient}
                       onChange={(e) => setRecipient(e.target.value)}
                       placeholder="e.g. To My One & Only"
-                      className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
+                      className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-[#d6d2ca] focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-slate-700">Card Headline</label>
+                    <label className="text-[11px] font-bold text-[#474542]">Card Headline</label>
                     <input
                       type="text"
                       value={headline}
                       onChange={(e) => setHeadline(e.target.value)}
                       placeholder="Happy Anniversary!"
-                      className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
+                      className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-[#d6d2ca] focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-slate-700">Typography Style</label>
+                    <label className="text-[11px] font-bold text-[#474542]">Typography Style</label>
                     <select
                       value={fontStyle}
                       onChange={(e) => setFontStyle(e.target.value as FontStyle)}
-                      className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
+                      className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-[#d6d2ca] bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
                     >
                       <option value="script">Romantic Cursive Script</option>
                       <option value="serif">Vogue Editorial Serif</option>
@@ -1495,31 +1495,31 @@ export default function GreetingCardMakerPage() {
                 {/* Note Textarea */}
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-[11px] font-bold text-slate-700">
+                    <label className="text-[11px] font-bold text-[#474542]">
                       Inside Letter / Heartfelt Note Text
                     </label>
-                    <span className="text-[10px] text-slate-500">Supports manual Enter (line breaks)</span>
+                    <span className="text-[10px] text-[#5c5955]">Supports manual Enter (line breaks)</span>
                   </div>
                   <textarea
                     rows={3}
                     value={insideNote}
                     onChange={(e) => setInsideNote(e.target.value)}
                     placeholder="Write your personal letter or anniversary message here..."
-                    className="w-full px-3.5 py-2.5 text-xs font-medium rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
+                    className="w-full px-3.5 py-2.5 text-xs font-medium rounded-xl border border-[#d6d2ca] focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
                   />
                 </div>
 
                 {/* Fine-Tuning Formatting Controls Bar */}
-                <div className="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-3">
-                  <div className="flex items-center justify-between text-[11px] font-bold text-slate-700">
+                <div className="p-3.5 rounded-[12px] bg-[#faf9f7] border border-[#e6e3dd] space-y-3">
+                  <div className="flex items-center justify-between text-[11px] font-bold text-[#474542]">
                     <span>Message Formatting &amp; Line Control</span>
                     <button
                       type="button"
                       onClick={() => setNoteSingleLineFit(!noteSingleLineFit)}
-                      className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all cursor-pointer flex items-center gap-1 ${
+                      className={`px-2.5 py-1 rounded-[6px] text-[10px] font-medium transition-colors cursor-pointer flex items-center gap-1 ${
                         noteSingleLineFit
-                          ? 'bg-rose-600 text-white shadow-2xs'
-                          : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300'
+                          ? 'bg-[#242322] text-white'
+                          : 'bg-white text-[#474542] border border-[#e6e3dd] hover:border-[#242322]'
                       }`}
                     >
                       <Maximize2 className="w-3 h-3" />
@@ -1530,7 +1530,7 @@ export default function GreetingCardMakerPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {/* Font Size Slider */}
                     <div className="space-y-1">
-                      <div className="flex justify-between text-[10px] font-semibold text-slate-600">
+                      <div className="flex justify-between text-[10px] font-semibold text-[#474542]">
                         <span>Font Size</span>
                         <span className="text-rose-600 font-bold">{noteFontSize}px</span>
                       </div>
@@ -1544,13 +1544,13 @@ export default function GreetingCardMakerPage() {
                           setNoteFontSize(parseInt(e.target.value));
                           setNoteSingleLineFit(false);
                         }}
-                        className="w-full accent-rose-600 cursor-pointer"
+                        className="w-full accent-[#c93b35] cursor-pointer"
                       />
                     </div>
 
                     {/* Line Height Spacing */}
                     <div className="space-y-1">
-                      <div className="flex justify-between text-[10px] font-semibold text-slate-600">
+                      <div className="flex justify-between text-[10px] font-semibold text-[#474542]">
                         <span>Line Spacing</span>
                         <span className="text-rose-600 font-bold">{noteLineHeight.toFixed(1)}x</span>
                       </div>
@@ -1561,18 +1561,18 @@ export default function GreetingCardMakerPage() {
                         step="0.1"
                         value={noteLineHeight}
                         onChange={(e) => setNoteLineHeight(parseFloat(e.target.value))}
-                        className="w-full accent-rose-600 cursor-pointer"
+                        className="w-full accent-[#c93b35] cursor-pointer"
                       />
                     </div>
 
                     {/* Text Alignment & Quote Glyphs */}
                     <div className="flex items-center justify-between gap-1">
-                      <div className="flex items-center border border-slate-200 rounded-xl bg-white p-0.5">
+                      <div className="flex items-center border border-[#e6e3dd] rounded-xl bg-white p-0.5">
                         <button
                           type="button"
                           onClick={() => setNoteAlign('left')}
                           className={`p-1.5 rounded-lg cursor-pointer ${
-                            noteAlign === 'left' ? 'bg-rose-50 text-rose-600 font-bold' : 'text-slate-500'
+                            noteAlign === 'left' ? 'bg-rose-50 text-rose-600 font-bold' : 'text-[#5c5955]'
                           }`}
                           title="Align Left"
                         >
@@ -1582,7 +1582,7 @@ export default function GreetingCardMakerPage() {
                           type="button"
                           onClick={() => setNoteAlign('center')}
                           className={`p-1.5 rounded-lg cursor-pointer ${
-                            noteAlign === 'center' ? 'bg-rose-50 text-rose-600 font-bold' : 'text-slate-500'
+                            noteAlign === 'center' ? 'bg-rose-50 text-rose-600 font-bold' : 'text-[#5c5955]'
                           }`}
                           title="Align Center"
                         >
@@ -1592,7 +1592,7 @@ export default function GreetingCardMakerPage() {
                           type="button"
                           onClick={() => setNoteAlign('right')}
                           className={`p-1.5 rounded-lg cursor-pointer ${
-                            noteAlign === 'right' ? 'bg-rose-50 text-rose-600 font-bold' : 'text-slate-500'
+                            noteAlign === 'right' ? 'bg-rose-50 text-rose-600 font-bold' : 'text-[#5c5955]'
                           }`}
                           title="Align Right"
                         >
@@ -1606,7 +1606,7 @@ export default function GreetingCardMakerPage() {
                         className={`px-2 py-1.5 rounded-xl border text-[10px] font-bold transition-all cursor-pointer flex items-center gap-1 ${
                           showQuotationGlyphs
                             ? 'border-rose-600 bg-rose-50 text-rose-700'
-                            : 'border-slate-200 bg-white text-slate-500'
+                            : 'border-[#e6e3dd] bg-white text-[#5c5955]'
                         }`}
                         title="Toggle quotes “ ... ”"
                       >
@@ -1620,22 +1620,22 @@ export default function GreetingCardMakerPage() {
                 {/* Sender Signature & Bottom Stamp */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-slate-700">Sender Signature</label>
+                    <label className="text-[11px] font-bold text-[#474542]">Sender Signature</label>
                     <input
                       type="text"
                       value={signature}
                       onChange={(e) => setSignature(e.target.value)}
                       placeholder="Forever & Always Yours ❤️"
-                      className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
+                      className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-[#d6d2ca] focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-slate-700">Bottom Seal / Stamp</label>
+                    <label className="text-[11px] font-bold text-[#474542]">Bottom Seal / Stamp</label>
                     <select
                       value={stampStyle}
                       onChange={(e) => setStampStyle(e.target.value as StampStyle)}
-                      className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
+                      className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-[#d6d2ca] bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
                     >
                       <option value="wax_heart">Wax Seal (Heart ❤️)</option>
                       <option value="wax_flower">Botanical Blossom (🌸)</option>
@@ -1648,9 +1648,9 @@ export default function GreetingCardMakerPage() {
                 </div>
 
                 {/* Curated Viral Quotes Library Tabs */}
-                <div className="space-y-2 pt-2 border-t border-slate-100">
+                <div className="space-y-2 pt-2 border-t border-[#e6e3dd]">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                    <span className="text-[10px] font-bold text-[#5c5955] uppercase tracking-wider flex items-center gap-1">
                       <Quote className="w-3 h-3 text-rose-600" />
                       Viral Heartfelt Quotes Library (Click to Use):
                     </span>
@@ -1664,10 +1664,10 @@ export default function GreetingCardMakerPage() {
                         key={cat.title}
                         type="button"
                         onClick={() => setSelectedQuoteCategory(idx)}
-                        className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-[6px] text-[10px] font-medium transition-colors cursor-pointer ${
                           selectedQuoteCategory === idx
-                            ? 'bg-rose-600 text-white shadow-2xs'
-                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                            ? 'bg-[#242322] text-white'
+                            : 'bg-[#f5f4f1] text-[#474542] hover:bg-[#e6e3dd]'
                         }`}
                       >
                         {cat.title}
@@ -1685,7 +1685,7 @@ export default function GreetingCardMakerPage() {
                           setInsideNote(q);
                           toast.success('Heartfelt quote inserted!');
                         }}
-                        className="p-2 rounded-xl bg-slate-50 hover:bg-rose-50/80 hover:text-rose-900 border border-slate-200/80 hover:border-rose-300 text-slate-700 text-[11px] font-medium transition-all text-left flex items-start gap-1.5 cursor-pointer leading-snug group"
+                        className="p-2 rounded-xl bg-[#faf9f7] hover:bg-rose-50/80 hover:text-rose-900 border border-[#e6e3dd] hover:border-rose-300 text-[#474542] text-[11px] font-medium transition-all text-left flex items-start gap-1.5 cursor-pointer leading-snug group"
                       >
                         <Quote className="w-3 h-3 text-rose-400 shrink-0 mt-0.5 group-hover:text-rose-600" />
                         <span>{q}</span>
@@ -1699,13 +1699,13 @@ export default function GreetingCardMakerPage() {
 
           {/* Right Column: Live Studio Canvas Preview (Sticky alongside controls) */}
           <div className="lg:col-span-5 space-y-4 lg:sticky lg:top-20 min-w-0">
-            <div className="p-5 rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-4">
+            <div className="p-5 rounded-[12px] sm:rounded-[14px] bg-white border border-[#e6e3dd] shadow-sm space-y-4">
               {/* Studio Preview Header with Page-Turn & Full-Screen Options */}
-              <div className="flex flex-col gap-2.5 border-b border-slate-100 pb-3">
+              <div className="flex flex-col gap-2.5 border-b border-[#e6e3dd] pb-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Heart className="w-4 h-4 text-rose-600" />
-                    <span className="text-xs font-black text-slate-900 uppercase tracking-wider truncate">
+                    <span className="text-xs font-black text-[#242322] uppercase tracking-wider truncate">
                       Live Studio Preview
                     </span>
                   </div>
@@ -1725,7 +1725,7 @@ export default function GreetingCardMakerPage() {
                     <button
                       type="button"
                       onClick={() => setIsFullPreviewOpen(true)}
-                      className="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-colors cursor-pointer"
+                      className="p-1.5 rounded-lg border border-[#e6e3dd] bg-white hover:bg-[#faf9f7] text-[#474542] transition-colors cursor-pointer"
                       title="Show card in full proper preview"
                     >
                       <Maximize2 className="w-3.5 h-3.5" />
@@ -1735,12 +1735,12 @@ export default function GreetingCardMakerPage() {
 
                 {/* View Switcher Tabs */}
                 <div className="flex items-center justify-between gap-1 overflow-x-auto pb-0.5">
-                  <div className="flex items-center p-0.5 rounded-lg bg-slate-100 border border-slate-200 text-[10px] font-bold">
+                  <div className="flex items-center p-0.5 rounded-lg bg-[#f5f4f1] border border-[#e6e3dd] text-[10px] font-bold">
                     <button
                       type="button"
                       onClick={() => setPreviewView('cover')}
                       className={`px-2 py-1 rounded-md transition-colors cursor-pointer ${
-                        previewView === 'cover' ? 'bg-white text-rose-700 shadow-2xs font-extrabold' : 'text-slate-600'
+                        previewView === 'cover' ? 'bg-white text-rose-700 shadow-2xs font-extrabold' : 'text-[#474542]'
                       }`}
                     >
                       Cover
@@ -1752,7 +1752,7 @@ export default function GreetingCardMakerPage() {
                         className={`px-2 py-1 rounded-md transition-colors cursor-pointer ${
                           previewView === 'inside'
                             ? 'bg-white text-rose-700 shadow-2xs font-extrabold'
-                            : 'text-slate-600'
+                            : 'text-[#474542]'
                         }`}
                       >
                         Inside Spread 📖
@@ -1762,7 +1762,7 @@ export default function GreetingCardMakerPage() {
                       type="button"
                       onClick={() => setPreviewView('back')}
                       className={`px-2 py-1 rounded-md transition-colors cursor-pointer ${
-                        previewView === 'back' ? 'bg-white text-rose-700 shadow-2xs font-extrabold' : 'text-slate-600'
+                        previewView === 'back' ? 'bg-white text-rose-700 shadow-2xs font-extrabold' : 'text-[#474542]'
                       }`}
                     >
                       Back 💌
@@ -1774,7 +1774,7 @@ export default function GreetingCardMakerPage() {
                         className={`px-2 py-1 rounded-md transition-colors cursor-pointer ${
                           previewView === 'sheet'
                             ? 'bg-white text-rose-700 shadow-2xs font-extrabold'
-                            : 'text-slate-600'
+                            : 'text-[#474542]'
                         }`}
                       >
                         A4 Sheet 🖨️
@@ -1787,18 +1787,18 @@ export default function GreetingCardMakerPage() {
                     <button
                       type="button"
                       onClick={() => setPreviewZoom((z) => Math.max(0.7, parseFloat((z - 0.15).toFixed(2))))}
-                      className="p-1 rounded-md border border-slate-200 bg-white text-slate-600 hover:text-slate-900 cursor-pointer text-[10px]"
+                      className="p-1 rounded-md border border-[#e6e3dd] bg-white text-[#474542] hover:text-[#242322] cursor-pointer text-[10px]"
                       title="Zoom Out"
                     >
                       <ZoomOut className="w-3 h-3" />
                     </button>
-                    <span className="text-[10px] font-bold text-slate-600 w-10 text-center">
+                    <span className="text-[10px] font-bold text-[#474542] w-10 text-center">
                       {Math.round(previewZoom * 100)}%
                     </span>
                     <button
                       type="button"
                       onClick={() => setPreviewZoom((z) => Math.min(1.75, parseFloat((z + 0.15).toFixed(2))))}
-                      className="p-1 rounded-md border border-slate-200 bg-white text-slate-600 hover:text-slate-900 cursor-pointer text-[10px]"
+                      className="p-1 rounded-md border border-[#e6e3dd] bg-white text-[#474542] hover:text-[#242322] cursor-pointer text-[10px]"
                       title="Zoom In"
                     >
                       <ZoomIn className="w-3 h-3" />
@@ -1811,7 +1811,7 @@ export default function GreetingCardMakerPage() {
               <canvas ref={canvasRef} className="hidden" />
 
               {/* Realistic Rendered Card Display with Zoom Container */}
-              <div className="w-full bg-slate-100/90 p-4 sm:p-6 rounded-2xl flex items-center justify-center overflow-x-auto overflow-y-hidden min-h-[440px] relative group">
+              <div className="w-full bg-[#f5f4f1] p-4 sm:p-6 rounded-[12px] flex items-center justify-center overflow-x-auto overflow-y-hidden min-h-[440px] relative group">
                 {previewDataUrl ? (
                   <div
                     style={{
@@ -1827,12 +1827,12 @@ export default function GreetingCardMakerPage() {
                     <img
                       src={previewDataUrl}
                       alt="Greeting Card Preview"
-                      className="w-full h-auto rounded-xl shadow-2xl border border-slate-200/90 mx-auto transition-all cursor-zoom-in"
+                      className="w-full h-auto rounded-xl shadow-2xl border border-[#e6e3dd] mx-auto transition-all cursor-zoom-in"
                       onClick={() => setIsFullPreviewOpen(true)}
                     />
                   </div>
                 ) : (
-                  <div className="text-center space-y-2 text-slate-400">
+                  <div className="text-center space-y-2 text-[#5c5955]">
                     <RefreshCw className="w-6 h-6 animate-spin mx-auto text-rose-500" />
                     <p className="text-xs">Rendering greeting card...</p>
                   </div>
@@ -1853,7 +1853,7 @@ export default function GreetingCardMakerPage() {
                 <button
                   onClick={handleDownloadPng}
                   disabled={isProcessing}
-                  className="py-3.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="fz-btn-primary text-xs disabled:opacity-50"
                 >
                   <Download className="w-4 h-4" />
                   Download PNG
@@ -1861,7 +1861,7 @@ export default function GreetingCardMakerPage() {
                 <button
                   onClick={handleDownloadPdf}
                   disabled={isProcessing}
-                  className="py-3.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black text-xs shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="fz-btn-secondary text-xs disabled:opacity-50"
                 >
                   <Printer className="w-4 h-4" />
                   Print A4 PDF
@@ -1869,10 +1869,10 @@ export default function GreetingCardMakerPage() {
               </div>
 
               {/* Physical Gifting Suggestion */}
-              <div className="p-3.5 rounded-xl bg-rose-50/50 border border-rose-200/60 flex items-start gap-2.5">
-                <Printer className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-                <div className="text-[11px] text-slate-600 leading-relaxed">
-                  <strong className="text-slate-900 font-bold">Physical Gifting &amp; Folding Tip:</strong> Click{' '}
+              <div className="p-3.5 rounded-[10px] bg-[#f5f4f1] border border-[#e6e3dd] flex items-start gap-2.5">
+                <Printer className="w-4 h-4 text-[#b8322c] shrink-0 mt-0.5" />
+                <div className="text-[11px] text-[#474542] leading-relaxed">
+                  <strong className="text-[#242322] font-semibold">Physical Gifting &amp; Folding Tip:</strong> Click{' '}
                   <strong>&quot;Turn Page&quot;</strong> to inspect the inside letter spread. Export as{' '}
                   <strong>Print-Ready A4 PDF</strong> on <strong>220–300 GSM cardstock</strong> for a genuine boutique physical card!
                 </div>
@@ -1883,17 +1883,17 @@ export default function GreetingCardMakerPage() {
 
         {/* FULL PROPER CARD PREVIEW MODAL */}
         {isFullPreviewOpen && (
-          <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex flex-col p-3 sm:p-6 animate-in fade-in duration-200">
+          <div className="fixed inset-0 z-50 bg-[#1e1d1c]/85 backdrop-blur-md flex flex-col p-3 sm:p-6 animate-in fade-in duration-200">
             {/* Top Bar */}
-            <div className="w-full max-w-6xl mx-auto flex items-center justify-between pb-3 border-b border-slate-800 text-white">
+            <div className="w-full max-w-6xl mx-auto flex items-center justify-between pb-3 border-b border-[#353431] text-white">
               <div className="flex items-center gap-3">
-                <div className="p-2 rounded-xl bg-rose-600 text-white">
+                <div className="p-2 rounded-[8px] bg-[#c93b35] text-white">
                   <BookOpen className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-black text-white flex items-center gap-2">
+                  <h3 className="text-sm font-semibold text-white flex items-center gap-2">
                     <span>Full Proper Card Inspection</span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-bold uppercase tracking-wider">
+                    <span className="text-[10px] px-2 py-0.5 rounded-[5px] bg-[#292826] border border-[#353431] text-[#d6d3ce] font-mono uppercase tracking-wider">
                       {previewView === 'cover'
                         ? 'Front Cover'
                         : previewView === 'inside'
@@ -1903,7 +1903,7 @@ export default function GreetingCardMakerPage() {
                         : 'Printable A4 Sheet'}
                     </span>
                   </h3>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-[#d6d3ce]">
                     High-resolution rendering with 300 DPI vector clarity.
                   </p>
                 </div>
@@ -1914,29 +1914,29 @@ export default function GreetingCardMakerPage() {
                 <button
                   type="button"
                   onClick={handleTurnPage}
-                  className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm"
+                  className="px-3 py-1.5 rounded-[7px] bg-[#c93b35] hover:bg-[#b8322c] text-white text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   <RotateCw className="w-3.5 h-3.5" />
                   Turn Page
                 </button>
 
                 {/* Modal Zoom Controls */}
-                <div className="hidden sm:flex items-center gap-1 bg-slate-900 border border-slate-800 px-2 py-1 rounded-xl">
+                <div className="hidden sm:flex items-center gap-1 bg-[#1e1d1c] border border-[#353431] px-2 py-1 rounded-xl">
                   <button
                     type="button"
                     onClick={() => setFullPreviewZoom((z) => Math.max(0.6, parseFloat((z - 0.2).toFixed(2))))}
-                    className="p-1 rounded text-slate-400 hover:text-white cursor-pointer"
+                    className="p-1 rounded text-[#d6d3ce] hover:text-white cursor-pointer"
                     title="Zoom Out"
                   >
                     <ZoomOut className="w-3.5 h-3.5" />
                   </button>
-                  <span className="text-xs font-mono font-bold text-slate-300 w-12 text-center">
+                  <span className="text-xs font-mono font-bold text-[#d6d3ce] w-12 text-center">
                     {Math.round(fullPreviewZoom * 100)}%
                   </span>
                   <button
                     type="button"
                     onClick={() => setFullPreviewZoom((z) => Math.min(2.2, parseFloat((z + 0.2).toFixed(2))))}
-                    className="p-1 rounded text-slate-400 hover:text-white cursor-pointer"
+                    className="p-1 rounded text-[#d6d3ce] hover:text-white cursor-pointer"
                     title="Zoom In"
                   >
                     <ZoomIn className="w-3.5 h-3.5" />
@@ -1944,7 +1944,7 @@ export default function GreetingCardMakerPage() {
                   <button
                     type="button"
                     onClick={() => setFullPreviewZoom(1.0)}
-                    className="text-[10px] text-slate-400 hover:text-rose-400 ml-1 px-1.5 py-0.5 rounded cursor-pointer"
+                    className="text-[10px] text-[#d6d3ce] hover:text-[#fca5a5] ml-1 px-1.5 py-0.5 rounded cursor-pointer"
                   >
                     Reset
                   </button>
@@ -1954,7 +1954,7 @@ export default function GreetingCardMakerPage() {
                 <button
                   onClick={handleDownloadPng}
                   disabled={isProcessing}
-                  className="hidden md:flex px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition-colors items-center gap-1.5 cursor-pointer"
+                  className="hidden md:flex px-3 py-1.5 rounded-xl bg-[#292826] hover:bg-[#353431] text-white text-xs font-bold transition-colors items-center gap-1.5 cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   PNG
@@ -1963,7 +1963,7 @@ export default function GreetingCardMakerPage() {
                 <button
                   onClick={handleDownloadPdf}
                   disabled={isProcessing}
-                  className="hidden md:flex px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 text-xs font-bold transition-colors items-center gap-1.5 cursor-pointer"
+                  className="hidden md:flex px-3 py-1.5 rounded-xl bg-white hover:bg-[#f5f4f1] text-[#242322] text-xs font-bold transition-colors items-center gap-1.5 cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   A4 PDF
@@ -1973,7 +1973,7 @@ export default function GreetingCardMakerPage() {
                 <button
                   type="button"
                   onClick={() => setIsFullPreviewOpen(false)}
-                  className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer"
+                  className="p-2 rounded-xl bg-[#292826] hover:bg-[#353431] text-[#d6d3ce] hover:text-white transition-colors cursor-pointer"
                   title="Close Full Preview"
                 >
                   <X className="w-5 h-5" />
@@ -1998,20 +1998,20 @@ export default function GreetingCardMakerPage() {
                   <img
                     src={previewDataUrl}
                     alt="Full Proper Greeting Card Preview"
-                    className="w-full h-auto rounded-2xl shadow-2xl border border-slate-700/80 mx-auto"
+                    className="w-full h-auto rounded-[12px] shadow-2xl border border-[#353431]/80 mx-auto"
                   />
                 </div>
               )}
             </div>
 
             {/* Bottom Modal Bar */}
-            <div className="w-full max-w-6xl mx-auto pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+            <div className="w-full max-w-6xl mx-auto pt-3 border-t border-[#353431] flex items-center justify-between text-xs text-[#d6d3ce]">
               <div className="flex items-center gap-2">
                 <span>View Mode:</span>
                 <button
                   onClick={() => setPreviewView('cover')}
-                  className={`px-2.5 py-1 rounded-lg font-bold cursor-pointer transition-colors ${
-                    previewView === 'cover' ? 'bg-rose-600 text-white' : 'text-slate-400 hover:text-white'
+                  className={`px-2.5 py-1 rounded-[6px] font-medium cursor-pointer transition-colors ${
+                    previewView === 'cover' ? 'bg-[#c93b35] text-white' : 'text-[#d6d3ce] hover:text-white'
                   }`}
                 >
                   Front Cover
@@ -2019,8 +2019,8 @@ export default function GreetingCardMakerPage() {
                 {format === 'bifold' && (
                   <button
                     onClick={() => setPreviewView('inside')}
-                    className={`px-2.5 py-1 rounded-lg font-bold cursor-pointer transition-colors ${
-                      previewView === 'inside' ? 'bg-rose-600 text-white' : 'text-slate-400 hover:text-white'
+                    className={`px-2.5 py-1 rounded-[6px] font-medium cursor-pointer transition-colors ${
+                      previewView === 'inside' ? 'bg-[#c93b35] text-white' : 'text-[#d6d3ce] hover:text-white'
                     }`}
                   >
                     Inside Letter 📖
@@ -2028,8 +2028,8 @@ export default function GreetingCardMakerPage() {
                 )}
                 <button
                   onClick={() => setPreviewView('back')}
-                  className={`px-2.5 py-1 rounded-lg font-bold cursor-pointer transition-colors ${
-                    previewView === 'back' ? 'bg-rose-600 text-white' : 'text-slate-400 hover:text-white'
+                  className={`px-2.5 py-1 rounded-[6px] font-medium cursor-pointer transition-colors ${
+                    previewView === 'back' ? 'bg-[#c93b35] text-white' : 'text-[#d6d3ce] hover:text-white'
                   }`}
                 >
                   Back Cover
@@ -2037,8 +2037,8 @@ export default function GreetingCardMakerPage() {
                 {format === 'bifold' && (
                   <button
                     onClick={() => setPreviewView('sheet')}
-                    className={`px-2.5 py-1 rounded-lg font-bold cursor-pointer transition-colors ${
-                      previewView === 'sheet' ? 'bg-rose-600 text-white' : 'text-slate-400 hover:text-white'
+                    className={`px-2.5 py-1 rounded-[6px] font-medium cursor-pointer transition-colors ${
+                      previewView === 'sheet' ? 'bg-[#c93b35] text-white' : 'text-[#d6d3ce] hover:text-white'
                     }`}
                   >
                     Printable Sheet
@@ -2046,7 +2046,7 @@ export default function GreetingCardMakerPage() {
                 )}
               </div>
 
-              <span className="text-[11px] text-slate-500">
+              <span className="text-[11px] text-[#d6d3ce]">
                 Press ESC or click &times; to exit full preview
               </span>
             </div>

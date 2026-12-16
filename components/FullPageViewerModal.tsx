@@ -125,21 +125,21 @@ export function FullPageViewerModal({
 
   return (
     <div
-      className="fixed inset-0 z-[200] bg-slate-900/60 backdrop-blur-md flex items-center justify-center p-0 sm:p-4 animate-in fade-in duration-200 overscroll-none"
+      className="fixed inset-0 z-[200] bg-[#1e1d1c]/60 backdrop-blur-md flex items-center justify-center p-0 sm:p-4 animate-in fade-in duration-200 overscroll-none"
       onClick={onClose}
     >
       <div
-        className="bg-white w-full max-w-[740px] h-full sm:h-[92vh] rounded-none sm:rounded-3xl shadow-2xl border-0 sm:border border-slate-200/90 overflow-hidden flex flex-col animate-in zoom-in-95 duration-200"
+        className="bg-white w-full max-w-[740px] h-full sm:h-[92vh] rounded-none sm:rounded-[14px] shadow-2xl border-0 sm:border border-[#e6e3dd] overflow-hidden flex flex-col animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="px-4 sm:px-6 pt-[calc(env(safe-area-inset-top,0px)+12px)] pb-3.5 bg-white border-b border-slate-100 flex items-center justify-between gap-3 shrink-0 z-20">
+        <div className="px-4 sm:px-6 pt-[calc(env(safe-area-inset-top,0px)+12px)] pb-3.5 bg-white border-b border-[#e6e3dd] flex items-center justify-between gap-3 shrink-0 z-20">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="px-3 py-1 rounded-full bg-slate-900 text-white font-black text-xs shrink-0 flex items-center gap-1.5 shadow-2xs">
+            <span className="px-3 py-1 rounded-full bg-[#1e1d1c] text-white font-black text-xs shrink-0 flex items-center gap-1.5 shadow-2xs">
               <FileText className="w-3.5 h-3.5 text-amber-300" />
               <span>Doc Preview</span>
             </span>
-            <h3 className="text-xs sm:text-sm font-bold text-slate-700 truncate hidden sm:block">
+            <h3 className="text-xs sm:text-sm font-bold text-[#474542] truncate hidden sm:block">
               {title}
             </h3>
           </div>

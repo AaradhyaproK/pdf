@@ -51,7 +51,7 @@ export default function PercentageCalculatorPage() {
       subtitle="Calculate percentage of a number, percentage increase/decrease, shopping discounts with tax, and student exam marks with letter grades."
       badgeText="Real-Time Percent Math"
     >
-      <div className="space-y-6 pb-24 md:pb-6 text-slate-900">
+      <div className="space-y-6 pb-24 md:pb-6 text-[#242322]">
         {/* Mode Tab Switches */}
         <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar flex-nowrap sm:flex-wrap">
           {[
@@ -75,10 +75,10 @@ export default function PercentageCalculatorPage() {
                   else if (tab.id === 'discount') { setVal1('1200'); setVal2('20'); setTaxVal('5'); }
                   else if (tab.id === 'marks') { setVal1('432'); setVal2('500'); }
                 }}
-                className={`px-4 py-2.5 rounded-2xl text-xs font-black transition-all flex items-center gap-2 shrink-0 border cursor-pointer ${
+                className={`px-4 py-2.5 rounded-[12px] text-xs font-black transition-all flex items-center gap-2 shrink-0 border cursor-pointer ${
                   isActive
                     ? 'bg-rose-600 text-white border-rose-600 shadow-md scale-105'
-                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                    : 'bg-white text-[#474542] border-[#e6e3dd] hover:bg-[#faf9f7]'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -89,36 +89,36 @@ export default function PercentageCalculatorPage() {
         </div>
 
         {/* Dynamic Calculator Workspace Card */}
-        <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-md space-y-6">
+        <div className="bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-6">
           <div className="space-y-4">
             {/* Mode 1: What is X% of Y? */}
             {activeTab === 'of' && (
               <div className="space-y-4">
-                <h3 className="text-sm font-black uppercase text-slate-900 flex items-center gap-2">
+                <h3 className="text-sm font-black uppercase text-[#242322] flex items-center gap-2">
                   <Percent className="w-4 h-4 text-rose-600" /> Calculate Percentage of a Value
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">Percentage (X %)</label>
+                    <label className="block text-xs font-bold text-[#474542] mb-1">Percentage (X %)</label>
                     <div className="relative">
                       <input
                         type="number"
                         value={val1}
                         onChange={(e) => setVal1(e.target.value)}
                         placeholder="e.g. 15"
-                        className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-black text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                        className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] font-black text-base text-[#242322] focus:outline-none focus:ring-2 focus:ring-rose-500"
                       />
-                      <span className="absolute right-4 top-1/2 -translate-y-1/2 font-black text-slate-400">%</span>
+                      <span className="absolute right-4 top-1/2 -translate-y-1/2 font-black text-[#5c5955]">%</span>
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">Total Number (Y)</label>
+                    <label className="block text-xs font-bold text-[#474542] mb-1">Total Number (Y)</label>
                     <input
                       type="number"
                       value={val2}
                       onChange={(e) => setVal2(e.target.value)}
                       placeholder="e.g. 500"
-                      className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-black text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                      className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] font-black text-base text-[#242322] focus:outline-none focus:ring-2 focus:ring-rose-500"
                     />
                   </div>
                 </div>
@@ -128,28 +128,28 @@ export default function PercentageCalculatorPage() {
             {/* Mode 2: % Increase / Decrease */}
             {activeTab === 'change' && (
               <div className="space-y-4">
-                <h3 className="text-sm font-black uppercase text-slate-900 flex items-center gap-2">
+                <h3 className="text-sm font-black uppercase text-[#242322] flex items-center gap-2">
                   <TrendingUp className="w-4 h-4 text-emerald-600" /> Calculate Percentage Increase or Decrease
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">Initial Value (From X)</label>
+                    <label className="block text-xs font-bold text-[#474542] mb-1">Initial Value (From X)</label>
                     <input
                       type="number"
                       value={val1}
                       onChange={(e) => setVal1(e.target.value)}
                       placeholder="e.g. 500"
-                      className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-black text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                      className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] font-black text-base text-[#242322] focus:outline-none focus:ring-2 focus:ring-rose-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">Final Value (To Y)</label>
+                    <label className="block text-xs font-bold text-[#474542] mb-1">Final Value (To Y)</label>
                     <input
                       type="number"
                       value={val2}
                       onChange={(e) => setVal2(e.target.value)}
                       placeholder="e.g. 750"
-                      className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-black text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                      className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] font-black text-base text-[#242322] focus:outline-none focus:ring-2 focus:ring-rose-500"
                     />
                   </div>
                 </div>
@@ -159,28 +159,28 @@ export default function PercentageCalculatorPage() {
             {/* Mode 3: X is what % of Y? */}
             {activeTab === 'is_what' && (
               <div className="space-y-4">
-                <h3 className="text-sm font-black uppercase text-slate-900 flex items-center gap-2">
-                  <Calculator className="w-4 h-4 text-indigo-600" /> What Percentage is X of Y?
+                <h3 className="text-sm font-black uppercase text-[#242322] flex items-center gap-2">
+                  <Calculator className="w-4 h-4 text-[#b8322c]" /> What Percentage is X of Y?
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">Part Value (X)</label>
+                    <label className="block text-xs font-bold text-[#474542] mb-1">Part Value (X)</label>
                     <input
                       type="number"
                       value={val1}
                       onChange={(e) => setVal1(e.target.value)}
                       placeholder="e.g. 45"
-                      className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-black text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                      className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] font-black text-base text-[#242322] focus:outline-none focus:ring-2 focus:ring-rose-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">Total Value (Y)</label>
+                    <label className="block text-xs font-bold text-[#474542] mb-1">Total Value (Y)</label>
                     <input
                       type="number"
                       value={val2}
                       onChange={(e) => setVal2(e.target.value)}
                       placeholder="e.g. 200"
-                      className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-black text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                      className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] font-black text-base text-[#242322] focus:outline-none focus:ring-2 focus:ring-rose-500"
                     />
                   </div>
                 </div>
@@ -190,38 +190,38 @@ export default function PercentageCalculatorPage() {
             {/* Mode 4: Shopping Discount */}
             {activeTab === 'discount' && (
               <div className="space-y-4">
-                <h3 className="text-sm font-black uppercase text-slate-900 flex items-center gap-2">
+                <h3 className="text-sm font-black uppercase text-[#242322] flex items-center gap-2">
                   <ShoppingBag className="w-4 h-4 text-amber-500" /> Shopping Discount & Savings Calculator
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">Original Price (₹ / $)</label>
+                    <label className="block text-xs font-bold text-[#474542] mb-1">Original Price (₹ / $)</label>
                     <input
                       type="number"
                       value={val1}
                       onChange={(e) => setVal1(e.target.value)}
                       placeholder="e.g. 1200"
-                      className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-black text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                      className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] font-black text-base text-[#242322] focus:outline-none focus:ring-2 focus:ring-rose-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">Discount (% Off)</label>
+                    <label className="block text-xs font-bold text-[#474542] mb-1">Discount (% Off)</label>
                     <input
                       type="number"
                       value={val2}
                       onChange={(e) => setVal2(e.target.value)}
                       placeholder="e.g. 20"
-                      className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-black text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                      className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] font-black text-base text-[#242322] focus:outline-none focus:ring-2 focus:ring-rose-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">Sales Tax (% GST / VAT)</label>
+                    <label className="block text-xs font-bold text-[#474542] mb-1">Sales Tax (% GST / VAT)</label>
                     <input
                       type="number"
                       value={taxVal}
                       onChange={(e) => setTaxVal(e.target.value)}
                       placeholder="e.g. 5"
-                      className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-black text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                      className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] font-black text-base text-[#242322] focus:outline-none focus:ring-2 focus:ring-rose-500"
                     />
                   </div>
                 </div>
@@ -231,28 +231,28 @@ export default function PercentageCalculatorPage() {
             {/* Mode 5: Exam Marks */}
             {activeTab === 'marks' && (
               <div className="space-y-4">
-                <h3 className="text-sm font-black uppercase text-slate-900 flex items-center gap-2">
-                  <GraduationCap className="w-4 h-4 text-purple-600" /> Student Exam Marks & Grade Calculator
+                <h3 className="text-sm font-black uppercase text-[#242322] flex items-center gap-2">
+                  <GraduationCap className="w-4 h-4 text-[#b8322c]" /> Student Exam Marks & Grade Calculator
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">Marks Obtained</label>
+                    <label className="block text-xs font-bold text-[#474542] mb-1">Marks Obtained</label>
                     <input
                       type="number"
                       value={val1}
                       onChange={(e) => setVal1(e.target.value)}
                       placeholder="e.g. 432"
-                      className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-black text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                      className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] font-black text-base text-[#242322] focus:outline-none focus:ring-2 focus:ring-rose-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">Total Maximum Marks</label>
+                    <label className="block text-xs font-bold text-[#474542] mb-1">Total Maximum Marks</label>
                     <input
                       type="number"
                       value={val2}
                       onChange={(e) => setVal2(e.target.value)}
                       placeholder="e.g. 500"
-                      className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-black text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                      className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] font-black text-base text-[#242322] focus:outline-none focus:ring-2 focus:ring-rose-500"
                     />
                   </div>
                 </div>
@@ -261,9 +261,9 @@ export default function PercentageCalculatorPage() {
           </div>
 
           {/* Result Card Output */}
-          <div className="p-6 rounded-3xl bg-slate-900 text-white space-y-4 border border-slate-800 shadow-xl">
+          <div className="p-6 rounded-[14px] bg-[#1e1d1c] text-white space-y-4 border border-[#353431] shadow-xl">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-black uppercase tracking-wider text-rose-400 flex items-center gap-1.5">
+              <span className="text-xs font-black uppercase tracking-wider text-[#fca5a5] flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4" /> Calculation Result
               </span>
               <button
@@ -271,7 +271,7 @@ export default function PercentageCalculatorPage() {
                 onClick={handleCopy}
                 className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                {copied ? <Check className="w-3.5 h-3.5 text-[#4ade80]" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copied ? 'Copied!' : 'Copy'}</span>
               </button>
             </div>
@@ -280,16 +280,16 @@ export default function PercentageCalculatorPage() {
               {result.formatted}
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-300 font-medium leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#d6d3ce] font-medium leading-relaxed">
               {result.explanation}
             </p>
 
             {/* Additional details for discount / marks */}
             {result.details && (
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-3 border-t border-slate-800 text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-3 border-t border-[#353431] text-xs">
                 {Object.entries(result.details).map(([key, val]) => (
-                  <div key={key} className="p-2.5 bg-slate-800/80 rounded-xl border border-slate-700">
-                    <span className="text-[10px] font-extrabold text-slate-400 uppercase block truncate">
+                  <div key={key} className="p-2.5 bg-[#292826]/80 rounded-xl border border-[#353431]">
+                    <span className="text-[10px] font-extrabold text-[#d6d3ce] uppercase block truncate">
                       {key.replace(/([A-Z])/g, ' $1')}
                     </span>
                     <strong className="text-sm font-black text-white">{String(val)}</strong>

@@ -135,9 +135,9 @@ export default function WebPToJPGPage() {
     >
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Bi-directional Mode Switcher Tab */}
-        <div className="flex items-center justify-between bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
+        <div className="flex items-center justify-between bg-[#f5f4f1] p-1.5 rounded-[12px] border border-[#e6e3dd]">
           <div className="flex items-center gap-2">
-            <span className="px-4 py-2 rounded-xl bg-white font-black text-xs sm:text-sm text-slate-900 shadow-sm border border-slate-200">
+            <span className="px-4 py-2 rounded-xl bg-white font-black text-xs sm:text-sm text-[#242322] shadow-sm border border-[#e6e3dd]">
               WebP to JPG (Active)
             </span>
             <Link
@@ -148,7 +148,7 @@ export default function WebPToJPGPage() {
               Switch to JPG to WebP
             </Link>
           </div>
-          <span className="hidden sm:inline-flex text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
+          <span className="hidden sm:inline-flex text-xs font-semibold text-[#15803d] bg-[#f0fdf4] px-2.5 py-1 rounded-lg border border-[#bbf7d0]">
             100% In-Browser
           </span>
         </div>
@@ -238,9 +238,9 @@ export default function WebPToJPGPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Quality Slider */}
                 <div className="space-y-1.5">
-                  <div className="flex justify-between text-xs font-bold text-slate-700">
+                  <div className="flex justify-between text-xs font-bold text-[#474542]">
                     <span>JPEG Quality</span>
-                    <span className="text-indigo-600">{Math.round(quality * 100)}%</span>
+                    <span className="text-[#b8322c]">{Math.round(quality * 100)}%</span>
                   </div>
                   <input
                     type="range"
@@ -249,9 +249,9 @@ export default function WebPToJPGPage() {
                     step="0.02"
                     value={quality}
                     onChange={(e) => setQuality(parseFloat(e.target.value))}
-                    className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                    className="w-full h-2 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
                   />
-                  <div className="flex justify-between text-[10px] text-slate-400">
+                  <div className="flex justify-between text-[10px] text-[#5c5955]">
                     <span>Smaller Size (50%)</span>
                     <span>High Fidelity (100%)</span>
                   </div>
@@ -259,9 +259,9 @@ export default function WebPToJPGPage() {
 
                 {/* Background Fill Color for Transparencies */}
                 <div className="space-y-1.5">
-                  <div className="flex justify-between text-xs font-bold text-slate-700">
+                  <div className="flex justify-between text-xs font-bold text-[#474542]">
                     <span>Background Fill (if WebP transparent)</span>
-                    <span className="uppercase text-[11px] font-mono text-slate-500">{bgColor}</span>
+                    <span className="uppercase text-[11px] font-mono text-[#5c5955]">{bgColor}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <button
@@ -269,8 +269,8 @@ export default function WebPToJPGPage() {
                       onClick={() => setBgColor('#ffffff')}
                       className={`px-3 py-1 text-xs font-bold rounded-lg border ${
                         bgColor === '#ffffff'
-                          ? 'bg-slate-900 text-white border-slate-900'
-                          : 'bg-white text-slate-700 border-slate-200'
+                          ? 'bg-[#1e1d1c] text-white border-slate-900'
+                          : 'bg-white text-[#474542] border-[#e6e3dd]'
                       }`}
                     >
                       Pure White
@@ -280,8 +280,8 @@ export default function WebPToJPGPage() {
                       onClick={() => setBgColor('#000000')}
                       className={`px-3 py-1 text-xs font-bold rounded-lg border ${
                         bgColor === '#000000'
-                          ? 'bg-slate-900 text-white border-slate-900'
-                          : 'bg-white text-slate-700 border-slate-200'
+                          ? 'bg-[#1e1d1c] text-white border-slate-900'
+                          : 'bg-white text-[#474542] border-[#e6e3dd]'
                       }`}
                     >
                       Black
@@ -290,7 +290,7 @@ export default function WebPToJPGPage() {
                       type="color"
                       value={bgColor}
                       onChange={(e) => setBgColor(e.target.value)}
-                      className="w-8 h-7 rounded cursor-pointer border border-slate-200 bg-white"
+                      className="w-8 h-7 rounded cursor-pointer border border-[#e6e3dd] bg-white"
                       title="Custom color"
                     />
                   </div>
@@ -325,7 +325,7 @@ export default function WebPToJPGPage() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-                    <h3 className="font-black text-slate-900 text-base sm:text-lg">
+                    <h3 className="font-black text-[#242322] text-base sm:text-lg">
                       Converted Images ({converted.length})
                     </h3>
                   </div>
@@ -333,7 +333,7 @@ export default function WebPToJPGPage() {
                     <button
                       type="button"
                       onClick={handleDownloadAll}
-                      className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow transition-colors flex items-center gap-1.5"
+                      className="px-4 py-2 bg-[#242322] hover:bg-[#141413] text-white font-bold text-xs sm:text-sm rounded-xl shadow transition-colors flex items-center gap-1.5"
                     >
                       <Download className="w-4 h-4" /> Download All
                     </button>
@@ -344,10 +344,10 @@ export default function WebPToJPGPage() {
                   {converted.map((item, idx) => (
                     <div
                       key={idx}
-                      className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between space-y-3"
+                      className="bg-white p-3.5 rounded-[12px] border border-[#e6e3dd] shadow-xs flex flex-col justify-between space-y-3"
                     >
                       <div className="flex gap-3 items-center">
-                        <div className="w-16 h-16 rounded-xl bg-slate-100 overflow-hidden shrink-0 border border-slate-200 flex items-center justify-center">
+                        <div className="w-16 h-16 rounded-xl bg-[#f5f4f1] overflow-hidden shrink-0 border border-[#e6e3dd] flex items-center justify-center">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={item.dataUrl}
@@ -356,14 +356,14 @@ export default function WebPToJPGPage() {
                           />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="text-xs font-bold text-slate-900 truncate" title={item.originalName}>
+                          <p className="text-xs font-bold text-[#242322] truncate" title={item.originalName}>
                             {item.originalName}
                           </p>
-                          <p className="text-[11px] text-slate-500">
+                          <p className="text-[11px] text-[#5c5955]">
                             {item.width} × {item.height} px
                           </p>
                           <div className="flex items-center gap-2 mt-1 text-[11px]">
-                            <span className="text-slate-400 line-through">
+                            <span className="text-[#5c5955] line-through">
                               {formatBytes(item.originalSize)}
                             </span>
                             <span className="font-bold text-emerald-600">

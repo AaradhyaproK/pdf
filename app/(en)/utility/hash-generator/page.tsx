@@ -189,15 +189,15 @@ export default function HashGeneratorPage() {
     >
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Mode Switcher */}
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-100 p-2 rounded-2xl border border-slate-200">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-[#f5f4f1] p-2 rounded-[12px] border border-[#e6e3dd]">
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setActiveTab('text')}
               className={`px-4 py-2 rounded-xl font-black text-xs sm:text-sm transition-all ${
                 activeTab === 'text'
-                  ? 'bg-white text-indigo-600 shadow-sm border border-slate-200'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-[#b8322c] shadow-sm border border-[#e6e3dd]'
+                  : 'text-[#474542] hover:text-[#242322]'
               }`}
             >
               Hash Text / String
@@ -207,8 +207,8 @@ export default function HashGeneratorPage() {
               onClick={() => setActiveTab('file')}
               className={`px-4 py-2 rounded-xl font-black text-xs sm:text-sm transition-all ${
                 activeTab === 'file'
-                  ? 'bg-white text-indigo-600 shadow-sm border border-slate-200'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-[#b8322c] shadow-sm border border-[#e6e3dd]'
+                  : 'text-[#474542] hover:text-[#242322]'
               }`}
             >
               Hash File / Checksum
@@ -221,8 +221,8 @@ export default function HashGeneratorPage() {
               onClick={() => setIsUppercase(!isUppercase)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors ${
                 isUppercase
-                  ? 'bg-slate-900 text-white border-slate-900'
-                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                  ? 'bg-[#1e1d1c] text-white border-slate-900'
+                  : 'bg-white text-[#474542] border-[#e6e3dd] hover:bg-[#faf9f7]'
               }`}
             >
               {isUppercase ? 'UPPERCASE' : 'lowercase'}
@@ -232,15 +232,15 @@ export default function HashGeneratorPage() {
 
         {/* Input Area */}
         {activeTab === 'text' ? (
-          <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-2">
+          <div className="bg-[#faf9f7] p-4 sm:p-5 rounded-[12px] border border-[#e6e3dd] space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-black uppercase text-slate-700 tracking-wider">
+              <label className="text-xs font-black uppercase text-[#474542] tracking-wider">
                 Enter Text or Passphrase
               </label>
               <button
                 type="button"
                 onClick={() => setInputText('')}
-                className="text-xs font-bold text-slate-400 hover:text-rose-600 transition-colors"
+                className="text-xs font-bold text-[#5c5955] hover:text-rose-600 transition-colors"
               >
                 Clear
               </button>
@@ -250,7 +250,7 @@ export default function HashGeneratorPage() {
               onChange={(e) => setInputText(e.target.value)}
               rows={3}
               placeholder="Type or paste any text to hash..."
-              className="w-full p-3.5 bg-white border border-slate-200 rounded-xl font-mono text-xs sm:text-sm text-slate-900 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              className="w-full p-3.5 bg-white border border-[#e6e3dd] rounded-xl font-mono text-xs sm:text-sm text-[#242322] focus:ring-2 focus:ring-[#242322]/15 focus:outline-none"
             />
           </div>
         ) : (
@@ -271,16 +271,16 @@ export default function HashGeneratorPage() {
                 e.preventDefault();
                 handleFileChange(e.dataTransfer.files);
               }}
-              className="p-8 sm:p-12 border-2 border-dashed border-indigo-300 hover:border-indigo-500 rounded-3xl bg-indigo-50/20 hover:bg-indigo-50/40 transition-all text-center cursor-pointer space-y-3 group"
+              className="p-8 sm:p-12 border-2 border-dashed border-[#e6e3dd] hover:border-[#242322] rounded-[14px] bg-[#f5f4f1] hover:bg-[#f5f4f1] transition-all text-center cursor-pointer space-y-3 group"
             >
-              <div className="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mx-auto shadow-sm group-hover:scale-105 transition-transform">
+              <div className="w-14 h-14 rounded-[12px] bg-[#f5f4f1] text-[#b8322c] flex items-center justify-center mx-auto shadow-sm group-hover:scale-105 transition-transform">
                 <Upload className="w-7 h-7" aria-hidden="true" />
               </div>
               <div>
-                <h3 className="text-base sm:text-lg font-black text-slate-900">
+                <h3 className="text-base sm:text-lg font-black text-[#242322]">
                   {selectedFile ? selectedFile.name : 'Select or drop any file to compute checksum'}
                 </h3>
-                <p className="text-xs text-slate-600 mt-0.5">
+                <p className="text-xs text-[#474542] mt-0.5">
                   {selectedFile
                     ? `${formatFileSize(selectedFile.size)} • Click to choose a different file`
                     : 'Supports all file formats (EXE, ZIP, PDF, DMG, ISO, APK). 100% computed on device.'}
@@ -297,9 +297,9 @@ export default function HashGeneratorPage() {
         )}
 
         {/* Checksum Verifier & Matcher */}
-        <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
-          <label className="text-xs font-black uppercase text-slate-700 tracking-wider flex items-center gap-1.5">
-            <FileCheck className="w-4 h-4 text-indigo-600" />
+        <div className="bg-[#faf9f7] p-4 rounded-[12px] border border-[#e6e3dd] space-y-2">
+          <label className="text-xs font-black uppercase text-[#474542] tracking-wider flex items-center gap-1.5">
+            <FileCheck className="w-4 h-4 text-[#b8322c]" />
             Compare / Verify Checksum (Optional)
           </label>
           <div className="relative">
@@ -308,12 +308,12 @@ export default function HashGeneratorPage() {
               value={compareHash}
               onChange={(e) => setCompareHash(e.target.value)}
               placeholder="Paste expected MD5, SHA-1, or SHA-256 hash to verify match..."
-              className="w-full p-3 bg-white border border-slate-200 rounded-xl font-mono text-xs text-slate-900 focus:ring-2 focus:ring-indigo-500 focus:outline-none pr-32"
+              className="w-full p-3 bg-white border border-[#e6e3dd] rounded-xl font-mono text-xs text-[#242322] focus:ring-2 focus:ring-[#242322]/15 focus:outline-none pr-32"
             />
             {compareHash.trim() && (
               <div className="absolute right-2 top-2">
                 {matchedAlgorithm && matchedAlgorithm !== 'NOMATCH' ? (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-black border border-emerald-300">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-100 text-[#15803d] text-[11px] font-black border border-[#bbf7d0]">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                     Match ({matchedAlgorithm})
                   </span>
@@ -339,16 +339,16 @@ export default function HashGeneratorPage() {
             return (
               <div
                 key={item.key}
-                className={`bg-white p-4 rounded-2xl border transition-all ${
+                className={`bg-white p-4 rounded-[12px] border transition-all ${
                   isMatched
-                    ? 'border-emerald-500 bg-emerald-50/20 ring-2 ring-emerald-500/20 shadow-sm'
-                    : 'border-slate-200 shadow-xs'
+                    ? 'border-[#15803d] bg-[#f0fdf4] ring-2 ring-emerald-500/20 shadow-sm'
+                    : 'border-[#e6e3dd] shadow-xs'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="font-black text-sm text-slate-900">{item.label}</span>
-                    <span className="text-[11px] text-slate-400 font-medium">{item.length}</span>
+                    <span className="font-black text-sm text-[#242322]">{item.label}</span>
+                    <span className="text-[11px] text-[#5c5955] font-medium">{item.length}</span>
                   </div>
                   <button
                     type="button"
@@ -356,8 +356,8 @@ export default function HashGeneratorPage() {
                     disabled={!item.val}
                     className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 ${
                       copiedKey === item.key
-                        ? 'bg-emerald-600 text-white'
-                        : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                        ? 'bg-[#242322] text-white'
+                        : 'bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#474542]'
                     }`}
                   >
                     {copiedKey === item.key ? (
@@ -371,15 +371,15 @@ export default function HashGeneratorPage() {
                     )}
                   </button>
                 </div>
-                <div className="p-2.5 bg-slate-50 border border-slate-100 rounded-xl font-mono text-xs text-slate-800 break-all select-all">
+                <div className="p-2.5 bg-[#faf9f7] border border-[#e6e3dd] rounded-xl font-mono text-xs text-[#242322] break-all select-all">
                   {isProcessing ? (
-                    <span className="text-slate-400 flex items-center gap-1 italic">
+                    <span className="text-[#5c5955] flex items-center gap-1 italic">
                       <RefreshCw className="w-3 h-3 animate-spin" /> Calculating checksum...
                     </span>
                   ) : item.val ? (
                     formatDisplay(item.val)
                   ) : (
-                    <span className="text-slate-300 italic">No input</span>
+                    <span className="text-[#d6d3ce] italic">No input</span>
                   )}
                 </div>
               </div>

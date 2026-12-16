@@ -40,27 +40,27 @@ export default function SalaryCalculatorPage() {
       subtitle="Calculate monthly in-hand salary credited to your bank account after EPF, Professional Tax, and TDS deductions."
       badgeText="Salary Tool"
     >
-      <div className="space-y-6 text-slate-900">
+      <div className="space-y-6 text-[#242322]">
         {/* Input Form */}
-        <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-md space-y-4">
+        <div className="bg-white p-5 sm:p-6 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="block text-xs font-bold text-slate-700">Annual CTC (Package Offer Amount)</label>
+              <label className="block text-xs font-bold text-[#474542]">Annual CTC (Package Offer Amount)</label>
               <input
                 type="number"
                 value={ctc}
                 onChange={(e) => setCtc(Number(e.target.value))}
-                className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-black text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] font-black text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-bold text-slate-700">Annual Variable Bonus / Incentive</label>
+              <label className="block text-xs font-bold text-[#474542]">Annual Variable Bonus / Incentive</label>
               <input
                 type="number"
                 value={bonus}
                 onChange={(e) => setBonus(Number(e.target.value))}
-                className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-black text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] font-black text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
             </div>
           </div>
@@ -73,33 +73,33 @@ export default function SalaryCalculatorPage() {
               onChange={(e) => setPfOpted(e.target.checked)}
               className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer"
             />
-            <label htmlFor="pfOpt" className="text-xs font-bold text-slate-700 cursor-pointer">
+            <label htmlFor="pfOpt" className="text-xs font-bold text-[#474542] cursor-pointer">
               Deduct Employee Provident Fund (EPF 12% of Basic)
             </label>
           </div>
         </div>
 
         {/* Monthly Credit Card */}
-        <div className="bg-gradient-to-br from-slate-900 to-emerald-950 text-white p-6 sm:p-8 rounded-3xl shadow-xl space-y-6">
+        <div className="bg-[#1e1d1c] border border-[#353431] text-white p-6 sm:p-8 rounded-[14px] shadow-xl space-y-6">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-emerald-800/50 pb-6">
             <div>
-              <p className="text-xs font-black uppercase tracking-wider text-emerald-400">Estimated Monthly In-Hand Salary</p>
+              <p className="text-xs font-black uppercase tracking-wider text-[#4ade80]">Estimated Monthly In-Hand Salary</p>
               <h2 className="text-4xl sm:text-5xl font-black text-white tracking-tight mt-1">
-                ₹{salaryData.monthlyTakeHome.toLocaleString('en-IN')}<span className="text-sm font-semibold text-slate-400">/mo</span>
+                ₹{salaryData.monthlyTakeHome.toLocaleString('en-IN')}<span className="text-sm font-semibold text-[#d6d3ce]">/mo</span>
               </h2>
             </div>
 
             <div className="flex gap-2">
               <button
                 onClick={handleCopySummary}
-                className="px-4 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs flex items-center gap-2 transition"
+                className="px-4 py-2.5 rounded-[12px] bg-[#2b2a28] hover:bg-[#3a3835] border border-[#45433f] text-white font-bold text-xs flex items-center gap-2 transition cursor-pointer"
               >
-                {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                {copied ? <Check className="w-4 h-4 text-[#4ade80]" /> : <Copy className="w-4 h-4" />}
                 {copied ? 'Copied!' : 'Copy Breakup'}
               </button>
               <button
                 onClick={handleShareWhatsApp}
-                className="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-2 transition"
+                className="px-4 py-2.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] border border-[#45433f] text-white font-bold text-xs flex items-center gap-2 transition cursor-pointer"
               >
                 <Share2 className="w-4 h-4" /> Share WhatsApp
               </button>
@@ -107,21 +107,21 @@ export default function SalaryCalculatorPage() {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="bg-slate-800/80 p-4 rounded-2xl border border-slate-700">
-              <p className="text-xs font-bold text-slate-400">Monthly Gross</p>
+            <div className="bg-[#292826]/80 p-4 rounded-[12px] border border-[#353431]">
+              <p className="text-xs font-bold text-[#d6d3ce]">Monthly Gross</p>
               <p className="text-lg font-black text-white mt-1">₹{salaryData.monthlyGross.toLocaleString('en-IN')}</p>
             </div>
-            <div className="bg-slate-800/80 p-4 rounded-2xl border border-slate-700">
-              <p className="text-xs font-bold text-slate-400">EPF Deduction</p>
-              <p className="text-lg font-black text-amber-400 mt-1">₹{salaryData.monthlyPFEmployee.toLocaleString('en-IN')}</p>
+            <div className="bg-[#292826]/80 p-4 rounded-[12px] border border-[#353431]">
+              <p className="text-xs font-bold text-[#d6d3ce]">EPF Deduction</p>
+              <p className="text-lg font-black text-[#fcd34d] mt-1">₹{salaryData.monthlyPFEmployee.toLocaleString('en-IN')}</p>
             </div>
-            <div className="bg-slate-800/80 p-4 rounded-2xl border border-slate-700">
-              <p className="text-xs font-bold text-slate-400">Professional Tax</p>
-              <p className="text-lg font-black text-amber-400 mt-1">₹{salaryData.monthlyProfessionalTax.toLocaleString('en-IN')}</p>
+            <div className="bg-[#292826]/80 p-4 rounded-[12px] border border-[#353431]">
+              <p className="text-xs font-bold text-[#d6d3ce]">Professional Tax</p>
+              <p className="text-lg font-black text-[#fcd34d] mt-1">₹{salaryData.monthlyProfessionalTax.toLocaleString('en-IN')}</p>
             </div>
-            <div className="bg-slate-800/80 p-4 rounded-2xl border border-slate-700">
-              <p className="text-xs font-bold text-slate-400">Est. Monthly TDS</p>
-              <p className="text-lg font-black text-rose-400 mt-1">₹{salaryData.monthlyEstTDS.toLocaleString('en-IN')}</p>
+            <div className="bg-[#292826]/80 p-4 rounded-[12px] border border-[#353431]">
+              <p className="text-xs font-bold text-[#d6d3ce]">Est. Monthly TDS</p>
+              <p className="text-lg font-black text-[#fca5a5] mt-1">₹{salaryData.monthlyEstTDS.toLocaleString('en-IN')}</p>
             </div>
           </div>
         </div>

@@ -72,7 +72,7 @@ export default function MergePDFPage() {
         />
 
         {files.length === 1 && (
-          <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold flex items-center gap-2">
+          <div className="p-3.5 rounded-[12px] bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold flex items-center gap-2">
             <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
             <span>Select at least <strong>1 more PDF file</strong> to activate the Merge action.</span>
           </div>
@@ -99,16 +99,16 @@ export default function MergePDFPage() {
         )}
 
         {downloadUrl && (
-          <div className="p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-emerald-500/10 via-emerald-500/15 to-emerald-500/10 border border-emerald-500/30 text-emerald-950 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
+          <div className="p-5 sm:p-6 rounded-[12px] sm:rounded-[14px] bg-[#f0fdf4] border border-[#bbf7d0] text-[#15803d] flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
             <div className="flex items-center gap-3 text-left w-full sm:w-auto">
-              <div className="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+              <div className="w-10 h-10 rounded-[12px] bg-[#242322] text-white flex items-center justify-center shrink-0 shadow-sm">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="font-black text-sm sm:text-base text-slate-900 flex items-center gap-1.5">
+                <h4 className="font-black text-sm sm:text-base text-[#242322] flex items-center gap-1.5">
                   <span>Merged PDF Document Ready!</span>
                 </h4>
-                <p className="text-xs text-slate-600 font-medium">
+                <p className="text-xs text-[#474542] font-medium">
                   Combined {files.length} PDF files with 100% data privacy.
                 </p>
               </div>
@@ -117,7 +117,7 @@ export default function MergePDFPage() {
             <a
               href={downloadUrl}
               download="merged-document.pdf"
-              className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-6 py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2"
             >
               <Download className="w-4 h-4" />
               <span>Download Merged PDF</span>

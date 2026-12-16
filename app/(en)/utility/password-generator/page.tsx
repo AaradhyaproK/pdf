@@ -73,16 +73,16 @@ export default function PasswordGeneratorPage() {
       subtitle="Generate strong, cryptographically secure passwords and memorable passphrases with zero server uploads and offline browser safety."
       badgeText="Web Crypto Security"
     >
-      <div className="space-y-6 pb-24 md:pb-6 text-slate-900">
+      <div className="space-y-6 pb-24 md:pb-6 text-[#242322]">
         {/* Mode Selector Tabs */}
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setMode('password')}
-            className={`px-4 py-2.5 rounded-2xl text-xs font-black transition-all flex items-center gap-2 border cursor-pointer ${
+            className={`px-4 py-2.5 rounded-[12px] text-xs font-black transition-all flex items-center gap-2 border cursor-pointer ${
               mode === 'password'
                 ? 'bg-rose-600 text-white border-rose-600 shadow-md'
-                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                : 'bg-white text-[#474542] border-[#e6e3dd] hover:bg-[#faf9f7]'
             }`}
           >
             <KeyRound className="w-4 h-4" />
@@ -91,10 +91,10 @@ export default function PasswordGeneratorPage() {
           <button
             type="button"
             onClick={() => setMode('passphrase')}
-            className={`px-4 py-2.5 rounded-2xl text-xs font-black transition-all flex items-center gap-2 border cursor-pointer ${
+            className={`px-4 py-2.5 rounded-[12px] text-xs font-black transition-all flex items-center gap-2 border cursor-pointer ${
               mode === 'passphrase'
                 ? 'bg-rose-600 text-white border-rose-600 shadow-md'
-                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                : 'bg-white text-[#474542] border-[#e6e3dd] hover:bg-[#faf9f7]'
             }`}
           >
             <Sliders className="w-4 h-4" />
@@ -103,9 +103,9 @@ export default function PasswordGeneratorPage() {
         </div>
 
         {/* Primary Generated Password Output Box */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-slate-900 text-white space-y-5 border border-slate-800 shadow-xl">
+        <div className="p-6 sm:p-8 rounded-[14px] bg-[#1e1d1c] text-white space-y-5 border border-[#353431] shadow-xl">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-black uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+            <span className="text-xs font-black uppercase tracking-wider text-[#4ade80] flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4" /> 100% Offline Client-Side Encryption
             </span>
 
@@ -130,15 +130,15 @@ export default function PasswordGeneratorPage() {
           </div>
 
           {/* Generated Password Text Display */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-slate-800/80 border border-slate-700">
-            <div className="font-mono text-xl sm:text-3xl font-black tracking-wider break-all text-emerald-400 select-all">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-[12px] bg-[#292826]/80 border border-[#353431]">
+            <div className="font-mono text-xl sm:text-3xl font-black tracking-wider break-all text-[#4ade80] select-all">
               {showPassword ? password : '•'.repeat(password.length)}
             </div>
 
             <button
               type="button"
               onClick={handleCopy}
-              className="w-full sm:w-auto px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer shrink-0 active:scale-95"
+              className="w-full sm:w-auto px-5 py-3 rounded-[12px] bg-emerald-500 hover:bg-[#242322] text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer shrink-0 active:scale-95"
             >
               {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
               <span>{copied ? 'Copied!' : 'Copy Password'}</span>
@@ -147,11 +147,11 @@ export default function PasswordGeneratorPage() {
 
           {/* Password Strength Indicator Bar */}
           <div className="space-y-2 pt-2">
-            <div className="flex justify-between text-xs font-bold text-slate-300">
+            <div className="flex justify-between text-xs font-bold text-[#d6d3ce]">
               <span>Strength: <strong className="text-white">{strength.label}</strong> ({strength.entropyBits} bits entropy)</span>
-              <span>Time to Crack: <strong className="text-emerald-400">{strength.timeToCrack}</strong></span>
+              <span>Time to Crack: <strong className="text-[#4ade80]">{strength.timeToCrack}</strong></span>
             </div>
-            <div className="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+            <div className="w-full bg-[#292826] h-2.5 rounded-full overflow-hidden">
               <div
                 className={`h-full rounded-full transition-all duration-300 ${strength.colorClass}`}
                 style={{ width: `${Math.min(100, Math.max(15, (strength.score / 4) * 100))}%` }}
@@ -161,8 +161,8 @@ export default function PasswordGeneratorPage() {
         </div>
 
         {/* Customization Options Workspace */}
-        <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-md space-y-6">
-          <h3 className="text-xs font-black uppercase tracking-wider text-slate-900">
+        <div className="bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-6">
+          <h3 className="text-xs font-black uppercase tracking-wider text-[#242322]">
             Password Settings & Controls
           </h3>
 
@@ -170,7 +170,7 @@ export default function PasswordGeneratorPage() {
             <div className="space-y-5">
               {/* Length Slider */}
               <div className="space-y-2">
-                <div className="flex justify-between text-xs font-black text-slate-900">
+                <div className="flex justify-between text-xs font-black text-[#242322]">
                   <span>Password Length:</span>
                   <span className="text-rose-600 text-base">{length} Characters</span>
                 </div>
@@ -180,58 +180,58 @@ export default function PasswordGeneratorPage() {
                   max="64"
                   value={length}
                   onChange={(e) => setLength(parseInt(e.target.value))}
-                  className="w-full accent-rose-600 cursor-pointer"
+                  className="w-full accent-[#c93b35] cursor-pointer"
                 />
               </div>
 
               {/* Character Checkbox Controls */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-extrabold text-slate-900">
-                <label className="flex items-center gap-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-extrabold text-[#242322]">
+                <label className="flex items-center gap-2.5 p-3 rounded-[12px] bg-[#faf9f7] border border-[#e6e3dd] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={includeUppercase}
                     onChange={(e) => setIncludeUppercase(e.target.checked)}
-                    className="w-4 h-4 accent-rose-600 rounded"
+                    className="w-4 h-4 accent-[#c93b35] rounded"
                   />
                   <span>Uppercase Letters (A-Z)</span>
                 </label>
 
-                <label className="flex items-center gap-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
+                <label className="flex items-center gap-2.5 p-3 rounded-[12px] bg-[#faf9f7] border border-[#e6e3dd] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={includeLowercase}
                     onChange={(e) => setIncludeLowercase(e.target.checked)}
-                    className="w-4 h-4 accent-rose-600 rounded"
+                    className="w-4 h-4 accent-[#c93b35] rounded"
                   />
                   <span>Lowercase Letters (a-z)</span>
                 </label>
 
-                <label className="flex items-center gap-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
+                <label className="flex items-center gap-2.5 p-3 rounded-[12px] bg-[#faf9f7] border border-[#e6e3dd] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={includeNumbers}
                     onChange={(e) => setIncludeNumbers(e.target.checked)}
-                    className="w-4 h-4 accent-rose-600 rounded"
+                    className="w-4 h-4 accent-[#c93b35] rounded"
                   />
                   <span>Numbers (0-9)</span>
                 </label>
 
-                <label className="flex items-center gap-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
+                <label className="flex items-center gap-2.5 p-3 rounded-[12px] bg-[#faf9f7] border border-[#e6e3dd] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={includeSymbols}
                     onChange={(e) => setIncludeSymbols(e.target.checked)}
-                    className="w-4 h-4 accent-rose-600 rounded"
+                    className="w-4 h-4 accent-[#c93b35] rounded"
                   />
                   <span>Special Symbols (!@#$%)</span>
                 </label>
 
-                <label className="flex items-center gap-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer sm:col-span-2">
+                <label className="flex items-center gap-2.5 p-3 rounded-[12px] bg-[#faf9f7] border border-[#e6e3dd] cursor-pointer sm:col-span-2">
                   <input
                     type="checkbox"
                     checked={excludeSimilar}
                     onChange={(e) => setExcludeSimilar(e.target.checked)}
-                    className="w-4 h-4 accent-rose-600 rounded"
+                    className="w-4 h-4 accent-[#c93b35] rounded"
                   />
                   <span>Exclude Ambiguous Characters (e.g. 1, l, I, 0, O)</span>
                 </label>
@@ -240,7 +240,7 @@ export default function PasswordGeneratorPage() {
           ) : (
             <div className="space-y-4">
               <div className="space-y-2">
-                <div className="flex justify-between text-xs font-black text-slate-900">
+                <div className="flex justify-between text-xs font-black text-[#242322]">
                   <span>Number of Words:</span>
                   <span className="text-rose-600 text-base">{wordCount} Words</span>
                 </div>
@@ -250,7 +250,7 @@ export default function PasswordGeneratorPage() {
                   max="10"
                   value={wordCount}
                   onChange={(e) => setWordCount(parseInt(e.target.value))}
-                  className="w-full accent-rose-600 cursor-pointer"
+                  className="w-full accent-[#c93b35] cursor-pointer"
                 />
               </div>
             </div>

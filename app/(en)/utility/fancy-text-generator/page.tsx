@@ -51,10 +51,10 @@ export default function FancyTextGeneratorPage() {
       subtitle="Convert plain text into 30+ stylish Unicode fonts, gothic letters, cursive scripts, bold symbols, and gaming nickname tags for Instagram, WhatsApp & Free Fire."
       badgeText="30+ Cool Font Styles"
     >
-      <div className="space-y-6 pb-24 md:pb-6 text-slate-900">
+      <div className="space-y-6 pb-24 md:pb-6 text-[#242322]">
         {/* Live Input Field Card */}
-        <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-md space-y-4">
-          <label className="block text-xs font-black uppercase tracking-wider text-slate-700">
+        <div className="bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-4">
+          <label className="block text-xs font-black uppercase tracking-wider text-[#474542]">
             Type Your Name or Text Below
           </label>
           <div className="relative">
@@ -63,7 +63,7 @@ export default function FancyTextGeneratorPage() {
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               placeholder="Type your name, bio, or status here..."
-              className="w-full p-4 sm:p-5 rounded-2xl border border-slate-300 bg-slate-50 font-black text-base sm:text-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500 shadow-inner"
+              className="w-full p-4 sm:p-5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] font-black text-base sm:text-2xl text-[#242322] focus:outline-none focus:ring-2 focus:ring-rose-500 shadow-inner"
             />
           </div>
 
@@ -85,7 +85,7 @@ export default function FancyTextGeneratorPage() {
                 className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all shrink-0 border cursor-pointer ${
                   categoryFilter === cat.id
                     ? 'bg-rose-600 text-white border-rose-600 shadow-xs'
-                    : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+                    : 'bg-[#f5f4f1] text-[#474542] border-[#e6e3dd] hover:bg-[#e6e3dd]'
                 }`}
               >
                 {cat.label}
@@ -101,21 +101,21 @@ export default function FancyTextGeneratorPage() {
             return (
               <div
                 key={idx}
-                className="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between space-y-3 group"
+                className="bg-white p-4 sm:p-5 rounded-[14px] border border-[#e6e3dd] shadow-2xs hover:shadow-md transition-all flex flex-col justify-between space-y-3 group"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-100">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-[#b8322c] bg-[#f5f4f1] px-2.5 py-0.5 rounded-full border border-[#e6e3dd]">
                     {item.name}
                   </span>
-                  <span className="text-[9px] font-extrabold uppercase text-slate-400">Unicode 100% Compatible</span>
+                  <span className="text-[9px] font-extrabold uppercase text-[#5c5955]">Unicode 100% Compatible</span>
                 </div>
 
                 {/* Generated Result Text */}
-                <div className="text-base sm:text-xl font-bold text-slate-900 break-words py-2 select-all leading-normal">
+                <div className="text-base sm:text-xl font-bold text-[#242322] break-words py-2 select-all leading-normal">
                   {item.result}
                 </div>
 
-                <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+                <div className="flex items-center gap-2 pt-2 border-t border-[#e6e3dd]">
                   <button
                     type="button"
                     onClick={() => handleCopy(`style-${idx}`, item.result)}
@@ -128,7 +128,7 @@ export default function FancyTextGeneratorPage() {
                   <button
                     type="button"
                     onClick={() => handleShareWhatsApp(item.result)}
-                    className="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-extrabold text-xs flex items-center gap-1 cursor-pointer"
+                    className="px-3 py-2 rounded-xl bg-[#f0fdf4] hover:bg-emerald-100 border border-[#bbf7d0] text-[#15803d] font-extrabold text-xs flex items-center gap-1 cursor-pointer"
                     title="Share on WhatsApp"
                   >
                     <Share2 className="w-3.5 h-3.5" />

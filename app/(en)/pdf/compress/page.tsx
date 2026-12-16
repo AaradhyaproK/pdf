@@ -271,17 +271,17 @@ export default function CompressPDFPage() {
                   <button
                     type="button"
                     onClick={() => setPreset('extreme')}
-                    className={`p-3 sm:p-4 rounded-2xl border text-center transition-all flex flex-col items-center justify-between gap-1 cursor-pointer active:scale-95 ${
+                    className={`p-3 sm:p-4 rounded-[12px] border text-center transition-all flex flex-col items-center justify-between gap-1 cursor-pointer active:scale-95 ${
                       preset === 'extreme'
-                        ? 'border-2 border-indigo-600 bg-white/90 text-slate-900 font-black shadow-md ring-2 ring-indigo-500/20'
-                        : 'border-white/60 bg-white/60 hover:bg-white/90 text-slate-700 font-semibold'
+                        ? 'border-2 border-[#242322] bg-white/90 text-[#242322] font-black shadow-md ring-2 ring-[#242322]/15'
+                        : 'border-white/60 bg-white/60 hover:bg-white/90 text-[#474542] font-semibold'
                     }`}
                   >
                     <span className="text-[10px] font-black uppercase text-amber-700 bg-amber-100/80 px-2 py-0.5 rounded-full border border-amber-200">
                       Max Shrink
                     </span>
-                    <div className="text-xs sm:text-sm font-black text-slate-900 mt-1">Extreme</div>
-                    <div className="text-[9px] sm:text-xs text-slate-500 font-medium">Up to -80%</div>
+                    <div className="text-xs sm:text-sm font-black text-[#242322] mt-1">Extreme</div>
+                    <div className="text-[9px] sm:text-xs text-[#5c5955] font-medium">Up to -80%</div>
                     {files.length > 0 && (
                       <span className="mt-1 text-[10px] font-extrabold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/60 shadow-2xs">
                         ~{getEstimatedSize('extreme')}
@@ -293,19 +293,19 @@ export default function CompressPDFPage() {
                   <button
                     type="button"
                     onClick={() => setPreset('recommended')}
-                    className={`p-3 sm:p-4 rounded-2xl border text-center transition-all flex flex-col items-center justify-between gap-1 cursor-pointer active:scale-95 ${
+                    className={`p-3 sm:p-4 rounded-[12px] border text-center transition-all flex flex-col items-center justify-between gap-1 cursor-pointer active:scale-95 ${
                       preset === 'recommended'
-                        ? 'border-2 border-indigo-600 bg-white/90 text-slate-900 font-black shadow-md ring-2 ring-indigo-500/20'
-                        : 'border-white/60 bg-white/60 hover:bg-white/90 text-slate-700 font-semibold'
+                        ? 'border-2 border-[#242322] bg-white/90 text-[#242322] font-black shadow-md ring-2 ring-[#242322]/15'
+                        : 'border-white/60 bg-white/60 hover:bg-white/90 text-[#474542] font-semibold'
                     }`}
                   >
-                    <span className="text-[10px] font-black uppercase text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-full border border-emerald-200">
+                    <span className="text-[10px] font-black uppercase text-[#15803d] bg-emerald-100/80 px-2 py-0.5 rounded-full border border-[#bbf7d0]">
                       Optimal
                     </span>
-                    <div className="text-xs sm:text-sm font-black text-slate-900 mt-1">Recommended</div>
-                    <div className="text-[9px] sm:text-xs text-slate-500 font-medium">Best Quality</div>
+                    <div className="text-xs sm:text-sm font-black text-[#242322] mt-1">Recommended</div>
+                    <div className="text-[9px] sm:text-xs text-[#5c5955] font-medium">Best Quality</div>
                     {files.length > 0 && (
-                      <span className="mt-1 text-[10px] font-extrabold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/60 shadow-2xs">
+                      <span className="mt-1 text-[10px] font-extrabold text-[#15803d] bg-[#f0fdf4] px-2 py-0.5 rounded-md border border-[#bbf7d0] shadow-2xs">
                         ~{getEstimatedSize('recommended')}
                       </span>
                     )}
@@ -315,19 +315,19 @@ export default function CompressPDFPage() {
                   <button
                     type="button"
                     onClick={() => setPreset('low')}
-                    className={`p-3 sm:p-4 rounded-2xl border text-center transition-all flex flex-col items-center justify-between gap-1 cursor-pointer active:scale-95 ${
+                    className={`p-3 sm:p-4 rounded-[12px] border text-center transition-all flex flex-col items-center justify-between gap-1 cursor-pointer active:scale-95 ${
                       preset === 'low'
-                        ? 'border-2 border-indigo-600 bg-white/90 text-slate-900 font-black shadow-md ring-2 ring-indigo-500/20'
-                        : 'border-white/60 bg-white/60 hover:bg-white/90 text-slate-700 font-semibold'
+                        ? 'border-2 border-[#242322] bg-white/90 text-[#242322] font-black shadow-md ring-2 ring-[#242322]/15'
+                        : 'border-white/60 bg-white/60 hover:bg-white/90 text-[#474542] font-semibold'
                     }`}
                   >
-                    <span className="text-[10px] font-black uppercase text-sky-700 bg-sky-100/80 px-2 py-0.5 rounded-full border border-sky-200">
+                    <span className="text-[10px] font-black uppercase text-[#242322] bg-[#f5f4f1] px-2 py-0.5 rounded-full border border-[#e6e3dd]">
                       High Res
                     </span>
-                    <div className="text-xs sm:text-sm font-black text-slate-900 mt-1">Light</div>
-                    <div className="text-[9px] sm:text-xs text-slate-500 font-medium">HD Output</div>
+                    <div className="text-xs sm:text-sm font-black text-[#242322] mt-1">Light</div>
+                    <div className="text-[9px] sm:text-xs text-[#5c5955] font-medium">HD Output</div>
                     {files.length > 0 && (
-                      <span className="mt-1 text-[10px] font-extrabold text-sky-800 bg-sky-50 px-2 py-0.5 rounded-md border border-sky-200/60 shadow-2xs">
+                      <span className="mt-1 text-[10px] font-extrabold text-[#242322] bg-[#f5f4f1] px-2 py-0.5 rounded-md border border-[#e6e3dd] shadow-2xs">
                         ~{getEstimatedSize('low')}
                       </span>
                     )}
@@ -340,7 +340,7 @@ export default function CompressPDFPage() {
                 <div className="space-y-4 pt-1">
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                     <div className="flex-1 space-y-1">
-                      <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider">
+                      <label className="text-[11px] font-bold text-[#474542] uppercase tracking-wider">
                         Enter Desired Max Size
                       </label>
                       <div className="relative">
@@ -350,7 +350,7 @@ export default function CompressPDFPage() {
                           max="50000"
                           value={targetVal}
                           onChange={(e) => setTargetVal(Number(e.target.value))}
-                          className="w-full pl-3.5 pr-20 py-2.5 rounded-2xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20 text-slate-900 font-black text-sm outline-hidden transition-all bg-white"
+                          className="w-full pl-3.5 pr-20 py-2.5 rounded-[12px] border border-[#d6d2ca] focus:border-[#242322] focus:ring-2 focus:ring-[#242322]/15 text-[#242322] font-black text-sm outline-hidden transition-all bg-white"
                           placeholder="e.g. 200"
                         />
                         <div className="absolute right-1.5 top-1.5 bottom-1.5 flex items-center bg-[#f5f4f1] border border-[#e6e3dd] rounded-[7px] p-0.5">
@@ -464,7 +464,7 @@ export default function CompressPDFPage() {
             <button
               type="button"
               onClick={() => setIsSettingsModalOpen(true)}
-              className="px-3.5 py-2 rounded-full luma-glass-pill text-slate-900 font-black text-xs flex items-center gap-1.5 shrink-0 active:scale-95 transition-all cursor-pointer"
+              className="px-3.5 py-2 rounded-full luma-glass-pill text-[#242322] font-black text-xs flex items-center gap-1.5 shrink-0 active:scale-95 transition-all cursor-pointer"
             >
               <Sliders className="w-3.5 h-3.5 text-[#b8322c]" />
               <span>{mode === 'preset' ? preset.toUpperCase() : `${targetVal}${targetUnit}`}</span>
@@ -474,7 +474,7 @@ export default function CompressPDFPage() {
               <a
                 href={downloadUrl}
                 download={`compressed-${files[0]?.file.name || 'document.pdf'}`}
-                className="flex-1 py-2.5 px-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-md flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+                className="flex-1 py-2.5 px-4 rounded-full bg-[#242322] hover:bg-[#141413] text-white font-black text-xs shadow-md flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5 text-white" />
                 <span>Download PDF</span>
@@ -483,7 +483,7 @@ export default function CompressPDFPage() {
               <button
                 onClick={handleCompress}
                 disabled={isProcessing}
-                className="flex-1 py-2.5 px-4 rounded-full bg-slate-900 text-white font-black text-xs shadow-md flex items-center justify-center gap-1.5 disabled:opacity-50 active:scale-95 transition-all cursor-pointer"
+                className="flex-1 py-2.5 px-4 rounded-full bg-[#1e1d1c] text-white font-black text-xs shadow-md flex items-center justify-center gap-1.5 disabled:opacity-50 active:scale-95 transition-all cursor-pointer"
               >
                 {isProcessing && <Sparkles className="w-3.5 h-3.5 animate-spin text-amber-300" />}
                 <span>Compress PDF</span>
@@ -495,11 +495,11 @@ export default function CompressPDFPage() {
         {/* MOBILE COMPRESSION OPTIONS MODAL */}
         {isSettingsModalOpen && (
           <div
-            className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-md flex items-end justify-center p-0 animate-in fade-in duration-200"
+            className="fixed inset-0 z-50 bg-[#1e1d1c]/60 backdrop-blur-md flex items-end justify-center p-0 animate-in fade-in duration-200"
             onClick={() => setIsSettingsModalOpen(false)}
           >
             <div
-              className="bg-white w-full rounded-t-3xl border-t border-slate-200 shadow-2xl p-5 space-y-4 animate-in slide-in-from-bottom-6 duration-200"
+              className="bg-white w-full rounded-t-3xl border-t border-[#e6e3dd] shadow-2xl p-5 space-y-4 animate-in slide-in-from-bottom-6 duration-200"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between pb-2 border-b border-[#e6e3dd]">
@@ -582,7 +582,7 @@ export default function CompressPDFPage() {
 
               <button
                 onClick={() => setIsSettingsModalOpen(false)}
-                className="w-full py-3 rounded-2xl bg-slate-900 text-white font-black text-xs shadow-md"
+                className="w-full py-3 rounded-[12px] bg-[#1e1d1c] text-white font-black text-xs shadow-md"
               >
                 Apply Selection
               </button>
@@ -592,24 +592,24 @@ export default function CompressPDFPage() {
 
         {/* Compression Result Banner */}
         {resultInfo && downloadUrl && (
-          <div className="p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-emerald-500/10 via-emerald-500/15 to-emerald-500/10 border border-emerald-500/30 text-emerald-950 space-y-4 shadow-md animate-in fade-in duration-200">
+          <div className="p-5 sm:p-6 rounded-[12px] sm:rounded-[14px] bg-[#f0fdf4] border border-[#bbf7d0] text-[#15803d] space-y-4 shadow-md animate-in fade-in duration-200">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-3 text-left w-full sm:w-auto">
-                <div className="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                <div className="w-10 h-10 rounded-[12px] bg-[#242322] text-white flex items-center justify-center shrink-0 shadow-sm">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="text-sm sm:text-base font-black text-slate-900 flex items-center gap-1.5">
+                  <h4 className="text-sm sm:text-base font-black text-[#242322] flex items-center gap-1.5">
                     <span>PDF Successfully Compressed!</span>
                     {getSavedPercent() > 0 && (
-                      <span className="text-[10px] font-black bg-emerald-600 text-white px-2 py-0.5 rounded-md shadow-2xs">
+                      <span className="text-[10px] font-black bg-[#242322] text-white px-2 py-0.5 rounded-md shadow-2xs">
                         {getSavedPercent()}% Saved
                       </span>
                     )}
                   </h4>
-                  <p className="text-xs text-slate-600 font-medium mt-0.5">
+                  <p className="text-xs text-[#474542] font-medium mt-0.5">
                     Reduced from {formatBytes(resultInfo.origSize)} to{' '}
-                    <strong className="text-emerald-800 font-bold">{formatBytes(resultInfo.compSize)}</strong>
+                    <strong className="text-[#15803d] font-bold">{formatBytes(resultInfo.compSize)}</strong>
                   </p>
                 </div>
               </div>
@@ -617,7 +617,7 @@ export default function CompressPDFPage() {
               <a
                 href={downloadUrl}
                 download={`compressed-${files[0]?.file.name || 'document.pdf'}`}
-                className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-6 py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Download className="w-4 h-4 text-white" />
                 <span>Download Compressed PDF</span>

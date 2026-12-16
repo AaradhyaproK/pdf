@@ -79,16 +79,16 @@ export default function ConvertHEICPage() {
         )}
 
         {convertedBlobs.length > 0 && (
-          <div className="space-y-6 pt-4 border-t border-slate-100 dark:border-slate-800 animate-in fade-in duration-200">
+          <div className="space-y-6 pt-4 border-t border-[#e6e3dd] animate-in fade-in duration-200">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#5c5955]">
                 Converted Photos ({convertedBlobs.length})
               </span>
               {zipUrl && (
                 <a
                   href={zipUrl}
                   download="converted-heic-photos.zip"
-                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-xl bg-[#242322] hover:bg-[#141413] text-white font-bold text-xs flex items-center gap-1.5"
                 >
                   <Download className="w-4 h-4" />
                   <span>Download All ZIP</span>
@@ -98,10 +98,10 @@ export default function ConvertHEICPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {convertedBlobs.map((item, idx) => (
-                <div key={idx} className="p-3 bg-slate-50 dark:bg-slate-800 border rounded-2xl flex items-center justify-between gap-3">
+                <div key={idx} className="p-3 bg-[#faf9f7] border rounded-[12px] flex items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">{item.name}</p>
-                    <p className="text-[10px] text-slate-400">{(item.blob.size / 1024).toFixed(1)} KB</p>
+                    <p className="text-xs font-bold text-[#242322] truncate">{item.name}</p>
+                    <p className="text-[10px] text-[#5c5955]">{(item.blob.size / 1024).toFixed(1)} KB</p>
                   </div>
                   <a
                     href={item.url}

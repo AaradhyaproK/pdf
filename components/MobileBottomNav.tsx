@@ -89,11 +89,11 @@ export function MobileBottomNav() {
             prefetch={false}
             href="/"
             className={`relative flex flex-col items-center justify-center py-2 px-1 rounded-full transition-all duration-200 active:scale-90 ${
-              activeTab === 'home' ? 'text-slate-900 font-extrabold' : 'text-slate-600 hover:text-slate-900'
+              activeTab === 'home' ? 'text-[#242322] font-semibold' : 'text-[#5c5955] hover:text-[#242322]'
             }`}
           >
             {activeTab === 'home' && (
-              <div className="absolute inset-0 rounded-full bg-slate-900/10 border border-slate-900/15 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8)]" />
+              <div className="absolute inset-0 rounded-full bg-[#f5f4f1] border border-[#e6e3dd]" />
             )}
             <Home className="w-4.5 h-4.5 z-10" />
             <span className="text-[9px] mt-0.5 z-10 tracking-tight font-medium">Home</span>
@@ -103,17 +103,17 @@ export function MobileBottomNav() {
           <button
             onClick={() => toggleDrawer('pdf')}
             className={`relative flex flex-col items-center justify-center py-2 px-1 rounded-full transition-all duration-200 active:scale-90 ${
-              activeTab === 'pdf' ? 'text-slate-900 font-extrabold' : 'text-slate-600 hover:text-slate-900'
+              activeTab === 'pdf' ? 'text-[#242322] font-semibold' : 'text-[#5c5955] hover:text-[#242322]'
             }`}
           >
             {activeTab === 'pdf' && (
-              <div className="absolute inset-0 rounded-full bg-slate-900/10 border border-slate-900/15 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8)]" />
+              <div className="absolute inset-0 rounded-full bg-[#f5f4f1] border border-[#e6e3dd]" />
             )}
             <FileText className="w-4.5 h-4.5 z-10" />
             <span className="text-[9px] mt-0.5 z-10 tracking-tight font-medium">PDF</span>
           </button>
 
-          {/* 3. Create PDF (Monochrome Center CTA per Design.md) */}
+          {/* 3. Create PDF (Monochrome Center CTA) */}
           <Link
             prefetch={false}
             href="/image/pics-to-pdf"
@@ -129,11 +129,11 @@ export function MobileBottomNav() {
           <button
             onClick={() => toggleDrawer('image')}
             className={`relative flex flex-col items-center justify-center py-2 px-1 rounded-full transition-all duration-200 active:scale-90 ${
-              activeTab === 'image' ? 'text-slate-900 font-extrabold' : 'text-slate-600 hover:text-slate-900'
+              activeTab === 'image' ? 'text-[#242322] font-semibold' : 'text-[#5c5955] hover:text-[#242322]'
             }`}
           >
             {activeTab === 'image' && (
-              <div className="absolute inset-0 rounded-full bg-slate-900/10 border border-slate-900/15 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8)]" />
+              <div className="absolute inset-0 rounded-full bg-[#f5f4f1] border border-[#e6e3dd]" />
             )}
             <ImageIcon className="w-4.5 h-4.5 z-10" />
             <span className="text-[9px] mt-0.5 z-10 tracking-tight font-medium">Image</span>
@@ -143,11 +143,11 @@ export function MobileBottomNav() {
           <button
             onClick={() => toggleDrawer('utility')}
             className={`relative flex flex-col items-center justify-center py-2 px-1 rounded-full transition-all duration-200 active:scale-90 ${
-              activeTab === 'utility' ? 'text-slate-900 font-extrabold' : 'text-slate-600 hover:text-slate-900'
+              activeTab === 'utility' ? 'text-[#242322] font-semibold' : 'text-[#5c5955] hover:text-[#242322]'
             }`}
           >
             {activeTab === 'utility' && (
-              <div className="absolute inset-0 rounded-full bg-slate-900/10 border border-slate-900/15 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8)]" />
+              <div className="absolute inset-0 rounded-full bg-[#f5f4f1] border border-[#e6e3dd]" />
             )}
             <Wrench className="w-4.5 h-4.5 z-10" />
             <span className="text-[9px] mt-0.5 z-10 tracking-tight font-medium">Utility</span>

@@ -52,15 +52,15 @@ export default function StepUpSIPCalculatorPage() {
       subtitle="See how much more you can build by raising your monthly SIP by a fixed percentage each year, with a full year-by-year projection."
       badgeText="Mutual Fund Tool"
     >
-      <div className="space-y-6 text-slate-900">
+      <div className="space-y-6 text-[#242322]">
         {/* Controls */}
-        <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-md space-y-6">
+        <div className="bg-white p-5 sm:p-6 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Starting SIP */}
             <div className="space-y-2">
-              <div className="flex justify-between items-center text-xs font-black uppercase text-slate-700">
+              <div className="flex justify-between items-center text-xs font-black uppercase text-[#474542]">
                 <span>Starting Monthly SIP</span>
-                <span className="text-emerald-700 font-extrabold text-sm">
+                <span className="text-[#15803d] font-extrabold text-sm">
                   ₹{monthlyInvestment.toLocaleString('en-IN')}
                 </span>
               </div>
@@ -72,7 +72,7 @@ export default function StepUpSIPCalculatorPage() {
                 value={monthlyInvestment}
                 onChange={(e) => setMonthlyInvestment(Number(e.target.value))}
                 aria-label="Starting Monthly SIP Slider"
-                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
+                className="w-full h-2 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
               />
               <input
                 type="number"
@@ -80,15 +80,15 @@ export default function StepUpSIPCalculatorPage() {
                 value={monthlyInvestment}
                 onChange={(e) => setMonthlyInvestment(Number(e.target.value))}
                 aria-label="Starting Monthly SIP"
-                className="w-full p-3 rounded-2xl border border-slate-300 font-bold text-sm bg-slate-50 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                className="w-full p-3 rounded-[12px] border border-[#d6d2ca] font-bold text-sm bg-[#faf9f7] focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
             </div>
 
             {/* Step-up % */}
             <div className="space-y-2">
-              <div className="flex justify-between items-center text-xs font-black uppercase text-slate-700">
+              <div className="flex justify-between items-center text-xs font-black uppercase text-[#474542]">
                 <span>Annual Step-Up</span>
-                <span className="text-emerald-700 font-extrabold text-sm">{stepUp}%</span>
+                <span className="text-[#15803d] font-extrabold text-sm">{stepUp}%</span>
               </div>
               <input
                 type="range"
@@ -98,7 +98,7 @@ export default function StepUpSIPCalculatorPage() {
                 value={stepUp}
                 onChange={(e) => setStepUp(Number(e.target.value))}
                 aria-label="Annual Step-Up Percentage Slider"
-                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
+                className="w-full h-2 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
               />
               <input
                 type="number"
@@ -107,9 +107,9 @@ export default function StepUpSIPCalculatorPage() {
                 value={stepUp}
                 onChange={(e) => setStepUp(Number(e.target.value))}
                 aria-label="Annual Step-Up Percentage"
-                className="w-full p-3 rounded-2xl border border-slate-300 font-bold text-sm bg-slate-50 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                className="w-full p-3 rounded-[12px] border border-[#d6d2ca] font-bold text-sm bg-[#faf9f7] focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
-              <p className="text-[10px] text-slate-400 font-medium leading-relaxed">
+              <p className="text-[10px] text-[#5c5955] font-medium leading-relaxed">
                 The percentage by which your SIP increases every April. 10% is the most commonly
                 used step-up.
               </p>
@@ -117,9 +117,9 @@ export default function StepUpSIPCalculatorPage() {
 
             {/* Return rate */}
             <div className="space-y-2">
-              <div className="flex justify-between items-center text-xs font-black uppercase text-slate-700">
+              <div className="flex justify-between items-center text-xs font-black uppercase text-[#474542]">
                 <span>Expected Return (% P.A.)</span>
-                <span className="text-emerald-700 font-extrabold text-sm">{rate}%</span>
+                <span className="text-[#15803d] font-extrabold text-sm">{rate}%</span>
               </div>
               <input
                 type="range"
@@ -129,7 +129,7 @@ export default function StepUpSIPCalculatorPage() {
                 value={rate}
                 onChange={(e) => setRate(Number(e.target.value))}
                 aria-label="Expected Return Slider"
-                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
+                className="w-full h-2 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
               />
               <input
                 type="number"
@@ -139,9 +139,9 @@ export default function StepUpSIPCalculatorPage() {
                 value={rate}
                 onChange={(e) => setRate(Number(e.target.value))}
                 aria-label="Expected Return Percentage"
-                className="w-full p-3 rounded-2xl border border-slate-300 font-bold text-sm bg-slate-50 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                className="w-full p-3 rounded-[12px] border border-[#d6d2ca] font-bold text-sm bg-[#faf9f7] focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
-              <p className="text-[10px] text-slate-400 font-medium leading-relaxed">
+              <p className="text-[10px] text-[#5c5955] font-medium leading-relaxed">
                 Equity mutual funds are long-term instruments. 10–12% is a commonly used planning
                 assumption, not a guarantee.
               </p>
@@ -149,9 +149,9 @@ export default function StepUpSIPCalculatorPage() {
 
             {/* Tenure */}
             <div className="space-y-2">
-              <div className="flex justify-between items-center text-xs font-black uppercase text-slate-700">
+              <div className="flex justify-between items-center text-xs font-black uppercase text-[#474542]">
                 <span>Investment Tenure</span>
-                <span className="text-emerald-700 font-extrabold text-sm">{years} Years</span>
+                <span className="text-[#15803d] font-extrabold text-sm">{years} Years</span>
               </div>
               <input
                 type="range"
@@ -161,7 +161,7 @@ export default function StepUpSIPCalculatorPage() {
                 value={years}
                 onChange={(e) => setYears(Number(e.target.value))}
                 aria-label="Investment Tenure Slider"
-                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
+                className="w-full h-2 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
               />
               <input
                 type="number"
@@ -170,23 +170,23 @@ export default function StepUpSIPCalculatorPage() {
                 value={years}
                 onChange={(e) => setYears(Number(e.target.value))}
                 aria-label="Investment Tenure in Years"
-                className="w-full p-3 rounded-2xl border border-slate-300 font-bold text-sm bg-slate-50 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                className="w-full p-3 rounded-[12px] border border-[#d6d2ca] font-bold text-sm bg-[#faf9f7] focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
             </div>
           </div>
         </div>
 
         {/* Results */}
-        <div className="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-6 sm:p-8 rounded-3xl shadow-xl space-y-6">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-700/60 pb-6">
+        <div className="bg-[#1e1d1c] border border-[#353431] text-white p-6 sm:p-8 rounded-[14px] shadow-xl space-y-6">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-[#353431]/60 pb-6">
             <div>
-              <p className="text-xs font-black uppercase tracking-wider text-emerald-400">
+              <p className="text-xs font-black uppercase tracking-wider text-[#4ade80]">
                 Estimated Corpus Value
               </p>
               <h2 className="text-4xl sm:text-5xl font-black text-white tracking-tight mt-1">
                 ₹{data.totalValue.toLocaleString('en-IN')}
               </h2>
-              <p className="text-xs text-slate-400 font-semibold mt-1">
+              <p className="text-xs text-[#d6d3ce] font-semibold mt-1">
                 after {years} years with a {stepUp}% yearly step-up
               </p>
             </div>
@@ -194,14 +194,14 @@ export default function StepUpSIPCalculatorPage() {
             <div className="flex gap-2">
               <button
                 onClick={handleCopySummary}
-                className="px-4 py-2.5 rounded-2xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs flex items-center gap-2 transition cursor-pointer"
+                className="px-4 py-2.5 rounded-[12px] bg-[#2b2a28] hover:bg-[#3a3835] border border-[#45433f] text-white font-bold text-xs flex items-center gap-2 transition cursor-pointer"
               >
-                {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                {copied ? <Check className="w-4 h-4 text-[#4ade80]" /> : <Copy className="w-4 h-4" />}
                 {copied ? 'Copied!' : 'Copy Summary'}
               </button>
               <button
                 onClick={handleShareWhatsApp}
-                className="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-2 transition cursor-pointer"
+                className="px-4 py-2.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] border border-[#45433f] text-white font-bold text-xs flex items-center gap-2 transition cursor-pointer"
               >
                 <Share2 className="w-4 h-4" /> Share WhatsApp
               </button>
@@ -209,42 +209,42 @@ export default function StepUpSIPCalculatorPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-slate-800/80 p-4 rounded-2xl border border-slate-700">
-              <p className="text-xs font-bold text-slate-400">Total Invested</p>
-              <p className="text-xl font-black text-slate-100 mt-1">
+            <div className="bg-[#292826]/80 p-4 rounded-[12px] border border-[#353431]">
+              <p className="text-xs font-bold text-[#d6d3ce]">Total Invested</p>
+              <p className="text-xl font-black text-[#d6d3ce] mt-1">
                 ₹{data.investedAmount.toLocaleString('en-IN')}
               </p>
             </div>
-            <div className="bg-slate-800/80 p-4 rounded-2xl border border-slate-700">
-              <p className="text-xs font-bold text-slate-400">Estimated Returns</p>
-              <p className="text-xl font-black text-emerald-400 mt-1">
+            <div className="bg-[#292826]/80 p-4 rounded-[12px] border border-[#353431]">
+              <p className="text-xs font-bold text-[#d6d3ce]">Estimated Returns</p>
+              <p className="text-xl font-black text-[#4ade80] mt-1">
                 ₹{data.estimatedReturns.toLocaleString('en-IN')}
               </p>
             </div>
-            <div className="bg-slate-800/80 p-4 rounded-2xl border border-slate-700">
-              <p className="text-xs font-bold text-slate-400">Final Monthly SIP</p>
-              <p className="text-xl font-black text-amber-400 mt-1">
+            <div className="bg-[#292826]/80 p-4 rounded-[12px] border border-[#353431]">
+              <p className="text-xs font-bold text-[#d6d3ce]">Final Monthly SIP</p>
+              <p className="text-xl font-black text-[#fcd34d] mt-1">
                 ₹{data.finalMonthlySIP.toLocaleString('en-IN')}
               </p>
             </div>
-            <div className="bg-slate-800/80 p-4 rounded-2xl border border-slate-700">
-              <p className="text-xs font-bold text-slate-400">Starting Monthly SIP</p>
-              <p className="text-xl font-black text-slate-100 mt-1">
+            <div className="bg-[#292826]/80 p-4 rounded-[12px] border border-[#353431]">
+              <p className="text-xs font-bold text-[#d6d3ce]">Starting Monthly SIP</p>
+              <p className="text-xl font-black text-[#d6d3ce] mt-1">
                 ₹{data.startingMonthlySIP.toLocaleString('en-IN')}
               </p>
             </div>
           </div>
 
           {/* Step-up visual */}
-          <div className="bg-slate-800/80 p-4 rounded-2xl border border-slate-700 flex items-start gap-3">
-            <TrendingUp className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+          <div className="bg-[#292826]/80 p-4 rounded-[12px] border border-[#353431] flex items-start gap-3">
+            <TrendingUp className="w-5 h-5 text-[#4ade80] shrink-0 mt-0.5" />
             <div>
-              <p className="text-xs font-bold text-slate-400">Your SIP grows automatically</p>
+              <p className="text-xs font-bold text-[#d6d3ce]">Your SIP grows automatically</p>
               <p className="text-sm font-black text-white mt-1">
                 ₹{data.startingMonthlySIP.toLocaleString('en-IN')} → ₹
                 {data.finalMonthlySIP.toLocaleString('en-IN')} per month by year {years}
               </p>
-              <p className="text-[11px] text-slate-400 font-medium mt-1">
+              <p className="text-[11px] text-[#d6d3ce] font-medium mt-1">
                 A {stepUp}% annual step-up means you invest ₹
                 {(data.investedAmount / (years * 12)).toLocaleString('en-IN')} more per month on
                 average than a flat SIP of ₹{monthlyInvestment.toLocaleString('en-IN')}.
@@ -254,38 +254,38 @@ export default function StepUpSIPCalculatorPage() {
         </div>
 
         {/* Year-by-year schedule */}
-        <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-md space-y-4">
+        <div className="bg-white p-5 sm:p-6 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-4">
           <div className="flex items-center justify-between gap-3 flex-wrap">
-            <h3 className="text-lg font-black text-slate-900 flex items-center gap-2">
+            <h3 className="text-lg font-black text-[#242322] flex items-center gap-2">
               <Calendar className="w-5 h-5 text-emerald-600" /> Year-by-Year Growth Projection
             </h3>
-            <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">
+            <span className="text-[10px] font-black uppercase tracking-wider text-[#5c5955]">
               SIP · Invested · Value
             </span>
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs font-semibold text-slate-700 border-collapse">
+            <table className="w-full text-left text-xs font-semibold text-[#474542] border-collapse">
               <thead>
-                <tr className="bg-slate-100 border-b border-slate-200">
-                  <th className="p-3 font-black text-slate-900">Year</th>
-                  <th className="p-3 font-black text-slate-900">Monthly SIP</th>
-                  <th className="p-3 font-black text-slate-900">Total Invested</th>
-                  <th className="p-3 font-black text-slate-900">Est. Value</th>
-                  <th className="p-3 font-black text-slate-900">Est. Gains</th>
+                <tr className="bg-[#f5f4f1] border-b border-[#e6e3dd]">
+                  <th className="p-3 font-black text-[#242322]">Year</th>
+                  <th className="p-3 font-black text-[#242322]">Monthly SIP</th>
+                  <th className="p-3 font-black text-[#242322]">Total Invested</th>
+                  <th className="p-3 font-black text-[#242322]">Est. Value</th>
+                  <th className="p-3 font-black text-[#242322]">Est. Gains</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#e6e3dd]">
                 {data.schedule.map((row) => (
-                  <tr key={row.year} className="hover:bg-slate-50">
+                  <tr key={row.year} className="hover:bg-[#faf9f7]">
                     <td className="p-3 font-black">{row.year}</td>
-                    <td className="p-3 font-bold text-slate-900">
+                    <td className="p-3 font-bold text-[#242322]">
                       ₹{row.monthlySIP.toLocaleString('en-IN')}
                     </td>
-                    <td className="p-3 font-bold text-slate-700">
+                    <td className="p-3 font-bold text-[#474542]">
                       ₹{row.invested.toLocaleString('en-IN')}
                     </td>
-                    <td className="p-3 font-black text-emerald-700">
+                    <td className="p-3 font-black text-[#15803d]">
                       ₹{row.value.toLocaleString('en-IN')}
                     </td>
                     <td className="p-3 font-bold text-amber-700">
@@ -299,8 +299,8 @@ export default function StepUpSIPCalculatorPage() {
         </div>
 
         {/* Why step-up */}
-        <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-md space-y-4">
-          <h3 className="text-lg font-black text-slate-900 flex items-center gap-2">
+        <div className="bg-white p-5 sm:p-6 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-4">
+          <h3 className="text-lg font-black text-[#242322] flex items-center gap-2">
             <PiggyBank className="w-5 h-5 text-emerald-600" /> Why a Step-Up Beats a Flat SIP
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -318,15 +318,15 @@ export default function StepUpSIPCalculatorPage() {
                 body: 'Raises typically track salary revisions, so the SIP grows with you instead of staying flat for 15 years.',
               },
             ].map((item) => (
-              <div key={item.title} className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                <p className="text-xs font-black text-slate-900">{item.title}</p>
-                <p className="text-[11px] text-slate-600 font-medium leading-relaxed mt-1.5">
+              <div key={item.title} className="p-4 rounded-[12px] bg-[#faf9f7] border border-[#e6e3dd]">
+                <p className="text-xs font-black text-[#242322]">{item.title}</p>
+                <p className="text-[11px] text-[#474542] font-medium leading-relaxed mt-1.5">
                   {item.body}
                 </p>
               </div>
             ))}
           </div>
-          <p className="text-[11px] text-slate-500 font-medium leading-relaxed flex items-start gap-2 pt-1">
+          <p className="text-[11px] text-[#5c5955] font-medium leading-relaxed flex items-start gap-2 pt-1">
             <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
             <span>
               These are projections computed in your browser using monthly compounding. Mutual fund

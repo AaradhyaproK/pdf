@@ -366,7 +366,7 @@ export default function ImageCropPage() {
       <div className="space-y-6">
         {!imageSrc ? (
           /* Upload Card */
-          <div className="border-2 border-dashed border-slate-300 rounded-3xl p-10 text-center bg-slate-50/60 hover:bg-slate-100/60 transition-all cursor-pointer shadow-xs">
+          <div className="border-2 border-dashed border-[#d6d2ca] rounded-[14px] p-10 text-center bg-[#faf9f7] hover:bg-[#f5f4f1] transition-all cursor-pointer shadow-xs">
             <label className="cursor-pointer space-y-4 flex flex-col items-center">
               <input
                 type="file"
@@ -374,18 +374,18 @@ export default function ImageCropPage() {
                 onChange={handleFileChange}
                 className="hidden"
               />
-              <div className="w-16 h-16 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center border border-sky-100 shadow-sm">
+              <div className="w-16 h-16 rounded-[12px] bg-[#f5f4f1] text-[#242322] flex items-center justify-center border border-[#e6e3dd] shadow-sm">
                 <Crop className="w-8 h-8" />
               </div>
               <div>
-                <h3 className="text-lg font-black text-slate-900">
+                <h3 className="text-lg font-black text-[#242322]">
                   Select or Drop an Image to Crop & Straighten
                 </h3>
-                <p className="text-xs text-slate-500 mt-1 font-medium max-w-md">
+                <p className="text-xs text-[#5c5955] mt-1 font-medium max-w-md">
                   Supports JPG, PNG, WEBP, HEIC & GIF. 100% Private local browser processing with zero upload.
                 </p>
               </div>
-              <div className="px-6 py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-full font-bold text-xs shadow-md transition-all">
+              <div className="px-6 py-3 bg-[#1e1d1c] hover:bg-[#141413] text-white rounded-full font-bold text-xs shadow-md transition-all">
                 Browse Image from Device
               </div>
             </label>
@@ -394,11 +394,11 @@ export default function ImageCropPage() {
           /* Main Workspace Area */
           <div className="space-y-6">
             {/* Top Toolbar 1: Aspect Ratio Pills & Custom Ratio */}
-            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-3 shadow-xs">
+            <div className="p-4 bg-[#faf9f7] rounded-[12px] border border-[#e6e3dd] space-y-3 shadow-xs">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
-                  <span className="text-xs font-black uppercase text-slate-500 mr-1 shrink-0 flex items-center gap-1">
-                    <Maximize2 className="w-3.5 h-3.5 text-sky-600" />
+                  <span className="text-xs font-black uppercase text-[#5c5955] mr-1 shrink-0 flex items-center gap-1">
+                    <Maximize2 className="w-3.5 h-3.5 text-[#242322]" />
                     <span>Ratio:</span>
                   </span>
                   {[
@@ -418,8 +418,8 @@ export default function ImageCropPage() {
                       onClick={() => setAspectRatio(ratio.id as AspectRatioPreset)}
                       className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all shrink-0 border cursor-pointer ${
                         aspectRatio === ratio.id
-                          ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                          ? 'bg-[#1e1d1c] text-white border-slate-900 shadow-sm'
+                          : 'bg-white text-[#474542] border-[#e6e3dd] hover:bg-[#f5f4f1]'
                       }`}
                     >
                       {ratio.label}
@@ -427,7 +427,7 @@ export default function ImageCropPage() {
                   ))}
                 </div>
 
-                <label className="px-3 py-1.5 rounded-xl bg-slate-200/80 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all shrink-0">
+                <label className="px-3 py-1.5 rounded-xl bg-[#e6e3dd] hover:bg-[#e6e3dd] text-[#242322] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all shrink-0">
                   <Upload className="w-3.5 h-3.5" />
                   <span>Change Image</span>
                   <input type="file" accept="image/*" onChange={handleFileChange} className="hidden" />
@@ -436,28 +436,28 @@ export default function ImageCropPage() {
 
               {/* Custom Ratio Input Bar */}
               {aspectRatio === 'custom' && (
-                <div className="flex items-center gap-3 pt-2 border-t border-slate-200/80 animate-in fade-in-50 duration-150">
-                  <span className="text-xs font-bold text-slate-600">Enter Ratio Proportions:</span>
+                <div className="flex items-center gap-3 pt-2 border-t border-[#e6e3dd] animate-in fade-in-50 duration-150">
+                  <span className="text-xs font-bold text-[#474542]">Enter Ratio Proportions:</span>
                   <div className="flex items-center gap-2">
                     <input
                       type="number"
                       min="1"
                       value={customRatio.w}
                       onChange={(e) => setCustomRatio((prev) => ({ ...prev, w: Math.max(1, parseFloat(e.target.value) || 1) }))}
-                      className="w-16 px-2.5 py-1 text-xs font-bold bg-white border border-slate-300 rounded-lg text-center"
+                      className="w-16 px-2.5 py-1 text-xs font-bold bg-white border border-[#d6d2ca] rounded-lg text-center"
                       placeholder="W"
                     />
-                    <span className="text-slate-400 font-bold">:</span>
+                    <span className="text-[#5c5955] font-bold">:</span>
                     <input
                       type="number"
                       min="1"
                       value={customRatio.h}
                       onChange={(e) => setCustomRatio((prev) => ({ ...prev, h: Math.max(1, parseFloat(e.target.value) || 1) }))}
-                      className="w-16 px-2.5 py-1 text-xs font-bold bg-white border border-slate-300 rounded-lg text-center"
+                      className="w-16 px-2.5 py-1 text-xs font-bold bg-white border border-[#d6d2ca] rounded-lg text-center"
                       placeholder="H"
                     />
                   </div>
-                  <span className="text-xs text-slate-400 italic">
+                  <span className="text-xs text-[#5c5955] italic">
                     (Target Aspect: {(customRatio.w / (customRatio.h || 1)).toFixed(2)}:1)
                   </span>
                 </div>
@@ -465,15 +465,15 @@ export default function ImageCropPage() {
             </div>
 
             {/* Top Toolbar 2: Straighten Angle & Transform Controls */}
-            <div className="p-4 bg-white rounded-2xl border border-slate-200 space-y-4 shadow-sm">
+            <div className="p-4 bg-white rounded-[12px] border border-[#e6e3dd] space-y-4 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 {/* Straighten Angle Slider */}
                 <div className="flex-1 min-w-[280px] space-y-1.5">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-700">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#474542]">
                     <span className="flex items-center gap-1.5">
-                      <Sliders className="w-3.5 h-3.5 text-sky-600" />
+                      <Sliders className="w-3.5 h-3.5 text-[#242322]" />
                       <span>Straighten Angle:</span>
-                      <span className="text-slate-900 font-black font-mono bg-sky-50 px-2 py-0.5 rounded border border-sky-200">
+                      <span className="text-[#242322] font-black font-mono bg-[#f5f4f1] px-2 py-0.5 rounded border border-[#e6e3dd]">
                         {straightenAngle > 0 ? `+${straightenAngle.toFixed(1)}°` : `${straightenAngle.toFixed(1)}°`}
                       </span>
                     </span>
@@ -485,7 +485,7 @@ export default function ImageCropPage() {
                           setStraightenAngle((prev) => Math.max(-45, +(prev - 1).toFixed(1)));
                           setShowGrid(true);
                         }}
-                        className="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-extrabold text-slate-700"
+                        className="px-1.5 py-0.5 rounded bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[10px] font-extrabold text-[#474542]"
                         title="-1° Angle Adjust"
                       >
                         -1°
@@ -495,7 +495,7 @@ export default function ImageCropPage() {
                           setStraightenAngle(0);
                           setShowGrid(false);
                         }}
-                        className="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-extrabold text-slate-700"
+                        className="px-1.5 py-0.5 rounded bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[10px] font-extrabold text-[#474542]"
                         title="Reset Angle to 0°"
                       >
                         0° Reset
@@ -505,7 +505,7 @@ export default function ImageCropPage() {
                           setStraightenAngle((prev) => Math.min(45, +(prev + 1).toFixed(1)));
                           setShowGrid(true);
                         }}
-                        className="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-extrabold text-slate-700"
+                        className="px-1.5 py-0.5 rounded bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[10px] font-extrabold text-[#474542]"
                         title="+1° Angle Adjust"
                       >
                         +1°
@@ -514,7 +514,7 @@ export default function ImageCropPage() {
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <span className="text-[10px] font-bold text-slate-400">-45°</span>
+                    <span className="text-[10px] font-bold text-[#5c5955]">-45°</span>
                     <input
                       type="range"
                       min="-45"
@@ -525,9 +525,9 @@ export default function ImageCropPage() {
                         setStraightenAngle(parseFloat(e.target.value));
                         setShowGrid(true);
                       }}
-                      className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-sky-600"
+                      className="w-full h-2 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
                     />
-                    <span className="text-[10px] font-bold text-slate-400">+45°</span>
+                    <span className="text-[10px] font-bold text-[#5c5955]">+45°</span>
                   </div>
                 </div>
 
@@ -535,7 +535,7 @@ export default function ImageCropPage() {
                 <div className="flex items-center gap-1.5 shrink-0 flex-wrap">
                   <button
                     onClick={() => setStepRotation((prev) => (prev + 270) % 360)}
-                    className="p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 text-xs font-bold flex items-center gap-1 active:scale-95 transition-all cursor-pointer"
+                    className="p-2 rounded-xl bg-[#f5f4f1] text-[#474542] hover:bg-[#e6e3dd] border border-[#e6e3dd] text-xs font-bold flex items-center gap-1 active:scale-95 transition-all cursor-pointer"
                     title="Rotate 90° Counter-Clockwise"
                   >
                     <RotateCcw className="w-4 h-4" />
@@ -544,7 +544,7 @@ export default function ImageCropPage() {
 
                   <button
                     onClick={() => setStepRotation((prev) => (prev + 90) % 360)}
-                    className="p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 text-xs font-bold flex items-center gap-1 active:scale-95 transition-all cursor-pointer"
+                    className="p-2 rounded-xl bg-[#f5f4f1] text-[#474542] hover:bg-[#e6e3dd] border border-[#e6e3dd] text-xs font-bold flex items-center gap-1 active:scale-95 transition-all cursor-pointer"
                     title="Rotate 90° Clockwise"
                   >
                     <RotateCw className="w-4 h-4" />
@@ -554,7 +554,7 @@ export default function ImageCropPage() {
                   <button
                     onClick={() => setFlipH((prev) => !prev)}
                     className={`p-2 rounded-xl border text-xs font-bold active:scale-95 transition-all cursor-pointer ${
-                      flipH ? 'bg-sky-100 text-sky-700 border-sky-300' : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+                      flipH ? 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]' : 'bg-[#f5f4f1] text-[#474542] border-[#e6e3dd] hover:bg-[#e6e3dd]'
                     }`}
                     title="Flip Horizontally"
                   >
@@ -564,7 +564,7 @@ export default function ImageCropPage() {
                   <button
                     onClick={() => setFlipV((prev) => !prev)}
                     className={`p-2 rounded-xl border text-xs font-bold active:scale-95 transition-all cursor-pointer ${
-                      flipV ? 'bg-sky-100 text-sky-700 border-sky-300' : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+                      flipV ? 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]' : 'bg-[#f5f4f1] text-[#474542] border-[#e6e3dd] hover:bg-[#e6e3dd]'
                     }`}
                     title="Flip Vertically"
                   >
@@ -574,7 +574,7 @@ export default function ImageCropPage() {
                   <button
                     onClick={() => setShowGrid((prev) => !prev)}
                     className={`p-2 rounded-xl border text-xs font-bold flex items-center gap-1 active:scale-95 transition-all cursor-pointer ${
-                      showGrid ? 'bg-emerald-100 text-emerald-700 border-emerald-300' : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+                      showGrid ? 'bg-emerald-100 text-[#15803d] border-[#bbf7d0]' : 'bg-[#f5f4f1] text-[#474542] border-[#e6e3dd] hover:bg-[#e6e3dd]'
                     }`}
                     title="Toggle Alignment Grid lines for straightening horizon"
                   >
@@ -602,7 +602,7 @@ export default function ImageCropPage() {
             </div>
 
             {/* Interactive Canvas Preview Container (No touch-none on container so page scrolling works smoothly) */}
-            <div className="relative bg-slate-950 rounded-3xl p-4 sm:p-6 flex items-center justify-center overflow-hidden min-h-[380px] select-none border border-slate-800 shadow-2xl">
+            <div className="relative bg-[#1e1d1c] rounded-[14px] p-4 sm:p-6 flex items-center justify-center overflow-hidden min-h-[380px] select-none border border-[#353431] shadow-2xl">
               <div
                 ref={containerRef}
                 className="relative max-w-full max-h-[55vh] flex items-center justify-center select-none overflow-hidden rounded-xl"
@@ -625,9 +625,9 @@ export default function ImageCropPage() {
 
                 {/* Alignment Grid Overlay for Straightening */}
                 {showGrid && (
-                  <div className="absolute inset-0 pointer-events-none grid grid-cols-12 grid-rows-12 border border-sky-400/20 z-10">
+                  <div className="absolute inset-0 pointer-events-none grid grid-cols-12 grid-rows-12 border border-[#e6e3dd] z-10">
                     {Array.from({ length: 144 }).map((_, i) => (
-                      <div key={i} className="border-r border-b border-sky-400/15" />
+                      <div key={i} className="border-r border-b border-[#e6e3dd]" />
                     ))}
                   </div>
                 )}
@@ -649,7 +649,7 @@ export default function ImageCropPage() {
 
                 {/* Draggable Crop Box Container (Touch action scoped strictly to handles) */}
                 <div
-                  className="absolute border-2 border-sky-400 bg-sky-400/10 shadow-2xl rounded-xs cursor-move z-20 touch-none"
+                  className="absolute border-2 border-[#e6e3dd] bg-sky-400/10 shadow-2xl rounded-xs cursor-move z-20 touch-none"
                   style={{
                     left: `${cropBox.x}%`,
                     top: `${cropBox.y}%`,
@@ -683,7 +683,7 @@ export default function ImageCropPage() {
                   </div>
 
                   {/* Live Dimensions Overlay Badge */}
-                  <div className="absolute top-2 left-2 bg-slate-900/85 backdrop-blur-md text-white px-2 py-0.5 rounded text-[10px] font-mono font-bold pointer-events-none border border-white/20 shadow-md">
+                  <div className="absolute top-2 left-2 bg-[#1e1d1c]/85 backdrop-blur-md text-white px-2 py-0.5 rounded text-[10px] font-mono font-bold pointer-events-none border border-white/20 shadow-md">
                     {currentRes.w} × {currentRes.h} px ({currentRes.ratio}:1)
                   </div>
 
@@ -745,7 +745,7 @@ export default function ImageCropPage() {
 
                   {/* Edge N Handle */}
                   <div
-                    className="absolute -top-2 left-1/2 -translate-x-1/2 w-8 h-3 bg-sky-500 border border-white rounded-full shadow-md cursor-ns-resize touch-none z-30"
+                    className="absolute -top-2 left-1/2 -translate-x-1/2 w-8 h-3 bg-[#242322] border border-white rounded-full shadow-md cursor-ns-resize touch-none z-30"
                     onMouseDown={(e) => {
                       e.stopPropagation();
                       e.preventDefault();
@@ -759,7 +759,7 @@ export default function ImageCropPage() {
 
                   {/* Edge S Handle */}
                   <div
-                    className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-8 h-3 bg-sky-500 border border-white rounded-full shadow-md cursor-ns-resize touch-none z-30"
+                    className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-8 h-3 bg-[#242322] border border-white rounded-full shadow-md cursor-ns-resize touch-none z-30"
                     onMouseDown={(e) => {
                       e.stopPropagation();
                       e.preventDefault();
@@ -773,7 +773,7 @@ export default function ImageCropPage() {
 
                   {/* Edge W Handle */}
                   <div
-                    className="absolute top-1/2 -left-2 -translate-y-1/2 w-3 h-8 bg-sky-500 border border-white rounded-full shadow-md cursor-ew-resize touch-none z-30"
+                    className="absolute top-1/2 -left-2 -translate-y-1/2 w-3 h-8 bg-[#242322] border border-white rounded-full shadow-md cursor-ew-resize touch-none z-30"
                     onMouseDown={(e) => {
                       e.stopPropagation();
                       e.preventDefault();
@@ -787,7 +787,7 @@ export default function ImageCropPage() {
 
                   {/* Edge E Handle */}
                   <div
-                    className="absolute top-1/2 -right-2 -translate-y-1/2 w-3 h-8 bg-sky-500 border border-white rounded-full shadow-md cursor-ew-resize touch-none z-30"
+                    className="absolute top-1/2 -right-2 -translate-y-1/2 w-3 h-8 bg-[#242322] border border-white rounded-full shadow-md cursor-ew-resize touch-none z-30"
                     onMouseDown={(e) => {
                       e.stopPropagation();
                       e.preventDefault();
@@ -803,18 +803,18 @@ export default function ImageCropPage() {
             </div>
 
             {/* Bottom Export Options & Render Bar */}
-            <div className="p-5 bg-white rounded-3xl border border-slate-200 shadow-md space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-slate-100">
+            <div className="p-5 bg-white rounded-[14px] border border-[#e6e3dd] shadow-md space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-[#e6e3dd]">
                 {/* Format Selector */}
                 <div className="flex items-center gap-3">
-                  <span className="text-xs font-bold text-slate-700">Export Format:</span>
-                  <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                  <span className="text-xs font-bold text-[#242322]">Export Format:</span>
+                  <div className="flex items-center gap-1 bg-[#f5f4f1] p-1 rounded-xl">
                     {(['png', 'jpeg', 'webp'] as const).map((fmt) => (
                       <button
                         key={fmt}
                         onClick={() => setExportFormat(fmt)}
                         className={`px-3 py-1 rounded-lg text-xs font-black uppercase transition-all ${
-                          exportFormat === fmt ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                          exportFormat === fmt ? 'bg-white text-[#242322] shadow-xs' : 'text-[#d6d3ce] hover:text-[#242322]'
                         }`}
                       >
                         {fmt === 'jpeg' ? 'JPG' : fmt}
@@ -826,7 +826,7 @@ export default function ImageCropPage() {
                 {/* Quality Slider (for JPG & WEBP) */}
                 {exportFormat !== 'png' && (
                   <div className="flex items-center gap-3">
-                    <span className="text-xs font-bold text-slate-700">
+                    <span className="text-xs font-bold text-[#242322]">
                       Quality: <span className="font-mono text-sky-600">{Math.round(exportQuality * 100)}%</span>
                     </span>
                     <input
@@ -836,14 +836,14 @@ export default function ImageCropPage() {
                       step="0.05"
                       value={exportQuality}
                       onChange={(e) => setExportQuality(parseFloat(e.target.value))}
-                      className="w-28 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-sky-600"
+                      className="w-28 h-2 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
                     />
                   </div>
                 )}
 
                 {/* Resolution Summary */}
-                <div className="text-xs font-bold text-slate-500 font-mono">
-                  Output Target: <span className="text-slate-900 font-black">{currentRes.w} × {currentRes.h} px</span>
+                <div className="text-xs font-bold text-[#d6d3ce] font-mono">
+                  Output Target: <span className="text-[#242322] font-black">{currentRes.w} × {currentRes.h} px</span>
                 </div>
               </div>
 
@@ -851,7 +851,7 @@ export default function ImageCropPage() {
               <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
                 <button
                   onClick={generateCrop}
-                  className="w-full sm:w-auto px-7 py-3.5 bg-sky-600 hover:bg-sky-700 active:scale-95 text-white font-extrabold text-xs sm:text-sm rounded-full flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
+                  className="w-full sm:w-auto px-7 py-3.5 bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-extrabold text-xs sm:text-sm rounded-full flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
                 >
                   <Crop className="w-4 h-4" />
                   <span>Apply & Render Crop</span>
@@ -861,7 +861,7 @@ export default function ImageCropPage() {
                   <div className="w-full sm:w-auto flex items-center gap-2">
                     <button
                       onClick={copyToClipboard}
-                      className="flex-1 sm:flex-none px-5 py-3.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-full font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+                      className="flex-1 sm:flex-none px-5 py-3.5 bg-[#f5f4f1] hover:bg-[#f5f4f1] text-indigo-700 border border-[#e6e3dd] rounded-full font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
                     >
                       <Copy className="w-4 h-4" />
                       <span>Copy</span>
@@ -875,7 +875,7 @@ export default function ImageCropPage() {
                           triggerBrowserDownload(croppedOutputUrl, `${imageName}-cropped.${ext}`);
                         }
                       }}
-                      className="flex-1 sm:flex-none px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-extrabold text-xs sm:text-sm rounded-full flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer animate-in zoom-in-95 duration-200"
+                      className="flex-1 sm:flex-none px-6 py-3.5 bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-extrabold text-xs sm:text-sm rounded-full flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer animate-in zoom-in-95 duration-200"
                     >
                       <Download className="w-4 h-4" />
                       <span>Download {exportFormat.toUpperCase()}</span>
@@ -887,21 +887,21 @@ export default function ImageCropPage() {
 
             {/* Cropped Output Result Preview Card */}
             {croppedOutputUrl && croppedDimensions && (
-              <div className="p-5 bg-slate-50 rounded-3xl border border-slate-200 space-y-3 shadow-sm animate-in fade-in-50 duration-200">
+              <div className="p-5 bg-[#faf9f7] rounded-[14px] border border-[#e6e3dd] space-y-3 shadow-sm animate-in fade-in-50 duration-200">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-black uppercase text-slate-600 tracking-wider flex items-center gap-1.5">
+                  <span className="text-xs font-black uppercase text-[#242322] tracking-wider flex items-center gap-1.5">
                     <Check className="w-4 h-4 text-emerald-600" />
                     <span>Cropped Output Result ({croppedDimensions.width} × {croppedDimensions.height} px)</span>
                   </span>
-                  <span className="text-[11px] font-mono font-bold text-slate-500">
+                  <span className="text-[11px] font-mono font-bold text-[#d6d3ce]">
                     Ratio: {(croppedDimensions.width / croppedDimensions.height).toFixed(2)}:1
                   </span>
                 </div>
-                <div className="flex justify-center p-4 bg-white rounded-2xl border border-slate-200 shadow-inner overflow-hidden">
+                <div className="flex justify-center p-4 bg-white rounded-[12px] border border-[#e6e3dd] shadow-inner overflow-hidden">
                   <img
                     src={croppedOutputUrl}
                     alt="Cropped Result"
-                    className="max-h-72 object-contain rounded-xl shadow-md border border-slate-100"
+                    className="max-h-72 object-contain rounded-xl shadow-md border border-[#e6e3dd]"
                   />
                 </div>
               </div>

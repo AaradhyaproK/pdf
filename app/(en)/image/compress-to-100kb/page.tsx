@@ -59,15 +59,15 @@ export default function CompressImageTo100KBPage() {
         )}
 
         {resultFile && downloadUrl && (
-          <div className="p-6 rounded-3xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-900 dark:text-emerald-300 flex items-center justify-between gap-4">
+          <div className="p-6 rounded-[14px] bg-[#f0fdf4] border border-[#bbf7d0] text-[#15803d] flex items-center justify-between gap-4">
             <div>
               <h4 className="font-bold">Compliant Image Ready!</h4>
-              <p className="text-xs text-emerald-700 dark:text-emerald-400">File size: {(resultFile.size / 1024).toFixed(1)} KB</p>
+              <p className="text-xs text-[#15803d]">File size: {(resultFile.size / 1024).toFixed(1)} KB</p>
             </div>
             <a
               href={downloadUrl}
               download="compressed-100kb.jpg"
-              className="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md flex items-center gap-2"
+              className="px-6 py-3 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-bold text-sm shadow-md flex items-center gap-2"
             >
               <Download className="w-4 h-4" />
               <span>Download Image</span>

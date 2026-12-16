@@ -66,12 +66,12 @@ export default function AgeCalculatorPage() {
       subtitle="Calculate your exact age in years, months, days, hours, minutes, and seconds. Discover your zodiac sign, day of week born, and next birthday countdown."
       badgeText="#1 Age Tool"
     >
-      <div className="space-y-6 pb-24 md:pb-6 text-slate-900">
+      <div className="space-y-6 pb-24 md:pb-6 text-[#242322]">
         {/* Date Selector Inputs */}
-        <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-md space-y-4">
+        <div className="bg-white p-5 sm:p-6 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="block text-xs font-black uppercase tracking-wider text-slate-700">
+              <label className="block text-xs font-black uppercase tracking-wider text-[#474542]">
                 Date of Birth (DOB)
               </label>
               <div className="relative">
@@ -79,14 +79,14 @@ export default function AgeCalculatorPage() {
                   type="date"
                   value={birthDate}
                   onChange={(e) => setBirthDate(e.target.value)}
-                  className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 text-slate-900 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-rose-500 shadow-2xs"
+                  className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] text-[#242322] font-bold text-sm focus:outline-none focus:ring-2 focus:ring-rose-500 shadow-2xs"
                 />
               </div>
             </div>
 
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="block text-xs font-black uppercase tracking-wider text-slate-700">
+                  <label className="block text-xs font-black uppercase tracking-wider text-[#474542]">
                     Age at Date / Exam Cut-Off
                   </label>
                   <button
@@ -102,14 +102,14 @@ export default function AgeCalculatorPage() {
                     type="date"
                     value={targetDate}
                     onChange={(e) => setTargetDate(e.target.value)}
-                    className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 text-slate-900 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-rose-500 shadow-2xs"
+                    className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] text-[#242322] font-bold text-sm focus:outline-none focus:ring-2 focus:ring-rose-500 shadow-2xs"
                   />
                 </div>
               </div>
             </div>
 
             {/* Exam Cut-Off Quick Selectors */}
-            <div className="pt-2 border-t border-slate-100 space-y-2">
+            <div className="pt-2 border-t border-[#e6e3dd] space-y-2">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[11px] font-black text-rose-600 uppercase flex items-center gap-1">
                   🎯 Exam Cut-Offs:
@@ -138,7 +138,7 @@ export default function AgeCalculatorPage() {
 
               {/* Quick DOB Preset Buttons */}
               <div className="flex flex-wrap items-center gap-2 pt-1">
-                <span className="text-[11px] font-black text-slate-500 uppercase">DOB Presets:</span>
+                <span className="text-[11px] font-black text-[#5c5955] uppercase">DOB Presets:</span>
                 {[
                   { label: 'Born in 2000', dob: '2000-01-01' },
                   { label: 'Born in 1998', dob: '1998-05-12' },
@@ -150,7 +150,7 @@ export default function AgeCalculatorPage() {
                     key={idx}
                     type="button"
                     onClick={() => setBirthDate(p.dob)}
-                    className="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-all cursor-pointer"
+                    className="px-2.5 py-1 rounded-xl bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] text-xs font-bold transition-all cursor-pointer"
                   >
                     {p.label}
                   </button>
@@ -162,7 +162,7 @@ export default function AgeCalculatorPage() {
         {ageData && (
           <>
             {/* Main Primary Age Card */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-rose-600 via-rose-500 to-indigo-600 text-white shadow-xl space-y-6 relative overflow-hidden">
+            <div className="p-6 sm:p-8 rounded-[14px] bg-[#1e1d1c] border border-[#353431] text-white shadow-xl space-y-6 relative overflow-hidden">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="space-y-1">
                   <span className="text-xs font-black uppercase tracking-wider text-rose-100 flex items-center gap-1.5">
@@ -179,7 +179,7 @@ export default function AgeCalculatorPage() {
                   <button
                     type="button"
                     onClick={handleShareWhatsApp}
-                    className="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs flex items-center gap-2 shadow-md transition-all cursor-pointer active:scale-95"
+                    className="px-4 py-2.5 rounded-[12px] bg-emerald-500 hover:bg-[#242322] text-white font-extrabold text-xs flex items-center gap-2 shadow-md transition-all cursor-pointer active:scale-95"
                   >
                     <Share2 className="w-4 h-4" />
                     <span>WhatsApp</span>
@@ -187,7 +187,7 @@ export default function AgeCalculatorPage() {
                   <button
                     type="button"
                     onClick={handleCopySummary}
-                    className="px-4 py-2.5 rounded-2xl bg-white/20 hover:bg-white/30 backdrop-blur-md text-white font-extrabold text-xs flex items-center gap-2 border border-white/30 transition-all cursor-pointer active:scale-95"
+                    className="px-4 py-2.5 rounded-[12px] bg-white/20 hover:bg-white/30 backdrop-blur-md text-white font-extrabold text-xs flex items-center gap-2 border border-white/30 transition-all cursor-pointer active:scale-95"
                   >
                     {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                     <span>{copied ? 'Copied!' : 'Copy'}</span>
@@ -196,7 +196,7 @@ export default function AgeCalculatorPage() {
               </div>
 
               {/* Next Birthday Banner */}
-              <div className="p-4 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-extrabold">
+              <div className="p-4 rounded-[12px] bg-white/15 backdrop-blur-md border border-white/20 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-extrabold">
                 <div className="flex items-center gap-2">
                   <Gift className="w-5 h-5 text-amber-300" />
                   <span>
@@ -213,7 +213,7 @@ export default function AgeCalculatorPage() {
               </div>
 
               {/* Govt Exam Eligibility Status Bar */}
-              <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 space-y-2.5">
+              <div className="bg-white/10 backdrop-blur-md rounded-[12px] p-4 border border-white/20 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-black uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
                     🏛️ Competitive Exam Eligibility (as on selected cut-off date)
@@ -250,79 +250,79 @@ export default function AgeCalculatorPage() {
 
             {/* Grid of Detailed Metrics */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-              <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-1">
-                <div className="text-[11px] font-black uppercase text-slate-500">Total Months Lived</div>
-                <div className="text-xl sm:text-2xl font-black text-slate-900">{ageData.totalMonths.toLocaleString()}</div>
-                <div className="text-[10px] text-slate-400 font-semibold">Months</div>
+              <div className="bg-white p-4 rounded-[12px] border border-[#e6e3dd] shadow-2xs space-y-1">
+                <div className="text-[11px] font-black uppercase text-[#5c5955]">Total Months Lived</div>
+                <div className="text-xl sm:text-2xl font-black text-[#242322]">{ageData.totalMonths.toLocaleString()}</div>
+                <div className="text-[10px] text-[#5c5955] font-semibold">Months</div>
               </div>
 
-              <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-1">
-                <div className="text-[11px] font-black uppercase text-slate-500">Total Weeks Lived</div>
-                <div className="text-xl sm:text-2xl font-black text-slate-900">{ageData.totalWeeks.toLocaleString()}</div>
-                <div className="text-[10px] text-slate-400 font-semibold">Weeks</div>
+              <div className="bg-white p-4 rounded-[12px] border border-[#e6e3dd] shadow-2xs space-y-1">
+                <div className="text-[11px] font-black uppercase text-[#5c5955]">Total Weeks Lived</div>
+                <div className="text-xl sm:text-2xl font-black text-[#242322]">{ageData.totalWeeks.toLocaleString()}</div>
+                <div className="text-[10px] text-[#5c5955] font-semibold">Weeks</div>
               </div>
 
-              <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-1">
-                <div className="text-[11px] font-black uppercase text-slate-500">Total Days Lived</div>
+              <div className="bg-white p-4 rounded-[12px] border border-[#e6e3dd] shadow-2xs space-y-1">
+                <div className="text-[11px] font-black uppercase text-[#5c5955]">Total Days Lived</div>
                 <div className="text-xl sm:text-2xl font-black text-rose-600">{ageData.totalDays.toLocaleString()}</div>
-                <div className="text-[10px] text-slate-400 font-semibold">Days</div>
+                <div className="text-[10px] text-[#5c5955] font-semibold">Days</div>
               </div>
 
-              <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-1">
-                <div className="text-[11px] font-black uppercase text-slate-500">Total Hours</div>
-                <div className="text-xl sm:text-2xl font-black text-indigo-600">{ageData.totalHours.toLocaleString()}</div>
-                <div className="text-[10px] text-slate-400 font-semibold">Hours</div>
+              <div className="bg-white p-4 rounded-[12px] border border-[#e6e3dd] shadow-2xs space-y-1">
+                <div className="text-[11px] font-black uppercase text-[#5c5955]">Total Hours</div>
+                <div className="text-xl sm:text-2xl font-black text-[#b8322c]">{ageData.totalHours.toLocaleString()}</div>
+                <div className="text-[10px] text-[#5c5955] font-semibold">Hours</div>
               </div>
             </div>
 
             {/* Astrology & Life Milestones */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Astrology & Birth Info */}
-              <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-md space-y-4">
-                <h3 className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
+              <div className="bg-white p-5 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-4">
+                <h3 className="text-xs font-black uppercase tracking-wider text-[#242322] flex items-center gap-2">
                   <Star className="w-4 h-4 text-amber-500" /> Astrology & Birth Details
                 </h3>
 
                 <div className="grid grid-cols-2 gap-3 text-xs">
-                  <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100">
-                    <span className="text-[10px] font-bold text-slate-500 block">Zodiac Sign</span>
-                    <span className="text-base font-black text-slate-900">{ageData.zodiacSymbol} {ageData.zodiacSign}</span>
+                  <div className="p-3 bg-[#faf9f7] rounded-[12px] border border-[#e6e3dd]">
+                    <span className="text-[10px] font-bold text-[#5c5955] block">Zodiac Sign</span>
+                    <span className="text-base font-black text-[#242322]">{ageData.zodiacSymbol} {ageData.zodiacSign}</span>
                   </div>
-                  <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100">
-                    <span className="text-[10px] font-bold text-slate-500 block">Chinese Zodiac</span>
-                    <span className="text-base font-black text-slate-900">{ageData.chineseZodiac}</span>
+                  <div className="p-3 bg-[#faf9f7] rounded-[12px] border border-[#e6e3dd]">
+                    <span className="text-[10px] font-bold text-[#5c5955] block">Chinese Zodiac</span>
+                    <span className="text-base font-black text-[#242322]">{ageData.chineseZodiac}</span>
                   </div>
-                  <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100 col-span-2">
-                    <span className="text-[10px] font-bold text-slate-500 block">Day of the Week You Were Born</span>
+                  <div className="p-3 bg-[#faf9f7] rounded-[12px] border border-[#e6e3dd] col-span-2">
+                    <span className="text-[10px] font-bold text-[#5c5955] block">Day of the Week You Were Born</span>
                     <span className="text-sm font-black text-rose-600">{ageData.dayOfWeekBorn}</span>
                   </div>
                 </div>
               </div>
 
               {/* Life Milestone Estimates */}
-              <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-md space-y-4">
-                <h3 className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
+              <div className="bg-white p-5 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-4">
+                <h3 className="text-xs font-black uppercase tracking-wider text-[#242322] flex items-center gap-2">
                   <Activity className="w-4 h-4 text-rose-600" /> Life Stats & Milestones
                 </h3>
 
                 <div className="space-y-2 text-xs">
                   <div className="flex items-center justify-between p-2.5 bg-rose-50/50 rounded-xl border border-rose-100">
-                    <span className="font-bold text-slate-700 flex items-center gap-1.5">
+                    <span className="font-bold text-[#474542] flex items-center gap-1.5">
                       <Heart className="w-3.5 h-3.5 text-rose-600" /> Estimated Heartbeats:
                     </span>
                     <strong className="font-black text-rose-700">{ageData.milestones.heartbeats}</strong>
                   </div>
 
-                  <div className="flex items-center justify-between p-2.5 bg-sky-50/50 rounded-xl border border-sky-100">
-                    <span className="font-bold text-slate-700 flex items-center gap-1.5">
-                      <Sun className="w-3.5 h-3.5 text-sky-600" /> Total Sleep Years:
+                  <div className="flex items-center justify-between p-2.5 bg-[#f5f4f1] rounded-xl border border-[#e6e3dd]">
+                    <span className="font-bold text-[#474542] flex items-center gap-1.5">
+                      <Sun className="w-3.5 h-3.5 text-[#242322]" /> Total Sleep Years:
                     </span>
-                    <strong className="font-black text-sky-700">~{ageData.milestones.sleepYears} Years</strong>
+                    <strong className="font-black text-[#242322]">~{ageData.milestones.sleepYears} Years</strong>
                   </div>
 
-                  <div className="flex items-center justify-between p-2.5 bg-emerald-50/50 rounded-xl border border-emerald-100">
-                    <span className="font-bold text-slate-700">Days to Age {ageData.milestones.nextBigAge}:</span>
-                    <strong className="font-black text-emerald-700">{ageData.milestones.daysToNextBigAge} Days</strong>
+                  <div className="flex items-center justify-between p-2.5 bg-[#f0fdf4] rounded-xl border border-[#bbf7d0]">
+                    <span className="font-bold text-[#474542]">Days to Age {ageData.milestones.nextBigAge}:</span>
+                    <strong className="font-black text-[#15803d]">{ageData.milestones.daysToNextBigAge} Days</strong>
                   </div>
                 </div>
               </div>

@@ -45,7 +45,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
   {
     id: 'image',
     title: 'Image Tools',
-    accentClass: 'text-sky-600',
+    accentClass: 'text-[#b8322c]',
     links: [
       { href: '/image-tools', label: 'All Image Tools Hub →' },
       { href: '/image/pics-to-pdf', label: 'Pics to PDF (JPG / PNG)' },

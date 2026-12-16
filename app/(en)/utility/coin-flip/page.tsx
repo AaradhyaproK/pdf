@@ -335,14 +335,14 @@ export default function CoinFlipPage() {
         <RandomSuiteNav currentSlug="/utility/coin-flip" />
 
         {/* Top Control Bar */}
-        <div className="p-4 sm:p-5 rounded-3xl bg-white border border-slate-200/90 shadow-2xs space-y-4">
+        <div className="p-4 sm:p-5 rounded-[14px] bg-white border border-[#e6e3dd] shadow-2xs space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {/* Number of Coins Selector */}
             <div className="flex items-center gap-2">
-              <span className="text-xs font-black uppercase tracking-wider text-slate-500">
+              <span className="text-xs font-black uppercase tracking-wider text-[#5c5955]">
                 Number of Coins:
               </span>
-              <div className="inline-flex p-1 rounded-2xl bg-slate-100 border border-slate-200/80">
+              <div className="inline-flex p-1 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd]">
                 {[1, 2, 3, 4].map((n) => (
                   <button
                     key={n}
@@ -352,8 +352,8 @@ export default function CoinFlipPage() {
                     }}
                     className={`px-3 py-1 rounded-xl text-xs font-black transition-all cursor-pointer ${
                       numCoins === n
-                        ? 'bg-white text-indigo-700 shadow-2xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-white text-[#b8322c] shadow-2xs'
+                        : 'text-[#474542] hover:text-[#242322]'
                     }`}
                   >
                     {n}
@@ -364,7 +364,7 @@ export default function CoinFlipPage() {
 
             {/* Currency Style */}
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-xs font-bold text-slate-500 mr-1">Style:</span>
+              <span className="text-xs font-bold text-[#5c5955] mr-1">Style:</span>
               {(Object.keys(CURRENCIES) as CurrencyTheme[]).map((c) => (
                 <button
                   key={c}
@@ -372,7 +372,7 @@ export default function CoinFlipPage() {
                   className={`px-2 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     currency === c
                       ? 'bg-amber-100 text-amber-900 font-black ring-1 ring-amber-300'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      : 'bg-[#f5f4f1] text-[#474542] hover:bg-[#e6e3dd]'
                   }`}
                 >
                   {CURRENCIES[c].symbol} {CURRENCIES[c].name.split(' ')[0]}
@@ -384,7 +384,7 @@ export default function CoinFlipPage() {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setSoundEnabled(!soundEnabled)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200/90 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#e6e3dd] bg-[#faf9f7] hover:bg-[#f5f4f1] text-xs font-bold text-[#474542] transition-colors cursor-pointer"
                 title={soundEnabled ? 'Mute Sound' : 'Enable Sound'}
               >
                 {soundEnabled ? (
@@ -394,7 +394,7 @@ export default function CoinFlipPage() {
                   </>
                 ) : (
                   <>
-                    <VolumeX className="w-3.5 h-3.5 text-slate-400" />
+                    <VolumeX className="w-3.5 h-3.5 text-[#5c5955]" />
                     <span>Muted</span>
                   </>
                 )}
@@ -402,7 +402,7 @@ export default function CoinFlipPage() {
 
               <button
                 onClick={resetStats}
-                className="p-1.5 rounded-xl border border-slate-200/90 bg-slate-50 hover:bg-rose-50 text-slate-500 hover:text-rose-600 transition-colors cursor-pointer"
+                className="p-1.5 rounded-xl border border-[#e6e3dd] bg-[#faf9f7] hover:bg-rose-50 text-[#5c5955] hover:text-rose-600 transition-colors cursor-pointer"
                 title="Reset Stats & History"
               >
                 <Trash2 className="w-4 h-4" />
@@ -411,9 +411,9 @@ export default function CoinFlipPage() {
           </div>
 
           {/* Quick Viral Decision Presets */}
-          <div className="pt-2 border-t border-slate-100">
+          <div className="pt-2 border-t border-[#e6e3dd]">
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
-              <span className="text-xs font-black uppercase tracking-wider text-slate-400 shrink-0 mr-1">
+              <span className="text-xs font-black uppercase tracking-wider text-[#5c5955] shrink-0 mr-1">
                 Presets:
               </span>
               {PRESET_DECISIONS.map((p, idx) => (
@@ -425,7 +425,7 @@ export default function CoinFlipPage() {
                     setCustomTails(p.tails);
                     toast.success(`Preset applied: ${p.heads} vs ${p.tails}`);
                   }}
-                  className="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-xs font-bold text-slate-700 transition-colors shrink-0 cursor-pointer"
+                  className="px-2.5 py-1 rounded-xl bg-[#f5f4f1] hover:bg-[#f5f4f1] hover:text-[#b8322c] text-xs font-bold text-[#474542] transition-colors shrink-0 cursor-pointer"
                 >
                   {p.name}
                 </button>
@@ -434,15 +434,15 @@ export default function CoinFlipPage() {
           </div>
 
           {/* Decision Modes & Tournament Mode */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#e6e3dd]">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs font-bold text-slate-500 mr-1">Decision Mode:</span>
+              <span className="text-xs font-bold text-[#5c5955] mr-1">Decision Mode:</span>
               <button
                 onClick={() => setMode('heads-tails')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   mode === 'heads-tails'
                     ? 'bg-amber-100 text-amber-900 font-black ring-1 ring-amber-300'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    : 'bg-[#f5f4f1] text-[#474542] hover:bg-[#e6e3dd]'
                 }`}
               >
                 🪙 Heads / Tails
@@ -451,8 +451,8 @@ export default function CoinFlipPage() {
                 onClick={() => setMode('yes-no')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   mode === 'yes-no'
-                    ? 'bg-emerald-100 text-emerald-900 font-black ring-1 ring-emerald-300'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    ? 'bg-emerald-100 text-[#15803d] font-black ring-1 ring-emerald-300'
+                    : 'bg-[#f5f4f1] text-[#474542] hover:bg-[#e6e3dd]'
                 }`}
               >
                 ✅ Yes / No
@@ -461,8 +461,8 @@ export default function CoinFlipPage() {
                 onClick={() => setMode('custom')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   mode === 'custom'
-                    ? 'bg-indigo-100 text-indigo-900 font-black ring-1 ring-indigo-300'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    ? 'bg-[#f5f4f1] text-[#242322] font-black ring-1 ring-indigo-300'
+                    : 'bg-[#f5f4f1] text-[#474542] hover:bg-[#e6e3dd]'
                 }`}
               >
                 ✏️ Custom
@@ -472,7 +472,7 @@ export default function CoinFlipPage() {
             {/* Tournament Selector */}
             <div className="flex items-center gap-1.5">
               <Swords className="w-3.5 h-3.5 text-rose-500" />
-              <span className="text-xs font-bold text-slate-500">Series:</span>
+              <span className="text-xs font-bold text-[#5c5955]">Series:</span>
               {(['standard', 'bo3', 'bo5'] as MatchMode[]).map((m) => (
                 <button
                   key={m}
@@ -483,7 +483,7 @@ export default function CoinFlipPage() {
                   className={`px-2.5 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     matchMode === m
                       ? 'bg-rose-100 text-rose-800 font-black ring-1 ring-rose-300'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      : 'bg-[#f5f4f1] text-[#474542] hover:bg-[#e6e3dd]'
                   }`}
                 >
                   {m === 'standard' ? 'Normal' : m.toUpperCase()}
@@ -496,7 +496,7 @@ export default function CoinFlipPage() {
           {mode === 'custom' && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
               <div>
-                <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                <label className="block text-[11px] font-bold text-[#5c5955] mb-1">
                   Side A (Replaces Heads)
                 </label>
                 <input
@@ -505,11 +505,11 @@ export default function CoinFlipPage() {
                   value={customHeads}
                   onChange={(e) => setCustomHeads(e.target.value)}
                   placeholder="e.g. Pizza, Workout"
-                  className="w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none"
+                  className="w-full px-3 py-1.5 rounded-xl border border-[#e6e3dd] text-xs font-bold focus:ring-2 focus:ring-[#242322]/15 focus:border-[#242322] outline-none"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                <label className="block text-[11px] font-bold text-[#5c5955] mb-1">
                   Side B (Replaces Tails)
                 </label>
                 <input
@@ -518,7 +518,7 @@ export default function CoinFlipPage() {
                   value={customTails}
                   onChange={(e) => setCustomTails(e.target.value)}
                   placeholder="e.g. Burger, Rest Day"
-                  className="w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none"
+                  className="w-full px-3 py-1.5 rounded-xl border border-[#e6e3dd] text-xs font-bold focus:ring-2 focus:ring-[#242322]/15 focus:border-[#242322] outline-none"
                 />
               </div>
             </div>
@@ -526,12 +526,12 @@ export default function CoinFlipPage() {
 
           {/* Tournament Match Score Banner */}
           {matchMode !== 'standard' && (
-            <div className="p-3 rounded-2xl bg-rose-50 border border-rose-200/80 flex items-center justify-between">
+            <div className="p-3 rounded-[12px] bg-rose-50 border border-rose-200/80 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <span className="text-xs font-black uppercase text-rose-700">
                   {matchMode.toUpperCase()} Tournament:
                 </span>
-                <span className="text-sm font-black text-slate-800">
+                <span className="text-sm font-black text-[#242322]">
                   {getLabel('heads')}: {boScores.heads} — {getLabel('tails')}: {boScores.tails}
                 </span>
                 <span className="text-[11px] font-bold text-rose-600">
@@ -545,7 +545,7 @@ export default function CoinFlipPage() {
                   </span>
                   <button
                     onClick={resetTournament}
-                    className="text-[11px] font-bold underline text-slate-600 hover:text-slate-900 cursor-pointer"
+                    className="text-[11px] font-bold underline text-[#474542] hover:text-[#242322] cursor-pointer"
                   >
                     Play Again
                   </button>
@@ -556,7 +556,7 @@ export default function CoinFlipPage() {
         </div>
 
         {/* 3D Coin Stage Area */}
-        <div className="p-6 sm:p-12 rounded-3xl bg-gradient-to-br from-amber-500/10 via-yellow-500/5 to-indigo-500/10 border border-amber-200/60 shadow-inner flex flex-col items-center justify-center min-h-[360px] relative overflow-hidden">
+        <div className="p-6 sm:p-12 rounded-[14px] bg-[#f5f4f1] border border-amber-200/60 shadow-inner flex flex-col items-center justify-center min-h-[360px] relative overflow-hidden">
           {/* Ambient Glow */}
           <div className="absolute w-72 h-72 rounded-full bg-amber-400/20 blur-3xl pointer-events-none -top-10" />
 
@@ -565,7 +565,7 @@ export default function CoinFlipPage() {
             {lastOutcome && !isFlipping ? (
               <div className="animate-in zoom-in-95 duration-200 px-5 py-2 rounded-full bg-white/95 border-2 border-amber-400 shadow-lg flex items-center gap-2">
                 <Trophy className="w-4 h-4 text-amber-500 shrink-0 animate-bounce" />
-                <span className="text-lg sm:text-2xl font-black bg-gradient-to-r from-amber-600 via-yellow-600 to-amber-700 bg-clip-text text-transparent">
+                <span className="text-lg sm:text-2xl font-black text-[#242322]">
                   {lastOutcome}
                 </span>
               </div>
@@ -574,7 +574,7 @@ export default function CoinFlipPage() {
                 Flipping in the air...
               </span>
             ) : (
-              <span className="text-xs font-bold text-slate-500">
+              <span className="text-xs font-bold text-[#5c5955]">
                 Click coin or press Spacebar to flip
               </span>
             )}
@@ -655,7 +655,7 @@ export default function CoinFlipPage() {
                   />
 
                   {numCoins > 1 && !isFlipping && (
-                    <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-white/90 border border-slate-200 text-slate-700 shadow-2xs">
+                    <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-white/90 border border-[#e6e3dd] text-[#474542] shadow-2xs">
                       Coin {idx + 1}: {getLabel(result)}
                     </span>
                   )}
@@ -669,12 +669,12 @@ export default function CoinFlipPage() {
             <button
               onClick={flipCoins}
               disabled={isFlipping}
-              className="group relative px-10 py-4 sm:px-14 sm:py-4.5 rounded-full bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 text-slate-950 font-black text-base sm:text-lg shadow-[0_10px_30px_-5px_rgba(245,158,11,0.5)] hover:shadow-[0_15px_40px_-5px_rgba(245,158,11,0.7)] hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:hover:scale-100 cursor-pointer overflow-hidden"
+              className="group relative px-10 py-4 sm:px-14 sm:py-4.5 rounded-full bg-[#242322] hover:bg-[#141413] text-white font-black text-base sm:text-lg shadow-lg hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:hover:scale-100 cursor-pointer overflow-hidden"
             >
               <span className="relative flex items-center justify-center gap-2">
                 <RotateCcw className={`w-5 h-5 ${isFlipping ? 'animate-spin' : ''}`} />
                 <span>{isFlipping ? 'FLIPPING...' : 'FLIP COIN'}</span>
-                <span className="text-[10px] uppercase font-bold text-amber-950/70 ml-1 px-1.5 py-0.5 rounded bg-black/10 hidden sm:inline">
+                <span className="text-[10px] uppercase font-bold text-white/80 ml-1 px-1.5 py-0.5 rounded bg-white/10 hidden sm:inline">
                   Space
                 </span>
               </span>
@@ -683,7 +683,7 @@ export default function CoinFlipPage() {
             {/* Instant 100 Flips (Viral Feature) */}
             <button
               onClick={run100Flips}
-              className="px-4 py-3.5 rounded-full bg-white/90 hover:bg-white text-slate-800 border border-slate-200/90 font-bold text-xs shadow-md hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-3.5 rounded-full bg-white/90 hover:bg-white text-[#242322] border border-[#e6e3dd] font-bold text-xs shadow-md hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer"
               title="Simulate 100 tosses instantly to test mathematical probability"
             >
               <Zap className="w-4 h-4 text-amber-500" />
@@ -694,9 +694,9 @@ export default function CoinFlipPage() {
             {lastOutcome && (
               <button
                 onClick={shareResult}
-                className="px-4 py-3.5 rounded-full bg-white/90 hover:bg-white text-slate-800 border border-slate-200/90 font-bold text-xs shadow-md hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-3.5 rounded-full bg-white/90 hover:bg-white text-[#242322] border border-[#e6e3dd] font-bold text-xs shadow-md hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer"
               >
-                <Share2 className="w-4 h-4 text-indigo-600" />
+                <Share2 className="w-4 h-4 text-[#b8322c]" />
                 <span>Share</span>
               </button>
             )}
@@ -705,39 +705,39 @@ export default function CoinFlipPage() {
 
         {/* Live Statistics & Streaks */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-          <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
-            <span className="text-[11px] font-bold text-slate-400 block uppercase">Total Flips</span>
-            <span className="text-2xl font-black text-slate-900">{stats.total}</span>
+          <div className="p-4 rounded-[12px] bg-white border border-[#e6e3dd] shadow-2xs">
+            <span className="text-[11px] font-bold text-[#5c5955] block uppercase">Total Flips</span>
+            <span className="text-2xl font-black text-[#242322]">{stats.total}</span>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
+          <div className="p-4 rounded-[12px] bg-white border border-[#e6e3dd] shadow-2xs">
             <span className="text-[11px] font-bold text-amber-600 block uppercase truncate">
               {getLabel('heads')}
             </span>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-2xl font-black text-slate-900">{stats.heads}</span>
-              <span className="text-xs font-bold text-slate-400">({headsPercentage}%)</span>
+              <span className="text-2xl font-black text-[#242322]">{stats.heads}</span>
+              <span className="text-xs font-bold text-[#5c5955]">({headsPercentage}%)</span>
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
+          <div className="p-4 rounded-[12px] bg-white border border-[#e6e3dd] shadow-2xs">
             <span className="text-[11px] font-bold text-amber-700 block uppercase truncate">
               {getLabel('tails')}
             </span>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-2xl font-black text-slate-900">{stats.tails}</span>
-              <span className="text-xs font-bold text-slate-400">({tailsPercentage}%)</span>
+              <span className="text-2xl font-black text-[#242322]">{stats.tails}</span>
+              <span className="text-xs font-bold text-[#5c5955]">({tailsPercentage}%)</span>
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
-            <span className="text-[11px] font-bold text-indigo-600 block uppercase">Current Streak</span>
+          <div className="p-4 rounded-[12px] bg-white border border-[#e6e3dd] shadow-2xs">
+            <span className="text-[11px] font-bold text-[#b8322c] block uppercase">Current Streak</span>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-2xl font-black text-slate-900">
+              <span className="text-2xl font-black text-[#242322]">
                 {stats.currentStreakCount}
               </span>
               {stats.currentStreakSide && (
-                <span className="text-xs font-bold text-indigo-600 truncate">
+                <span className="text-xs font-bold text-[#b8322c] truncate">
                   {getLabel(stats.currentStreakSide)}
                 </span>
               )}
@@ -747,7 +747,7 @@ export default function CoinFlipPage() {
 
         {/* Flip Ratio Bar */}
         {stats.total > 0 && (
-          <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-2">
+          <div className="p-4 rounded-[12px] bg-white border border-[#e6e3dd] shadow-2xs space-y-2">
             <div className="flex items-center justify-between text-xs font-black">
               <span className="text-amber-600">{getLabel('heads')}: {headsPercentage}%</span>
               <span className="text-amber-800">{getLabel('tails')}: {tailsPercentage}%</span>
@@ -767,11 +767,11 @@ export default function CoinFlipPage() {
 
         {/* Flip History Log */}
         {history.length > 0 && (
-          <div className="p-4 sm:p-5 rounded-3xl bg-white border border-slate-200/90 shadow-2xs space-y-3">
+          <div className="p-4 sm:p-5 rounded-[14px] bg-white border border-[#e6e3dd] shadow-2xs space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <History className="w-4 h-4 text-indigo-600" />
-                <h3 className="font-black text-sm text-slate-900">Recent Flips History</h3>
+                <History className="w-4 h-4 text-[#b8322c]" />
+                <h3 className="font-black text-sm text-[#242322]">Recent Flips History</h3>
               </div>
               <button
                 onClick={() => setHistory([])}
@@ -785,9 +785,9 @@ export default function CoinFlipPage() {
               {history.map((item) => (
                 <div
                   key={item.id}
-                  className="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-2 text-xs font-bold"
+                  className="px-3 py-1.5 rounded-xl bg-[#faf9f7] border border-[#e6e3dd] flex items-center gap-2 text-xs font-bold"
                 >
-                  <span className="text-[10px] text-slate-400">{item.timestamp}</span>
+                  <span className="text-[10px] text-[#5c5955]">{item.timestamp}</span>
                   <div className="flex items-center gap-1">
                     {item.results.map((res, i) => (
                       <span

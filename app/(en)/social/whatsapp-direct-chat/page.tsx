@@ -83,20 +83,20 @@ export default function WhatsAppDirectChatPage() {
       subtitle="Send WhatsApp messages directly without saving phone numbers to your contacts. Instant wa.me link launcher, custom message generator & QR code scanner."
       badgeText="WhatsApp Direct Helper"
     >
-      <div className="space-y-6 pb-24 md:pb-6 text-slate-900">
+      <div className="space-y-6 pb-24 md:pb-6 text-[#242322]">
         {/* Input Form Box */}
-        <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-md space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div className="bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#e6e3dd] pb-4">
             <div>
-              <h2 className="text-xl font-black text-slate-900 flex items-center gap-2">
+              <h2 className="text-xl font-black text-[#242322] flex items-center gap-2">
                 <MessageSquare className="w-6 h-6 text-emerald-600" />
                 <span>Direct WhatsApp Chat Launcher</span>
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-[#5c5955] mt-0.5">
                 No need to save unknown contacts to phonebook. 100% official wa.me link.
               </p>
             </div>
-            <span className="px-3 py-1 rounded-full text-xs font-black bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <span className="px-3 py-1 rounded-full text-xs font-black bg-[#f0fdf4] text-[#15803d] border border-[#bbf7d0]">
               No Contact Saved
             </span>
           </div>
@@ -104,14 +104,14 @@ export default function WhatsAppDirectChatPage() {
           <div className="space-y-4">
             {/* Phone Number Inputs */}
             <div className="space-y-2">
-              <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block">
+              <label className="text-xs font-bold text-[#474542] uppercase tracking-wider block">
                 Country Code & Mobile Phone Number
               </label>
               <div className="flex flex-col sm:flex-row gap-3">
                 <select
                   value={selectedCountry}
                   onChange={(e) => setSelectedCountry(e.target.value)}
-                  className="px-4 py-4 rounded-2xl border-2 border-slate-300 bg-slate-50 font-bold text-slate-900 focus:outline-none focus:border-emerald-600 text-sm cursor-pointer"
+                  className="px-4 py-4 rounded-[12px] border-2 border-[#d6d2ca] bg-[#faf9f7] font-bold text-[#242322] focus:outline-none focus:border-emerald-600 text-sm cursor-pointer"
                 >
                   {COUNTRY_CODES.map((c) => (
                     <option key={c.code} value={c.code}>
@@ -126,7 +126,7 @@ export default function WhatsAppDirectChatPage() {
                     value={phoneNumber}
                     onChange={(e) => setPhoneNumber(e.target.value)}
                     placeholder="9876543210"
-                    className="w-full pl-4 pr-4 py-4 rounded-2xl border-2 border-slate-300 bg-slate-50 focus:bg-white text-slate-900 font-mono text-xl font-black focus:outline-none focus:border-emerald-600 shadow-inner"
+                    className="w-full pl-4 pr-4 py-4 rounded-[12px] border-2 border-[#d6d2ca] bg-[#faf9f7] focus:bg-white text-[#242322] font-mono text-xl font-black focus:outline-none focus:border-emerald-600 shadow-inner"
                   />
                 </div>
               </div>
@@ -134,7 +134,7 @@ export default function WhatsAppDirectChatPage() {
 
             {/* Optional Pre-filled Message */}
             <div className="space-y-2">
-              <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block">
+              <label className="text-xs font-bold text-[#474542] uppercase tracking-wider block">
                 Pre-filled Message (Optional)
               </label>
               <textarea
@@ -142,7 +142,7 @@ export default function WhatsAppDirectChatPage() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Type your message here..."
-                className="w-full p-4 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 font-medium text-sm focus:outline-none focus:border-emerald-600 shadow-inner"
+                className="w-full p-4 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] focus:bg-white text-[#242322] font-medium text-sm focus:outline-none focus:border-emerald-600 shadow-inner"
               />
             </div>
 
@@ -151,7 +151,7 @@ export default function WhatsAppDirectChatPage() {
               <button
                 type="button"
                 onClick={handleOpenWhatsApp}
-                className="flex-1 px-8 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-base shadow-lg flex items-center justify-center gap-2 cursor-pointer active:scale-95 transition-all"
+                className="flex-1 px-8 py-4 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-black text-base shadow-lg flex items-center justify-center gap-2 cursor-pointer active:scale-95 transition-all"
               >
                 <Send className="w-5 h-5" />
                 <span>Open in WhatsApp</span>
@@ -160,7 +160,7 @@ export default function WhatsAppDirectChatPage() {
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="px-5 py-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm flex items-center gap-2 cursor-pointer"
+                className="px-5 py-4 rounded-[12px] bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#474542] font-extrabold text-sm flex items-center gap-2 cursor-pointer"
               >
                 <Copy className="w-4 h-4" />
                 <span>Copy Link</span>
@@ -169,7 +169,7 @@ export default function WhatsAppDirectChatPage() {
               <button
                 type="button"
                 onClick={handleDownloadVCard}
-                className="px-5 py-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm flex items-center gap-2 cursor-pointer"
+                className="px-5 py-4 rounded-[12px] bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#474542] font-extrabold text-sm flex items-center gap-2 cursor-pointer"
                 title="Download .vcf Contact Card"
               >
                 <UserPlus className="w-4 h-4 text-emerald-600" />
@@ -180,31 +180,31 @@ export default function WhatsAppDirectChatPage() {
         </div>
 
         {/* QR Code & Deep Link Card */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 text-white space-y-6 border border-slate-800 shadow-2xl">
+        <div className="p-6 sm:p-8 rounded-[14px] bg-[#1e1d1c] border border-[#353431] text-white space-y-6 border border-[#353431] shadow-2xl">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
             <div className="flex items-center gap-2">
-              <QrCode className="w-5 h-5 text-emerald-400" />
-              <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">
+              <QrCode className="w-5 h-5 text-[#4ade80]" />
+              <span className="text-xs font-bold text-[#4ade80] uppercase tracking-wider">
                 Instant QR Code Scanner
               </span>
             </div>
-            <span className="text-xs font-mono text-slate-300 truncate max-w-xs">{whatsappUrl}</span>
+            <span className="text-xs font-mono text-[#d6d3ce] truncate max-w-xs">{whatsappUrl}</span>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center gap-8 justify-center py-2">
             {qrDataUrl ? (
-              <div className="p-4 bg-white rounded-3xl shadow-2xl border-4 border-emerald-500 shrink-0">
+              <div className="p-4 bg-white rounded-[14px] shadow-2xl border-4 border-[#15803d] shrink-0">
                 <img src={qrDataUrl} alt="WhatsApp Direct QR Code" className="w-48 h-48 rounded-xl" />
               </div>
             ) : (
-              <div className="w-48 h-48 rounded-3xl bg-white/10 flex items-center justify-center text-slate-400 text-xs font-bold">
+              <div className="w-48 h-48 rounded-[14px] bg-white/10 flex items-center justify-center text-[#d6d3ce] text-xs font-bold">
                 Enter Phone Number
               </div>
             )}
 
             <div className="space-y-3 text-center sm:text-left max-w-sm">
               <h3 className="text-xl font-black text-white">Scan to Chat Instantly</h3>
-              <p className="text-xs text-slate-300 leading-relaxed">
+              <p className="text-xs text-[#d6d3ce] leading-relaxed">
                 Scan this QR code using your phone camera or WhatsApp scanner to open chat directly on your phone.
               </p>
               <div className="pt-2">
@@ -224,8 +224,8 @@ export default function WhatsAppDirectChatPage() {
             </div>
           </div>
 
-          <div className="text-xs text-slate-300 bg-white/5 p-3 rounded-xl border border-white/10 flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+          <div className="text-xs text-[#d6d3ce] bg-white/5 p-3 rounded-xl border border-white/10 flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-[#4ade80] shrink-0" />
             <span>
               100% Private. Phone numbers are never saved on FileZenith servers.
             </span>
@@ -233,8 +233,8 @@ export default function WhatsAppDirectChatPage() {
         </div>
 
         {/* Trademark Disclaimer & Usage Policy */}
-        <div className="p-4 rounded-2xl bg-slate-100/80 border border-slate-200/80 text-[11px] text-slate-500 leading-relaxed space-y-1">
-          <p className="font-bold text-slate-700">Trademark &amp; Fair Use Disclaimer</p>
+        <div className="p-4 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] text-[#5c5955] leading-relaxed space-y-1">
+          <p className="font-bold text-[#474542]">Trademark &amp; Fair Use Disclaimer</p>
           <p>
             WhatsApp is a registered trademark of Meta Platforms, Inc. FileZenith is an independent online utility and is not affiliated with, endorsed by, or sponsored by WhatsApp or Meta Platforms, Inc. This tool utilizes public wa.me universal URL formatting protocols for direct communication.
           </p>

@@ -116,7 +116,7 @@ export function AdSlot({ slotType, clientAdId, className = '', showLabel = true 
       style={{ maxWidth: `${maxWidth}px` }}
     >
       {showLabel && (
-        <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1 select-none">
+        <span className="block text-[10px] font-mono uppercase tracking-wider text-[#5c5955] mb-1 select-none">
           {ADSENSE_AD_LABEL}
         </span>
       )}

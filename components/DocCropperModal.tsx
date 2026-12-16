@@ -417,19 +417,19 @@ export function DocCropperModal({
   const cornerLabels = ['TL', 'TR', 'BR', 'BL'];
 
   return (
-    <div className="fixed inset-0 z-[200] bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-6 animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-[200] bg-[#1e1d1c]/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-6 animate-in fade-in duration-200">
       <div
-        className="bg-white w-full max-w-2xl rounded-3xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
+        className="bg-white w-full max-w-2xl rounded-[14px] border border-[#e6e3dd] shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Bar */}
-        <div className="px-4 sm:px-6 pt-[calc(env(safe-area-inset-top,0px)+12px)] pb-3.5 bg-white border-b border-slate-100 flex items-center justify-between shrink-0 z-20">
+        <div className="px-4 sm:px-6 pt-[calc(env(safe-area-inset-top,0px)+12px)] pb-3.5 bg-white border-b border-[#e6e3dd] flex items-center justify-between shrink-0 z-20">
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-slate-900 text-white font-black text-xs flex items-center gap-1.5 shadow-2xs">
-              <Crop className="w-3.5 h-3.5 text-amber-300" />
+            <span className="px-3 py-1 rounded-full bg-[#1e1d1c] text-white font-black text-xs flex items-center gap-1.5 shadow-2xs">
+              <Crop className="w-3.5 h-3.5 text-[#fcd34d]" />
               <span>Adjust Document Edges</span>
             </span>
-            <span className="text-xs font-bold text-slate-500 hidden sm:inline">
+            <span className="text-xs font-bold text-[#d6d3ce] hidden sm:inline">
               Drag 4 dots to align document corners
             </span>
           </div>
@@ -439,8 +439,8 @@ export function DocCropperModal({
               onClick={() => setShowFaceGuide((v) => !v)}
               className={`px-2.5 py-1.5 rounded-xl border text-xs font-black flex items-center gap-1.5 transition-colors cursor-pointer ${
                 showFaceGuide
-                  ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
-                  : 'bg-slate-100 text-slate-700 border-slate-200'
+                  ? 'bg-[#f0fdf4] text-[#15803d] border-[#bbf7d0]'
+                  : 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]'
               }`}
               title="Toggle Biometric Eye & Chin Guide"
             >
@@ -543,12 +543,12 @@ export function DocCropperModal({
             </button>
 
             {/* Zoom Box In/Out */}
-            <div className="flex items-center gap-1 bg-white border border-slate-200 p-1 rounded-xl shadow-2xs font-extrabold text-xs">
-              <span className="text-[10px] text-slate-600 px-1">Zoom:</span>
+            <div className="flex items-center gap-1 bg-white border border-[#e6e3dd] p-1 rounded-xl shadow-2xs font-extrabold text-xs">
+              <span className="text-[10px] text-[#242322] px-1">Zoom:</span>
               <button
                 type="button"
                 onClick={() => handleZoomBox(0.9)}
-                className="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-black cursor-pointer"
+                className="px-2 py-0.5 rounded-lg bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] font-black cursor-pointer"
                 title="Zoom In"
                 aria-label="Zoom crop frame in"
               >
@@ -557,7 +557,7 @@ export function DocCropperModal({
               <button
                 type="button"
                 onClick={() => handleZoomBox(1.1)}
-                className="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-black cursor-pointer"
+                className="px-2 py-0.5 rounded-lg bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] font-black cursor-pointer"
                 title="Zoom Out"
                 aria-label="Zoom crop frame out"
               >
@@ -568,12 +568,12 @@ export function DocCropperModal({
         </div>
 
         {/* Interactive 4-Dot Image Canvas Area */}
-        <div className="flex-1 bg-slate-950 p-4 overflow-hidden flex items-center justify-center relative select-none">
+        <div className="flex-1 bg-[#1e1d1c] p-4 overflow-hidden flex items-center justify-center relative select-none">
           <div
             ref={containerRef}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
-            className="relative max-h-[62vh] max-w-full inline-block overflow-hidden rounded-lg shadow-2xl touch-none border border-slate-800"
+            className="relative max-h-[62vh] max-w-full inline-block overflow-hidden rounded-lg shadow-2xl touch-none border border-[#353431]"
             style={{
               transform: `rotate(${rotation}deg)`,
               transition: 'transform 0.2s ease',
@@ -592,11 +592,11 @@ export function DocCropperModal({
               <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-center p-4 z-20">
                 <div className="w-[55%] h-[65%] border-2 border-dashed border-emerald-400/90 rounded-full relative shadow-xs">
                   <div className="absolute top-[42%] left-0 right-0 border-t border-emerald-400/90" />
-                  <span className="absolute top-[43%] right-1 text-[9px] font-black text-emerald-950 bg-emerald-100/90 px-1 rounded border border-emerald-300">
+                  <span className="absolute top-[43%] right-1 text-[9px] font-black text-[#15803d] bg-emerald-100/90 px-1 rounded border border-[#bbf7d0]">
                     EYE LINE
                   </span>
                   <div className="absolute bottom-[8%] left-0 right-0 border-b border-emerald-400/90" />
-                  <span className="absolute bottom-[2%] left-1/2 -translate-x-1/2 text-[9px] font-black text-emerald-950 bg-emerald-100/90 px-1 rounded border border-emerald-300">
+                  <span className="absolute bottom-[2%] left-1/2 -translate-x-1/2 text-[9px] font-black text-[#15803d] bg-emerald-100/90 px-1 rounded border border-[#bbf7d0]">
                     CHIN LINE
                   </span>
                 </div>

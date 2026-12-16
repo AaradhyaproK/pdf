@@ -275,11 +275,11 @@ export default function RemoveBackgroundPage() {
         />
 
         {files.length > 0 && (
-          <div className="space-y-6 pt-4 border-t border-slate-200">
+          <div className="space-y-6 pt-4 border-t border-[#e6e3dd]">
             {/* Sensitivity & Backdrop Options */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label className="text-xs font-bold text-slate-700 flex items-center justify-between">
+                <label className="text-xs font-bold text-[#474542] flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
                     <Sliders className="w-4 h-4 text-[#b8322c]" />
                     Detection Sensitivity (Tolerance: {tolerance})
@@ -370,14 +370,14 @@ export default function RemoveBackgroundPage() {
                   <Scissors className="w-5 h-5 text-[#b8322c]" />
                   Interactive Touch & Brush Precision Editor
                 </h4>
-                <p className="text-xs text-slate-600 mt-0.5">
+                <p className="text-xs text-[#474542] mt-0.5">
                   Rub out extra background or paint back original details manually.
                 </p>
               </div>
 
               <button
                 onClick={handleDownloadEdited}
-                className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer"
+                className="w-full sm:w-auto px-6 py-3 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>Download Cutout</span>
@@ -385,17 +385,17 @@ export default function RemoveBackgroundPage() {
             </div>
 
             {/* Brush & Zoom Control Bar */}
-            <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-4 shadow-xs">
+            <div className="p-4 rounded-[12px] bg-white border border-[#e6e3dd] space-y-4 shadow-xs">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 {/* Erase / Restore Mode Selectors */}
-                <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 border border-slate-200">
+                <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#f5f4f1] border border-[#e6e3dd]">
                   <button
                     type="button"
                     onClick={() => setActiveTool('erase')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all ${
                       activeTool === 'erase'
                         ? 'bg-rose-600 text-white shadow-xs'
-                        : 'text-slate-700 hover:bg-slate-200'
+                        : 'text-[#474542] hover:bg-[#e6e3dd]'
                     }`}
                   >
                     <Eraser className="w-3.5 h-3.5" />
@@ -422,7 +422,7 @@ export default function RemoveBackgroundPage() {
                     type="button"
                     onClick={handleUndo}
                     disabled={historyIndex <= 0}
-                    className="p-2 rounded-xl border border-slate-200 hover:bg-slate-100 disabled:opacity-30 text-slate-700"
+                    className="p-2 rounded-xl border border-[#e6e3dd] hover:bg-[#f5f4f1] disabled:opacity-30 text-[#474542]"
                     title="Undo Stroke"
                   >
                     <Undo2 className="w-4 h-4" />
@@ -431,7 +431,7 @@ export default function RemoveBackgroundPage() {
                     type="button"
                     onClick={handleRedo}
                     disabled={historyIndex >= historyStack.length - 1}
-                    className="p-2 rounded-xl border border-slate-200 hover:bg-slate-100 disabled:opacity-30 text-slate-700"
+                    className="p-2 rounded-xl border border-[#e6e3dd] hover:bg-[#f5f4f1] disabled:opacity-30 text-[#474542]"
                     title="Redo Stroke"
                   >
                     <Redo2 className="w-4 h-4" />
@@ -439,22 +439,22 @@ export default function RemoveBackgroundPage() {
                 </div>
 
                 {/* Zoom Controls */}
-                <div className="flex items-center gap-1.5 bg-slate-100 border border-slate-200 p-1 rounded-xl">
+                <div className="flex items-center gap-1.5 bg-[#f5f4f1] border border-[#e6e3dd] p-1 rounded-xl">
                   <button
                     type="button"
                     onClick={() => setZoomLevel((z) => Math.max(0.5, z - 0.25))}
-                    className="p-1.5 rounded-lg text-slate-700 hover:bg-slate-200"
+                    className="p-1.5 rounded-lg text-[#474542] hover:bg-[#e6e3dd]"
                     title="Zoom Out"
                   >
                     <ZoomOut className="w-3.5 h-3.5" />
                   </button>
-                  <span className="text-xs font-extrabold px-1.5 text-slate-700 min-w-[45px] text-center">
+                  <span className="text-xs font-extrabold px-1.5 text-[#474542] min-w-[45px] text-center">
                     {Math.round(zoomLevel * 100)}%
                   </span>
                   <button
                     type="button"
                     onClick={() => setZoomLevel((z) => Math.min(3.0, z + 0.25))}
-                    className="p-1.5 rounded-lg text-slate-700 hover:bg-slate-200"
+                    className="p-1.5 rounded-lg text-[#474542] hover:bg-[#e6e3dd]"
                     title="Zoom In"
                   >
                     <ZoomIn className="w-3.5 h-3.5" />
@@ -462,7 +462,7 @@ export default function RemoveBackgroundPage() {
                   <button
                     type="button"
                     onClick={() => setZoomLevel(1.0)}
-                    className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200 text-[10px] font-bold"
+                    className="p-1.5 rounded-lg text-[#5c5955] hover:bg-[#e6e3dd] text-[10px] font-bold"
                     title="Reset Zoom"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
@@ -489,7 +489,7 @@ export default function RemoveBackgroundPage() {
             {/* Canvas Drawing Surface */}
             <div
               ref={containerRef}
-              className="w-full max-h-[550px] overflow-auto rounded-3xl border border-slate-200 bg-slate-100 p-4 flex items-center justify-center bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:16px_16px]"
+              className="w-full max-h-[550px] overflow-auto rounded-[14px] border border-[#e6e3dd] bg-[#f5f4f1] p-4 flex items-center justify-center bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:16px_16px]"
             >
               <div
                 className="transition-transform duration-100 origin-center inline-block cursor-crosshair shadow-lg rounded-xl overflow-hidden bg-white"

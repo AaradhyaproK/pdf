@@ -107,9 +107,9 @@ export default function CompressImagePage() {
         />
 
         {files.length > 0 && (
-          <div className="p-4 sm:p-6 bg-white rounded-3xl border border-slate-200/90 shadow-md space-y-5 text-slate-900">
+          <div className="p-4 sm:p-6 bg-white rounded-[14px] border border-[#e6e3dd] shadow-md space-y-5 text-[#242322]">
             {/* Mode Switcher Pill */}
-            <div className="flex rounded-2xl bg-slate-100 p-1.5 border border-slate-200/80">
+            <div className="flex rounded-[12px] bg-[#f5f4f1] p-1.5 border border-[#e6e3dd]">
               <button
                 type="button"
                 onClick={() => setMode('target')}
@@ -214,23 +214,23 @@ export default function CompressImagePage() {
 
         {/* Compression Result Card in Pure Day Mode */}
         {resultFile && downloadUrl && (
-          <div className="p-5 sm:p-6 rounded-3xl bg-emerald-50 border border-emerald-200 text-emerald-950 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 animate-in fade-in duration-200 shadow-md">
+          <div className="p-5 sm:p-6 rounded-[14px] bg-[#f0fdf4] border border-[#bbf7d0] text-[#15803d] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 animate-in fade-in duration-200 shadow-md">
             <div className="flex items-center gap-3">
-              <div className="p-3 rounded-2xl bg-emerald-600 text-white shadow-xs shrink-0">
+              <div className="p-3 rounded-[12px] bg-[#242322] text-white shadow-xs shrink-0">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-black text-base text-emerald-950 flex items-center gap-1.5">
+                <h4 className="font-black text-base text-[#15803d] flex items-center gap-1.5">
                   <span>Image Compressed Successfully!</span>
                   {savingsPercent > 0 && (
-                    <span className="text-[11px] font-black bg-emerald-600 text-white px-2 py-0.5 rounded-full inline-flex items-center gap-0.5">
+                    <span className="text-[11px] font-black bg-[#242322] text-white px-2 py-0.5 rounded-full inline-flex items-center gap-0.5">
                       <ArrowDownRight className="w-3 h-3" />
                       -{savingsPercent}% Saved
                     </span>
                   )}
                 </h4>
-                <p className="text-xs text-emerald-800 font-semibold mt-0.5">
-                  Original: {origSizeKB} KB → <strong className="font-black text-emerald-950 underline">{compSizeKB} KB</strong>
+                <p className="text-xs text-[#15803d] font-semibold mt-0.5">
+                  Original: {origSizeKB} KB → <strong className="font-black text-[#15803d] underline">{compSizeKB} KB</strong>
                 </p>
               </div>
             </div>
@@ -238,7 +238,7 @@ export default function CompressImagePage() {
             <a
               href={downloadUrl}
               download={resultFile.name}
-              className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-md flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+              className="w-full sm:w-auto px-6 py-3 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-black text-sm shadow-md flex items-center justify-center gap-2 shrink-0 cursor-pointer"
             >
               <Download className="w-4.5 h-4.5" />
               <span>Download Compressed Image</span>
@@ -249,7 +249,7 @@ export default function CompressImagePage() {
 
       {/* Liquid Glass Floating Mobile Action Navbar for 100% Mobile Accessibility */}
       {files.length > 0 && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[94vw] max-w-lg bg-white/90 backdrop-blur-xl border border-slate-200 shadow-2xl rounded-3xl p-2.5 flex items-center justify-between gap-2 md:hidden text-slate-900 pointer-events-auto">
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[94vw] max-w-lg bg-white/90 backdrop-blur-xl border border-[#e6e3dd] shadow-2xl rounded-[14px] p-2.5 flex items-center justify-between gap-2 md:hidden text-[#242322] pointer-events-auto">
           {/* Quick KB Presets Pill Scroller */}
           <div className="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 px-1 max-w-[65vw]">
             {TARGET_KB_OPTIONS.map((kb) => (
@@ -261,8 +261,8 @@ export default function CompressImagePage() {
                 }}
                 className={`px-2.5 py-1.5 rounded-xl text-[11px] font-black shrink-0 transition-all cursor-pointer ${
                   mode === 'target' && targetKB === kb
-                    ? 'bg-slate-900 text-white shadow-xs'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    ? 'bg-[#1e1d1c] text-white shadow-xs'
+                    : 'bg-[#f5f4f1] text-[#474542] hover:bg-[#e6e3dd]'
                 }`}
               >
                 &lt;{kb}K
@@ -275,7 +275,7 @@ export default function CompressImagePage() {
             <a
               href={downloadUrl}
               download={resultFile.name}
-              className="px-3.5 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs flex items-center gap-1.5 shrink-0 shadow-md cursor-pointer whitespace-nowrap"
+              className="px-3.5 py-2 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-xs flex items-center gap-1.5 shrink-0 shadow-md cursor-pointer whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download</span>

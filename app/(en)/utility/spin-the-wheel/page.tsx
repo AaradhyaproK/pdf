@@ -369,7 +369,7 @@ export default function SpinTheWheelPage() {
         className={`transition-all duration-300 relative select-none ${
           isFullscreen
             ? `fixed inset-0 z-[99999] w-full h-[100dvh] max-h-[100dvh] overflow-hidden flex flex-col justify-between p-3 sm:p-6 overscroll-none pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] transition-colors duration-300 ${
-                fsTheme === 'night' ? 'bg-slate-950 text-white' : 'bg-slate-50 text-slate-900'
+                fsTheme === 'night' ? 'bg-[#1e1d1c] text-white' : 'bg-[#faf9f7] text-[#242322]'
               }`
             : 'w-full'
         }`}
@@ -378,15 +378,15 @@ export default function SpinTheWheelPage() {
         {isFullscreen && (
           <div
             className={`relative z-40 flex items-center justify-between w-full pb-2 border-b ${
-              fsTheme === 'night' ? 'border-slate-800/90 bg-slate-950 text-white' : 'border-slate-200/80 bg-slate-50 text-slate-900'
+              fsTheme === 'night' ? 'border-[#353431]/90 bg-[#1e1d1c] text-white' : 'border-[#e6e3dd] bg-[#faf9f7] text-[#242322]'
             }`}
           >
             <div className="flex items-center gap-2">
               <span
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black border shadow-2xs ${
                   fsTheme === 'night'
-                    ? 'bg-slate-900 border-slate-800 text-slate-200'
-                    : 'bg-white border-slate-200 text-slate-700'
+                    ? 'bg-[#1e1d1c] border-[#353431] text-[#d6d3ce]'
+                    : 'bg-white border-[#e6e3dd] text-[#474542]'
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5 text-amber-500" />
@@ -397,12 +397,12 @@ export default function SpinTheWheelPage() {
                 onClick={() => setSoundEnabled(!soundEnabled)}
                 className={`p-2 rounded-xl border transition-colors cursor-pointer ${
                   fsTheme === 'night'
-                    ? 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-800'
-                    : 'bg-white hover:bg-slate-100 text-slate-600 border-slate-200 shadow-2xs'
+                    ? 'bg-[#1e1d1c] hover:bg-[#141413] text-[#d6d3ce] border-[#353431]'
+                    : 'bg-white hover:bg-[#f5f4f1] text-[#474542] border-[#e6e3dd] shadow-2xs'
                 }`}
                 title={soundEnabled ? 'Mute Audio' : 'Enable Audio'}
               >
-                {soundEnabled ? <Volume2 className="w-4 h-4 text-emerald-500" /> : <VolumeX className="w-4 h-4 text-slate-400" />}
+                {soundEnabled ? <Volume2 className="w-4 h-4 text-emerald-500" /> : <VolumeX className="w-4 h-4 text-[#5c5955]" />}
               </button>
 
               {/* Mobile Entries Drawer Button */}
@@ -410,11 +410,11 @@ export default function SpinTheWheelPage() {
                 onClick={() => setIsEntriesOpenOnMobile(!isEntriesOpenOnMobile)}
                 className={`lg:hidden flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${
                   fsTheme === 'night'
-                    ? 'bg-slate-900 hover:bg-slate-800 text-slate-200 border-slate-800'
-                    : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200 shadow-2xs'
+                    ? 'bg-[#1e1d1c] hover:bg-[#141413] text-[#d6d3ce] border-[#353431]'
+                    : 'bg-white hover:bg-[#f5f4f1] text-[#474542] border-[#e6e3dd] shadow-2xs'
                 }`}
               >
-                <Users className="w-3.5 h-3.5 text-indigo-500" />
+                <Users className="w-3.5 h-3.5 text-[#b8322c]" />
                 <span>Edit Names</span>
               </button>
             </div>
@@ -429,8 +429,8 @@ export default function SpinTheWheelPage() {
                 }}
                 className={`p-2 rounded-xl transition-all border cursor-pointer flex items-center gap-1.5 text-xs font-bold ${
                   fsTheme === 'night'
-                    ? 'bg-slate-900 hover:bg-slate-800 text-amber-400 border-slate-800'
-                    : 'bg-white hover:bg-slate-100 text-indigo-700 border-slate-200 shadow-2xs'
+                    ? 'bg-[#1e1d1c] hover:bg-[#141413] text-amber-400 border-[#353431]'
+                    : 'bg-white hover:bg-[#f5f4f1] text-[#b8322c] border-[#e6e3dd] shadow-2xs'
                 }`}
                 title={fsTheme === 'night' ? 'Switch to Day Mode' : 'Switch to Night Mode'}
               >
@@ -441,7 +441,7 @@ export default function SpinTheWheelPage() {
                   </>
                 ) : (
                   <>
-                    <Moon className="w-4 h-4 text-indigo-600" />
+                    <Moon className="w-4 h-4 text-[#b8322c]" />
                     <span className="hidden sm:inline">Night</span>
                   </>
                 )}
@@ -452,12 +452,12 @@ export default function SpinTheWheelPage() {
                 onClick={toggleFullscreen}
                 className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black shadow-2xs cursor-pointer transition-all border ${
                   fsTheme === 'night'
-                    ? 'bg-slate-900 hover:bg-slate-800 text-slate-200 border-slate-800'
-                    : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200/90'
+                    ? 'bg-[#1e1d1c] hover:bg-[#141413] text-[#d6d3ce] border-[#353431]'
+                    : 'bg-white hover:bg-[#f5f4f1] text-[#474542] border-[#e6e3dd]'
                 }`}
                 title="Exit Fullscreen (Esc)"
               >
-                <Minimize className="w-4 h-4 text-slate-500" />
+                <Minimize className="w-4 h-4 text-[#5c5955]" />
                 <span className="hidden xs:inline">Exit Fullscreen</span>
               </button>
             </div>
@@ -475,20 +475,20 @@ export default function SpinTheWheelPage() {
             className={`w-full lg:w-1/3 flex flex-col transition-all ${
               isFullscreen
                 ? isEntriesOpenOnMobile
-                  ? `fixed inset-x-2 bottom-2 top-16 z-50 p-4 rounded-3xl border flex flex-col shadow-2xl backdrop-blur-xl ${
+                  ? `fixed inset-x-2 bottom-2 top-16 z-50 p-4 rounded-[14px] border flex flex-col shadow-2xl backdrop-blur-xl ${
                       fsTheme === 'night'
-                        ? 'bg-slate-900/98 border-slate-800 text-white'
-                        : 'bg-white/98 border-slate-200 text-slate-900'
+                        ? 'bg-[#1e1d1c]/98 border-[#353431] text-white'
+                        : 'bg-white/98 border-[#e6e3dd] text-[#242322]'
                     }`
                   : 'hidden lg:flex lg:h-full lg:justify-center'
                 : 'order-2 lg:order-1'
             }`}
           >
             <div
-              className={`p-5 rounded-3xl border shadow-sm flex-1 flex flex-col ${
+              className={`p-5 rounded-[14px] border shadow-sm flex-1 flex flex-col ${
                 isFullscreen && fsTheme === 'night'
-                  ? 'bg-slate-900 border-slate-800 text-white'
-                  : 'bg-white border-slate-200/90 text-slate-900'
+                  ? 'bg-[#1e1d1c] border-[#353431] text-white'
+                  : 'bg-white border-[#e6e3dd] text-[#242322]'
               }`}
             >
               <div className="flex items-center justify-between mb-3">
@@ -502,8 +502,8 @@ export default function SpinTheWheelPage() {
                     title="Shuffle Names"
                     className={`p-2 rounded-lg transition-colors cursor-pointer ${
                       isFullscreen && fsTheme === 'night'
-                        ? 'hover:bg-slate-800 text-slate-400 hover:text-white'
-                        : 'hover:bg-indigo-50 text-slate-400 hover:text-indigo-600'
+                        ? 'hover:bg-[#141413] text-[#5c5955] hover:text-white'
+                        : 'hover:bg-[#f5f4f1] text-[#5c5955] hover:text-[#b8322c]'
                     }`}
                   >
                     <Shuffle className="w-4 h-4" />
@@ -513,8 +513,8 @@ export default function SpinTheWheelPage() {
                     title="Clear All"
                     className={`p-2 rounded-lg transition-colors cursor-pointer ${
                       isFullscreen && fsTheme === 'night'
-                        ? 'hover:bg-slate-800 text-slate-400 hover:text-rose-400'
-                        : 'hover:bg-rose-50 text-slate-400 hover:text-rose-600'
+                        ? 'hover:bg-[#141413] text-[#5c5955] hover:text-rose-400'
+                        : 'hover:bg-rose-50 text-[#5c5955] hover:text-rose-600'
                     }`}
                   >
                     <Trash2 className="w-4 h-4" />
@@ -524,7 +524,7 @@ export default function SpinTheWheelPage() {
                     <button
                       onClick={() => setIsEntriesOpenOnMobile(false)}
                       className={`p-2 rounded-lg ml-1 cursor-pointer ${
-                        fsTheme === 'night' ? 'text-slate-400 hover:text-white hover:bg-slate-800' : 'text-slate-400 hover:text-slate-800 hover:bg-slate-100'
+                        fsTheme === 'night' ? 'text-[#5c5955] hover:text-white hover:bg-[#141413]' : 'text-[#5c5955] hover:text-[#242322] hover:bg-[#f5f4f1]'
                       }`}
                     >
                       <X className="w-4 h-4" />
@@ -537,27 +537,27 @@ export default function SpinTheWheelPage() {
                 value={namesText}
                 onChange={handleTextChange}
                 placeholder="Enter names here...&#10;One name per line"
-                className={`w-full flex-1 min-h-[140px] lg:min-h-[260px] p-4 rounded-2xl border resize-none font-medium text-xs sm:text-sm shadow-inner transition-all leading-relaxed outline-none focus:ring-2 ${
+                className={`w-full flex-1 min-h-[140px] lg:min-h-[260px] p-4 rounded-[12px] border resize-none font-medium text-xs sm:text-sm shadow-inner transition-all leading-relaxed outline-none focus:ring-2 ${
                   isFullscreen && fsTheme === 'night'
-                    ? 'bg-slate-800/90 border-slate-700 text-white focus:ring-indigo-500 placeholder:text-slate-500'
-                    : 'bg-slate-50 border-slate-200 focus:border-indigo-500 focus:ring-indigo-500/10 text-slate-800 placeholder:text-slate-400'
+                    ? 'bg-[#292826]/90 border-[#353431] text-white focus:ring-[#242322]/15 placeholder:text-[#5c5955]'
+                    : 'bg-[#faf9f7] border-[#e6e3dd] focus:border-[#242322] focus:ring-[#242322]/15 text-[#242322] placeholder:text-[#5c5955]'
                 }`}
               />
 
               {/* Normal mode footer controls */}
               {!isFullscreen && (
-                <div className="mt-4 flex items-center justify-between pt-2 border-t border-slate-100">
+                <div className="mt-4 flex items-center justify-between pt-2 border-t border-[#e6e3dd]">
                   <button
                     onClick={() => setSoundEnabled(!soundEnabled)}
-                    className="flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-indigo-600 transition-colors px-2 py-1.5 rounded-xl hover:bg-slate-50 cursor-pointer"
+                    className="flex items-center gap-2 text-xs font-bold text-[#474542] hover:text-[#b8322c] transition-colors px-2 py-1.5 rounded-xl hover:bg-[#faf9f7] cursor-pointer"
                   >
-                    {soundEnabled ? <Volume2 className="w-4 h-4 text-emerald-600" /> : <VolumeX className="w-4 h-4 text-slate-400" />}
+                    {soundEnabled ? <Volume2 className="w-4 h-4 text-emerald-600" /> : <VolumeX className="w-4 h-4 text-[#5c5955]" />}
                     <span>{soundEnabled ? 'Sound On' : 'Sound Off'}</span>
                   </button>
 
                   <button
                     onClick={toggleFullscreen}
-                    className="flex items-center gap-1.5 text-xs font-black text-indigo-700 hover:text-indigo-900 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-xl transition-all cursor-pointer"
+                    className="flex items-center gap-1.5 text-xs font-black text-[#b8322c] hover:text-[#242322] bg-[#f5f4f1] hover:bg-[#f5f4f1] px-3 py-1.5 rounded-xl transition-all cursor-pointer"
                   >
                     <Maximize className="w-3.5 h-3.5" />
                     <span>Fullscreen View</span>
@@ -572,22 +572,22 @@ export default function SpinTheWheelPage() {
             className={`flex flex-col items-center justify-center relative overflow-hidden transition-all flex-1 ${
               isFullscreen
                 ? fsTheme === 'night'
-                  ? 'w-full h-full bg-slate-900/60 rounded-3xl border border-slate-800/80 p-3 sm:p-6 shadow-inner'
-                  : 'w-full h-full bg-gradient-to-br from-indigo-50/80 via-purple-50/50 to-pink-50/80 rounded-3xl border border-indigo-100 p-3 sm:p-6 shadow-inner'
-                : 'order-1 lg:order-2 w-full lg:w-2/3 p-6 sm:p-10 bg-gradient-to-br from-indigo-50/70 via-purple-50/50 to-pink-50/70 rounded-3xl border border-indigo-100 shadow-inner min-h-[380px]'
+                  ? 'w-full h-full bg-[#1e1d1c]/60 rounded-[14px] border border-[#353431]/80 p-3 sm:p-6 shadow-inner'
+                  : 'w-full h-full bg-[#faf9f7] rounded-[14px] border border-[#e6e3dd] p-3 sm:p-6 shadow-inner'
+                : 'order-1 lg:order-2 w-full lg:w-2/3 p-6 sm:p-10 bg-[#faf9f7] rounded-[14px] border border-[#e6e3dd] min-h-[380px]'
             }`}
           >
             {/* Winner Floating Banner with Option to Remove */}
             {winner && !isSpinning && (
               <div className="absolute top-3 sm:top-6 z-30 animate-in slide-in-from-top-6 fade-in duration-300 px-2 max-w-full">
-                <div className="bg-white text-slate-900 px-5 sm:px-8 py-3 rounded-2xl sm:rounded-full shadow-2xl border-2 sm:border-4 border-indigo-500 flex flex-wrap items-center justify-center gap-3">
-                  <Trophy className="w-6 h-6 text-amber-500 shrink-0 animate-bounce" />
-                  <span className="text-xl sm:text-2xl font-black bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent truncate max-w-[200px] sm:max-w-xs text-center">
+                <div className="bg-white text-[#242322] px-5 sm:px-8 py-3 rounded-[12px] sm:rounded-full shadow-lg border-2 border-[#c93b35] flex flex-wrap items-center justify-center gap-3">
+                  <Trophy className="w-6 h-6 text-[#b8322c] shrink-0 animate-bounce" />
+                  <span className="text-xl sm:text-2xl font-medium text-[#242322] truncate max-w-[200px] sm:max-w-xs text-center">
                     {winner}
                   </span>
                   <button
                     onClick={removeWinner}
-                    className="flex items-center gap-1 text-[11px] font-black bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-600 px-2.5 py-1 rounded-full transition-colors shrink-0 cursor-pointer"
+                    className="flex items-center gap-1 text-[11px] font-black bg-[#f5f4f1] hover:bg-rose-50 text-[#474542] hover:text-rose-600 px-2.5 py-1 rounded-full transition-colors shrink-0 cursor-pointer"
                     title="Remove winner from wheel"
                   >
                     <UserCheck className="w-3 h-3" />
@@ -610,7 +610,7 @@ export default function SpinTheWheelPage() {
 
               {/* Wheel Disc */}
               <div className="relative rounded-full shadow-2xl ring-4 sm:ring-8 ring-white bg-white p-1.5 sm:p-2.5 max-w-full">
-                <div className="rounded-full shadow-inner bg-slate-50 p-1 flex items-center justify-center">
+                <div className="rounded-full shadow-inner bg-[#faf9f7] p-1 flex items-center justify-center">
                   <canvas
                     ref={canvasRef}
                     width={600}
@@ -626,7 +626,7 @@ export default function SpinTheWheelPage() {
             <button
               onClick={spin}
               disabled={isSpinning || names.length <= 1}
-              className="mt-4 sm:mt-6 z-20 group relative px-8 py-3.5 sm:px-14 sm:py-5 rounded-full bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white font-black text-base sm:text-xl shadow-[0_0_35px_-8px_rgba(99,102,241,0.6)] hover:shadow-[0_0_50px_-8px_rgba(99,102,241,0.8)] hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:hover:scale-100 disabled:cursor-not-allowed overflow-hidden w-full max-w-[280px] sm:max-w-none sm:w-auto cursor-pointer"
+              className="mt-4 sm:mt-6 z-20 group relative px-8 py-3.5 sm:px-14 sm:py-5 rounded-full bg-[#c93b35] text-white font-black text-base sm:text-xl shadow-[0_0_35px_-8px_rgba(99,102,241,0.6)] hover:shadow-[0_0_50px_-8px_rgba(99,102,241,0.8)] hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:hover:scale-100 disabled:cursor-not-allowed overflow-hidden w-full max-w-[280px] sm:max-w-none sm:w-auto cursor-pointer"
             >
               <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 rounded-full" />
               <span className="relative flex items-center justify-center gap-2 whitespace-nowrap">
@@ -641,13 +641,13 @@ export default function SpinTheWheelPage() {
         {isFullscreen && (
           <div
             className={`relative z-20 flex items-center justify-between text-[11px] font-bold pt-2 border-t mt-2 ${
-              fsTheme === 'night' ? 'border-slate-900 text-slate-500 bg-slate-950' : 'border-slate-200 text-slate-400 bg-slate-50'
+              fsTheme === 'night' ? 'border-slate-900 text-[#5c5955] bg-[#1e1d1c]' : 'border-[#e6e3dd] text-[#5c5955] bg-[#faf9f7]'
             }`}
           >
             <span>FileZenith Random Wheel</span>
             <button
               onClick={toggleFullscreen}
-              className={`underline cursor-pointer ${fsTheme === 'night' ? 'text-slate-400 hover:text-white' : 'text-slate-500 hover:text-slate-800'}`}
+              className={`underline cursor-pointer ${fsTheme === 'night' ? 'text-[#5c5955] hover:text-white' : 'text-[#5c5955] hover:text-[#242322]'}`}
             >
               Exit Fullscreen (Esc)
             </button>

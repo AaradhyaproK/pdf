@@ -275,18 +275,18 @@ export default function ResizeImagePage() {
     >
       <div className="max-w-4xl mx-auto space-y-8 pb-24 md:pb-6">
         {!items.length ? (
-          <div className="p-8 sm:p-14 border border-slate-200 hover:border-slate-800 rounded-3xl bg-slate-50/70 hover:bg-slate-50 transition-all text-center space-y-4 shadow-2xs">
-            <div className="w-16 h-16 rounded-2xl bg-slate-900 text-white flex items-center justify-center mx-auto shadow-md">
+          <div className="p-8 sm:p-14 border border-[#e6e3dd] hover:border-[#353431] rounded-[14px] bg-[#faf9f7] hover:bg-[#faf9f7] transition-all text-center space-y-4 shadow-2xs">
+            <div className="w-16 h-16 rounded-[12px] bg-[#1e1d1c] text-white flex items-center justify-center mx-auto shadow-md">
               <Maximize2 className="w-8 h-8" />
             </div>
             <div>
-              <h3 className="text-xl font-black text-slate-900 tracking-tight">Upload Multiple Images to Resize</h3>
-              <p className="text-xs text-slate-600 mt-1 max-w-md mx-auto font-medium">
+              <h3 className="text-xl font-black text-[#242322] tracking-tight">Upload Multiple Images to Resize</h3>
+              <p className="text-xs text-[#474542] mt-1 max-w-md mx-auto font-medium">
                 Select one or multiple photos to scale by exact pixels, percentage (%), or social media formats.
               </p>
             </div>
 
-            <label className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm shadow-md active:scale-95 transition-all cursor-pointer">
+            <label className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[12px] bg-[#1e1d1c] hover:bg-[#141413] text-white font-extrabold text-sm shadow-md active:scale-95 transition-all cursor-pointer">
               {loadingFiles ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
               <span>Select Images to Resize</span>
               <input
@@ -301,10 +301,10 @@ export default function ResizeImagePage() {
           </div>
         ) : (
           <div className="space-y-6">
-            <div className="bg-white p-4 sm:p-6 rounded-3xl border border-slate-200 shadow-md space-y-6 text-slate-900">
+            <div className="bg-white p-4 sm:p-6 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-6 text-[#242322]">
               {/* Resizing Mode Selector */}
               <div className="space-y-2">
-                <label className="text-xs font-black uppercase tracking-wider text-slate-900 block">Choose Resize Mode:</label>
+                <label className="text-xs font-black uppercase tracking-wider text-[#242322] block">Choose Resize Mode:</label>
                 <div className="grid grid-cols-3 gap-1.5 sm:gap-2 bg-[#f5f4f1] p-1.5 rounded-[10px] border border-[#e6e3dd]">
                   <button
                     onClick={() => setResizeMode('pixels')}
@@ -498,35 +498,35 @@ export default function ResizeImagePage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                 {items.map((item) => (
-                  <div key={item.id} className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 relative shadow-2xs">
+                  <div key={item.id} className="p-3 rounded-[12px] bg-[#faf9f7] border border-[#e6e3dd] space-y-3 relative shadow-2xs">
                     <div className="relative">
                       <img
                         src={item.resizedUrl || item.previewUrl}
                         alt={item.name}
-                        className="w-full h-32 object-contain bg-white rounded-xl border border-slate-200"
+                        className="w-full h-32 object-contain bg-white rounded-xl border border-[#e6e3dd]"
                       />
                       {item.resizedUrl && (
-                        <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-emerald-600 text-white font-black text-[10px] shadow-sm">
+                        <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-[#242322] text-white font-black text-[10px] shadow-sm">
                           RESIZED
                         </span>
                       )}
                     </div>
 
                     <div className="space-y-1">
-                      <p className="text-xs font-extrabold text-slate-900 truncate" title={item.name}>
+                      <p className="text-xs font-extrabold text-[#242322] truncate" title={item.name}>
                         {item.name}
                       </p>
-                      <div className="flex items-center justify-between text-[10px] font-bold text-slate-500">
+                      <div className="flex items-center justify-between text-[10px] font-bold text-[#5c5955]">
                         <span>Original: {item.origW} × {item.origH} px</span>
                         {item.resizedBlob && (
-                          <span className="text-emerald-700 font-black">
+                          <span className="text-[#15803d] font-black">
                             Target: {item.targetW} × {item.targetH} px
                           </span>
                         )}
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-200">
+                    <div className="flex items-center justify-between text-xs pt-2 border-t border-[#e6e3dd]">
                       {item.resizedUrl ? (
                         <button
                           type="button"
@@ -542,7 +542,7 @@ export default function ResizeImagePage() {
                           <Download className="w-3.5 h-3.5" /> Download
                         </button>
                       ) : (
-                        <span className="text-[10px] text-slate-400 font-bold">Ready to resize</span>
+                        <span className="text-[10px] text-[#5c5955] font-bold">Ready to resize</span>
                       )}
 
                       <button
@@ -561,7 +561,7 @@ export default function ResizeImagePage() {
               {hasResizedItems && items.length > 1 && (
                 <button
                   onClick={handleDownloadZip}
-                  className="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 mt-4 cursor-pointer"
+                  className="w-full py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 mt-4 cursor-pointer"
                 >
                   <Archive className="w-4 h-4" />
                   <span>Download All Resized Images (ZIP Archive)</span>
@@ -574,13 +574,13 @@ export default function ResizeImagePage() {
 
       {/* Floating Mobile Action Navbar */}
       {items.length > 0 && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[94vw] max-w-lg bg-white/95 backdrop-blur-xl border border-slate-200 shadow-2xl rounded-3xl p-2.5 flex items-center justify-between gap-2 md:hidden text-slate-900">
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[94vw] max-w-lg bg-white/95 backdrop-blur-xl border border-[#e6e3dd] shadow-2xl rounded-[14px] p-2.5 flex items-center justify-between gap-2 md:hidden text-[#242322]">
           {/* Quick Mode Pills Scroller */}
           <div className="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 px-1 max-w-[60vw]">
             <button
               onClick={() => setResizeMode('pixels')}
               className={`px-2.5 py-1.5 rounded-xl text-[11px] font-black shrink-0 transition-all cursor-pointer ${
-                resizeMode === 'pixels' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'
+                resizeMode === 'pixels' ? 'bg-[#1e1d1c] text-white' : 'bg-[#f5f4f1] text-[#474542]'
               }`}
             >
               Pixels
@@ -588,7 +588,7 @@ export default function ResizeImagePage() {
             <button
               onClick={() => setResizeMode('percentage')}
               className={`px-2.5 py-1.5 rounded-xl text-[11px] font-black shrink-0 transition-all cursor-pointer ${
-                resizeMode === 'percentage' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'
+                resizeMode === 'percentage' ? 'bg-[#1e1d1c] text-white' : 'bg-[#f5f4f1] text-[#474542]'
               }`}
             >
               % Scale
@@ -596,7 +596,7 @@ export default function ResizeImagePage() {
             <button
               onClick={() => setResizeMode('preset')}
               className={`px-2.5 py-1.5 rounded-xl text-[11px] font-black shrink-0 transition-all cursor-pointer ${
-                resizeMode === 'preset' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'
+                resizeMode === 'preset' ? 'bg-[#1e1d1c] text-white' : 'bg-[#f5f4f1] text-[#474542]'
               }`}
             >
               Presets
@@ -607,7 +607,7 @@ export default function ResizeImagePage() {
           {hasResizedItems ? (
             <button
               onClick={handleDownloadZip}
-              className="px-3.5 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs flex items-center gap-1.5 shrink-0 shadow-md cursor-pointer whitespace-nowrap"
+              className="px-3.5 py-2 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-xs flex items-center gap-1.5 shrink-0 shadow-md cursor-pointer whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download</span>

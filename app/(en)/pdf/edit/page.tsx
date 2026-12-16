@@ -1215,44 +1215,44 @@ export default function PDFEditPage() {
       noCardWrapper={Boolean(file)}
     >
       {!file ? (
-        <div className="max-w-2xl mx-auto p-8 sm:p-12 border-2 border-dashed border-slate-300 hover:border-indigo-500 rounded-3xl bg-white shadow-sm transition-all text-center space-y-4 my-6">
-          <div className="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto shadow-sm">
+        <div className="max-w-2xl mx-auto p-8 sm:p-12 border-2 border-dashed border-[#d6d2ca] hover:border-[#242322] rounded-[14px] bg-white shadow-sm transition-all text-center space-y-4 my-6">
+          <div className="w-16 h-16 rounded-[12px] bg-[#f5f4f1] text-[#b8322c] flex items-center justify-center mx-auto shadow-sm">
             <Upload className="w-8 h-8" />
           </div>
           <div>
-            <h3 className="text-xl font-black text-slate-900">Upload PDF to Edit</h3>
-            <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto font-medium">
+            <h3 className="text-xl font-black text-[#242322]">Upload PDF to Edit</h3>
+            <p className="text-xs text-[#5c5955] mt-1 max-w-sm mx-auto font-medium">
               Select any PDF file to open in the visual interactive editor. 100% private client-side processing.
             </p>
           </div>
 
-          <label className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-md transition-all cursor-pointer">
+          <label className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-sm shadow-md transition-all cursor-pointer">
             <FileText className="w-4 h-4" />
             <span>Select PDF File</span>
             <input type="file" accept="application/pdf" onChange={handleFileChange} className="hidden" />
           </label>
         </div>
       ) : (
-        <div className="space-y-2.5 pb-24 sm:pb-6 text-slate-900">
+        <div className="space-y-2.5 pb-24 sm:pb-6 text-[#242322]">
           {/* Top Studio Header Toolbar */}
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-2.5 sm:p-3 space-y-2">
+          <div className="bg-white rounded-[12px] border border-[#e6e3dd] shadow-sm p-2.5 sm:p-3 space-y-2">
             {/* Top Row: File Name & Page Navigation (Left) + Download Action (Right) */}
-            <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
+            <div className="flex items-center justify-between gap-2 border-b border-[#e6e3dd] pb-2">
               <div className="flex items-center gap-2 min-w-0 overflow-x-auto no-scrollbar">
                 <div className="flex items-center gap-2 shrink-0">
-                  <div className="p-1.5 rounded-xl bg-indigo-50 text-indigo-600">
+                  <div className="p-1.5 rounded-xl bg-[#f5f4f1] text-[#b8322c]">
                     <FileText className="w-4 h-4" />
                   </div>
-                  <span className="text-xs font-black text-slate-900 max-w-[140px] sm:max-w-[220px] truncate" title={file.name}>
+                  <span className="text-xs font-black text-[#242322] max-w-[140px] sm:max-w-[220px] truncate" title={file.name}>
                     {file.name}
                   </span>
                 </div>
 
-                <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80 shrink-0">
+                <div className="flex items-center gap-1 bg-[#f5f4f1] p-1 rounded-xl border border-[#e6e3dd] shrink-0">
                   <button
                     disabled={currentPage <= 1}
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                    className="px-2 py-0.5 rounded-lg bg-white hover:bg-slate-200 text-slate-900 disabled:opacity-40 font-black text-[11px]"
+                    className="px-2 py-0.5 rounded-lg bg-white hover:bg-[#e6e3dd] text-[#242322] disabled:opacity-40 font-black text-[11px]"
                   >
                     Prev
                   </button>
@@ -1262,7 +1262,7 @@ export default function PDFEditPage() {
                   <button
                     disabled={currentPage >= numPages}
                     onClick={() => setCurrentPage((p) => Math.min(numPages, p + 1))}
-                    className="px-2 py-0.5 rounded-lg bg-white hover:bg-slate-200 text-slate-900 disabled:opacity-40 font-black text-[11px]"
+                    className="px-2 py-0.5 rounded-lg bg-white hover:bg-[#e6e3dd] text-[#242322] disabled:opacity-40 font-black text-[11px]"
                   >
                     Next
                   </button>
@@ -1271,7 +1271,7 @@ export default function PDFEditPage() {
                 <div className="flex items-center gap-1 shrink-0">
                   <button
                     onClick={handleRotateCurrentPage}
-                    className="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700"
+                    className="p-1.5 rounded-xl bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#474542]"
                     title="Rotate Page 90°"
                   >
                     <RotateCw className="w-3.5 h-3.5" />
@@ -1290,7 +1290,7 @@ export default function PDFEditPage() {
               <button
                 onClick={handleExportPDF}
                 disabled={isExporting}
-                className="hidden sm:flex px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm transition-all items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                className="hidden sm:flex px-4 py-2 rounded-xl bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-xs shadow-sm transition-all items-center justify-center gap-1.5 cursor-pointer shrink-0"
               >
                 {isExporting ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
                 <span>Download PDF</span>
@@ -1298,11 +1298,11 @@ export default function PDFEditPage() {
             </div>
 
             {/* Second Row: Primary Tool Action Pills (Full-Width so ALL options are 100% visible on Desktop) */}
-            <div className="flex items-center gap-1.5 bg-slate-100/90 p-1.5 rounded-xl border border-slate-200/80 overflow-x-auto no-scrollbar">
+            <div className="flex items-center gap-1.5 bg-[#f5f4f1] p-1.5 rounded-xl border border-[#e6e3dd] overflow-x-auto no-scrollbar">
               <button
                 onClick={() => setActiveTool('editText')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 transition-all shrink-0 whitespace-nowrap ${
-                  activeTool === 'editText' ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-700 hover:bg-white'
+                  activeTool === 'editText' ? 'bg-[#1e1d1c] text-white shadow-xs' : 'text-[#474542] hover:bg-white'
                 }`}
                 title="Click existing PDF text to edit directly in matching font & color"
               >
@@ -1312,17 +1312,17 @@ export default function PDFEditPage() {
               <button
                 onClick={() => setActiveTool('select')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 transition-all shrink-0 whitespace-nowrap ${
-                  activeTool === 'select' ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-700 hover:bg-white'
+                  activeTool === 'select' ? 'bg-[#1e1d1c] text-white shadow-xs' : 'text-[#474542] hover:bg-white'
                 }`}
                 title="Click & Drag to reposition text anywhere on page"
               >
-                <MousePointer className="w-3.5 h-3.5 text-blue-400" />
+                <MousePointer className="w-3.5 h-3.5 text-[#d6d3ce]" />
                 <span>Move</span>
               </button>
               <button
                 onClick={() => setActiveTool('pan')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 transition-all shrink-0 whitespace-nowrap ${
-                  activeTool === 'pan' ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-700 hover:bg-white'
+                  activeTool === 'pan' ? 'bg-[#1e1d1c] text-white shadow-xs' : 'text-[#474542] hover:bg-white'
                 }`}
                 title="Drag anywhere to scroll/pan zoomed page view"
               >
@@ -1332,16 +1332,16 @@ export default function PDFEditPage() {
               <button
                 onClick={() => setActiveTool('text')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 transition-all shrink-0 whitespace-nowrap ${
-                  activeTool === 'text' ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-700 hover:bg-white'
+                  activeTool === 'text' ? 'bg-[#1e1d1c] text-white shadow-xs' : 'text-[#474542] hover:bg-white'
                 }`}
               >
-                <Type className="w-3.5 h-3.5 text-indigo-500" />
+                <Type className="w-3.5 h-3.5 text-[#b8322c]" />
                 <span>Type</span>
               </button>
               <button
                 onClick={() => setActiveTool('replaceText')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 transition-all shrink-0 whitespace-nowrap ${
-                  activeTool === 'replaceText' ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-700 hover:bg-white'
+                  activeTool === 'replaceText' ? 'bg-[#1e1d1c] text-white shadow-xs' : 'text-[#474542] hover:bg-white'
                 }`}
               >
                 <Eraser className="w-3.5 h-3.5 text-amber-500" />
@@ -1350,23 +1350,23 @@ export default function PDFEditPage() {
               <button
                 onClick={() => setActiveTool('draw')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 transition-all shrink-0 whitespace-nowrap ${
-                  activeTool === 'draw' ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-700 hover:bg-white'
+                  activeTool === 'draw' ? 'bg-[#1e1d1c] text-white shadow-xs' : 'text-[#474542] hover:bg-white'
                 }`}
               >
-                <PenTool className="w-3.5 h-3.5 text-sky-500" />
+                <PenTool className="w-3.5 h-3.5 text-[#242322]" />
                 <span>Pen</span>
               </button>
               <button
                 onClick={() => setActiveTool('highlight')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 transition-all shrink-0 whitespace-nowrap ${
-                  activeTool === 'highlight' ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-700 hover:bg-white'
+                  activeTool === 'highlight' ? 'bg-[#1e1d1c] text-white shadow-xs' : 'text-[#474542] hover:bg-white'
                 }`}
               >
                 <Highlighter className="w-3.5 h-3.5 text-amber-400" />
                 <span>Highlight</span>
               </button>
-              <label className="px-3 py-1.5 rounded-lg text-xs font-black text-slate-700 hover:bg-white flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap">
-                <ImageIcon className="w-3.5 h-3.5 text-purple-600" />
+              <label className="px-3 py-1.5 rounded-lg text-xs font-black text-[#474542] hover:bg-white flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap">
+                <ImageIcon className="w-3.5 h-3.5 text-[#b8322c]" />
                 <span>Image</span>
                 <input type="file" accept="image/*" onChange={handleImageStampUpload} className="hidden" />
               </label>
@@ -1378,36 +1378,36 @@ export default function PDFEditPage() {
                 <select
                   value={fontFamily}
                   onChange={(e) => setFontFamily(e.target.value as any)}
-                  className="bg-slate-100 border border-slate-200 text-slate-900 rounded-lg px-2 py-1 font-bold text-xs focus:outline-none"
+                  className="bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322] rounded-lg px-2 py-1 font-bold text-xs focus:outline-none"
                 >
                   <option value="helvetica">Helvetica</option>
                   <option value="times">Times</option>
                   <option value="courier">Courier</option>
                 </select>
 
-                <div className="flex items-center gap-1 bg-slate-100 border border-slate-200/80 rounded-lg p-0.5">
+                <div className="flex items-center gap-1 bg-[#f5f4f1] border border-[#e6e3dd] rounded-lg p-0.5">
                   <button
                     onClick={() => setTextSize((s) => Math.max(8, s - 2))}
-                    className="p-1 text-slate-700 font-black hover:bg-white rounded"
+                    className="p-1 text-[#474542] font-black hover:bg-white rounded"
                   >
                     <Minus className="w-3 h-3" />
                   </button>
                   <span className="px-1 font-black text-xs min-w-[28px] text-center">{textSize}px</span>
                   <button
                     onClick={() => setTextSize((s) => Math.min(72, s + 2))}
-                    className="p-1 text-slate-700 font-black hover:bg-white rounded"
+                    className="p-1 text-[#474542] font-black hover:bg-white rounded"
                   >
                     <Plus className="w-3 h-3" />
                   </button>
                 </div>
 
-                <div className="flex items-center gap-1 bg-slate-100 border border-slate-200/80 rounded-lg p-1">
+                <div className="flex items-center gap-1 bg-[#f5f4f1] border border-[#e6e3dd] rounded-lg p-1">
                   {['#0f172a', '#2563eb', '#dc2626', '#16a34a', '#d97706'].map((hex) => (
                     <button
                       key={hex}
                       onClick={() => setTextColor(hex)}
                       className={`w-4 h-4 rounded-full border border-white transition-all ${
-                        textColor === hex ? 'ring-2 ring-indigo-500 scale-110' : 'opacity-80'
+                        textColor === hex ? 'ring-2 ring-[#242322]/15 scale-110' : 'opacity-80'
                       }`}
                       style={{ backgroundColor: hex }}
                     />
@@ -1461,7 +1461,7 @@ export default function PDFEditPage() {
                   <button
                     onClick={() => handleAddStampPreset('signature')}
                     className={`px-2 py-1 rounded-lg text-[11px] font-bold border transition-all ${
-                      activeStampPreset === 'signature' ? 'bg-amber-600 text-white border-amber-600 shadow-xs' : 'bg-slate-100 text-slate-700 border-slate-200'
+                      activeStampPreset === 'signature' ? 'bg-[#242322] text-white border-[#242322] shadow-xs' : 'bg-[#f5f4f1] text-[#474542] border-[#e6e3dd]'
                     }`}
                   >
                     + Signature
@@ -1469,7 +1469,7 @@ export default function PDFEditPage() {
                   <button
                     onClick={() => handleAddStampPreset('check')}
                     className={`px-2 py-1 rounded-lg text-[11px] font-bold border transition-all ${
-                      activeStampPreset === 'check' ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                      activeStampPreset === 'check' ? 'bg-[#242322] text-white border-emerald-600 shadow-xs' : 'bg-[#f0fdf4] text-[#15803d] border-[#bbf7d0]'
                     }`}
                   >
                     ✓ Check
@@ -1482,7 +1482,7 @@ export default function PDFEditPage() {
           {/* Interactive PDF Page Canvas Viewport (Studio Backdrop) */}
           <div
             ref={workspaceRef}
-            className={`bg-slate-200/70 rounded-2xl border border-slate-300/70 overflow-x-auto overflow-y-auto max-h-[78vh] sm:max-h-[82vh] shadow-inner w-full relative transition-all touch-pan-x touch-pan-y ${
+            className={`bg-[#e6e3dd] rounded-[12px] border border-[#d6d2ca]/70 overflow-x-auto overflow-y-auto max-h-[78vh] sm:max-h-[82vh] shadow-inner w-full relative transition-all touch-pan-x touch-pan-y ${
               activeTool === 'pan' || isSpacePressed ? 'cursor-grab active:cursor-grabbing select-none' : ''
             }`}
             onPointerDown={(e) => {
@@ -1523,22 +1523,22 @@ export default function PDFEditPage() {
           >
             <div className="min-w-max min-h-full inline-flex items-center justify-center p-2 sm:p-8">
               {deletedPages.has(currentPage) ? (
-                <div className="p-12 bg-white rounded-3xl text-center space-y-3 border border-slate-200 shadow-md">
+                <div className="p-12 bg-white rounded-[14px] text-center space-y-3 border border-[#e6e3dd] shadow-md">
                   <Trash2 className="w-10 h-10 text-rose-500 mx-auto" />
-                  <h4 className="text-lg font-black text-slate-900">Page {currentPage} Marked for Deletion</h4>
+                  <h4 className="text-lg font-black text-[#242322]">Page {currentPage} Marked for Deletion</h4>
                   <button
                     onClick={() => {
                       const nextDel = new Set(deletedPages);
                       nextDel.delete(currentPage);
                       setDeletedPages(nextDel);
                     }}
-                    className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#474542] font-bold text-xs cursor-pointer"
                   >
                     Restore Page
                   </button>
                 </div>
               ) : (
-                <div className="relative shadow-2xl rounded-2xl bg-white border border-slate-200 inline-block shrink-0">
+                <div className="relative shadow-2xl rounded-[12px] bg-white border border-[#e6e3dd] inline-block shrink-0">
                 <canvas ref={canvasRef} className="block" />
                 <canvas
                   ref={overlayCanvasRef}
@@ -1598,7 +1598,7 @@ export default function PDFEditPage() {
 
                 {activeEditingTextObj && (
                   <div
-                    className="absolute z-30 group p-0 m-0 border-b border-indigo-500/80"
+                    className="absolute z-30 group p-0 m-0 border-b border-[#c93b35]/80"
                     style={{
                       left: `${activeEditingTextObj.x}px`,
                       top: `${activeEditingTextObj.y}px`,
@@ -1618,7 +1618,7 @@ export default function PDFEditPage() {
                       onMouseDown={(e) => e.stopPropagation()}
                       onMouseUp={(e) => e.stopPropagation()}
                       onClick={(e) => e.stopPropagation()}
-                      className={`absolute bg-white text-slate-900 rounded-2xl shadow-2xl px-2.5 py-1.5 flex items-center gap-1.5 border border-slate-200 text-xs z-50 pointer-events-auto max-w-[85vw] overflow-x-auto no-scrollbar ${
+                      className={`absolute bg-white text-[#242322] rounded-[12px] shadow-2xl px-2.5 py-1.5 flex items-center gap-1.5 border border-[#e6e3dd] text-xs z-50 pointer-events-auto max-w-[85vw] overflow-x-auto no-scrollbar ${
                         activeEditingTextObj.y < 45 ? 'top-full mt-2' : '-top-12'
                       } ${activeEditingTextObj.x > 180 ? 'right-0' : 'left-0'}`}
                     >
@@ -1638,21 +1638,21 @@ export default function PDFEditPage() {
                             <span>Drag / Nudge Position</span>
                           </div>
 
-                          <div className="h-3 w-px bg-slate-200" />
+                          <div className="h-3 w-px bg-[#e6e3dd]" />
 
                           <button
                             onClick={() => {
                               setEditingTextId(null);
                               toast.success('Position locked!');
                             }}
-                            className="px-2.5 py-0.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] flex items-center gap-1 shadow-xs transition-all cursor-pointer"
+                            className="px-2.5 py-0.5 rounded-lg bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-[11px] flex items-center gap-1 shadow-xs transition-all cursor-pointer"
                             title="Lock and drop position"
                           >
                             <Check className="w-3.5 h-3.5" />
                             <span>Lock Position</span>
                           </button>
 
-                          <div className="h-3 w-px bg-slate-200" />
+                          <div className="h-3 w-px bg-[#e6e3dd]" />
 
                           <button
                             onClick={() => handleDeleteText(editingTextId!)}
@@ -1671,14 +1671,14 @@ export default function PDFEditPage() {
                               setEditingTextId(null);
                               toast.success('Text placed!');
                             }}
-                            className="px-2.5 py-0.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] flex items-center gap-1 shadow-xs transition-all cursor-pointer"
+                            className="px-2.5 py-0.5 rounded-lg bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-[11px] flex items-center gap-1 shadow-xs transition-all cursor-pointer"
                             title="Lock and drop text onto page (or press Enter key)"
                           >
                             <Check className="w-3.5 h-3.5" />
                             <span>Done / Drop</span>
                           </button>
 
-                          <div className="h-3 w-px bg-slate-200" />
+                          <div className="h-3 w-px bg-[#e6e3dd]" />
 
                           {/* Font Family Selector */}
                           <select
@@ -1695,7 +1695,7 @@ export default function PDFEditPage() {
                                 },
                               });
                             }}
-                            className="bg-slate-100 text-slate-900 rounded-lg px-1.5 py-0.5 border border-slate-200 font-bold text-[11px]"
+                            className="bg-[#f5f4f1] text-[#242322] rounded-lg px-1.5 py-0.5 border border-[#e6e3dd] font-bold text-[11px]"
                           >
                             <option value="helvetica">Helvetica</option>
                             <option value="times">Times</option>
@@ -1716,7 +1716,7 @@ export default function PDFEditPage() {
                                 },
                               });
                             }}
-                            className="bg-slate-100 text-slate-900 rounded-lg px-1.5 py-0.5 border border-slate-200 font-bold text-[11px]"
+                            className="bg-[#f5f4f1] text-[#242322] rounded-lg px-1.5 py-0.5 border border-[#e6e3dd] font-bold text-[11px]"
                           >
                             <option value={12}>12px</option>
                             <option value={14}>14px</option>
@@ -1783,7 +1783,7 @@ export default function PDFEditPage() {
                             <Italic className="w-3.5 h-3.5" />
                           </button>
 
-                          <div className="h-3 w-px bg-slate-200" />
+                          <div className="h-3 w-px bg-[#e6e3dd]" />
 
                           <button
                             onClick={() => handleDeleteText(editingTextId!)}
@@ -1819,7 +1819,7 @@ export default function PDFEditPage() {
                           setEditingTextId(null);
                         }
                       }}
-                      className={`bg-transparent border-none text-slate-900 font-medium focus:outline-none p-0 m-0 max-w-[90vw] leading-none ${
+                      className={`bg-transparent border-none text-[#242322] font-medium focus:outline-none p-0 m-0 max-w-[90vw] leading-none ${
                         activeTool === 'select' ? 'cursor-move select-none' : ''
                       }`}
                       style={{
@@ -1851,8 +1851,8 @@ export default function PDFEditPage() {
                       key={img.id}
                       className={`absolute z-30 group rounded-lg ${
                         isActive
-                          ? 'ring-2 ring-blue-500 ring-offset-1 shadow-2xl cursor-move'
-                          : 'hover:ring-1 hover:ring-blue-400/80 cursor-pointer'
+                          ? 'ring-2 ring-[#242322]/15 ring-offset-1 shadow-2xl cursor-move'
+                          : 'hover:ring-1 hover:ring-[#242322]/15 cursor-pointer'
                       }`}
                       style={{
                         left: `${img.x}px`,
@@ -1885,7 +1885,7 @@ export default function PDFEditPage() {
                       {/* Floating Control Toolbar for Active Photo Stamp */}
                       {isActive && (
                         <div
-                          className={`absolute z-40 bg-slate-900/95 backdrop-blur-md text-white px-2 py-1 rounded-xl shadow-2xl flex items-center gap-1.5 text-xs pointer-events-auto max-w-[85vw] overflow-x-auto no-scrollbar animate-in fade-in zoom-in-95 duration-150 ${
+                          className={`absolute z-40 bg-[#1e1d1c]/95 backdrop-blur-md text-white px-2 py-1 rounded-xl shadow-2xl flex items-center gap-1.5 text-xs pointer-events-auto max-w-[85vw] overflow-x-auto no-scrollbar animate-in fade-in zoom-in-95 duration-150 ${
                             img.y < 45 ? 'top-full mt-2' : '-top-11'
                           } ${img.x > 150 || img.x + img.width > 240 ? 'right-0' : 'left-0'}`}
                           onMouseDown={(e) => e.stopPropagation()}
@@ -1930,13 +1930,13 @@ export default function PDFEditPage() {
                                 },
                               }));
                             }}
-                            className="p-1 rounded-lg hover:bg-slate-800 text-slate-200 cursor-pointer"
+                            className="p-1 rounded-lg hover:bg-[#141413] text-[#d6d3ce] cursor-pointer"
                             title="Shrink photo"
                           >
                             <Minus className="w-3.5 h-3.5" />
                           </button>
 
-                          <span className="text-[10px] font-mono text-slate-300 font-bold px-0.5 select-none">
+                          <span className="text-[10px] font-mono text-[#d6d3ce] font-bold px-0.5 select-none">
                             {Math.round(img.width)}px
                           </span>
 
@@ -1956,13 +1956,13 @@ export default function PDFEditPage() {
                                 },
                               }));
                             }}
-                            className="p-1 rounded-lg hover:bg-slate-800 text-slate-200 cursor-pointer"
+                            className="p-1 rounded-lg hover:bg-[#141413] text-[#d6d3ce] cursor-pointer"
                             title="Enlarge photo"
                           >
                             <Plus className="w-3.5 h-3.5" />
                           </button>
 
-                          <div className="h-3 w-px bg-slate-700 mx-0.5" />
+                          <div className="h-3 w-px bg-[#353431] mx-0.5" />
 
                           {/* Delete Photo Stamp Button */}
                           <button
@@ -1991,7 +1991,7 @@ export default function PDFEditPage() {
                               setActiveImageId(null);
                               toast.success('Photo position locked!');
                             }}
-                            className="p-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer"
+                            className="p-1 rounded-lg bg-[#242322] hover:bg-[#141413] text-white font-bold cursor-pointer"
                             title="Lock photo position"
                           >
                             <Check className="w-3.5 h-3.5" />
@@ -2007,20 +2007,20 @@ export default function PDFEditPage() {
         </div>
 
         {/* Bottom Download Action Bar */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-md p-3.5 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-900 mt-3 sm:mt-4">
+        <div className="bg-white rounded-[12px] border border-[#e6e3dd] shadow-md p-3.5 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[#242322] mt-3 sm:mt-4">
           <div className="flex items-center gap-3 text-left w-full sm:w-auto">
-            <div className="p-2.5 sm:p-3 rounded-2xl bg-emerald-50 text-emerald-600 shrink-0">
+            <div className="p-2.5 sm:p-3 rounded-[12px] bg-[#f0fdf4] text-emerald-600 shrink-0">
               <Download className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
             <div>
-              <h4 className="text-xs sm:text-sm font-black text-slate-900">Finished editing your PDF?</h4>
-              <p className="text-[11px] sm:text-xs text-slate-500 font-medium">Download your updated document with all text edits & annotations preserved.</p>
+              <h4 className="text-xs sm:text-sm font-black text-[#242322]">Finished editing your PDF?</h4>
+              <p className="text-[11px] sm:text-xs text-[#5c5955] font-medium">Download your updated document with all text edits & annotations preserved.</p>
             </div>
           </div>
           <button
             onClick={handleExportPDF}
             disabled={isExporting}
-            className="w-full sm:w-auto px-6 py-3 rounded-xl sm:rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0"
+            className="w-full sm:w-auto px-6 py-3 rounded-xl sm:rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-xs sm:text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0"
           >
             {isExporting ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
             <span>Download PDF</span>
@@ -2033,15 +2033,15 @@ export default function PDFEditPage() {
       {file && (
         <>
           {/* Floating Mobile Dynamic Action Island */}
-          <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94vw] max-w-lg bg-white/90 backdrop-blur-xl border border-slate-200/90 shadow-2xl rounded-3xl p-1.5 flex items-center justify-between gap-1 sm:hidden text-slate-900 pointer-events-auto touch-manipulation select-none">
+          <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94vw] max-w-lg bg-white/90 backdrop-blur-xl border border-[#e6e3dd] shadow-2xl rounded-[14px] p-1.5 flex items-center justify-between gap-1 sm:hidden text-[#242322] pointer-events-auto touch-manipulation select-none">
             <div className="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 px-1 max-w-full">
               {/* 1. Edit Text */}
               <button
                 onClick={() => setActiveTool('editText')}
-                className={`px-3 py-2 rounded-2xl text-[11px] font-black flex items-center gap-1.5 whitespace-nowrap transition-all shrink-0 cursor-pointer active:scale-95 ${
+                className={`px-3 py-2 rounded-[12px] text-[11px] font-black flex items-center gap-1.5 whitespace-nowrap transition-all shrink-0 cursor-pointer active:scale-95 ${
                   activeTool === 'editText'
-                    ? 'bg-slate-900 text-white shadow-md'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    ? 'bg-[#1e1d1c] text-white shadow-md'
+                    : 'bg-[#f5f4f1] text-[#474542] hover:bg-[#e6e3dd]'
                 }`}
               >
                 <Edit3 className="w-3.5 h-3.5 text-emerald-400" />
@@ -2051,23 +2051,23 @@ export default function PDFEditPage() {
               {/* 2. Move Text */}
               <button
                 onClick={() => setActiveTool('select')}
-                className={`px-3 py-2 rounded-2xl text-[11px] font-black flex items-center gap-1.5 whitespace-nowrap transition-all shrink-0 cursor-pointer active:scale-95 ${
+                className={`px-3 py-2 rounded-[12px] text-[11px] font-black flex items-center gap-1.5 whitespace-nowrap transition-all shrink-0 cursor-pointer active:scale-95 ${
                   activeTool === 'select'
-                    ? 'bg-slate-900 text-white shadow-md'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    ? 'bg-[#1e1d1c] text-white shadow-md'
+                    : 'bg-[#f5f4f1] text-[#474542] hover:bg-[#e6e3dd]'
                 }`}
               >
-                <MousePointer className="w-3.5 h-3.5 text-blue-400" />
+                <MousePointer className="w-3.5 h-3.5 text-[#d6d3ce]" />
                 <span>Move</span>
               </button>
 
               {/* 3. Pan View */}
               <button
                 onClick={() => setActiveTool('pan')}
-                className={`px-3 py-2 rounded-2xl text-[11px] font-black flex items-center gap-1.5 whitespace-nowrap transition-all shrink-0 cursor-pointer active:scale-95 ${
+                className={`px-3 py-2 rounded-[12px] text-[11px] font-black flex items-center gap-1.5 whitespace-nowrap transition-all shrink-0 cursor-pointer active:scale-95 ${
                   activeTool === 'pan'
-                    ? 'bg-slate-900 text-white shadow-md'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    ? 'bg-[#1e1d1c] text-white shadow-md'
+                    : 'bg-[#f5f4f1] text-[#474542] hover:bg-[#e6e3dd]'
                 }`}
               >
                 <Hand className="w-3.5 h-3.5 text-amber-400" />
@@ -2077,23 +2077,23 @@ export default function PDFEditPage() {
               {/* 4. Type Text */}
               <button
                 onClick={() => setActiveTool('text')}
-                className={`px-3 py-2 rounded-2xl text-[11px] font-bold flex items-center gap-1.5 whitespace-nowrap transition-all shrink-0 cursor-pointer active:scale-95 ${
+                className={`px-3 py-2 rounded-[12px] text-[11px] font-bold flex items-center gap-1.5 whitespace-nowrap transition-all shrink-0 cursor-pointer active:scale-95 ${
                   activeTool === 'text'
-                    ? 'bg-slate-900 text-white shadow-md'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    ? 'bg-[#1e1d1c] text-white shadow-md'
+                    : 'bg-[#f5f4f1] text-[#474542] hover:bg-[#e6e3dd]'
                 }`}
               >
-                <Type className="w-3.5 h-3.5 text-indigo-500" />
+                <Type className="w-3.5 h-3.5 text-[#b8322c]" />
                 <span>Type</span>
               </button>
 
               {/* 5. Erase */}
               <button
                 onClick={() => setActiveTool('replaceText')}
-                className={`px-3 py-2 rounded-2xl text-[11px] font-bold flex items-center gap-1.5 whitespace-nowrap transition-all shrink-0 cursor-pointer active:scale-95 ${
+                className={`px-3 py-2 rounded-[12px] text-[11px] font-bold flex items-center gap-1.5 whitespace-nowrap transition-all shrink-0 cursor-pointer active:scale-95 ${
                   activeTool === 'replaceText'
-                    ? 'bg-slate-900 text-white shadow-md'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    ? 'bg-[#1e1d1c] text-white shadow-md'
+                    : 'bg-[#f5f4f1] text-[#474542] hover:bg-[#e6e3dd]'
                 }`}
               >
                 <Eraser className="w-3.5 h-3.5 text-amber-500" />
@@ -2103,23 +2103,23 @@ export default function PDFEditPage() {
               {/* 6. Pen */}
               <button
                 onClick={() => setActiveTool('draw')}
-                className={`px-3 py-2 rounded-2xl text-[11px] font-bold flex items-center gap-1.5 whitespace-nowrap transition-all shrink-0 cursor-pointer active:scale-95 ${
+                className={`px-3 py-2 rounded-[12px] text-[11px] font-bold flex items-center gap-1.5 whitespace-nowrap transition-all shrink-0 cursor-pointer active:scale-95 ${
                   activeTool === 'draw'
-                    ? 'bg-slate-900 text-white shadow-md'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    ? 'bg-[#1e1d1c] text-white shadow-md'
+                    : 'bg-[#f5f4f1] text-[#474542] hover:bg-[#e6e3dd]'
                 }`}
               >
-                <PenTool className="w-3.5 h-3.5 text-sky-500" />
+                <PenTool className="w-3.5 h-3.5 text-[#242322]" />
                 <span>Pen</span>
               </button>
 
               {/* 7. Highlight */}
               <button
                 onClick={() => setActiveTool('highlight')}
-                className={`px-3 py-2 rounded-2xl text-[11px] font-bold flex items-center gap-1.5 whitespace-nowrap transition-all shrink-0 cursor-pointer active:scale-95 ${
+                className={`px-3 py-2 rounded-[12px] text-[11px] font-bold flex items-center gap-1.5 whitespace-nowrap transition-all shrink-0 cursor-pointer active:scale-95 ${
                   activeTool === 'highlight'
-                    ? 'bg-slate-900 text-white shadow-md'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    ? 'bg-[#1e1d1c] text-white shadow-md'
+                    : 'bg-[#f5f4f1] text-[#474542] hover:bg-[#e6e3dd]'
                 }`}
               >
                 <Highlighter className="w-3.5 h-3.5 text-amber-400" />
@@ -2238,29 +2238,29 @@ export default function PDFEditPage() {
 
             {/* Typography & Size */}
             <div className="space-y-2">
-              <span className="text-xs font-extrabold text-slate-700">Typography & Font Size</span>
+              <span className="text-xs font-extrabold text-[#474542]">Typography & Font Size</span>
               <div className="flex items-center gap-2">
                 <select
                   value={fontFamily}
                   onChange={(e) => setFontFamily(e.target.value as any)}
-                  className="bg-slate-100 text-slate-900 font-bold px-3 py-2 rounded-xl border border-slate-200 text-xs flex-1"
+                  className="bg-[#f5f4f1] text-[#242322] font-bold px-3 py-2 rounded-xl border border-[#e6e3dd] text-xs flex-1"
                 >
                   <option value="helvetica">Helvetica / Arial</option>
                   <option value="times">Times New Roman</option>
                   <option value="courier">Courier Monospace</option>
                 </select>
 
-                <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                <div className="flex items-center gap-1 bg-[#f5f4f1] p-1 rounded-xl border border-[#e6e3dd]">
                   <button
                     onClick={() => setTextSize((s) => Math.max(8, s - 2))}
-                    className="px-2.5 py-1 font-black text-xs text-slate-800 bg-white rounded-lg"
+                    className="px-2.5 py-1 font-black text-xs text-[#242322] bg-white rounded-lg"
                   >
                     -
                   </button>
-                  <span className="font-black text-xs text-slate-900 px-1.5">{textSize}px</span>
+                  <span className="font-black text-xs text-[#242322] px-1.5">{textSize}px</span>
                   <button
                     onClick={() => setTextSize((s) => Math.min(72, s + 2))}
-                    className="px-2.5 py-1 font-black text-xs text-slate-800 bg-white rounded-lg"
+                    className="px-2.5 py-1 font-black text-xs text-[#242322] bg-white rounded-lg"
                   >
                     +
                   </button>
@@ -2270,7 +2270,7 @@ export default function PDFEditPage() {
 
             {/* Swatches & Quick Stamps */}
             <div className="space-y-2">
-              <span className="text-xs font-extrabold text-slate-700">Swatches & Quick Stamps</span>
+              <span className="text-xs font-extrabold text-[#474542]">Swatches & Quick Stamps</span>
               <div className="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar py-1">
                 <div className="flex items-center gap-1.5 shrink-0">
                   {['#0f172a', '#dc2626', '#2563eb', '#16a34a', '#d97706', '#475569'].map((c) => (
@@ -2281,7 +2281,7 @@ export default function PDFEditPage() {
                         setDrawColor(c);
                       }}
                       className={`w-6 h-6 rounded-full border-2 transition-transform active:scale-90 ${
-                        textColor === c ? 'border-indigo-600 scale-110 shadow-sm' : 'border-white'
+                        textColor === c ? 'border-[#242322] scale-110 shadow-sm' : 'border-white'
                       }`}
                       style={{ backgroundColor: c }}
                     />
@@ -2303,7 +2303,7 @@ export default function PDFEditPage() {
                       handleAddStampPreset('date');
                       setIsMobileDrawerOpen(false);
                     }}
-                    className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-800 border border-slate-200"
+                    className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd]"
                   >
                     + Date
                   </button>
@@ -2321,7 +2321,7 @@ export default function PDFEditPage() {
                       handleAddStampPreset('check');
                       setIsMobileDrawerOpen(false);
                     }}
-                    className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-50 text-emerald-900 border border-emerald-200"
+                    className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#f0fdf4] text-[#15803d] border border-[#bbf7d0]"
                   >
                     ✓ Check
                   </button>
@@ -2336,7 +2336,7 @@ export default function PDFEditPage() {
                 handleExportPDF();
               }}
               disabled={isExporting}
-              className="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-extrabold text-sm shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               {isExporting ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
               <span>Download PDF Document</span>

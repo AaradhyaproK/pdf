@@ -365,14 +365,14 @@ export default function DiceRollerPage() {
         <RandomSuiteNav currentSlug="/utility/dice-roller" />
 
         {/* Control Toolbar */}
-        <div className="p-4 sm:p-5 rounded-3xl bg-white border border-slate-200/90 shadow-2xs space-y-4">
+        <div className="p-4 sm:p-5 rounded-[14px] bg-white border border-[#e6e3dd] shadow-2xs space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {/* Number of Dice */}
             <div className="flex items-center gap-2">
-              <span className="text-xs font-black uppercase tracking-wider text-slate-500">
+              <span className="text-xs font-black uppercase tracking-wider text-[#5c5955]">
                 Number of Dice:
               </span>
-              <div className="inline-flex p-1 rounded-2xl bg-slate-100 border border-slate-200/80 overflow-x-auto max-w-[280px] sm:max-w-none">
+              <div className="inline-flex p-1 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] overflow-x-auto max-w-[280px] sm:max-w-none">
                 {[1, 2, 3, 4, 5, 6, 8, 10, 12].map((n) => (
                   <button
                     key={n}
@@ -380,7 +380,7 @@ export default function DiceRollerPage() {
                     className={`px-2.5 py-1 rounded-xl text-xs font-black transition-all cursor-pointer ${
                       numDice === n
                         ? 'bg-white text-rose-600 shadow-2xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        : 'text-[#474542] hover:text-[#242322]'
                     }`}
                   >
                     {n}
@@ -393,7 +393,7 @@ export default function DiceRollerPage() {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setSoundEnabled(!soundEnabled)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200/90 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#e6e3dd] bg-[#faf9f7] hover:bg-[#f5f4f1] text-xs font-bold text-[#474542] transition-colors cursor-pointer"
                 title={soundEnabled ? 'Mute Sound' : 'Enable Sound'}
               >
                 {soundEnabled ? (
@@ -403,7 +403,7 @@ export default function DiceRollerPage() {
                   </>
                 ) : (
                   <>
-                    <VolumeX className="w-3.5 h-3.5 text-slate-400" />
+                    <VolumeX className="w-3.5 h-3.5 text-[#5c5955]" />
                     <span>Muted</span>
                   </>
                 )}
@@ -411,7 +411,7 @@ export default function DiceRollerPage() {
 
               <button
                 onClick={() => setHistory([])}
-                className="p-1.5 rounded-xl border border-slate-200/90 bg-slate-50 hover:bg-rose-50 text-slate-500 hover:text-rose-600 transition-colors cursor-pointer"
+                className="p-1.5 rounded-xl border border-[#e6e3dd] bg-[#faf9f7] hover:bg-rose-50 text-[#5c5955] hover:text-rose-600 transition-colors cursor-pointer"
                 title="Clear Roll History"
               >
                 <Trash2 className="w-4 h-4" />
@@ -420,44 +420,44 @@ export default function DiceRollerPage() {
           </div>
 
           {/* Viral Game Presets Bar */}
-          <div className="pt-2 border-t border-slate-100">
+          <div className="pt-2 border-t border-[#e6e3dd]">
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
-              <span className="text-xs font-black uppercase tracking-wider text-slate-400 shrink-0 mr-1">
+              <span className="text-xs font-black uppercase tracking-wider text-[#5c5955] shrink-0 mr-1">
                 Game Presets:
               </span>
               <button
                 onClick={() => applyGamePreset('d6', 2, 'Monopoly (2d6)')}
-                className="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-xs font-bold text-slate-700 transition-colors shrink-0 cursor-pointer"
+                className="px-2.5 py-1 rounded-xl bg-[#f5f4f1] hover:bg-rose-50 hover:text-rose-700 text-xs font-bold text-[#474542] transition-colors shrink-0 cursor-pointer"
               >
                 🎩 Monopoly (2d6)
               </button>
               <button
                 onClick={() => applyGamePreset('d6', 2, 'Catan (2d6)')}
-                className="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-amber-50 hover:text-amber-700 text-xs font-bold text-slate-700 transition-colors shrink-0 cursor-pointer"
+                className="px-2.5 py-1 rounded-xl bg-[#f5f4f1] hover:bg-amber-50 hover:text-amber-700 text-xs font-bold text-[#474542] transition-colors shrink-0 cursor-pointer"
               >
                 🌾 Catan (2d6)
               </button>
               <button
                 onClick={() => applyGamePreset('d6', 5, 'Yahtzee (5d6)')}
-                className="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-purple-50 hover:text-purple-700 text-xs font-bold text-slate-700 transition-colors shrink-0 cursor-pointer"
+                className="px-2.5 py-1 rounded-xl bg-[#f5f4f1] hover:bg-[#f5f4f1] hover:text-[#b8322c] text-xs font-bold text-[#474542] transition-colors shrink-0 cursor-pointer"
               >
                 🎲 Yahtzee (5d6)
               </button>
               <button
                 onClick={() => applyGamePreset('d6', 2, 'Craps (2d6)')}
-                className="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-xs font-bold text-slate-700 transition-colors shrink-0 cursor-pointer"
+                className="px-2.5 py-1 rounded-xl bg-[#f5f4f1] hover:bg-rose-50 hover:text-rose-700 text-xs font-bold text-[#474542] transition-colors shrink-0 cursor-pointer"
               >
                 🎰 Craps (2d6)
               </button>
               <button
                 onClick={() => applyGamePreset('d20', 1, 'D&D D20')}
-                className="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-xs font-bold text-slate-700 transition-colors shrink-0 cursor-pointer"
+                className="px-2.5 py-1 rounded-xl bg-[#f5f4f1] hover:bg-[#f5f4f1] hover:text-[#b8322c] text-xs font-bold text-[#474542] transition-colors shrink-0 cursor-pointer"
               >
                 ⚔️ D&D D20
               </button>
               <button
                 onClick={() => applyGamePreset('d20', 2, 'D&D Advantage (2d20)')}
-                className="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-xs font-bold text-slate-700 transition-colors shrink-0 cursor-pointer"
+                className="px-2.5 py-1 rounded-xl bg-[#f5f4f1] hover:bg-[#f0fdf4] hover:text-[#15803d] text-xs font-bold text-[#474542] transition-colors shrink-0 cursor-pointer"
               >
                 🛡️ D&D Advantage (2d20)
               </button>
@@ -465,10 +465,10 @@ export default function DiceRollerPage() {
           </div>
 
           {/* Dice Types & Theme Selectors */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#e6e3dd]">
             {/* Dice Types */}
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-xs font-bold text-slate-500 mr-1">Type:</span>
+              <span className="text-xs font-bold text-[#5c5955] mr-1">Type:</span>
               {(['d6', 'd4', 'd8', 'd10', 'd12', 'd20', 'd100'] as DiceType[]).map((t) => (
                 <button
                   key={t}
@@ -476,7 +476,7 @@ export default function DiceRollerPage() {
                   className={`px-2.5 py-1 rounded-xl text-xs font-black uppercase transition-all cursor-pointer ${
                     diceType === t
                       ? 'bg-rose-100 text-rose-800 ring-1 ring-rose-300'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      : 'bg-[#f5f4f1] text-[#474542] hover:bg-[#e6e3dd]'
                   }`}
                 >
                   {t}
@@ -486,15 +486,15 @@ export default function DiceRollerPage() {
 
             {/* Theme Selector */}
             <div className="flex items-center gap-1.5">
-              <span className="text-xs font-bold text-slate-500 mr-1">Theme:</span>
+              <span className="text-xs font-bold text-[#5c5955] mr-1">Theme:</span>
               {(Object.keys(THEMES) as DiceTheme[]).map((thm) => (
                 <button
                   key={thm}
                   onClick={() => setTheme(thm)}
                   className={`px-2.5 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     theme === thm
-                      ? 'bg-slate-900 text-white font-black'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      ? 'bg-[#1e1d1c] text-white font-black'
+                      : 'bg-[#f5f4f1] text-[#474542] hover:bg-[#e6e3dd]'
                   }`}
                 >
                   {THEMES[thm].name}
@@ -505,37 +505,34 @@ export default function DiceRollerPage() {
         </div>
 
         {/* Dice Arena Board */}
-        <div className="p-6 sm:p-12 rounded-3xl bg-gradient-to-br from-rose-500/10 via-amber-500/5 to-purple-500/10 border border-rose-200/60 shadow-inner flex flex-col items-center justify-center min-h-[380px] relative overflow-hidden">
-          {/* Ambient Glow */}
-          <div className="absolute w-80 h-80 rounded-full bg-rose-400/20 blur-3xl pointer-events-none -top-10" />
-
+        <div className="p-6 sm:p-12 rounded-[14px] bg-[#faf9f7] border border-[#e6e3dd] flex flex-col items-center justify-center min-h-[380px] relative overflow-hidden">
           {/* Sum & Special Combo Announcement */}
           <div className="min-h-[50px] flex flex-col items-center justify-center mb-6 gap-2">
             {!isRolling ? (
               <>
-                <div className="animate-in zoom-in-95 duration-200 px-6 py-2 rounded-full bg-white/95 border-2 border-rose-400 shadow-xl flex items-center gap-3">
-                  <span className="text-xs font-black uppercase tracking-wider text-slate-500">
+                <div className="animate-in zoom-in-95 duration-200 px-6 py-2 rounded-full bg-white border border-[#e6e3dd] flex items-center gap-3">
+                  <span className="text-xs font-mono uppercase tracking-wider text-[#5c5955]">
                     Total Roll:
                   </span>
-                  <span className="text-2xl sm:text-3xl font-black bg-gradient-to-r from-rose-600 to-red-700 bg-clip-text text-transparent">
+                  <span className="text-2xl sm:text-3xl font-semibold text-[#242322]">
                     {totalSum}
                   </span>
                   {numDice > 1 && (
-                    <span className="text-[11px] font-bold text-slate-400 border-l pl-2.5">
+                    <span className="text-[11px] font-mono text-[#5c5955] border-l border-[#e6e3dd] pl-2.5">
                       Avg: {averageValue}
                     </span>
                   )}
                 </div>
 
                 {specialCallout && (
-                  <div className="animate-in bounce-in duration-300 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500 to-rose-600 text-white text-xs font-black shadow-md flex items-center gap-1.5">
+                  <div className="animate-in bounce-in duration-300 px-4 py-1.5 rounded-full bg-[#c93b35] text-white text-xs font-medium flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>{specialCallout}</span>
                   </div>
                 )}
               </>
             ) : (
-              <span className="text-sm font-black uppercase tracking-widest text-rose-700 animate-pulse">
+              <span className="text-sm font-mono uppercase tracking-widest text-[#b8322c] animate-pulse">
                 Rolling dice...
               </span>
             )}
@@ -554,7 +551,7 @@ export default function DiceRollerPage() {
                   title="Click to Hold/Freeze die"
                 >
                   <div
-                    className={`relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl sm:rounded-3xl border-2 sm:border-3 ${
+                    className={`relative w-20 h-20 sm:w-24 sm:h-24 rounded-[12px] sm:rounded-[14px] border-2 sm:border-3 ${
                       currentThm.border
                     } ${currentThm.bg} ${currentThm.shadow} ${
                       die.isHeld ? currentThm.heldBg : ''
@@ -567,7 +564,7 @@ export default function DiceRollerPage() {
                   >
                     {/* Hold Badge */}
                     {die.isHeld && (
-                      <div className="absolute -top-2.5 -right-2.5 z-20 p-1 rounded-full bg-amber-400 text-slate-950 shadow-md">
+                      <div className="absolute -top-2.5 -right-2.5 z-20 p-1 rounded-full bg-amber-400 text-[#242322] shadow-md">
                         <Lock className="w-3.5 h-3.5" />
                       </div>
                     )}
@@ -579,14 +576,14 @@ export default function DiceRollerPage() {
                       <div className="flex flex-col items-center justify-center p-1">
                         <span
                           className={`text-2xl sm:text-3xl font-black ${
-                            theme === 'ivory' ? 'text-slate-900' : 'text-white'
+                            theme === 'ivory' ? 'text-[#242322]' : 'text-white'
                           } drop-shadow-sm`}
                         >
                           {die.value}
                         </span>
                         <span
                           className={`text-[10px] font-extrabold uppercase ${
-                            theme === 'ivory' ? 'text-slate-400' : 'text-white/70'
+                            theme === 'ivory' ? 'text-[#5c5955]' : 'text-white/70'
                           }`}
                         >
                           {diceType}
@@ -595,7 +592,7 @@ export default function DiceRollerPage() {
                     )}
                   </div>
 
-                  <span className="text-[10px] font-bold text-slate-500">
+                  <span className="text-[10px] font-bold text-[#5c5955]">
                     {die.isHeld ? 'Held' : 'Tap to Hold'}
                   </span>
                 </div>
@@ -608,7 +605,7 @@ export default function DiceRollerPage() {
             <button
               onClick={rollDice}
               disabled={isRolling}
-              className="group relative px-10 py-4 sm:px-14 sm:py-4.5 rounded-full bg-gradient-to-r from-rose-600 via-red-600 to-rose-700 text-white font-black text-base sm:text-lg shadow-[0_10px_30px_-5px_rgba(225,29,72,0.5)] hover:shadow-[0_15px_40px_-5px_rgba(225,29,72,0.7)] hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:hover:scale-100 cursor-pointer overflow-hidden"
+              className="group relative px-10 py-4 sm:px-14 rounded-full bg-[#242322] hover:bg-[#141413] text-white font-medium text-base sm:text-lg transition-all disabled:opacity-50 cursor-pointer"
             >
               <span className="relative flex items-center justify-center gap-2">
                 <RotateCcw className={`w-5 h-5 ${isRolling ? 'animate-spin' : ''}`} />
@@ -622,7 +619,7 @@ export default function DiceRollerPage() {
             {/* Instant 100 Rolls */}
             <button
               onClick={run100Rolls}
-              className="px-4 py-3.5 rounded-full bg-white/90 hover:bg-white text-slate-800 border border-slate-200/90 font-bold text-xs shadow-md hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-3.5 rounded-full bg-white/90 hover:bg-white text-[#242322] border border-[#e6e3dd] font-bold text-xs shadow-md hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer"
               title="Simulate 100 dice rolls instantly"
             >
               <Zap className="w-4 h-4 text-amber-500" />
@@ -632,7 +629,7 @@ export default function DiceRollerPage() {
             {/* Share Roll */}
             <button
               onClick={shareRoll}
-              className="px-4 py-3.5 rounded-full bg-white/90 hover:bg-white text-slate-800 border border-slate-200/90 font-bold text-xs shadow-md hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-3.5 rounded-full bg-white/90 hover:bg-white text-[#242322] border border-[#e6e3dd] font-bold text-xs shadow-md hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer"
             >
               <Share2 className="w-4 h-4 text-rose-600" />
               <span>Share</span>
@@ -642,34 +639,34 @@ export default function DiceRollerPage() {
 
         {/* Stats Row */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-          <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
-            <span className="text-[11px] font-bold text-slate-400 block uppercase">Total Sum</span>
-            <span className="text-2xl font-black text-slate-900">{totalSum}</span>
+          <div className="p-4 rounded-[12px] bg-white border border-[#e6e3dd] shadow-2xs">
+            <span className="text-[11px] font-bold text-[#5c5955] block uppercase">Total Sum</span>
+            <span className="text-2xl font-black text-[#242322]">{totalSum}</span>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
+          <div className="p-4 rounded-[12px] bg-white border border-[#e6e3dd] shadow-2xs">
             <span className="text-[11px] font-bold text-rose-600 block uppercase">Highest Die</span>
-            <span className="text-2xl font-black text-slate-900">{highestValue}</span>
+            <span className="text-2xl font-black text-[#242322]">{highestValue}</span>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
-            <span className="text-[11px] font-bold text-slate-400 block uppercase">Lowest Die</span>
-            <span className="text-2xl font-black text-slate-900">{lowestValue}</span>
+          <div className="p-4 rounded-[12px] bg-white border border-[#e6e3dd] shadow-2xs">
+            <span className="text-[11px] font-bold text-[#5c5955] block uppercase">Lowest Die</span>
+            <span className="text-2xl font-black text-[#242322]">{lowestValue}</span>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
-            <span className="text-[11px] font-bold text-indigo-600 block uppercase">Average</span>
-            <span className="text-2xl font-black text-slate-900">{averageValue}</span>
+          <div className="p-4 rounded-[12px] bg-white border border-[#e6e3dd] shadow-2xs">
+            <span className="text-[11px] font-bold text-[#b8322c] block uppercase">Average</span>
+            <span className="text-2xl font-black text-[#242322]">{averageValue}</span>
           </div>
         </div>
 
         {/* Roll History */}
         {history.length > 0 && (
-          <div className="p-4 sm:p-5 rounded-3xl bg-white border border-slate-200/90 shadow-2xs space-y-3">
+          <div className="p-4 sm:p-5 rounded-[14px] bg-white border border-[#e6e3dd] shadow-2xs space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <History className="w-4 h-4 text-rose-600" />
-                <h3 className="font-black text-sm text-slate-900">Recent Rolls History</h3>
+                <h3 className="font-black text-sm text-[#242322]">Recent Rolls History</h3>
               </div>
               <button
                 onClick={() => setHistory([])}
@@ -683,14 +680,14 @@ export default function DiceRollerPage() {
               {history.map((item) => (
                 <div
                   key={item.id}
-                  className="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-2 text-xs font-bold"
+                  className="px-3 py-1.5 rounded-xl bg-[#faf9f7] border border-[#e6e3dd] flex items-center gap-2 text-xs font-bold"
                 >
-                  <span className="text-[10px] text-slate-400">{item.timestamp}</span>
+                  <span className="text-[10px] text-[#5c5955]">{item.timestamp}</span>
                   <div className="flex items-center gap-1">
                     {item.diceValues.map((val, i) => (
                       <span
                         key={i}
-                        className="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-black text-slate-800"
+                        className="px-1.5 py-0.5 rounded bg-white border border-[#e6e3dd] text-[10px] font-black text-[#242322]"
                       >
                         {val}
                       </span>

@@ -116,15 +116,15 @@ export default function URLEncoderDecoderPage() {
     >
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Tab & Mode Selector */}
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-100 p-2 rounded-2xl border border-slate-200">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-[#f5f4f1] p-2 rounded-[12px] border border-[#e6e3dd]">
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setActiveTab('encode')}
               className={`px-4 py-2 rounded-xl font-black text-xs sm:text-sm transition-all ${
                 activeTab === 'encode'
-                  ? 'bg-white text-indigo-600 shadow-sm border border-slate-200'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-[#b8322c] shadow-sm border border-[#e6e3dd]'
+                  : 'text-[#474542] hover:text-[#242322]'
               }`}
             >
               URL Encoder
@@ -134,8 +134,8 @@ export default function URLEncoderDecoderPage() {
               onClick={() => setActiveTab('decode')}
               className={`px-4 py-2 rounded-xl font-black text-xs sm:text-sm transition-all ${
                 activeTab === 'decode'
-                  ? 'bg-white text-indigo-600 shadow-sm border border-slate-200'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-[#b8322c] shadow-sm border border-[#e6e3dd]'
+                  : 'text-[#474542] hover:text-[#242322]'
               }`}
             >
               URL Decoder
@@ -143,13 +143,13 @@ export default function URLEncoderDecoderPage() {
           </div>
 
           {activeTab === 'encode' && (
-            <div className="flex items-center gap-1 bg-white px-2 py-1 rounded-xl border border-slate-200">
-              <span className="text-[11px] font-bold text-slate-500 mr-1 hidden sm:inline">Mode:</span>
+            <div className="flex items-center gap-1 bg-white px-2 py-1 rounded-xl border border-[#e6e3dd]">
+              <span className="text-[11px] font-bold text-[#5c5955] mr-1 hidden sm:inline">Mode:</span>
               <button
                 type="button"
                 onClick={() => setEncodeMode('component')}
                 className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-colors ${
-                  encodeMode === 'component' ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-100'
+                  encodeMode === 'component' ? 'bg-[#242322] text-white' : 'text-[#474542] hover:bg-[#f5f4f1]'
                 }`}
                 title="encodeURIComponent (recommended for query params)"
               >
@@ -159,7 +159,7 @@ export default function URLEncoderDecoderPage() {
                 type="button"
                 onClick={() => setEncodeMode('full')}
                 className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-colors ${
-                  encodeMode === 'full' ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-100'
+                  encodeMode === 'full' ? 'bg-[#242322] text-white' : 'text-[#474542] hover:bg-[#f5f4f1]'
                 }`}
                 title="encodeURI (keeps :// ? & intact)"
               >
@@ -169,7 +169,7 @@ export default function URLEncoderDecoderPage() {
                 type="button"
                 onClick={() => setEncodeMode('rfc3986')}
                 className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-colors ${
-                  encodeMode === 'rfc3986' ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-100'
+                  encodeMode === 'rfc3986' ? 'bg-[#242322] text-white' : 'text-[#474542] hover:bg-[#f5f4f1]'
                 }`}
                 title="Strict RFC 3986 (encodes ! ' ( ) *)"
               >
@@ -180,41 +180,41 @@ export default function URLEncoderDecoderPage() {
         </div>
 
         {/* Quick Sample Presets */}
-        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#5c5955]">
           <span>Quick Samples:</span>
           <button
             type="button"
             onClick={() => loadSample('oauth')}
-            className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-colors"
+            className="px-2.5 py-1 bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#474542] rounded-lg transition-colors"
           >
             OAuth URL (Decode)
           </button>
           <button
             type="button"
             onClick={() => loadSample('search')}
-            className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-colors"
+            className="px-2.5 py-1 bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#474542] rounded-lg transition-colors"
           >
             Search Query
           </button>
           <button
             type="button"
             onClick={() => loadSample('complex')}
-            className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-colors"
+            className="px-2.5 py-1 bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#474542] rounded-lg transition-colors"
           >
             Special Characters
           </button>
         </div>
 
         {/* Input Card */}
-        <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-2">
+        <div className="bg-[#faf9f7] p-4 sm:p-5 rounded-[12px] border border-[#e6e3dd] space-y-2">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-black uppercase text-slate-700 tracking-wider">
+            <label className="text-xs font-black uppercase text-[#474542] tracking-wider">
               {activeTab === 'encode' ? 'Input Text / Plain URL to Encode' : 'Input Percent-Encoded String to Decode'}
             </label>
             <button
               type="button"
               onClick={handleClear}
-              className="text-xs font-bold text-slate-400 hover:text-rose-600 transition-colors"
+              className="text-xs font-bold text-[#5c5955] hover:text-rose-600 transition-colors"
             >
               Clear
             </button>
@@ -228,7 +228,7 @@ export default function URLEncoderDecoderPage() {
                 ? 'Enter text or URL to percent-encode...'
                 : 'Enter encoded string (e.g. https%3A%2F%2Fexample.com%3Fname%3DJohn%20Doe)...'
             }
-            className="w-full p-3.5 bg-white border border-slate-200 rounded-xl font-mono text-xs sm:text-sm text-slate-900 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+            className="w-full p-3.5 bg-white border border-[#e6e3dd] rounded-xl font-mono text-xs sm:text-sm text-[#242322] focus:ring-2 focus:ring-[#242322]/15 focus:outline-none"
           />
         </div>
 
@@ -237,7 +237,7 @@ export default function URLEncoderDecoderPage() {
           <button
             type="button"
             onClick={handleSwap}
-            className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm rounded-xl border border-slate-200 transition-all flex items-center gap-1.5"
+            className="px-4 py-2 bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#474542] font-bold text-xs sm:text-sm rounded-xl border border-[#e6e3dd] transition-all flex items-center gap-1.5"
             title="Swap input and output"
           >
             <ArrowRightLeft className="w-4 h-4" /> Swap Input / Output
@@ -245,10 +245,10 @@ export default function URLEncoderDecoderPage() {
         </div>
 
         {/* Output Card */}
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+        <div className="bg-white p-4 sm:p-5 rounded-[12px] border border-[#e6e3dd] shadow-sm space-y-3">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-black uppercase text-slate-700 tracking-wider flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-indigo-600" />
+            <label className="text-xs font-black uppercase text-[#474542] tracking-wider flex items-center gap-1.5">
+              <Sparkles className="w-4 h-4 text-[#b8322c]" />
               {activeTab === 'encode' ? 'Encoded Output (Percent-Encoded)' : 'Decoded Output (Human Readable)'}
             </label>
             <button
@@ -257,8 +257,8 @@ export default function URLEncoderDecoderPage() {
               disabled={!outputText}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                 copied
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs'
+                  ? 'bg-[#242322] text-white'
+                  : 'bg-[#242322] hover:bg-[#141413] text-white shadow-xs'
               }`}
             >
               {copied ? (
@@ -272,33 +272,33 @@ export default function URLEncoderDecoderPage() {
               )}
             </button>
           </div>
-          <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-xs sm:text-sm text-slate-900 break-all max-h-60 overflow-y-auto select-all">
-            {outputText || <span className="text-slate-400 italic">Result will appear here...</span>}
+          <div className="p-3.5 bg-[#faf9f7] border border-[#e6e3dd] rounded-xl font-mono text-xs sm:text-sm text-[#242322] break-all max-h-60 overflow-y-auto select-all">
+            {outputText || <span className="text-[#5c5955] italic">Result will appear here...</span>}
           </div>
         </div>
 
         {/* Query Parameter Breakdown Table */}
         {queryParams.length > 0 && (
-          <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+          <div className="bg-white p-4 sm:p-5 rounded-[12px] border border-[#e6e3dd] shadow-sm space-y-3">
             <div className="flex items-center gap-2">
-              <TableIcon className="w-4 h-4 text-indigo-600" />
-              <h3 className="text-xs sm:text-sm font-black text-slate-900">
+              <TableIcon className="w-4 h-4 text-[#b8322c]" />
+              <h3 className="text-xs sm:text-sm font-black text-[#242322]">
                 Parsed URL Query Parameters ({queryParams.length})
               </h3>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs border border-slate-200 rounded-xl overflow-hidden">
-                <thead className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+              <table className="w-full text-left text-xs border border-[#e6e3dd] rounded-xl overflow-hidden">
+                <thead className="bg-[#f5f4f1] text-[#474542] font-bold border-b border-[#e6e3dd]">
                   <tr>
                     <th className="p-2.5 w-1/3">Key (Parameter)</th>
                     <th className="p-2.5">Value</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 font-mono">
+                <tbody className="divide-y divide-[#e6e3dd] font-mono">
                   {queryParams.map((p, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50">
-                      <td className="p-2.5 font-bold text-indigo-600 break-all">{p.key}</td>
-                      <td className="p-2.5 text-slate-800 break-all">{p.value}</td>
+                    <tr key={idx} className="hover:bg-[#faf9f7]">
+                      <td className="p-2.5 font-bold text-[#b8322c] break-all">{p.key}</td>
+                      <td className="p-2.5 text-[#242322] break-all">{p.value}</td>
                     </tr>
                   ))}
                 </tbody>

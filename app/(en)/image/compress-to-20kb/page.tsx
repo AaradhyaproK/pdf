@@ -58,9 +58,9 @@ export default function CompressImageTo20KBPage() {
 
         {files.length > 0 && !resultFile && (
           <div className="space-y-3">
-            <div className="flex items-center justify-between text-xs font-bold text-slate-600 px-1">
+            <div className="flex items-center justify-between text-xs font-bold text-[#474542] px-1">
               <span>Original File Size:</span>
-              <span className="text-slate-900 font-extrabold">{originalSizeKB} KB</span>
+              <span className="text-[#242322] font-extrabold">{originalSizeKB} KB</span>
             </div>
             <button
               onClick={handleCompress}
@@ -74,21 +74,21 @@ export default function CompressImageTo20KBPage() {
         )}
 
         {resultFile && downloadUrl && (
-          <div className="p-6 rounded-3xl bg-emerald-50 border border-emerald-200 text-emerald-950 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+          <div className="p-6 rounded-[14px] bg-[#f0fdf4] border border-[#bbf7d0] text-[#15803d] flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
             <div className="space-y-1 text-center sm:text-left">
-              <div className="flex items-center justify-center sm:justify-start gap-1.5 text-emerald-800 font-extrabold text-sm">
+              <div className="flex items-center justify-center sm:justify-start gap-1.5 text-[#15803d] font-extrabold text-sm">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                 <span>Portal-Compliant Image Ready!</span>
               </div>
-              <p className="text-xs text-emerald-700 font-medium">
+              <p className="text-xs text-[#15803d] font-medium">
                 Compressed from <span className="line-through">{originalSizeKB} KB</span> to{' '}
-                <span className="font-extrabold text-emerald-900 text-sm">{compressedSizeKB} KB</span> (Under 20KB limit)
+                <span className="font-extrabold text-[#15803d] text-sm">{compressedSizeKB} KB</span> (Under 20KB limit)
               </p>
             </div>
             <a
               href={downloadUrl}
               download="compressed-20kb.jpg"
-              className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="w-full sm:w-auto px-6 py-3 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>Download 20KB Image</span>

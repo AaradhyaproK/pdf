@@ -224,17 +224,17 @@ export default function PDFOCRPage() {
 
         {/* Extracted Text Results Box in Pure Day/Light Mode */}
         {extractedText && (
-          <div className="p-4 sm:p-6 bg-white rounded-3xl border border-slate-200/90 shadow-md space-y-4 text-slate-900 animate-in fade-in duration-200">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+          <div className="p-4 sm:p-6 bg-white rounded-[14px] border border-[#e6e3dd] shadow-md space-y-4 text-[#242322] animate-in fade-in duration-200">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-[#e6e3dd]">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-black uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
+                <span className="text-xs font-black uppercase tracking-wider text-[#242322] flex items-center gap-1.5">
                   <FileText className="w-4 h-4 text-emerald-600" />
                   Extracted Plain Text
                 </span>
-                <span className="text-[11px] font-bold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full border border-slate-200">
+                <span className="text-[11px] font-bold bg-[#f5f4f1] text-[#474542] px-2.5 py-0.5 rounded-full border border-[#e6e3dd]">
                   {wordCount} Words
                 </span>
-                <span className="text-[11px] font-bold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full border border-slate-200">
+                <span className="text-[11px] font-bold bg-[#f5f4f1] text-[#474542] px-2.5 py-0.5 rounded-full border border-[#e6e3dd]">
                   {charCount} Characters
                 </span>
               </div>
@@ -243,14 +243,14 @@ export default function PDFOCRPage() {
               <div className="flex items-center gap-2 w-full sm:w-auto">
                 <button
                   onClick={copyToClipboard}
-                  className="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer border border-slate-200"
+                  className="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer border border-[#e6e3dd]"
                 >
-                  {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4 text-slate-700" />}
+                  {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4 text-[#474542]" />}
                   <span>{copied ? 'Copied!' : 'Copy Text'}</span>
                 </button>
                 <button
                   onClick={downloadTextFile}
-                  className="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-xs"
+                  className="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-[#242322] hover:bg-[#141413] text-white text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-xs"
                 >
                   <Download className="w-4 h-4" />
                   <span>Download .txt</span>
@@ -263,7 +263,7 @@ export default function PDFOCRPage() {
               readOnly
               value={extractedText}
               rows={12}
-              className="w-full p-4 rounded-2xl border border-slate-300 bg-white font-mono text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-inner leading-relaxed"
+              className="w-full p-4 rounded-[12px] border border-[#d6d2ca] bg-white font-mono text-xs sm:text-sm text-[#242322] focus:outline-none focus:ring-2 focus:ring-[#242322]/15 shadow-inner leading-relaxed"
             />
           </div>
         )}

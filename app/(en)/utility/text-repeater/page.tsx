@@ -39,29 +39,29 @@ export default function TextRepeaterPage() {
       subtitle="Repeat words, phrases, or emojis up to 10,000 times with custom new line or space separators."
       badgeText="Viral Tool"
     >
-      <div className="space-y-6 text-slate-900">
-        <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-md space-y-4">
+      <div className="space-y-6 text-[#242322]">
+        <div className="bg-white p-5 sm:p-6 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="block text-xs font-black uppercase text-slate-700">Text or Emoji to Repeat</label>
+              <label className="block text-xs font-black uppercase text-[#474542]">Text or Emoji to Repeat</label>
               <input
                 type="text"
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
                 placeholder="Enter text or emoji..."
-                className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-bold text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] font-bold text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-black uppercase text-slate-700">Repetition Count (1 to 10,000)</label>
+              <label className="block text-xs font-black uppercase text-[#474542]">Repetition Count (1 to 10,000)</label>
               <input
                 type="number"
                 min="1"
                 max="10000"
                 value={count}
                 onChange={(e) => setCount(Number(e.target.value))}
-                className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-black text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] font-black text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
             </div>
           </div>
@@ -74,27 +74,27 @@ export default function TextRepeaterPage() {
               onChange={(e) => setAddNewline(e.target.checked)}
               className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer"
             />
-            <label htmlFor="newline" className="text-xs font-bold text-slate-700 cursor-pointer">
+            <label htmlFor="newline" className="text-xs font-bold text-[#474542] cursor-pointer">
               Add New Line Between Repetitions
             </label>
           </div>
         </div>
 
         {/* Output Workspace */}
-        <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-md space-y-4">
+        <div className="bg-white p-5 sm:p-6 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-4">
           <div className="flex justify-between items-center">
-            <span className="text-xs font-black uppercase text-slate-700">Generated Output ({count} Times)</span>
+            <span className="text-xs font-black uppercase text-[#474542]">Generated Output ({count} Times)</span>
             <div className="flex gap-2">
               <button
                 onClick={handleCopy}
-                className="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center gap-2 hover:bg-emerald-500 transition"
+                className="px-4 py-2 rounded-xl bg-[#242322] text-white font-bold text-xs flex items-center gap-2 hover:bg-[#141413] transition cursor-pointer"
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 {copied ? 'Copied!' : 'Copy All'}
               </button>
               <button
                 onClick={handleShareWhatsApp}
-                className="px-4 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs flex items-center gap-2 hover:bg-slate-800 transition"
+                className="px-4 py-2 rounded-xl bg-[#1e1d1c] text-white font-bold text-xs flex items-center gap-2 hover:bg-[#141413] transition"
               >
                 <Share2 className="w-3.5 h-3.5" /> WhatsApp
               </button>
@@ -106,7 +106,7 @@ export default function TextRepeaterPage() {
             value={repeatedOutput}
             rows={10}
             aria-label="Generated Repeated Output"
-            className="w-full p-4 rounded-2xl border border-slate-300 font-mono text-xs text-slate-900 bg-slate-50 focus:outline-none"
+            className="w-full p-4 rounded-[12px] border border-[#d6d2ca] font-mono text-xs text-[#242322] bg-[#faf9f7] focus:outline-none"
           />
         </div>
       </div>

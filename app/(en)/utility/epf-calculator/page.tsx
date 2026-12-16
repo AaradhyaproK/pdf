@@ -125,20 +125,20 @@ export default function EPFCalculatorPage() {
       subtitle="Calculate your Employee Provident Fund (EPF) retirement corpus, monthly interest accumulation, employee vs employer contribution split, and salary increment projections."
       badgeText="EPFO 8.25% Rate Engine"
     >
-      <div className="space-y-6 pb-24 md:pb-6 text-slate-900">
+      <div className="space-y-6 pb-24 md:pb-6 text-[#242322]">
         {/* Main Inputs Card */}
-        <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-md space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div className="bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#e6e3dd] pb-4">
             <div>
-              <h2 className="text-xl font-black text-slate-900 flex items-center gap-2">
+              <h2 className="text-xl font-black text-[#242322] flex items-center gap-2">
                 <Coins className="w-6 h-6 text-emerald-600" />
                 <span>EPF Maturity Calculator Inputs</span>
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-[#5c5955] mt-0.5">
                 Based on current EPFO official interest rate of 8.25% p.a.
               </p>
             </div>
-            <span className="px-3 py-1 rounded-full text-xs font-black bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <span className="px-3 py-1 rounded-full text-xs font-black bg-[#f0fdf4] text-[#15803d] border border-[#bbf7d0]">
               8.25% EPFO Rate
             </span>
           </div>
@@ -146,7 +146,7 @@ export default function EPFCalculatorPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Monthly Basic + DA */}
             <div className="space-y-2">
-              <label className="text-xs font-bold text-slate-700 uppercase flex items-center justify-between">
+              <label className="text-xs font-bold text-[#474542] uppercase flex items-center justify-between">
                 <span>Monthly Basic Salary + DA (₹)</span>
                 <span className="text-emerald-600 font-extrabold">{formatCurrency(Number(basicSalary))}</span>
               </label>
@@ -154,13 +154,13 @@ export default function EPFCalculatorPage() {
                 type="number"
                 value={basicSalary}
                 onChange={(e) => setBasicSalary(e.target.value === '' ? '' : Number(e.target.value))}
-                className="w-full p-3.5 rounded-2xl border border-slate-300 font-bold text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-slate-50 focus:bg-white"
+                className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] font-bold text-[#242322] focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-[#faf9f7] focus:bg-white"
               />
             </div>
 
             {/* Existing EPF Balance */}
             <div className="space-y-2">
-              <label className="text-xs font-bold text-slate-700 uppercase flex items-center justify-between">
+              <label className="text-xs font-bold text-[#474542] uppercase flex items-center justify-between">
                 <span>Current EPF Balance (₹)</span>
                 <span className="text-emerald-600 font-extrabold">{formatCurrency(Number(currentBalance))}</span>
               </label>
@@ -168,35 +168,35 @@ export default function EPFCalculatorPage() {
                 type="number"
                 value={currentBalance}
                 onChange={(e) => setCurrentBalance(e.target.value === '' ? '' : Number(e.target.value))}
-                className="w-full p-3.5 rounded-2xl border border-slate-300 font-bold text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-slate-50 focus:bg-white"
+                className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] font-bold text-[#242322] focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-[#faf9f7] focus:bg-white"
               />
             </div>
 
             {/* Current Age & Retirement Age */}
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-2">
-                <label className="text-xs font-bold text-slate-700 uppercase block">Current Age</label>
+                <label className="text-xs font-bold text-[#474542] uppercase block">Current Age</label>
                 <input
                   type="number"
                   value={currentAge}
                   onChange={(e) => setCurrentAge(e.target.value === '' ? '' : Number(e.target.value))}
-                  className="w-full p-3.5 rounded-2xl border border-slate-300 font-bold text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-slate-50 focus:bg-white"
+                  className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] font-bold text-[#242322] focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-[#faf9f7] focus:bg-white"
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-xs font-bold text-slate-700 uppercase block">Retirement</label>
+                <label className="text-xs font-bold text-[#474542] uppercase block">Retirement</label>
                 <input
                   type="number"
                   value={retirementAge}
                   onChange={(e) => setRetirementAge(e.target.value === '' ? '' : Number(e.target.value))}
-                  className="w-full p-3.5 rounded-2xl border border-slate-300 font-bold text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-slate-50 focus:bg-white"
+                  className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] font-bold text-[#242322] focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-[#faf9f7] focus:bg-white"
                 />
               </div>
             </div>
 
             {/* Annual Increment % */}
             <div className="space-y-2">
-              <label className="text-xs font-bold text-slate-700 uppercase flex items-center justify-between">
+              <label className="text-xs font-bold text-[#474542] uppercase flex items-center justify-between">
                 <span>Annual Increment (%)</span>
                 <span className="text-emerald-600 font-extrabold">{annualIncrement}%</span>
               </label>
@@ -207,13 +207,13 @@ export default function EPFCalculatorPage() {
                 step="1"
                 value={annualIncrement}
                 onChange={(e) => setAnnualIncrement(Number(e.target.value))}
-                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
+                className="w-full h-2 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
               />
             </div>
 
             {/* Employee EPF Rate */}
             <div className="space-y-2">
-              <label className="text-xs font-bold text-slate-700 uppercase flex items-center justify-between">
+              <label className="text-xs font-bold text-[#474542] uppercase flex items-center justify-between">
                 <span>Employee Contribution</span>
                 <span className="text-emerald-600 font-extrabold">{employeeContribRate}%</span>
               </label>
@@ -224,13 +224,13 @@ export default function EPFCalculatorPage() {
                 step="1"
                 value={employeeContribRate}
                 onChange={(e) => setEmployeeContribRate(Number(e.target.value))}
-                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
+                className="w-full h-2 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
               />
             </div>
 
             {/* Interest Rate */}
             <div className="space-y-2">
-              <label className="text-xs font-bold text-slate-700 uppercase flex items-center justify-between">
+              <label className="text-xs font-bold text-[#474542] uppercase flex items-center justify-between">
                 <span>EPFO Interest Rate (%)</span>
                 <span className="text-emerald-600 font-extrabold">{interestRate}%</span>
               </label>
@@ -239,27 +239,27 @@ export default function EPFCalculatorPage() {
                 step="0.05"
                 value={interestRate}
                 onChange={(e) => setInterestRate(e.target.value === '' ? '' : Number(e.target.value))}
-                className="w-full p-3.5 rounded-2xl border border-slate-300 font-bold text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-slate-50 focus:bg-white"
+                className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] font-bold text-[#242322] focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-[#faf9f7] focus:bg-white"
               />
             </div>
           </div>
         </div>
 
         {/* Results Overview Card */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 text-white space-y-6 border border-slate-800 shadow-2xl">
+        <div className="p-6 sm:p-8 rounded-[14px] bg-[#1e1d1c] border border-[#353431] text-white space-y-6 border border-[#353431] shadow-2xl">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
             <div>
-              <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider block">
+              <span className="text-xs font-bold text-[#4ade80] uppercase tracking-wider block">
                 Total EPF Maturity Corpus at Age {retirementAge}
               </span>
-              <div className="text-4xl sm:text-5xl font-black text-emerald-300 tracking-tight mt-1">
+              <div className="text-4xl sm:text-5xl font-black text-[#4ade80] tracking-tight mt-1">
                 {formatCurrency(epfResults.totalAccumulated)}
               </div>
             </div>
             <button
               type="button"
               onClick={handleCopySummary}
-              className="px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-xs flex items-center gap-2 cursor-pointer transition-all"
+              className="px-4 py-2.5 rounded-[12px] bg-white/10 hover:bg-white/20 text-white font-extrabold text-xs flex items-center gap-2 cursor-pointer transition-all"
             >
               <Copy className="w-4 h-4" />
               <span>Copy Breakdown</span>
@@ -268,30 +268,30 @@ export default function EPFCalculatorPage() {
 
           {/* Breakdown Stats Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="p-4 bg-white/10 rounded-2xl border border-white/10">
-              <span className="text-[10px] font-bold text-slate-400 block uppercase">Total Employee Contribution</span>
-              <div className="text-2xl font-black text-rose-300 mt-1">
+            <div className="p-4 bg-white/10 rounded-[12px] border border-white/10">
+              <span className="text-[10px] font-bold text-[#d6d3ce] block uppercase">Total Employee Contribution</span>
+              <div className="text-2xl font-black text-[#fca5a5] mt-1">
                 {formatCurrency(epfResults.totalEmployeeContrib)}
               </div>
             </div>
 
-            <div className="p-4 bg-white/10 rounded-2xl border border-white/10">
-              <span className="text-[10px] font-bold text-slate-400 block uppercase">Total Employer EPF Contribution</span>
-              <div className="text-2xl font-black text-sky-300 mt-1">
+            <div className="p-4 bg-white/10 rounded-[12px] border border-white/10">
+              <span className="text-[10px] font-bold text-[#d6d3ce] block uppercase">Total Employer EPF Contribution</span>
+              <div className="text-2xl font-black text-[#d6d3ce] mt-1">
                 {formatCurrency(epfResults.totalEmployerContrib)}
               </div>
             </div>
 
-            <div className="p-4 bg-white/10 rounded-2xl border border-white/10">
-              <span className="text-[10px] font-bold text-slate-400 block uppercase">Total Interest Earned</span>
-              <div className="text-2xl font-black text-amber-300 mt-1">
+            <div className="p-4 bg-white/10 rounded-[12px] border border-white/10">
+              <span className="text-[10px] font-bold text-[#d6d3ce] block uppercase">Total Interest Earned</span>
+              <div className="text-2xl font-black text-[#fcd34d] mt-1">
                 {formatCurrency(epfResults.totalInterestEarned)}
               </div>
             </div>
           </div>
 
-          <div className="text-xs text-slate-300 bg-white/5 p-3 rounded-xl border border-white/10 flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+          <div className="text-xs text-[#d6d3ce] bg-white/5 p-3 rounded-xl border border-white/10 flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-[#4ade80] shrink-0" />
             <span>
               Employer 12% contribution is split into 3.67% EPF + 8.33% EPS (capped at ₹1,250/mo under EPFO rules).
             </span>
@@ -299,15 +299,15 @@ export default function EPFCalculatorPage() {
         </div>
 
         {/* Year-by-Year Schedule Table */}
-        <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-md space-y-4 overflow-hidden">
-          <h3 className="text-lg font-black text-slate-900 flex items-center gap-2">
+        <div className="bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-4 overflow-hidden">
+          <h3 className="text-lg font-black text-[#242322] flex items-center gap-2">
             <Calendar className="w-5 h-5 text-emerald-600" />
             <span>Yearly EPF Growth Schedule ({epfResults.tenureYears} Years)</span>
           </h3>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-100 text-slate-700 uppercase font-black border-b border-slate-200">
+              <thead className="bg-[#f5f4f1] text-[#474542] uppercase font-black border-b border-[#e6e3dd]">
                 <tr>
                   <th className="p-3">Year / Age</th>
                   <th className="p-3">Monthly Basic</th>
@@ -317,15 +317,15 @@ export default function EPFCalculatorPage() {
                   <th className="p-3 text-right">Closing Balance</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 font-mono text-slate-800">
+              <tbody className="divide-y divide-[#e6e3dd] font-mono text-[#242322]">
                 {epfResults.yearlySchedule.map((row) => (
-                  <tr key={row.year} className="hover:bg-slate-50">
-                    <td className="p-3 font-sans font-bold text-slate-900">
-                      Yr {row.year} <span className="text-[11px] text-slate-500 font-normal">({row.age} yrs)</span>
+                  <tr key={row.year} className="hover:bg-[#faf9f7]">
+                    <td className="p-3 font-sans font-bold text-[#242322]">
+                      Yr {row.year} <span className="text-[11px] text-[#5c5955] font-normal">({row.age} yrs)</span>
                     </td>
                     <td className="p-3">{formatCurrency(row.monthlyBasic)}</td>
                     <td className="p-3 text-rose-600">{formatCurrency(row.employeeContribAnnual)}</td>
-                    <td className="p-3 text-sky-600">{formatCurrency(row.employerContribAnnual)}</td>
+                    <td className="p-3 text-[#242322]">{formatCurrency(row.employerContribAnnual)}</td>
                     <td className="p-3 text-amber-600">{formatCurrency(row.interestEarnedAnnual)}</td>
                     <td className="p-3 text-right font-bold text-emerald-600">{formatCurrency(row.closingBalance)}</td>
                   </tr>

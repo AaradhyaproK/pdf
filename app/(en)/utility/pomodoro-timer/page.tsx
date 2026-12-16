@@ -25,9 +25,9 @@ type TimerMode = 'pomodoro' | 'shortBreak' | 'longBreak' | 'custom';
 
 const MODES: Record<TimerMode, { label: string; defaultMinutes: number; icon: any; color: string; ringColor: string; bg: string }> = {
   pomodoro: { label: 'Pomodoro', defaultMinutes: 25, icon: Brain, color: 'text-rose-600', ringColor: 'ring-rose-500', bg: 'bg-rose-50' },
-  shortBreak: { label: 'Short Break', defaultMinutes: 5, icon: Coffee, color: 'text-emerald-600', ringColor: 'ring-emerald-500', bg: 'bg-emerald-50' },
-  longBreak: { label: 'Long Break', defaultMinutes: 15, icon: Timer, color: 'text-blue-600', ringColor: 'ring-blue-500', bg: 'bg-blue-50' },
-  custom: { label: 'Custom', defaultMinutes: 10, icon: Settings2, color: 'text-indigo-600', ringColor: 'ring-indigo-500', bg: 'bg-indigo-50' },
+  shortBreak: { label: 'Short Break', defaultMinutes: 5, icon: Coffee, color: 'text-emerald-600', ringColor: 'ring-emerald-500', bg: 'bg-[#f0fdf4]' },
+  longBreak: { label: 'Long Break', defaultMinutes: 15, icon: Timer, color: 'text-[#b8322c]', ringColor: 'ring-[#242322]/15', bg: 'bg-[#f5f4f1]' },
+  custom: { label: 'Custom', defaultMinutes: 10, icon: Settings2, color: 'text-[#b8322c]', ringColor: 'ring-[#242322]/15', bg: 'bg-[#f5f4f1]' },
 };
 
 export default function PomodoroTimerPage() {
@@ -235,16 +235,16 @@ export default function PomodoroTimerPage() {
         className={`transition-all duration-300 relative flex flex-col justify-between select-none ${
           isFullscreen
             ? `fixed inset-0 z-[99999] w-full h-[100dvh] max-h-[100dvh] p-4 sm:p-8 overflow-hidden overscroll-none pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] transition-colors duration-300 ${
-                fsTheme === 'night' ? 'bg-slate-950 text-white' : 'bg-white text-slate-900'
+                fsTheme === 'night' ? 'bg-[#1e1d1c] text-white' : 'bg-white text-[#242322]'
               }`
-            : 'max-w-3xl mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-200/50 p-5 sm:p-10 min-h-[580px] overflow-hidden'
+            : 'max-w-3xl mx-auto bg-white rounded-[14px] border border-[#e6e3dd] shadow-xl shadow-slate-200/50 p-5 sm:p-10 min-h-[580px] overflow-hidden'
         }`}
       >
         {/* Dynamic Progress Background Layer */}
         <div
           className={`absolute bottom-0 left-0 right-0 pointer-events-none transition-all duration-1000 ease-linear ${
             isFullscreen && fsTheme === 'night'
-              ? 'opacity-10 bg-indigo-500'
+              ? 'opacity-10 bg-[#242322]'
               : `opacity-[0.08] ${modeData.bg.replace('50', '200')}`
           }`}
           style={{ height: `${progress}%` }}
@@ -257,8 +257,8 @@ export default function PomodoroTimerPage() {
             <span
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black shadow-2xs ${
                 isFullscreen && fsTheme === 'night'
-                  ? 'bg-slate-900 text-slate-200 border border-slate-800'
-                  : 'bg-slate-100 text-slate-700 border border-slate-200/80'
+                  ? 'bg-[#1e1d1c] text-[#d6d3ce] border border-[#353431]'
+                  : 'bg-[#f5f4f1] text-[#474542] border border-[#e6e3dd]'
               }`}
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
@@ -273,12 +273,12 @@ export default function PomodoroTimerPage() {
               }}
               className={`p-2 rounded-xl transition-all border ${
                 isFullscreen && fsTheme === 'night'
-                  ? 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-800'
-                  : 'bg-slate-100 hover:bg-slate-200 text-slate-600 border-slate-200/80'
+                  ? 'bg-[#1e1d1c] hover:bg-[#141413] text-[#d6d3ce] border-[#353431]'
+                  : 'bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#474542] border-[#e6e3dd]'
               }`}
               title={soundEnabled ? 'Sound Enabled' : 'Sound Muted'}
             >
-              {soundEnabled ? <Volume2 className="w-4 h-4 text-emerald-500" /> : <VolumeX className="w-4 h-4 text-slate-400" />}
+              {soundEnabled ? <Volume2 className="w-4 h-4 text-emerald-500" /> : <VolumeX className="w-4 h-4 text-[#5c5955]" />}
             </button>
           </div>
 
@@ -293,8 +293,8 @@ export default function PomodoroTimerPage() {
                 }}
                 className={`p-2 rounded-xl transition-all border cursor-pointer flex items-center gap-1.5 text-xs font-bold ${
                   fsTheme === 'night'
-                    ? 'bg-slate-900 hover:bg-slate-800 text-amber-400 border-slate-800'
-                    : 'bg-slate-100 hover:bg-slate-200 text-indigo-700 border-slate-200/80'
+                    ? 'bg-[#1e1d1c] hover:bg-[#141413] text-amber-400 border-[#353431]'
+                    : 'bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#b8322c] border-[#e6e3dd]'
                 }`}
                 title={fsTheme === 'night' ? 'Switch to Day Mode' : 'Switch to Night Mode'}
               >
@@ -305,7 +305,7 @@ export default function PomodoroTimerPage() {
                   </>
                 ) : (
                   <>
-                    <Moon className="w-4 h-4 text-indigo-600" />
+                    <Moon className="w-4 h-4 text-[#b8322c]" />
                     <span className="hidden sm:inline">Night</span>
                   </>
                 )}
@@ -317,8 +317,8 @@ export default function PomodoroTimerPage() {
               onClick={toggleFullscreen}
               className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black transition-all shadow-2xs cursor-pointer border ${
                 isFullscreen && fsTheme === 'night'
-                  ? 'bg-slate-900 hover:bg-slate-800 text-slate-200 border-slate-800'
-                  : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200/80'
+                  ? 'bg-[#1e1d1c] hover:bg-[#141413] text-[#d6d3ce] border-[#353431]'
+                  : 'bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#474542] border-[#e6e3dd]'
               }`}
               title={isFullscreen ? 'Exit Fullscreen Mode' : 'Enter Fullscreen Mode'}
             >
@@ -340,10 +340,10 @@ export default function PomodoroTimerPage() {
         {/* Mode Selector Tabs */}
         <div className="relative z-20 flex justify-center w-full my-2">
           <div
-            className={`flex flex-wrap items-center justify-center gap-1 sm:gap-2 p-1.5 rounded-2xl border transition-all ${
+            className={`flex flex-wrap items-center justify-center gap-1 sm:gap-2 p-1.5 rounded-[12px] border transition-all ${
               isFullscreen && fsTheme === 'night'
-                ? 'bg-slate-900/90 border-slate-800'
-                : 'bg-slate-100/90 border-slate-200/70 shadow-inner'
+                ? 'bg-[#1e1d1c]/90 border-[#353431]'
+                : 'bg-[#f5f4f1] border-[#e6e3dd] shadow-inner'
             }`}
           >
             {(Object.keys(MODES) as TimerMode[]).map((m) => {
@@ -356,11 +356,11 @@ export default function PomodoroTimerPage() {
                   className={`flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${
                     isSelected
                       ? isFullscreen && fsTheme === 'night'
-                        ? 'bg-indigo-600 text-white shadow-md'
-                        : 'bg-white text-slate-900 shadow-sm border border-slate-200/50'
+                        ? 'bg-[#242322] text-white shadow-md'
+                        : 'bg-white text-[#242322] shadow-sm border border-[#e6e3dd]'
                       : isFullscreen && fsTheme === 'night'
-                      ? 'text-slate-400 hover:text-white hover:bg-slate-800/80'
-                      : 'text-slate-500 hover:text-slate-800 hover:bg-slate-200/60'
+                      ? 'text-[#5c5955] hover:text-white hover:bg-[#141413]/80'
+                      : 'text-[#5c5955] hover:text-[#242322] hover:bg-[#e6e3dd]'
                   }`}
                 >
                   <Icon className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${isSelected ? (isFullscreen && fsTheme === 'night' ? 'text-white' : MODES[m].color) : ''}`} />
@@ -377,8 +377,8 @@ export default function PomodoroTimerPage() {
             <div
               className={`flex items-center gap-3 px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold ${
                 isFullscreen && fsTheme === 'night'
-                  ? 'bg-slate-900 border-slate-800 text-slate-300'
-                  : 'bg-indigo-50/70 border-indigo-100 text-indigo-950'
+                  ? 'bg-[#1e1d1c] border-[#353431] text-[#d6d3ce]'
+                  : 'bg-[#f5f4f1] border-[#e6e3dd] text-[#242322]'
               }`}
             >
               <span>Duration:</span>
@@ -390,8 +390,8 @@ export default function PomodoroTimerPage() {
                 onChange={handleCustomChange}
                 className={`w-16 px-2 py-1 rounded-lg border text-center font-black text-sm outline-none focus:ring-2 ${
                   isFullscreen && fsTheme === 'night'
-                    ? 'bg-slate-800 border-slate-700 text-white focus:ring-indigo-500'
-                    : 'bg-white border-indigo-200 text-indigo-900 focus:ring-indigo-500'
+                    ? 'bg-[#292826] border-[#353431] text-white focus:ring-[#242322]/15'
+                    : 'bg-white border-[#e6e3dd] text-[#242322] focus:ring-[#242322]/15'
                 }`}
               />
               <span>minutes</span>
@@ -418,7 +418,7 @@ export default function PomodoroTimerPage() {
             <span className={`w-2.5 h-2.5 rounded-full ${isActive ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}`} />
             <span
               className={`text-xs sm:text-sm font-bold uppercase tracking-wider ${
-                isFullscreen && fsTheme === 'night' ? 'text-slate-400' : 'text-slate-500'
+                isFullscreen && fsTheme === 'night' ? 'text-[#5c5955]' : 'text-[#5c5955]'
               }`}
             >
               {isActive ? `${modeData.label} in Progress` : 'Timer Paused'}
@@ -431,10 +431,10 @@ export default function PomodoroTimerPage() {
           {/* Reset Button */}
           <button
             onClick={resetTimer}
-            className={`p-4 sm:p-5 rounded-2xl transition-all shadow-sm active:scale-95 cursor-pointer border ${
+            className={`p-4 sm:p-5 rounded-[12px] transition-all shadow-sm active:scale-95 cursor-pointer border ${
               isFullscreen && fsTheme === 'night'
-                ? 'bg-slate-900 border-slate-800 text-slate-300 hover:bg-slate-800 hover:text-white'
-                : 'bg-white border-slate-200/90 text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                ? 'bg-[#1e1d1c] border-[#353431] text-[#d6d3ce] hover:bg-[#141413] hover:text-white'
+                : 'bg-white border-[#e6e3dd] text-[#474542] hover:bg-[#faf9f7] hover:text-[#242322]'
             }`}
             title="Reset Timer"
           >
@@ -446,9 +446,9 @@ export default function PomodoroTimerPage() {
             onClick={toggleTimer}
             className={`flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full text-white transition-all duration-300 active:scale-95 hover:scale-105 shadow-xl cursor-pointer ${
               isActive
-                ? 'bg-slate-900 hover:bg-black shadow-slate-900/30'
+                ? 'bg-[#1e1d1c] hover:bg-black shadow-slate-900/30'
                 : isFullscreen && fsTheme === 'night'
-                ? 'bg-indigo-600 hover:bg-indigo-500 shadow-indigo-600/50'
+                ? 'bg-[#242322] hover:bg-[#141413] shadow-indigo-600/50'
                 : `${modeData.color.replace('text-', 'bg-')} hover:brightness-105 shadow-md`
             }`}
             title={isActive ? 'Pause Timer' : 'Start Timer'}
@@ -465,13 +465,13 @@ export default function PomodoroTimerPage() {
         {isFullscreen && (
           <div
             className={`relative z-20 flex items-center justify-between text-[11px] font-bold pt-3 border-t ${
-              fsTheme === 'night' ? 'text-slate-500 border-slate-900' : 'text-slate-400 border-slate-100'
+              fsTheme === 'night' ? 'text-[#5c5955] border-slate-900' : 'text-[#5c5955] border-[#e6e3dd]'
             }`}
           >
             <span>FileZenith Focus Clock</span>
             <button
               onClick={toggleFullscreen}
-              className={`underline ${fsTheme === 'night' ? 'text-slate-400 hover:text-white' : 'text-slate-500 hover:text-slate-800'}`}
+              className={`underline ${fsTheme === 'night' ? 'text-[#5c5955] hover:text-white' : 'text-[#5c5955] hover:text-[#242322]'}`}
             >
               Close Fullscreen (Esc)
             </button>

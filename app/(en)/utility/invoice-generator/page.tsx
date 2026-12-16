@@ -444,22 +444,22 @@ export default function InvoiceGeneratorPage() {
       subtitle="Create professional proforma invoices, freelance tax invoices, and HRA rent receipts for free. 100% free with instant clean vector PDF download—no account or login required."
       badgeText="Zero Sign-Up Proforma & Invoice Maker"
     >
-      <div className="space-y-6 text-slate-800">
+      <div className="space-y-6 text-[#242322]">
         {/* Banner */}
-        <div className="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-start gap-3">
-          <ShieldCheck className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
-          <div className="text-xs text-indigo-950 space-y-1">
+        <div className="p-4 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] flex items-start gap-3">
+          <ShieldCheck className="w-5 h-5 text-[#b8322c] shrink-0 mt-0.5" />
+          <div className="text-xs text-[#242322] space-y-1">
             <p className="font-bold">
               100% Free, Private &amp; Zero Sign-Up Required
             </p>
-            <p className="text-indigo-800 leading-relaxed">
+            <p className="text-[#242322] leading-relaxed">
               Unlike accounting SaaS tools that lock your files behind paywalls and email gates, FileZenith renders your PDF directly in your browser. Your financial numbers and client details remain completely private on your machine.
             </p>
           </div>
         </div>
 
         {/* Mode Selector */}
-        <div className="bg-white p-3 sm:p-4 rounded-3xl border border-slate-200 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div className="bg-white p-3 sm:p-4 rounded-[14px] border border-[#e6e3dd] shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <button
             onClick={() => {
               setDocType('invoice');
@@ -467,10 +467,10 @@ export default function InvoiceGeneratorPage() {
                 setInvoiceNumber(`INV-${new Date().getFullYear()}-001`);
               }
             }}
-            className={`py-3 px-4 rounded-2xl border text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-2 ${
+            className={`py-3 px-4 rounded-[12px] border text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-2 ${
               docType === 'invoice'
-                ? 'border-indigo-600 bg-indigo-50/80 text-indigo-900 shadow-xs ring-1 ring-indigo-500/20'
-                : 'border-slate-200 hover:border-slate-300 text-slate-600'
+                ? 'border-[#242322] bg-[#f5f4f1] text-[#242322] shadow-xs ring-1 ring-[#242322]/15'
+                : 'border-[#e6e3dd] hover:border-[#d6d2ca] text-[#474542]'
             }`}
           >
             <FileText className="w-4 h-4" />
@@ -484,10 +484,10 @@ export default function InvoiceGeneratorPage() {
                 setInvoiceNumber(`PI-${new Date().getFullYear()}-001`);
               }
             }}
-            className={`py-3 px-4 rounded-2xl border text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-2 ${
+            className={`py-3 px-4 rounded-[12px] border text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-2 ${
               docType === 'proforma'
-                ? 'border-emerald-600 bg-emerald-50/80 text-emerald-900 shadow-xs ring-1 ring-emerald-500/20'
-                : 'border-slate-200 hover:border-slate-300 text-slate-600'
+                ? 'border-emerald-600 bg-[#f0fdf4] text-[#15803d] shadow-xs ring-1 ring-emerald-500/20'
+                : 'border-[#e6e3dd] hover:border-[#d6d2ca] text-[#474542]'
             }`}
           >
             <Receipt className="w-4 h-4" />
@@ -496,10 +496,10 @@ export default function InvoiceGeneratorPage() {
 
           <button
             onClick={() => setDocType('rent-receipt')}
-            className={`py-3 px-4 rounded-2xl border text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-2 ${
+            className={`py-3 px-4 rounded-[12px] border text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-2 ${
               docType === 'rent-receipt'
-                ? 'border-indigo-600 bg-indigo-50/80 text-indigo-900 shadow-xs ring-1 ring-indigo-500/20'
-                : 'border-slate-200 hover:border-slate-300 text-slate-600'
+                ? 'border-[#242322] bg-[#f5f4f1] text-[#242322] shadow-xs ring-1 ring-[#242322]/15'
+                : 'border-[#e6e3dd] hover:border-[#d6d2ca] text-[#474542]'
             }`}
           >
             <Home className="w-4 h-4" />
@@ -509,11 +509,11 @@ export default function InvoiceGeneratorPage() {
 
         {/* Proforma Meaning & Guidance Banner */}
         {docType === 'proforma' && (
-          <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 flex items-start gap-3">
+          <div className="p-4 rounded-[12px] bg-[#f0fdf4] border border-[#bbf7d0] flex items-start gap-3">
             <Sparkles className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-            <div className="text-xs text-emerald-950 space-y-1">
+            <div className="text-xs text-[#15803d] space-y-1">
               <p className="font-bold">What is a Proforma Invoice? (Meaning &amp; Usage)</p>
-              <p className="text-emerald-800 leading-relaxed">
+              <p className="text-[#15803d] leading-relaxed">
                 A proforma invoice is a preliminary quotation or estimated bill sent to a buyer prior to shipment or work delivery. It details line items, estimated pricing, and terms so your customer can approve purchase orders, release advance milestone payments, or clear import customs. It is <strong>not a legally binding tax demand</strong>; once confirmed, issue a final <strong>Tax Invoice</strong>.
               </p>
             </div>
@@ -524,75 +524,75 @@ export default function InvoiceGeneratorPage() {
         {docType === 'invoice' || docType === 'proforma' ? (
           <div className="space-y-5">
             {/* Header / Parties */}
-            <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
+            <div className="bg-white p-5 rounded-[14px] border border-[#e6e3dd] shadow-sm grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
               <div className="space-y-3">
-                <div className="font-black text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                  <User className="w-3.5 h-3.5 text-indigo-600" />
+                <div className="font-black text-[#242322] uppercase tracking-wider flex items-center gap-1.5">
+                  <User className="w-3.5 h-3.5 text-[#b8322c]" />
                   Your Business / Freelancer Info
                 </div>
                 <div>
-                  <label className="text-[11px] text-slate-500 block mb-1">Company / Your Name</label>
+                  <label className="text-[11px] text-[#5c5955] block mb-1">Company / Your Name</label>
                   <input
                     type="text"
                     value={fromName}
                     onChange={(e) => setFromName(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-slate-300 font-bold text-slate-900 focus:outline-indigo-600"
+                    className="w-full p-2.5 rounded-xl border border-[#d6d2ca] font-bold text-[#242322] focus:outline-indigo-600"
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] text-slate-500 block mb-1">Email / Phone</label>
+                  <label className="text-[11px] text-[#5c5955] block mb-1">Email / Phone</label>
                   <input
                     type="text"
                     value={fromEmail}
                     onChange={(e) => setFromEmail(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-slate-300 font-medium text-slate-900 focus:outline-indigo-600"
+                    className="w-full p-2.5 rounded-xl border border-[#d6d2ca] font-medium text-[#242322] focus:outline-indigo-600"
                   />
                 </div>
               </div>
 
               <div className="space-y-3">
-                <div className="font-black text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                  <Building className="w-3.5 h-3.5 text-indigo-600" />
+                <div className="font-black text-[#242322] uppercase tracking-wider flex items-center gap-1.5">
+                  <Building className="w-3.5 h-3.5 text-[#b8322c]" />
                   Client / Billed To Info
                 </div>
                 <div>
-                  <label className="text-[11px] text-slate-500 block mb-1">Client / Company Name</label>
+                  <label className="text-[11px] text-[#5c5955] block mb-1">Client / Company Name</label>
                   <input
                     type="text"
                     value={toName}
                     onChange={(e) => setToName(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-slate-300 font-bold text-slate-900 focus:outline-indigo-600"
+                    className="w-full p-2.5 rounded-xl border border-[#d6d2ca] font-bold text-[#242322] focus:outline-indigo-600"
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] text-slate-500 block mb-1">Client Email / Billing Address</label>
+                  <label className="text-[11px] text-[#5c5955] block mb-1">Client Email / Billing Address</label>
                   <input
                     type="text"
                     value={toEmail}
                     onChange={(e) => setToEmail(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-slate-300 font-medium text-slate-900 focus:outline-indigo-600"
+                    className="w-full p-2.5 rounded-xl border border-[#d6d2ca] font-medium text-[#242322] focus:outline-indigo-600"
                   />
                 </div>
               </div>
             </div>
 
             {/* Dates & Meta */}
-            <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+            <div className="bg-white p-5 rounded-[14px] border border-[#e6e3dd] shadow-sm grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
               <div>
-                <label className="text-[11px] text-slate-500 block mb-1">Invoice Number</label>
+                <label className="text-[11px] text-[#5c5955] block mb-1">Invoice Number</label>
                 <input
                   type="text"
                   value={invoiceNumber}
                   onChange={(e) => setInvoiceNumber(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-slate-300 font-bold text-slate-900"
+                  className="w-full p-2.5 rounded-xl border border-[#d6d2ca] font-bold text-[#242322]"
                 />
               </div>
               <div>
-                <label className="text-[11px] text-slate-500 block mb-1">Currency Symbol</label>
+                <label className="text-[11px] text-[#5c5955] block mb-1">Currency Symbol</label>
                 <select
                   value={currency}
                   onChange={(e) => setCurrency(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-slate-300 font-bold text-slate-900"
+                  className="w-full p-2.5 rounded-xl border border-[#d6d2ca] font-bold text-[#242322]"
                 >
                   <option value="$">USD ($)</option>
                   <option value="₹">INR (₹)</option>
@@ -602,34 +602,34 @@ export default function InvoiceGeneratorPage() {
                 </select>
               </div>
               <div>
-                <label className="text-[11px] text-slate-500 block mb-1">Issue Date</label>
+                <label className="text-[11px] text-[#5c5955] block mb-1">Issue Date</label>
                 <input
                   type="date"
                   value={invoiceDate}
                   onChange={(e) => setInvoiceDate(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-slate-300 font-bold text-slate-900"
+                  className="w-full p-2.5 rounded-xl border border-[#d6d2ca] font-bold text-[#242322]"
                 />
               </div>
               <div>
-                <label className="text-[11px] text-slate-500 block mb-1">Payment Due Date</label>
+                <label className="text-[11px] text-[#5c5955] block mb-1">Payment Due Date</label>
                 <input
                   type="date"
                   value={dueDate}
                   onChange={(e) => setDueDate(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-slate-300 font-bold text-slate-900"
+                  className="w-full p-2.5 rounded-xl border border-[#d6d2ca] font-bold text-[#242322]"
                 />
               </div>
             </div>
 
             {/* Line Items */}
-            <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-4 text-xs">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <div className="font-black text-slate-900 uppercase tracking-wider">
+            <div className="bg-white p-5 rounded-[14px] border border-[#e6e3dd] shadow-sm space-y-4 text-xs">
+              <div className="flex items-center justify-between border-b border-[#e6e3dd] pb-3">
+                <div className="font-black text-[#242322] uppercase tracking-wider">
                   Invoice Line Items &amp; Services:
                 </div>
                 <button
                   onClick={addItem}
-                  className="text-xs font-bold text-indigo-600 hover:underline flex items-center gap-1"
+                  className="text-xs font-bold text-[#b8322c] hover:underline flex items-center gap-1"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add Line Item
@@ -640,38 +640,38 @@ export default function InvoiceGeneratorPage() {
                 {items.map((item) => (
                   <div
                     key={item.id}
-                    className="grid grid-cols-12 gap-3 items-center p-3 rounded-2xl bg-slate-50 border border-slate-200"
+                    className="grid grid-cols-12 gap-3 items-center p-3 rounded-[12px] bg-[#faf9f7] border border-[#e6e3dd]"
                   >
                     <div className="col-span-12 sm:col-span-6">
-                      <label className="text-[10px] text-slate-500 block mb-0.5">Description</label>
+                      <label className="text-[10px] text-[#5c5955] block mb-0.5">Description</label>
                       <input
                         type="text"
                         value={item.description}
                         onChange={(e) => updateItem(item.id, 'description', e.target.value)}
-                        className="w-full p-2 rounded-lg border border-slate-300 bg-white font-medium text-slate-900"
+                        className="w-full p-2 rounded-lg border border-[#d6d2ca] bg-white font-medium text-[#242322]"
                       />
                     </div>
                     <div className="col-span-4 sm:col-span-2">
-                      <label className="text-[10px] text-slate-500 block mb-0.5">Quantity / Hrs</label>
+                      <label className="text-[10px] text-[#5c5955] block mb-0.5">Quantity / Hrs</label>
                       <input
                         type="number"
                         min={1}
                         value={item.quantity}
                         onChange={(e) => updateItem(item.id, 'quantity', Number(e.target.value))}
-                        className="w-full p-2 rounded-lg border border-slate-300 bg-white font-bold text-slate-900"
+                        className="w-full p-2 rounded-lg border border-[#d6d2ca] bg-white font-bold text-[#242322]"
                       />
                     </div>
                     <div className="col-span-4 sm:col-span-2">
-                      <label className="text-[10px] text-slate-500 block mb-0.5">Rate ({currency})</label>
+                      <label className="text-[10px] text-[#5c5955] block mb-0.5">Rate ({currency})</label>
                       <input
                         type="number"
                         value={item.rate}
                         onChange={(e) => updateItem(item.id, 'rate', Number(e.target.value))}
-                        className="w-full p-2 rounded-lg border border-slate-300 bg-white font-bold text-slate-900"
+                        className="w-full p-2 rounded-lg border border-[#d6d2ca] bg-white font-bold text-[#242322]"
                       />
                     </div>
                     <div className="col-span-4 sm:col-span-2 flex items-center justify-between pt-3 sm:pt-0">
-                      <span className="font-bold text-slate-900">
+                      <span className="font-bold text-[#242322]">
                         {currency}
                         {(item.quantity * item.rate).toLocaleString()}
                       </span>
@@ -689,36 +689,36 @@ export default function InvoiceGeneratorPage() {
               </div>
 
               {/* Summary & Tax */}
-              <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-end sm:justify-between gap-4">
+              <div className="pt-4 border-t border-[#e6e3dd] flex flex-col sm:flex-row items-end sm:justify-between gap-4">
                 <div className="w-full sm:w-auto flex items-center gap-2">
-                  <label className="text-xs font-bold text-slate-700">Tax / GST Rate:</label>
+                  <label className="text-xs font-bold text-[#474542]">Tax / GST Rate:</label>
                   <input
                     type="number"
                     min={0}
                     max={100}
                     value={taxRate}
                     onChange={(e) => setTaxRate(Number(e.target.value))}
-                    className="w-16 p-2 rounded-lg border border-slate-300 font-bold text-center"
+                    className="w-16 p-2 rounded-lg border border-[#d6d2ca] font-bold text-center"
                   />
-                  <span className="text-xs text-slate-500">%</span>
+                  <span className="text-xs text-[#5c5955]">%</span>
                 </div>
 
                 <div className="w-full sm:w-64 space-y-1.5 text-xs text-right">
-                  <div className="flex justify-between text-slate-500">
+                  <div className="flex justify-between text-[#5c5955]">
                     <span>Subtotal:</span>
-                    <span className="font-bold text-slate-800">
+                    <span className="font-bold text-[#242322]">
                       {currency}
                       {subtotal.toLocaleString()}
                     </span>
                   </div>
-                  <div className="flex justify-between text-slate-500">
+                  <div className="flex justify-between text-[#5c5955]">
                     <span>Tax ({taxRate}%):</span>
-                    <span className="font-bold text-slate-800">
+                    <span className="font-bold text-[#242322]">
                       {currency}
                       {taxAmount.toLocaleString()}
                     </span>
                   </div>
-                  <div className="flex justify-between font-black text-sm text-indigo-700 pt-1 border-t border-slate-200">
+                  <div className="flex justify-between font-black text-sm text-[#b8322c] pt-1 border-t border-[#e6e3dd]">
                     <span>Total Due:</span>
                     <span>
                       {currency}
@@ -731,71 +731,71 @@ export default function InvoiceGeneratorPage() {
           </div>
         ) : (
           /* HRA Rent Receipt Form */
-          <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-4 text-xs">
-            <div className="font-black text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-3">
-              <Home className="w-4 h-4 text-indigo-600" />
+          <div className="bg-white p-5 rounded-[14px] border border-[#e6e3dd] shadow-sm space-y-4 text-xs">
+            <div className="font-black text-[#242322] uppercase tracking-wider flex items-center gap-2 border-b border-[#e6e3dd] pb-3">
+              <Home className="w-4 h-4 text-[#b8322c]" />
               <span>HRA Rent Receipt Particulars (Section 10(13A))</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-[11px] text-slate-500 block mb-1">Tenant Name (Employee)</label>
+                <label className="text-[11px] text-[#5c5955] block mb-1">Tenant Name (Employee)</label>
                 <input
                   type="text"
                   value={tenantName}
                   onChange={(e) => setTenantName(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-slate-300 font-bold text-slate-900"
+                  className="w-full p-2.5 rounded-xl border border-[#d6d2ca] font-bold text-[#242322]"
                 />
               </div>
 
               <div>
-                <label className="text-[11px] text-slate-500 block mb-1">Landlord Name (Property Owner)</label>
+                <label className="text-[11px] text-[#5c5955] block mb-1">Landlord Name (Property Owner)</label>
                 <input
                   type="text"
                   value={landlordName}
                   onChange={(e) => setLandlordName(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-slate-300 font-bold text-slate-900"
+                  className="w-full p-2.5 rounded-xl border border-[#d6d2ca] font-bold text-[#242322]"
                 />
               </div>
 
               <div>
-                <label className="text-[11px] text-slate-500 block mb-1">Landlord PAN Number (Mandatory if &gt; ₹1L/yr)</label>
+                <label className="text-[11px] text-[#5c5955] block mb-1">Landlord PAN Number (Mandatory if &gt; ₹1L/yr)</label>
                 <input
                   type="text"
                   value={landlordPan}
                   onChange={(e) => setLandlordPan(e.target.value.toUpperCase())}
-                  className="w-full p-2.5 rounded-xl border border-slate-300 font-mono font-bold text-slate-900"
+                  className="w-full p-2.5 rounded-xl border border-[#d6d2ca] font-mono font-bold text-[#242322]"
                 />
               </div>
 
               <div>
-                <label className="text-[11px] text-slate-500 block mb-1">Monthly Rent Paid (₹)</label>
+                <label className="text-[11px] text-[#5c5955] block mb-1">Monthly Rent Paid (₹)</label>
                 <input
                   type="number"
                   value={rentAmount}
                   onChange={(e) => setRentAmount(Number(e.target.value))}
-                  className="w-full p-2.5 rounded-xl border border-slate-300 font-bold text-slate-900"
+                  className="w-full p-2.5 rounded-xl border border-[#d6d2ca] font-bold text-[#242322]"
                 />
               </div>
 
               <div>
-                <label className="text-[11px] text-slate-500 block mb-1">Rental Month / Period</label>
+                <label className="text-[11px] text-[#5c5955] block mb-1">Rental Month / Period</label>
                 <input
                   type="text"
                   value={rentMonth}
                   onChange={(e) => setRentMonth(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-slate-300 font-bold text-slate-900"
+                  className="w-full p-2.5 rounded-xl border border-[#d6d2ca] font-bold text-[#242322]"
                   placeholder="e.g. October 2026"
                 />
               </div>
 
               <div>
-                <label className="text-[11px] text-slate-500 block mb-1">Rented House Address</label>
+                <label className="text-[11px] text-[#5c5955] block mb-1">Rented House Address</label>
                 <input
                   type="text"
                   value={propertyAddress}
                   onChange={(e) => setPropertyAddress(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-slate-300 font-medium text-slate-900"
+                  className="w-full p-2.5 rounded-xl border border-[#d6d2ca] font-medium text-[#242322]"
                 />
               </div>
             </div>
@@ -807,7 +807,7 @@ export default function InvoiceGeneratorPage() {
           <button
             onClick={handleGeneratePDF}
             disabled={isGenerating}
-            className="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            className="w-full py-4 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-black text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
             <Download className="w-4 h-4" />
             {isGenerating
@@ -823,13 +823,13 @@ export default function InvoiceGeneratorPage() {
         </div>
 
         {/* E-Invoice & Compliance Hub */}
-        <div className="bg-slate-50 border border-slate-200 rounded-3xl p-5 sm:p-6 space-y-4">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+        <div className="bg-[#faf9f7] border border-[#e6e3dd] rounded-[14px] p-5 sm:p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-[#e6e3dd] pb-4">
             <div>
-              <h3 className="text-sm font-black text-slate-900">
+              <h3 className="text-sm font-black text-[#242322]">
                 GST E-Invoice Rules &amp; Official Portal Access (einvoice1.gst.gov.in)
               </h3>
-              <p className="text-xs text-slate-600 mt-0.5">
+              <p className="text-xs text-[#474542] mt-0.5">
                 Understand invoice meanings and statutory requirements for B2B e-invoicing and E-Way bills.
               </p>
             </div>
@@ -837,7 +837,7 @@ export default function InvoiceGeneratorPage() {
               href="https://einvoice1.gst.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shrink-0 transition"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1e1d1c] hover:bg-[#141413] text-white font-bold text-xs shrink-0 transition"
             >
               <span>E-Invoice Portal Login</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -845,23 +845,23 @@ export default function InvoiceGeneratorPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-            <div className="p-3.5 rounded-2xl bg-white border border-slate-200 space-y-1">
-              <p className="font-black text-slate-900">1. Invoice Meaning</p>
-              <p className="text-slate-600 text-[11px] leading-relaxed">
+            <div className="p-3.5 rounded-[12px] bg-white border border-[#e6e3dd] space-y-1">
+              <p className="font-black text-[#242322]">1. Invoice Meaning</p>
+              <p className="text-[#474542] text-[11px] leading-relaxed">
                 A commercial document detailing products, quantities, and agreed prices. Tax invoices are legal demands for payment; proforma invoices are advance estimates.
               </p>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-white border border-slate-200 space-y-1">
-              <p className="font-black text-slate-900">2. E-Invoice Portal (IRP)</p>
-              <p className="text-slate-600 text-[11px] leading-relaxed">
+            <div className="p-3.5 rounded-[12px] bg-white border border-[#e6e3dd] space-y-1">
+              <p className="font-black text-[#242322]">2. E-Invoice Portal (IRP)</p>
+              <p className="text-[#474542] text-[11px] leading-relaxed">
                 Under GST, businesses exceeding ₹5 Cr turnover must report B2B invoices to the Invoice Registration Portal (einvoice1.gst.gov.in) to generate a unique 64-character IRN and QR code.
               </p>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-white border border-slate-200 space-y-1">
-              <p className="font-black text-slate-900">3. E-Way Bill Auto-Generation</p>
-              <p className="text-slate-600 text-[11px] leading-relaxed">
+            <div className="p-3.5 rounded-[12px] bg-white border border-[#e6e3dd] space-y-1">
+              <p className="font-black text-[#242322]">3. E-Way Bill Auto-Generation</p>
+              <p className="text-[#474542] text-[11px] leading-relaxed">
                 When you register an e-invoice with transport details (vehicle number), Part A and Part B of the E-Way bill are generated simultaneously.
               </p>
             </div>

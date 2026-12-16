@@ -68,8 +68,8 @@ const KNOWLEDGE_CLUSTERS = [
     title: 'Govt Exam & Identity Portal Specs',
     description: 'Official photo, signature, and document size criteria for central and state recruitment portals.',
     icon: GraduationCap,
-    badgeColor: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-    iconBg: 'bg-indigo-50 text-indigo-600',
+    badgeColor: 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]',
+    iconBg: 'bg-[#f5f4f1] text-[#242322]',
     guides: [
       { slug: 'ssc-gd-constable-photo-signature-resizer-guide-2026', title: 'SSC GD Constable & CGL Photo/Signature Rules 2026-27', readTime: '7 min' },
       { slug: 'pan-card-photo-and-signature-size-guidelines-2026', title: 'PAN Card Photo & Signature Size Rules (213x213 px 300 DPI)', readTime: '6 min' },
@@ -85,8 +85,8 @@ const KNOWLEDGE_CLUSTERS = [
     title: 'PDF Document Optimization & Editing',
     description: 'Master in-browser PDF compression, document merging, password removal, and OCR conversions.',
     icon: FileText,
-    badgeColor: 'bg-rose-50 text-rose-700 border-rose-200',
-    iconBg: 'bg-rose-50 text-rose-600',
+    badgeColor: 'bg-[#fdf2f2] text-[#b8322c] border-[#f5d0ce]',
+    iconBg: 'bg-[#fdf2f2] text-[#b8322c]',
     guides: [
       { slug: 'how-to-compress-pdf-to-200kb-online', title: 'How to Compress PDF to 200KB Online (Without Blurry Text)', readTime: '6 min' },
       { slug: 'how-to-compress-pdf-to-100kb-without-losing-quality', title: 'Compress PDF to 100KB Without Quality or Text Blur', readTime: '5 min' },
@@ -102,8 +102,8 @@ const KNOWLEDGE_CLUSTERS = [
     title: 'Image Compression & Conversion',
     description: 'Learn binary-search compression, modern format conversions (WebP, HEIC), and background erasing.',
     icon: ImageIcon,
-    badgeColor: 'bg-sky-50 text-sky-700 border-sky-200',
-    iconBg: 'bg-sky-50 text-sky-600',
+    badgeColor: 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]',
+    iconBg: 'bg-[#f5f4f1] text-[#242322]',
     guides: [
       { slug: 'how-to-compress-image-to-20kb', title: 'How to Compress Image to 20KB for Signature & Photo Uploads', readTime: '5 min' },
       { slug: 'how-to-compress-image-to-50kb', title: 'How to Compress Image to 50KB Without Losing Face Clarity', readTime: '5 min' },
@@ -118,8 +118,8 @@ const KNOWLEDGE_CLUSTERS = [
     title: 'Financial & Everyday Calculators',
     description: 'In-depth calculation formulas and guides for tax planning, loan interest, salary breakups, and tariffs.',
     icon: Calculator,
-    badgeColor: 'bg-amber-50 text-amber-700 border-amber-200',
-    iconBg: 'bg-amber-50 text-amber-600',
+    badgeColor: 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]',
+    iconBg: 'bg-[#f5f4f1] text-[#242322]',
     guides: [
       { slug: 'old-vs-new-tax-regime-calculator-guide', title: 'Old vs New Tax Regime: Which Is Better for FY 2026-27?', readTime: '8 min' },
       { slug: 'hra-rent-receipt-format-income-tax-exemption-guide', title: 'HRA Rent Receipt Format & Tax Exemption Guide (Sec 10(13A))', readTime: '7 min' },
@@ -183,7 +183,7 @@ export function HomepageKnowledgeHub() {
                     className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200"
                   />
                   <div className="absolute top-2.5 left-2.5">
-                    <span className="text-[11px] font-medium bg-[#111111] text-white px-2.5 py-0.5 rounded-full">
+                    <span className="text-[11px] font-mono bg-[#1e1d1c] text-white px-2.5 py-0.5 rounded-[5px]">
                       {post.badge}
                     </span>
                   </div>
@@ -191,16 +191,16 @@ export function HomepageKnowledgeHub() {
 
                 <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between text-xs font-medium text-[#4b5563]">
-                      <span className="text-[#111111] font-semibold">{post.category}</span>
+                    <div className="flex items-center justify-between text-xs font-medium text-[#474542]">
+                      <span className="text-[#b8322c] font-mono text-[11px] uppercase">{post.category}</span>
                       <span>{post.readTime}</span>
                     </div>
 
-                    <h4 className="text-sm font-semibold text-[#111111] group-hover:underline leading-snug line-clamp-2">
+                    <h4 className="text-sm font-semibold text-[#242322] group-hover:underline leading-snug line-clamp-2">
                       <a href={`/blog/${post.slug}`}>{post.title}</a>
                     </h4>
 
-                    <p className="text-xs text-[#4b5563] leading-relaxed line-clamp-2">
+                    <p className="text-xs text-[#474542] leading-relaxed line-clamp-2">
                       {typeof post.desc === 'string' && post.desc.includes('₹')
                         ? post.desc.split('₹').map((part, idx, arr) =>
                             idx < arr.length - 1 ? <span key={idx}>{part}<span className="inr-sym">₹</span></span> : part
@@ -209,11 +209,11 @@ export function HomepageKnowledgeHub() {
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-[#f3f4f6] flex items-center justify-between text-xs">
-                    <span className="text-[#6b7280]">{post.updatedDate}</span>
+                  <div className="pt-3 border-t border-[#e6e3dd] flex items-center justify-between text-xs">
+                    <span className="text-[#5c5955]">{post.updatedDate}</span>
                     <a
                       href={`/blog/${post.slug}`}
-                      className="font-semibold text-[#111111] hover:underline"
+                      className="font-semibold text-[#242322] hover:underline"
                     >
                       Read →
                     </a>
@@ -228,15 +228,15 @@ export function HomepageKnowledgeHub() {
         <div className="pt-4 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 className="fz-display text-lg sm:text-xl text-[#111111]">
+              <h3 className="fz-display text-lg sm:text-xl text-[#242322]">
                 Browse Complete Guides Library by Domain
               </h3>
-              <p className="text-xs sm:text-sm text-[#4b5563]">
+              <p className="text-xs sm:text-sm text-[#474542]">
                 Direct access to all {TOTAL_GUIDES_COUNT} specialized articles, regulatory specifications, and technical manuals.
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#111111] border border-[#e5e7eb] text-xs font-medium w-fit">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#10b981]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-white text-[#242322] border border-[#e6e3dd] text-xs font-medium w-fit">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" aria-hidden="true" />
               100% Free • Primary Sources Cited
             </span>
           </div>
@@ -248,20 +248,20 @@ export function HomepageKnowledgeHub() {
                 <div key={cluster.id} className="fz-kh-cluster">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <div className="p-2 rounded-[8px] bg-[#f5f5f5] border border-[#e5e7eb] text-[#111111]">
+                      <div className="p-2 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322]">
                         <Icon className="w-4 h-4" aria-hidden="true" />
                       </div>
-                      <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#f5f5f5] border border-[#e5e7eb] text-[#111111]">
+                      <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-[5px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#474542]">
                         {cluster.guides.length} Guides
                       </span>
                     </div>
 
                     <div>
-                      <h4 className="text-sm font-semibold text-[#111111] leading-snug">{cluster.title}</h4>
-                      <p className="text-xs text-[#4b5563] leading-relaxed mt-1">{cluster.description}</p>
+                      <h4 className="text-sm font-semibold text-[#242322] leading-snug">{cluster.title}</h4>
+                      <p className="text-xs text-[#474542] leading-relaxed mt-1">{cluster.description}</p>
                     </div>
 
-                    <ul className="space-y-2 pt-2 border-t border-[#f3f4f6]">
+                    <ul className="space-y-2 pt-2 border-t border-[#e6e3dd]">
                       {cluster.guides.map((guide) => (
                         <li key={guide.slug}>
                           <a href={`/blog/${guide.slug}`}>{guide.title}</a>
@@ -270,11 +270,11 @@ export function HomepageKnowledgeHub() {
                     </ul>
                   </div>
 
-                  <div className="pt-2 border-t border-[#f3f4f6]">
+                  <div className="pt-2 border-t border-[#e6e3dd]">
                     <Link
                       prefetch={false}
                       href="/blog"
-                      className="text-xs font-semibold text-[#111111] hover:underline flex items-center justify-between"
+                      className="text-xs font-semibold text-[#242322] hover:underline flex items-center justify-between"
                     >
                       <span>Explore this cluster</span>
                       <span>→</span>

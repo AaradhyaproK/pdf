@@ -222,7 +222,7 @@ export default function CompressPDFTo100KBPage() {
             <a
               href={downloadUrl}
               download={`compressed_${targetKB}kb_${files[0]?.file.name || 'document.pdf'}`}
-              className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm sm:text-base rounded-2xl shadow-md transition-all flex items-center justify-center gap-2"
+              className="w-full py-3.5 bg-[#242322] hover:bg-[#141413] text-white font-black text-sm sm:text-base rounded-[12px] shadow-md transition-all flex items-center justify-center gap-2"
             >
               <Download className="w-5 h-5" />
               Download Compressed PDF ({formatBytes(resultInfo.compSize)})

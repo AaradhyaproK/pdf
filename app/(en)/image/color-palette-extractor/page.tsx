@@ -250,12 +250,12 @@ export default function ColorPaletteExtractorPage() {
         
         {/* Upload Area */}
         {!imageSrc && (
-          <div className="bg-white p-8 md:p-12 rounded-3xl border-2 border-dashed border-slate-200 hover:border-indigo-400 transition-colors shadow-sm text-center flex flex-col items-center justify-center min-h-[400px]">
-            <div className="w-20 h-20 bg-indigo-50 text-indigo-500 rounded-full flex items-center justify-center mb-6">
+          <div className="bg-white p-8 md:p-12 rounded-[14px] border-2 border-dashed border-[#e6e3dd] hover:border-[#242322] transition-colors shadow-sm text-center flex flex-col items-center justify-center min-h-[400px]">
+            <div className="w-20 h-20 bg-[#f5f4f1] text-[#b8322c] rounded-full flex items-center justify-center mb-6">
               <Palette className="w-10 h-10" />
             </div>
-            <h3 className="text-2xl font-black text-slate-800 mb-2">Upload Image to Extract Colors</h3>
-            <p className="text-slate-500 font-medium mb-8 max-w-md">
+            <h3 className="text-2xl font-black text-[#242322] mb-2">Upload Image to Extract Colors</h3>
+            <p className="text-[#5c5955] font-medium mb-8 max-w-md">
               Drop an image here or browse your files. We'll automatically generate a beautiful color palette based on its contents.
             </p>
             <input
@@ -267,7 +267,7 @@ export default function ColorPaletteExtractorPage() {
             />
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="px-8 py-3.5 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-500/30 transition-all active:scale-95 flex items-center gap-2"
+              className="px-8 py-3.5 bg-[#242322] text-white font-bold rounded-xl hover:bg-[#141413] hover:shadow-lg hover: transition-all active:scale-95 flex items-center gap-2"
             >
               <Upload className="w-5 h-5" />
               Browse Image
@@ -275,14 +275,14 @@ export default function ColorPaletteExtractorPage() {
 
             {/* Native Eyedropper CTA (if supported and no image uploaded yet) */}
             {isClient && 'EyeDropper' in window && (
-              <div className="mt-12 max-w-md w-full bg-slate-50 p-6 rounded-2xl border border-slate-200">
-                <h4 className="font-bold text-slate-700 mb-2 flex items-center justify-center gap-2">
-                  <Droplet className="w-5 h-5 text-indigo-500" />
+              <div className="mt-12 max-w-md w-full bg-[#faf9f7] p-6 rounded-[12px] border border-[#e6e3dd]">
+                <h4 className="font-bold text-[#474542] mb-2 flex items-center justify-center gap-2">
+                  <Droplet className="w-5 h-5 text-[#b8322c]" />
                   Or pick from anywhere on your screen
                 </h4>
                 <button
                   onClick={pickWithEyeDropper}
-                  className="w-full mt-4 px-6 py-3 bg-white text-indigo-600 font-bold rounded-xl border-2 border-indigo-100 hover:border-indigo-300 shadow-sm transition-all flex items-center justify-center gap-2"
+                  className="w-full mt-4 px-6 py-3 bg-white text-[#b8322c] font-bold rounded-xl border-2 border-[#e6e3dd] hover:border-[#242322] shadow-sm transition-all flex items-center justify-center gap-2"
                 >
                   <Eye className="w-5 h-5" />
                   Open Native EyeDropper
@@ -298,21 +298,21 @@ export default function ColorPaletteExtractorPage() {
             
             {/* Left Column: Image & Picker */}
             <div className="w-full lg:w-1/2 xl:w-3/5 space-y-6">
-              <div className="bg-white p-4 md:p-6 rounded-3xl border border-slate-200 shadow-sm relative group overflow-hidden">
+              <div className="bg-white p-4 md:p-6 rounded-[14px] border border-[#e6e3dd] shadow-sm relative group overflow-hidden">
                 <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-                  <h3 className="font-bold text-slate-800 flex items-center gap-2">
-                    <Eye className="w-5 h-5 text-indigo-500" />
+                  <h3 className="font-bold text-[#242322] flex items-center gap-2">
+                    <Eye className="w-5 h-5 text-[#b8322c]" />
                     Color Picker
                   </h3>
                   <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
-                      <button onClick={() => setZoom(z => Math.max(1, z - 0.5))} className="p-1.5 hover:bg-white rounded-lg shadow-sm text-slate-600 transition-all" title="Zoom Out">
+                    <div className="flex items-center gap-1 bg-[#f5f4f1] p-1 rounded-xl">
+                      <button onClick={() => setZoom(z => Math.max(1, z - 0.5))} className="p-1.5 hover:bg-white rounded-lg shadow-sm text-[#474542] transition-all" title="Zoom Out">
                         <ZoomOut className="w-4 h-4" />
                       </button>
-                      <button onClick={() => setZoom(1)} className="p-1.5 hover:bg-white rounded-lg shadow-sm text-slate-600 transition-all font-mono text-xs font-bold w-10 text-center" title="Reset Zoom">
+                      <button onClick={() => setZoom(1)} className="p-1.5 hover:bg-white rounded-lg shadow-sm text-[#474542] transition-all font-mono text-xs font-bold w-10 text-center" title="Reset Zoom">
                         {Math.round(zoom * 100)}%
                       </button>
-                      <button onClick={() => setZoom(z => Math.min(5, z + 0.5))} className="p-1.5 hover:bg-white rounded-lg shadow-sm text-slate-600 transition-all" title="Zoom In">
+                      <button onClick={() => setZoom(z => Math.min(5, z + 0.5))} className="p-1.5 hover:bg-white rounded-lg shadow-sm text-[#474542] transition-all" title="Zoom In">
                         <ZoomIn className="w-4 h-4" />
                       </button>
                     </div>
@@ -327,7 +327,7 @@ export default function ColorPaletteExtractorPage() {
 
                 <div 
                   ref={scrollRef}
-                  className={`relative rounded-2xl overflow-auto flex items-center justify-center bg-slate-50/50 h-[500px] lg:h-[600px] w-full shadow-inner border border-slate-100 ${isDragging ? 'cursor-grabbing' : ''}`}
+                  className={`relative rounded-[12px] overflow-auto flex items-center justify-center bg-[#faf9f7] h-[500px] lg:h-[600px] w-full shadow-inner border border-[#e6e3dd] ${isDragging ? 'cursor-grabbing' : ''}`}
                 >
                   {/* Hidden image used for color thief */}
                   <img 
@@ -342,7 +342,7 @@ export default function ColorPaletteExtractorPage() {
                   <div className="relative flex items-center justify-center m-auto">
                     <canvas 
                       ref={canvasRef}
-                      className={`rounded-2xl transition-transform origin-center ${isDragging ? 'cursor-grabbing' : 'cursor-crosshair'}`}
+                      className={`rounded-[12px] transition-transform origin-center ${isDragging ? 'cursor-grabbing' : 'cursor-crosshair'}`}
                       style={{
                         maxWidth: zoom === 1 ? '100%' : 'none',
                         maxHeight: zoom === 1 ? '100%' : 'none',
@@ -381,7 +381,7 @@ export default function ColorPaletteExtractorPage() {
                       </div>
                       
                       {/* Tooltip Tag */}
-                      <div className="bg-slate-900 text-white px-3 py-1.5 rounded-lg shadow-lg font-mono text-sm font-bold flex items-center gap-2">
+                      <div className="bg-[#1e1d1c] text-white px-3 py-1.5 rounded-lg shadow-lg font-mono text-sm font-bold flex items-center gap-2">
                         <div className="w-3 h-3 rounded-full shadow-inner ring-1 ring-white/20" style={{ backgroundColor: hoverColor }} />
                         {hoverColor.toUpperCase()}
                       </div>
@@ -398,43 +398,43 @@ export default function ColorPaletteExtractorPage() {
               
               {/* Active Color Details (New Feature) */}
               {activeColor && (
-                <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-300">
-                  <h3 className="font-bold text-slate-800 flex items-center gap-2 mb-4">
-                    <PaintBucket className="w-5 h-5 text-indigo-500" />
+                <div className="bg-white p-6 rounded-[14px] border border-[#e6e3dd] shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-300">
+                  <h3 className="font-bold text-[#242322] flex items-center gap-2 mb-4">
+                    <PaintBucket className="w-5 h-5 text-[#b8322c]" />
                     Active Color
                   </h3>
                   
                   <div className="flex flex-col gap-5">
                     <div 
-                      className="w-full h-32 md:h-40 shrink-0 rounded-2xl shadow-inner ring-1 ring-black/10 transition-colors duration-500"
+                      className="w-full h-32 md:h-40 shrink-0 rounded-[12px] shadow-inner ring-1 ring-black/10 transition-colors duration-500"
                       style={{ backgroundColor: activeColor }}
                     />
                     <div className="w-full space-y-2">
                       
-                      <button onClick={() => copyToClipboard(activeColor.toUpperCase())} className="w-full flex items-center p-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-transparent hover:border-slate-200 transition-colors group">
-                        <span className="text-xs font-bold text-slate-400 w-12 shrink-0 text-left">HEX</span>
-                        <span className="font-mono font-bold text-slate-700 text-sm flex-1 text-left px-2 break-all">{activeColor.toUpperCase()}</span>
-                        <Copy className="w-4 h-4 text-slate-300 group-hover:text-indigo-500 shrink-0" />
+                      <button onClick={() => copyToClipboard(activeColor.toUpperCase())} className="w-full flex items-center p-3 rounded-xl bg-[#faf9f7] hover:bg-[#f5f4f1] border border-transparent hover:border-[#e6e3dd] transition-colors group">
+                        <span className="text-xs font-bold text-[#5c5955] w-12 shrink-0 text-left">HEX</span>
+                        <span className="font-mono font-bold text-[#474542] text-sm flex-1 text-left px-2 break-all">{activeColor.toUpperCase()}</span>
+                        <Copy className="w-4 h-4 text-[#d6d3ce] group-hover:text-[#b8322c] shrink-0" />
                       </button>
 
-                      <button onClick={() => copyToClipboard(hexToRgbStr(activeColor))} className="w-full flex items-center p-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-transparent hover:border-slate-200 transition-colors group">
-                        <span className="text-xs font-bold text-slate-400 w-12 shrink-0 text-left">RGB</span>
-                        <span className="font-mono font-bold text-slate-700 text-sm flex-1 text-left px-2 break-all">{hexToRgbStr(activeColor)}</span>
-                        <Copy className="w-4 h-4 text-slate-300 group-hover:text-indigo-500 shrink-0" />
+                      <button onClick={() => copyToClipboard(hexToRgbStr(activeColor))} className="w-full flex items-center p-3 rounded-xl bg-[#faf9f7] hover:bg-[#f5f4f1] border border-transparent hover:border-[#e6e3dd] transition-colors group">
+                        <span className="text-xs font-bold text-[#5c5955] w-12 shrink-0 text-left">RGB</span>
+                        <span className="font-mono font-bold text-[#474542] text-sm flex-1 text-left px-2 break-all">{hexToRgbStr(activeColor)}</span>
+                        <Copy className="w-4 h-4 text-[#d6d3ce] group-hover:text-[#b8322c] shrink-0" />
                       </button>
 
-                      <button onClick={() => copyToClipboard(hexToHslStr(activeColor))} className="w-full flex items-center p-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-transparent hover:border-slate-200 transition-colors group">
-                        <span className="text-xs font-bold text-slate-400 w-12 shrink-0 text-left">HSL</span>
-                        <span className="font-mono font-bold text-slate-700 text-sm flex-1 text-left px-2 break-all">{hexToHslStr(activeColor)}</span>
-                        <Copy className="w-4 h-4 text-slate-300 group-hover:text-indigo-500 shrink-0" />
+                      <button onClick={() => copyToClipboard(hexToHslStr(activeColor))} className="w-full flex items-center p-3 rounded-xl bg-[#faf9f7] hover:bg-[#f5f4f1] border border-transparent hover:border-[#e6e3dd] transition-colors group">
+                        <span className="text-xs font-bold text-[#5c5955] w-12 shrink-0 text-left">HSL</span>
+                        <span className="font-mono font-bold text-[#474542] text-sm flex-1 text-left px-2 break-all">{hexToHslStr(activeColor)}</span>
+                        <Copy className="w-4 h-4 text-[#d6d3ce] group-hover:text-[#b8322c] shrink-0" />
                       </button>
 
                     </div>
                   </div>
 
                   {/* Shades Generator */}
-                  <div className="mt-6 pt-6 border-t border-slate-100">
-                    <div className="text-xs font-bold text-slate-400 mb-3 uppercase tracking-wider">Color Shades</div>
+                  <div className="mt-6 pt-6 border-t border-[#e6e3dd]">
+                    <div className="text-xs font-bold text-[#5c5955] mb-3 uppercase tracking-wider">Color Shades</div>
                     <div className="flex h-12 rounded-xl overflow-hidden shadow-sm ring-1 ring-black/5">
                       {generateShades(activeColor).map((shade, idx) => (
                         <button
@@ -456,43 +456,43 @@ export default function ColorPaletteExtractorPage() {
 
               {/* Extracted Palette */}
               {palette.length > 0 && (
-                <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
-                  <h3 className="font-bold text-slate-800 flex items-center gap-2 mb-6">
-                    <Palette className="w-5 h-5 text-indigo-500" />
+                <div className="bg-white p-6 rounded-[14px] border border-[#e6e3dd] shadow-sm">
+                  <h3 className="font-bold text-[#242322] flex items-center gap-2 mb-6">
+                    <Palette className="w-5 h-5 text-[#b8322c]" />
                     Extracted Palette
                   </h3>
                   
                   {dominantColor && (
                     <div className="mb-6">
-                      <div className="text-xs font-bold text-slate-400 mb-2 uppercase tracking-wider">Dominant Color</div>
+                      <div className="text-xs font-bold text-[#5c5955] mb-2 uppercase tracking-wider">Dominant Color</div>
                       <button
                         onClick={() => handleColorSelect(dominantColor)}
-                        className={`w-full flex items-center gap-4 p-3 rounded-2xl border transition-colors group ${activeColor === dominantColor ? 'border-indigo-500 bg-indigo-50 ring-4 ring-indigo-500/10' : 'border-slate-100 hover:bg-slate-50'}`}
+                        className={`w-full flex items-center gap-4 p-3 rounded-[12px] border transition-colors group ${activeColor === dominantColor ? 'border-[#242322] bg-[#f5f4f1] ring-4 ring-[#242322]/15' : 'border-[#e6e3dd] hover:bg-[#faf9f7]'}`}
                       >
                         <div className="w-12 h-12 rounded-xl shadow-inner ring-1 ring-black/10 transition-transform group-hover:scale-105" style={{ backgroundColor: dominantColor }} />
                         <div className="flex-1 text-left">
-                          <div className={`font-mono font-bold text-lg ${activeColor === dominantColor ? 'text-indigo-700' : 'text-slate-700'}`}>{dominantColor.toUpperCase()}</div>
+                          <div className={`font-mono font-bold text-lg ${activeColor === dominantColor ? 'text-[#b8322c]' : 'text-[#474542]'}`}>{dominantColor.toUpperCase()}</div>
                         </div>
-                        <Copy className={`w-5 h-5 ${activeColor === dominantColor ? 'text-indigo-500' : 'text-slate-300 group-hover:text-indigo-500'}`} />
+                        <Copy className={`w-5 h-5 ${activeColor === dominantColor ? 'text-[#b8322c]' : 'text-[#d6d3ce] group-hover:text-[#b8322c]'}`} />
                       </button>
                     </div>
                   )}
 
                   <div>
-                    <div className="text-xs font-bold text-slate-400 mb-2 uppercase tracking-wider">Palette Colors</div>
+                    <div className="text-xs font-bold text-[#5c5955] mb-2 uppercase tracking-wider">Palette Colors</div>
                     <div className="grid grid-cols-4 gap-2 md:gap-4">
                       {palette.map((color, index) => (
                         <div key={index} className="flex flex-col gap-1.5 items-center">
                           <button
                             onClick={() => handleColorSelect(color)}
-                            className={`group w-full aspect-square rounded-2xl shadow-sm overflow-hidden relative transition-transform hover:scale-105 active:scale-95 ${activeColor === color ? 'ring-4 ring-indigo-500/30' : 'ring-1 ring-black/5'}`}
+                            className={`group w-full aspect-square rounded-[12px] shadow-sm overflow-hidden relative transition-transform hover:scale-105 active:scale-95 ${activeColor === color ? 'ring-4 ring-[#242322]/15' : 'ring-1 ring-black/5'}`}
                             style={{ backgroundColor: color }}
                           >
                             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
                               <Copy className="w-6 h-6 text-white drop-shadow-md" />
                             </div>
                           </button>
-                          <span className="font-mono text-[10px] md:text-xs font-bold text-slate-500 truncate w-full text-center" title={color.toUpperCase()}>{color.toUpperCase()}</span>
+                          <span className="font-mono text-[10px] md:text-xs font-bold text-[#5c5955] truncate w-full text-center" title={color.toUpperCase()}>{color.toUpperCase()}</span>
                         </div>
                       ))}
                     </div>
@@ -502,15 +502,15 @@ export default function ColorPaletteExtractorPage() {
 
               {/* Saved Colors History */}
               {savedColors.length > 0 && (
-                <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                <div className="bg-white p-6 rounded-[14px] border border-[#e6e3dd] shadow-sm">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-bold text-slate-800 flex items-center gap-2">
+                    <h3 className="font-bold text-[#242322] flex items-center gap-2">
                       <Droplet className="w-5 h-5 text-emerald-500" />
                       History
                     </h3>
                     <button
                       onClick={() => setSavedColors([])}
-                      className="text-xs font-semibold text-slate-400 hover:text-rose-500 transition-colors p-2"
+                      className="text-xs font-semibold text-[#5c5955] hover:text-rose-500 transition-colors p-2"
                       title="Clear History"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -522,7 +522,7 @@ export default function ColorPaletteExtractorPage() {
                       <button
                         key={idx}
                         onClick={() => handleColorSelect(color)}
-                        className={`group w-10 h-10 rounded-full shadow-sm relative hover:scale-110 hover:z-10 transition-transform active:scale-95 ${activeColor === color ? 'ring-4 ring-indigo-500/30' : 'ring-1 ring-black/10'}`}
+                        className={`group w-10 h-10 rounded-full shadow-sm relative hover:scale-110 hover:z-10 transition-transform active:scale-95 ${activeColor === color ? 'ring-4 ring-[#242322]/15' : 'ring-1 ring-black/10'}`}
                         style={{ backgroundColor: color }}
                         title={`Copy ${color.toUpperCase()}`}
                       >

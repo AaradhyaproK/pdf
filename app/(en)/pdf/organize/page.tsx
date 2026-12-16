@@ -110,13 +110,13 @@ export default function OrganizePDFPage() {
         />
 
         {isLoadingPages && (
-          <div className="py-8 text-center text-slate-500 animate-pulse text-sm font-medium">
+          <div className="py-8 text-center text-[#5c5955] animate-pulse text-sm font-medium">
             Rendering PDF page thumbnails locally...
           </div>
         )}
 
         {pageCards.length > 0 && !isLoadingPages && (
-          <div className="space-y-6 pt-4 border-t border-slate-200">
+          <div className="space-y-6 pt-4 border-t border-[#e6e3dd]">
             <PDFPageGridList
               title="Organize PDF Page Layout"
               pages={pageCards.map((card, idx) => ({
@@ -135,7 +135,7 @@ export default function OrganizePDFPage() {
             <button
               onClick={handleSaveOrganized}
               disabled={isProcessing}
-              className="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold text-base shadow-md shadow-indigo-500/20 transition-all cursor-pointer"
+              className="w-full py-4 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-base shadow-md transition-all cursor-pointer"
             >
               {isProcessing ? 'Generating Organized PDF...' : 'Save Organized PDF'}
             </button>
@@ -143,15 +143,15 @@ export default function OrganizePDFPage() {
         )}
 
         {downloadUrl && (
-          <div className="p-6 rounded-3xl bg-emerald-50 border border-emerald-200 text-emerald-950 flex flex-col sm:flex-row items-center justify-between gap-4 animate-in fade-in duration-200">
+          <div className="p-6 rounded-[14px] bg-[#f0fdf4] border border-[#bbf7d0] text-[#15803d] flex flex-col sm:flex-row items-center justify-between gap-4 animate-in fade-in duration-200">
             <div>
-              <h4 className="font-bold text-base text-emerald-900">Organized PDF Ready!</h4>
-              <p className="text-xs text-emerald-700">Exported new page layout structure cleanly.</p>
+              <h4 className="font-bold text-base text-[#15803d]">Organized PDF Ready!</h4>
+              <p className="text-xs text-[#15803d]">Exported new page layout structure cleanly.</p>
             </div>
             <a
               href={downloadUrl}
               download="organized-document.pdf"
-              className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-6 py-3 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-bold text-sm shadow-md flex items-center justify-center gap-2"
             >
               <Download className="w-4 h-4" />
               <span>Download Organized PDF</span>

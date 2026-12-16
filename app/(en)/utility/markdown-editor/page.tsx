@@ -105,8 +105,8 @@ console.log("Markdown Live Editor Studio");
       .replace(/>/g, '&gt;')
       // Code blocks
       .replace(/```(\w*)\n([\s\S]*?)```/gim, (match, lang, code) => {
-        return `<div class="my-3 rounded-2xl bg-slate-900 text-slate-100 p-4 font-mono text-xs overflow-x-auto border border-slate-800 shadow-md">
-          <div class="text-[10px] font-black uppercase text-slate-400 pb-2 mb-2 border-b border-slate-800 flex justify-between">
+        return `<div class="my-3 rounded-[12px] bg-[#1e1d1c] text-[#d6d3ce] p-4 font-mono text-xs overflow-x-auto border border-[#353431] shadow-md">
+          <div class="text-[10px] font-black uppercase text-[#d6d3ce] pb-2 mb-2 border-b border-[#353431] flex justify-between">
             <span>${lang || 'CODE'}</span>
             <span>UTF-8</span>
           </div>
@@ -118,33 +118,33 @@ console.log("Markdown Live Editor Studio");
         const cols = content.split('|').map((c: string) => c.trim());
         const isHeader = match.includes('---') || match.includes(':---');
         if (isHeader) return '';
-        const cells = cols.map((cell: string) => `<td class="p-2.5 border border-slate-200">${cell}</td>`).join('');
-        return `<tr class="hover:bg-slate-50/80">${cells}</tr>`;
+        const cells = cols.map((cell: string) => `<td class="p-2.5 border border-[#e6e3dd]">${cell}</td>`).join('');
+        return `<tr class="hover:bg-[#faf9f7]">${cells}</tr>`;
       })
       // Headings (rendered as H2-H4 inside the tool preview so page retains strictly one H1)
-      .replace(/^#### (.*$)/gim, '<h4 class="text-sm font-black text-slate-900 mt-3 mb-1">$1</h4>')
-      .replace(/^### (.*$)/gim, '<h3 class="text-base font-black text-slate-900 mt-4 mb-1.5 flex items-center gap-1.5"><span class="w-1.5 h-4 bg-rose-500 rounded-full inline-block"></span>$1</h3>')
-      .replace(/^## (.*$)/gim, '<h2 class="text-lg font-black text-slate-900 mt-5 mb-2 border-b border-slate-200 pb-1.5">$1</h2>')
-      .replace(/^# (.*$)/gim, '<h2 class="text-2xl font-black text-slate-900 mt-6 mb-3 border-b-2 border-rose-500 pb-2">$1</h2>')
+      .replace(/^#### (.*$)/gim, '<h4 class="text-sm font-black text-[#242322] mt-3 mb-1">$1</h4>')
+      .replace(/^### (.*$)/gim, '<h3 class="text-base font-black text-[#242322] mt-4 mb-1.5 flex items-center gap-1.5"><span class="w-1.5 h-4 bg-rose-500 rounded-full inline-block"></span>$1</h3>')
+      .replace(/^## (.*$)/gim, '<h2 class="text-lg font-black text-[#242322] mt-5 mb-2 border-b border-[#e6e3dd] pb-1.5">$1</h2>')
+      .replace(/^# (.*$)/gim, '<h2 class="text-2xl font-black text-[#242322] mt-6 mb-3 border-b-2 border-rose-500 pb-2">$1</h2>')
       // Blockquotes
-      .replace(/^\> (.*$)/gim, '<blockquote class="border-l-4 border-rose-500 pl-3.5 py-1.5 my-3 text-slate-600 italic font-medium bg-rose-50/50 rounded-r-2xl">$1</blockquote>')
+      .replace(/^\> (.*$)/gim, '<blockquote class="border-l-4 border-rose-500 pl-3.5 py-1.5 my-3 text-[#474542] italic font-medium bg-rose-50/50 rounded-r-2xl">$1</blockquote>')
       // Formatting
-      .replace(/\*\*(.*?)\*\*/gim, '<strong class="font-black text-slate-900">$1</strong>')
-      .replace(/~~(.*?)~~/gim, '<del class="line-through text-slate-500">$1</del>')
+      .replace(/\*\*(.*?)\*\*/gim, '<strong class="font-black text-[#242322]">$1</strong>')
+      .replace(/~~(.*?)~~/gim, '<del class="line-through text-[#5c5955]">$1</del>')
       .replace(/\*(.*?)\*/gim, '<em class="italic">$1</em>')
       // Checkboxes & Task lists
-      .replace(/^\- \[x\] (.*$)/gim, '<div class="flex items-center gap-2 my-1 text-slate-800 font-medium"><input type="checkbox" checked disabled class="w-4 h-4 accent-rose-600 rounded" /> <span class="line-through text-slate-500">$1</span></div>')
-      .replace(/^\- \[ \] (.*$)/gim, '<div class="flex items-center gap-2 my-1 text-slate-800 font-medium"><input type="checkbox" disabled class="w-4 h-4 rounded" /> <span>$1</span></div>')
+      .replace(/^\- \[x\] (.*$)/gim, '<div class="flex items-center gap-2 my-1 text-[#242322] font-medium"><input type="checkbox" checked disabled class="w-4 h-4 accent-[#c93b35] rounded" /> <span class="line-through text-[#5c5955]">$1</span></div>')
+      .replace(/^\- \[ \] (.*$)/gim, '<div class="flex items-center gap-2 my-1 text-[#242322] font-medium"><input type="checkbox" disabled class="w-4 h-4 rounded" /> <span>$1</span></div>')
       // Lists
-      .replace(/^\- (.*$)/gim, '<li class="ml-4 list-disc text-slate-700 font-medium my-0.5">$1</li>')
-      .replace(/^\d+\. (.*$)/gim, '<li class="ml-4 list-decimal text-slate-700 font-medium my-0.5">$1</li>')
+      .replace(/^\- (.*$)/gim, '<li class="ml-4 list-disc text-[#474542] font-medium my-0.5">$1</li>')
+      .replace(/^\d+\. (.*$)/gim, '<li class="ml-4 list-decimal text-[#474542] font-medium my-0.5">$1</li>')
       // Links & Images
-      .replace(/!\[(.*?)\]\((.*?)\)/gim, '<img alt="$1" src="$2" class="max-h-72 rounded-2xl shadow-md my-3 border border-slate-200" />')
+      .replace(/!\[(.*?)\]\((.*?)\)/gim, '<img alt="$1" src="$2" class="max-h-72 rounded-[12px] shadow-md my-3 border border-[#e6e3dd]" />')
       .replace(/\[(.*?)\]\((.*?)\)/gim, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-rose-600 font-bold hover:underline">$1</a>')
       // Inline Code
-      .replace(/`([^`]+)`/gim, '<code class="bg-slate-100 px-1.5 py-0.5 rounded-md text-xs font-mono text-rose-600 border border-slate-200 font-semibold">$1</code>')
+      .replace(/`([^`]+)`/gim, '<code class="bg-[#f5f4f1] px-1.5 py-0.5 rounded-md text-xs font-mono text-rose-600 border border-[#e6e3dd] font-semibold">$1</code>')
       // Horizontal Rule
-      .replace(/^---$/gim, '<hr class="my-6 border-t border-slate-200" />')
+      .replace(/^---$/gim, '<hr class="my-6 border-t border-[#e6e3dd]" />')
       // Linebreaks
       .replace(/\n/g, '<br />');
 
@@ -225,11 +225,11 @@ console.log("Markdown Live Editor Studio");
   const renderEditorPanel = () => (
     <div className="space-y-1.5 flex flex-col w-full">
       <div className="flex items-center justify-between px-1">
-        <span className="text-[11px] font-black uppercase text-slate-500 tracking-wider flex items-center gap-1.5">
+        <span className="text-[11px] font-black uppercase text-[#5c5955] tracking-wider flex items-center gap-1.5">
           <Edit3 className="w-3.5 h-3.5 text-rose-600" />
           <span>Markdown Source Code (Full Width Editor)</span>
         </span>
-        <span className="text-[10px] font-bold text-slate-400 font-mono">
+        <span className="text-[10px] font-bold text-[#5c5955] font-mono">
           UTF-8 Plain Text
         </span>
       </div>
@@ -239,7 +239,7 @@ console.log("Markdown Live Editor Studio");
         onChange={(e) => setMarkdownText(e.target.value)}
         placeholder="Write Markdown here..."
         rows={16}
-        className={`w-full p-4 bg-slate-900 text-slate-100 font-mono text-xs sm:text-sm leading-relaxed rounded-3xl border border-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500/30 shadow-inner resize-none select-text ${
+        className={`w-full p-4 bg-[#1e1d1c] text-[#d6d3ce] font-mono text-xs sm:text-sm leading-relaxed rounded-[14px] border border-[#353431] focus:outline-none focus:ring-2 focus:ring-rose-500/30 shadow-inner resize-none select-text ${
           layoutMode === 'stacked' ? 'min-h-[380px] h-[450px]' : 'min-h-[500px] h-[calc(100vh-280px)]'
         }`}
       />
@@ -250,17 +250,17 @@ console.log("Markdown Live Editor Studio");
   const renderPreviewPanel = () => (
     <div className="space-y-1.5 flex flex-col w-full">
       <div className="flex items-center justify-between px-1">
-        <span className="text-[11px] font-black uppercase text-slate-500 tracking-wider flex items-center gap-1.5">
+        <span className="text-[11px] font-black uppercase text-[#5c5955] tracking-wider flex items-center gap-1.5">
           <Sparkles className="w-3.5 h-3.5 text-rose-600" />
           <span>Live Formatted Preview (Full Width Output)</span>
         </span>
-        <span className="text-[10px] font-bold text-slate-400 font-mono">
+        <span className="text-[10px] font-bold text-[#5c5955] font-mono">
           HTML Rendered
         </span>
       </div>
       <div
         ref={previewRef}
-        className={`w-full p-6 bg-white rounded-3xl border border-slate-200 overflow-y-auto shadow-inner space-y-2 text-slate-800 leading-relaxed text-sm select-text ${
+        className={`w-full p-6 bg-white rounded-[14px] border border-[#e6e3dd] overflow-y-auto shadow-inner space-y-2 text-[#242322] leading-relaxed text-sm select-text ${
           layoutMode === 'stacked' ? 'min-h-[380px] h-[450px]' : 'min-h-[500px] h-[calc(100vh-280px)]'
         }`}
         dangerouslySetInnerHTML={{ __html: renderMarkdownToHTML(markdownText) }}
@@ -276,16 +276,16 @@ console.log("Markdown Live Editor Studio");
     >
       <div className="space-y-4">
         {/* Top Control Bar & Stats Ribbon */}
-        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 p-3 sm:p-4 bg-slate-50 rounded-3xl border border-slate-200">
+        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 p-3 sm:p-4 bg-[#faf9f7] rounded-[14px] border border-[#e6e3dd]">
           {/* Left: Layout Mode & Swap Controls */}
-          <div className="flex flex-wrap items-center gap-1.5 bg-white p-1 rounded-2xl border border-slate-200 shadow-2xs self-start">
+          <div className="flex flex-wrap items-center gap-1.5 bg-white p-1 rounded-[12px] border border-[#e6e3dd] shadow-2xs self-start">
             {/* Stacked Top & Bottom Mode (Recommended Full Width) */}
             <button
               onClick={() => setLayoutMode('stacked')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                 layoutMode === 'stacked'
                   ? 'bg-rose-600 text-white shadow-xs'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  : 'text-[#474542] hover:bg-[#f5f4f1]'
               }`}
               title="Top & Bottom Full Width Stacked View"
             >
@@ -298,8 +298,8 @@ console.log("Markdown Live Editor Studio");
               onClick={() => setLayoutMode('side')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                 layoutMode === 'side'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  ? 'bg-[#1e1d1c] text-white shadow-xs'
+                  : 'text-[#474542] hover:bg-[#f5f4f1]'
               }`}
               title="Side-by-Side Dual Column View"
             >
@@ -311,8 +311,8 @@ console.log("Markdown Live Editor Studio");
               onClick={() => setLayoutMode('editor')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                 layoutMode === 'editor'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  ? 'bg-[#1e1d1c] text-white shadow-xs'
+                  : 'text-[#474542] hover:bg-[#f5f4f1]'
               }`}
             >
               <Edit3 className="w-3.5 h-3.5" />
@@ -323,8 +323,8 @@ console.log("Markdown Live Editor Studio");
               onClick={() => setLayoutMode('preview')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                 layoutMode === 'preview'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  ? 'bg-[#1e1d1c] text-white shadow-xs'
+                  : 'text-[#474542] hover:bg-[#f5f4f1]'
               }`}
             >
               <Eye className="w-3.5 h-3.5" />
@@ -337,8 +337,8 @@ console.log("Markdown Live Editor Studio");
                 onClick={handleSwapPositions}
                 className={`px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 transition-all cursor-pointer border ${
                   isSwapped
-                    ? 'bg-emerald-50 text-emerald-700 border-emerald-300 shadow-xs'
-                    : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+                    ? 'bg-[#f0fdf4] text-[#15803d] border-[#bbf7d0] shadow-xs'
+                    : 'bg-[#f5f4f1] text-[#474542] border-[#e6e3dd] hover:bg-[#e6e3dd]'
                 }`}
                 title="Swap Editor and Preview Box Places"
               >
@@ -353,23 +353,23 @@ console.log("Markdown Live Editor Studio");
           </div>
 
           {/* Center: Live Text Statistics Ribbon */}
-          <div className="flex items-center gap-3 text-xs font-semibold text-slate-600 overflow-x-auto no-scrollbar py-1">
+          <div className="flex items-center gap-3 text-xs font-semibold text-[#474542] overflow-x-auto no-scrollbar py-1">
             <span className="flex items-center gap-1 shrink-0">
               <Type className="w-3.5 h-3.5 text-rose-600" />
-              <strong className="text-slate-900">{wordCount}</strong> words
+              <strong className="text-[#242322]">{wordCount}</strong> words
             </span>
-            <span className="text-slate-300">•</span>
+            <span className="text-[#d6d3ce]">•</span>
             <span className="shrink-0">
-              <strong className="text-slate-900">{charCount}</strong> chars
+              <strong className="text-[#242322]">{charCount}</strong> chars
             </span>
-            <span className="text-slate-300">•</span>
+            <span className="text-[#d6d3ce]">•</span>
             <span className="shrink-0">
-              <strong className="text-slate-900">{lineCount}</strong> lines
+              <strong className="text-[#242322]">{lineCount}</strong> lines
             </span>
-            <span className="text-slate-300">•</span>
+            <span className="text-[#d6d3ce]">•</span>
             <span className="flex items-center gap-1 shrink-0">
               <Clock className="w-3.5 h-3.5 text-rose-600" />
-              <strong className="text-slate-900">{readTime}</strong> min read
+              <strong className="text-[#242322]">{readTime}</strong> min read
             </span>
           </div>
 
@@ -377,21 +377,21 @@ console.log("Markdown Live Editor Studio");
           <div className="flex items-center gap-2 flex-wrap">
             <button
               onClick={copyMarkdown}
-              className="px-3 py-1.5 bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-2xs active:scale-95 transition-all"
+              className="px-3 py-1.5 bg-white hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322] rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-2xs active:scale-95 transition-all"
             >
               {copiedMd ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copiedMd ? 'Copied MD' : 'Copy MD'}</span>
             </button>
             <button
               onClick={copyHTML}
-              className="px-3 py-1.5 bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-2xs active:scale-95 transition-all"
+              className="px-3 py-1.5 bg-white hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322] rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-2xs active:scale-95 transition-all"
             >
               {copiedHtml ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Code2 className="w-3.5 h-3.5" />}
               <span>{copiedHtml ? 'Copied HTML' : 'Copy HTML'}</span>
             </button>
             <button
               onClick={handleDownloadMD}
-              className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs active:scale-95 transition-all"
+              className="px-3 py-1.5 bg-[#1e1d1c] hover:bg-[#141413] text-white rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs active:scale-95 transition-all"
             >
               <Download className="w-3.5 h-3.5" />
               <span>.MD</span>
@@ -407,7 +407,7 @@ console.log("Markdown Live Editor Studio");
         </div>
 
         {/* Rich Desktop Formatting Toolbar */}
-        <div className="p-2.5 bg-slate-50 rounded-2xl border border-slate-200 flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <div className="p-2.5 bg-[#faf9f7] rounded-[12px] border border-[#e6e3dd] flex items-center gap-1 overflow-x-auto no-scrollbar">
           {[
             { label: 'H1', icon: Heading1, action: () => insertSyntax('# ', '', 'Heading 1') },
             { label: 'H2', icon: Heading2, action: () => insertSyntax('## ', '', 'Heading 2') },
@@ -431,7 +431,7 @@ console.log("Markdown Live Editor Studio");
               <button
                 key={btn.label}
                 onClick={btn.action}
-                className="p-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 active:scale-95 transition-all cursor-pointer shrink-0"
+                className="p-2 rounded-xl bg-white hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[#474542] active:scale-95 transition-all cursor-pointer shrink-0"
                 title={btn.label}
                 aria-label={btn.label}
               >
@@ -440,7 +440,7 @@ console.log("Markdown Live Editor Studio");
             );
           })}
 
-          <div className="w-px h-6 bg-slate-200 mx-1 shrink-0" />
+          <div className="w-px h-6 bg-[#e6e3dd] mx-1 shrink-0" />
 
           <button
             onClick={() => setMarkdownText('')}

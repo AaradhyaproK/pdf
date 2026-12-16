@@ -898,26 +898,26 @@ export function AadhaarPrintStudio() {
   };
 
   return (
-    <div className="space-y-8 text-slate-900 print:space-y-0 print:m-0 print:p-0">
+    <div className="space-y-8 text-[#242322] print:space-y-0 print:m-0 print:p-0">
       {/* Main Studio Control Panel */}
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-md space-y-6 print:hidden">
+      <div className="bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-6 print:hidden">
         {/* Header Badges */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#e6e3dd]">
           <div className="flex items-center gap-2">
             <span className="p-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-100 font-extrabold text-xs">
               e-Aadhaar & PVC ID Ready
             </span>
-            <span className="text-xs font-bold text-slate-500">Exact 85.6 × 54.0 mm ISO ID-1 Standard</span>
+            <span className="text-xs font-bold text-[#5c5955]">Exact 85.6 × 54.0 mm ISO ID-1 Standard</span>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-black text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+          <div className="flex items-center gap-2 text-xs font-black text-[#15803d] bg-[#f0fdf4] border border-[#bbf7d0] px-3 py-1 rounded-full">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
             <span>100% Private (No Server Uploads)</span>
           </div>
         </div>
 
         {/* Client-Side Privacy Notice */}
-        <div className="flex items-center gap-2.5 p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs font-bold text-emerald-950">
+        <div className="flex items-center gap-2.5 p-4 rounded-[12px] bg-[#f0fdf4] border border-[#bbf7d0] text-xs font-bold text-[#15803d]">
           <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
           <span>
             <strong>Zero Server Upload:</strong> Your Aadhaar PDF, password, and biometric details never leave your browser. Decryption, card extraction, and A4 alignment happen 100% locally.
@@ -925,7 +925,7 @@ export function AadhaarPrintStudio() {
         </div>
 
         {/* UIDAI Official Notice & Compliance */}
-        <div className="flex items-start gap-2.5 p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/90 text-[11px] text-amber-950">
+        <div className="flex items-start gap-2.5 p-3.5 rounded-[12px] bg-amber-50/80 border border-amber-200/90 text-[11px] text-amber-950">
           <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
           <span className="leading-relaxed">
             <strong>Official UIDAI Notice:</strong> FileZenith is an independent educational tool and is not affiliated with UIDAI. This tool formats your personal document locally for paper printing. Official PVC Aadhaar cards should be ordered directly from UIDAI at{' '}
@@ -937,11 +937,11 @@ export function AadhaarPrintStudio() {
         </div>
 
         {/* Upload Mode Selector */}
-        <div className="flex p-1.5 bg-slate-100 rounded-2xl gap-1">
+        <div className="flex p-1.5 bg-[#f5f4f1] rounded-[12px] gap-1">
           <button
             onClick={() => setActiveTab('pdf')}
             className={`flex-1 py-3 rounded-xl font-black text-xs transition-all flex items-center justify-center gap-2 cursor-pointer ${
-              activeTab === 'pdf' ? 'bg-white text-rose-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+              activeTab === 'pdf' ? 'bg-white text-rose-600 shadow-xs' : 'text-[#474542] hover:text-[#242322]'
             }`}
           >
             <Lock className="w-4 h-4" />
@@ -950,7 +950,7 @@ export function AadhaarPrintStudio() {
           <button
             onClick={() => setActiveTab('images')}
             className={`flex-1 py-3 rounded-xl font-black text-xs transition-all flex items-center justify-center gap-2 cursor-pointer ${
-              activeTab === 'images' ? 'bg-white text-rose-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+              activeTab === 'images' ? 'bg-white text-rose-600 shadow-xs' : 'text-[#474542] hover:text-[#242322]'
             }`}
           >
             <ImageIcon className="w-4 h-4" />
@@ -963,30 +963,30 @@ export function AadhaarPrintStudio() {
           <div className="space-y-4">
             {pdfPreviewUrl ? (
               /* Full Unlocked e-Aadhaar PDF Document Preview (Direct Print Same) */
-              <div className="p-4 sm:p-6 rounded-2xl bg-white border-2 border-emerald-300 shadow-sm space-y-5 animate-in fade-in">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+              <div className="p-4 sm:p-6 rounded-[12px] bg-white border-2 border-[#bbf7d0] shadow-sm space-y-5 animate-in fade-in">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e6e3dd] pb-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-xl bg-emerald-100 text-[#15803d] flex items-center justify-center shrink-0">
                       <CheckCircle2 className="w-5 h-5 text-emerald-600" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-black uppercase tracking-wider text-emerald-950">
+                        <span className="text-xs font-black uppercase tracking-wider text-[#15803d]">
                           e-Aadhaar PDF Unlocked & Decrypted
                         </span>
-                        <span className="text-[10px] font-extrabold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                        <span className="text-[10px] font-extrabold text-[#15803d] bg-[#f0fdf4] px-2 py-0.5 rounded-full border border-[#bbf7d0]">
                           Ready to Print
                         </span>
                       </div>
-                      <p className="text-xs font-semibold text-slate-600 truncate max-w-[240px] sm:max-w-md">
+                      <p className="text-xs font-semibold text-[#474542] truncate max-w-[240px] sm:max-w-md">
                         {pdfFile ? pdfFile.name : 'e-Aadhaar PDF'}
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <label className="text-xs font-black text-slate-700 hover:text-slate-900 bg-slate-50 hover:bg-slate-100 px-3.5 py-2 rounded-xl border border-slate-200 shadow-2xs cursor-pointer flex items-center gap-1.5 transition-colors">
-                      <RefreshCw className="w-3.5 h-3.5 text-slate-600" />
+                    <label className="text-xs font-black text-[#474542] hover:text-[#242322] bg-[#faf9f7] hover:bg-[#f5f4f1] px-3.5 py-2 rounded-xl border border-[#e6e3dd] shadow-2xs cursor-pointer flex items-center gap-1.5 transition-colors">
+                      <RefreshCw className="w-3.5 h-3.5 text-[#474542]" />
                       <span>Upload Another PDF</span>
                       <input
                         type="file"
@@ -1025,26 +1025,26 @@ export function AadhaarPrintStudio() {
 
                 {/* Entire PDF Page Preview */}
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-600 px-1">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#474542] px-1">
                     <span className="flex items-center gap-1.5">
                       <Eye className="w-4 h-4 text-rose-600" /> Full e-Aadhaar Document Preview
                     </span>
-                    <span className="text-[11px] font-medium text-slate-400">
+                    <span className="text-[11px] font-medium text-[#5c5955]">
                       Standard A4 Official Print Scale
                     </span>
                   </div>
 
-                  <div className="relative w-full max-h-[580px] sm:max-h-[700px] overflow-y-auto bg-slate-100/90 rounded-2xl p-3 sm:p-6 border border-slate-200 flex justify-center shadow-inner">
+                  <div className="relative w-full max-h-[580px] sm:max-h-[700px] overflow-y-auto bg-[#f5f4f1] rounded-[12px] p-3 sm:p-6 border border-[#e6e3dd] flex justify-center shadow-inner">
                     <img
                       src={pdfPreviewUrl}
                       alt="Full Unlocked e-Aadhaar PDF"
-                      className="w-full max-w-[620px] h-auto object-contain bg-white rounded-xl shadow-xl border border-slate-300"
+                      className="w-full max-w-[620px] h-auto object-contain bg-white rounded-xl shadow-xl border border-[#d6d2ca]"
                     />
                   </div>
                 </div>
 
                 {/* Bottom Direct Print Button */}
-                <div className="pt-2 border-t border-slate-100 flex flex-wrap gap-3">
+                <div className="pt-2 border-t border-[#e6e3dd] flex flex-wrap gap-3">
                   <button
                     type="button"
                     onClick={handleDirectPrintPdf}
@@ -1066,7 +1066,7 @@ export function AadhaarPrintStudio() {
               </div>
             ) : isPasswordRequired ? (
               /* Password Unlock Box */
-              <div className="p-5 sm:p-6 rounded-2xl bg-amber-50 border-2 border-amber-300 space-y-4 animate-in fade-in">
+              <div className="p-5 sm:p-6 rounded-[12px] bg-amber-50 border-2 border-amber-300 space-y-4 animate-in fade-in">
                 <div className="flex items-start gap-3">
                   <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
                     <Lock className="w-5 h-5 text-amber-700" />
@@ -1106,7 +1106,7 @@ export function AadhaarPrintStudio() {
                     <Unlock className="w-4 h-4" />
                     <span>{isDecrypting ? 'Decrypting...' : 'Unlock & Crop Card'}</span>
                   </button>
-                  <label className="px-4 py-3.5 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs rounded-xl border border-amber-300 flex items-center justify-center cursor-pointer transition-colors">
+                  <label className="px-4 py-3.5 bg-white hover:bg-[#faf9f7] text-[#474542] font-bold text-xs rounded-xl border border-amber-300 flex items-center justify-center cursor-pointer transition-colors">
                     <span>Change File</span>
                     <input
                       type="file"
@@ -1122,12 +1122,12 @@ export function AadhaarPrintStudio() {
               </div>
             ) : (
               /* Initial Upload Dropzone */
-              <label className="flex flex-col items-center justify-center p-8 border-2 border-dashed border-rose-200 hover:border-rose-500 bg-rose-50/20 hover:bg-rose-50/40 rounded-2xl cursor-pointer transition-all group">
+              <label className="flex flex-col items-center justify-center p-8 border-2 border-dashed border-rose-200 hover:border-rose-500 bg-rose-50/20 hover:bg-rose-50/40 rounded-[12px] cursor-pointer transition-all group">
                 <Upload className="w-9 h-9 text-rose-500 group-hover:scale-110 transition-transform mb-2" />
-                <span className="text-sm font-extrabold text-slate-800 text-center">
+                <span className="text-sm font-extrabold text-[#242322] text-center">
                   {pdfFile ? pdfFile.name : 'Click or Drag & Drop e-Aadhaar PDF'}
                 </span>
-                <span className="text-xs text-slate-500 mt-1">
+                <span className="text-xs text-[#5c5955] mt-1">
                   Downloaded from eaadhaar.uidai.gov.in (Password protected supported)
                 </span>
                 <input
@@ -1150,10 +1150,10 @@ export function AadhaarPrintStudio() {
             {/* Front Side */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-black uppercase text-slate-700 flex items-center gap-1.5">
+                <label className="text-xs font-black uppercase text-[#474542] flex items-center gap-1.5">
                   <span>1. Front Side (Candidate Photo & ID)</span>
                   {frontImage && (
-                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1">
+                    <span className="text-[10px] font-bold text-[#15803d] bg-[#f0fdf4] px-2 py-0.5 rounded-full border border-[#bbf7d0] flex items-center gap-1">
                       <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Loaded
                     </span>
                   )}
@@ -1174,7 +1174,7 @@ export function AadhaarPrintStudio() {
                         setFrontImage(null);
                         setFrontRotation(0);
                       }}
-                      className="text-xs font-bold text-slate-400 hover:text-rose-600 flex items-center gap-1 cursor-pointer p-1 rounded-lg hover:bg-slate-100 transition-colors"
+                      className="text-xs font-bold text-[#5c5955] hover:text-rose-600 flex items-center gap-1 cursor-pointer p-1 rounded-lg hover:bg-[#f5f4f1] transition-colors"
                       title="Remove Front Image"
                     >
                       <X className="w-4 h-4" />
@@ -1184,8 +1184,8 @@ export function AadhaarPrintStudio() {
               </div>
 
               {frontImage ? (
-                <div className="rounded-2xl border-2 border-emerald-200 bg-slate-900/5 p-3 space-y-2">
-                  <div className="relative w-full aspect-[1.586/1] bg-white rounded-xl overflow-hidden flex items-center justify-center border border-slate-300 shadow-sm group">
+                <div className="rounded-[12px] border-2 border-[#bbf7d0] bg-[#242322]/5 p-3 space-y-2">
+                  <div className="relative w-full aspect-[1.586/1] bg-white rounded-xl overflow-hidden flex items-center justify-center border border-[#d6d2ca] shadow-sm group">
                     <img
                       src={frontImage}
                       alt="Candidate Front Photo & Aadhaar Card"
@@ -1193,7 +1193,7 @@ export function AadhaarPrintStudio() {
                       style={{ transform: `rotate(${frontRotation}deg)` }}
                     />
                     {/* Hover Overlay */}
-                    <label className="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1.5 text-white cursor-pointer backdrop-blur-xs">
+                    <label className="absolute inset-0 bg-[#1e1d1c]/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1.5 text-white cursor-pointer backdrop-blur-xs">
                       <Upload className="w-6 h-6 text-white" />
                       <span className="text-xs font-bold">Click to Replace Candidate Photo</span>
                       <input
@@ -1208,7 +1208,7 @@ export function AadhaarPrintStudio() {
                     </label>
                   </div>
                   <div className="flex items-center justify-between text-xs px-1">
-                    <span className="font-bold text-emerald-800 flex items-center gap-1">
+                    <span className="font-bold text-[#15803d] flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Candidate Photo Visible
                     </span>
                     <label className="font-extrabold text-rose-600 hover:text-rose-700 cursor-pointer flex items-center gap-1">
@@ -1226,14 +1226,14 @@ export function AadhaarPrintStudio() {
                   </div>
                 </div>
               ) : (
-                <label className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-slate-200 hover:border-rose-400 bg-slate-50 hover:bg-rose-50/20 rounded-2xl cursor-pointer min-h-[160px] transition-all group">
-                  <div className="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600 mb-2 group-hover:scale-105 transition-transform">
+                <label className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-[#e6e3dd] hover:border-rose-400 bg-[#faf9f7] hover:bg-rose-50/20 rounded-[12px] cursor-pointer min-h-[160px] transition-all group">
+                  <div className="w-12 h-12 rounded-[12px] bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600 mb-2 group-hover:scale-105 transition-transform">
                     <Upload className="w-6 h-6" />
                   </div>
-                  <span className="text-xs font-black text-slate-800 text-center">
+                  <span className="text-xs font-black text-[#242322] text-center">
                     Upload Candidate Front Photo
                   </span>
-                  <span className="text-[11px] font-medium text-slate-500 mt-0.5 text-center">
+                  <span className="text-[11px] font-medium text-[#5c5955] mt-0.5 text-center">
                     Shows Candidate portrait photo, name, and Aadhaar number
                   </span>
                   <input
@@ -1252,10 +1252,10 @@ export function AadhaarPrintStudio() {
             {/* Back Side */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-black uppercase text-slate-700 flex items-center gap-1.5">
+                <label className="text-xs font-black uppercase text-[#474542] flex items-center gap-1.5">
                   <span>2. Back Side (Address & QR Code)</span>
                   {backImage && (
-                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1">
+                    <span className="text-[10px] font-bold text-[#15803d] bg-[#f0fdf4] px-2 py-0.5 rounded-full border border-[#bbf7d0] flex items-center gap-1">
                       <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Loaded
                     </span>
                   )}
@@ -1276,7 +1276,7 @@ export function AadhaarPrintStudio() {
                         setBackImage(null);
                         setBackRotation(0);
                       }}
-                      className="text-xs font-bold text-slate-400 hover:text-rose-600 flex items-center gap-1 cursor-pointer p-1 rounded-lg hover:bg-slate-100 transition-colors"
+                      className="text-xs font-bold text-[#5c5955] hover:text-rose-600 flex items-center gap-1 cursor-pointer p-1 rounded-lg hover:bg-[#f5f4f1] transition-colors"
                       title="Remove Back Image"
                     >
                       <X className="w-4 h-4" />
@@ -1286,8 +1286,8 @@ export function AadhaarPrintStudio() {
               </div>
 
               {backImage ? (
-                <div className="rounded-2xl border-2 border-emerald-200 bg-slate-900/5 p-3 space-y-2">
-                  <div className="relative w-full aspect-[1.586/1] bg-white rounded-xl overflow-hidden flex items-center justify-center border border-slate-300 shadow-sm group">
+                <div className="rounded-[12px] border-2 border-[#bbf7d0] bg-[#242322]/5 p-3 space-y-2">
+                  <div className="relative w-full aspect-[1.586/1] bg-white rounded-xl overflow-hidden flex items-center justify-center border border-[#d6d2ca] shadow-sm group">
                     <img
                       src={backImage}
                       alt="Candidate Aadhaar Back Side"
@@ -1295,7 +1295,7 @@ export function AadhaarPrintStudio() {
                       style={{ transform: `rotate(${backRotation}deg)` }}
                     />
                     {/* Hover Overlay */}
-                    <label className="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1.5 text-white cursor-pointer backdrop-blur-xs">
+                    <label className="absolute inset-0 bg-[#1e1d1c]/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1.5 text-white cursor-pointer backdrop-blur-xs">
                       <Upload className="w-6 h-6 text-white" />
                       <span className="text-xs font-bold">Click to Replace Back Side</span>
                       <input
@@ -1310,7 +1310,7 @@ export function AadhaarPrintStudio() {
                     </label>
                   </div>
                   <div className="flex items-center justify-between text-xs px-1">
-                    <span className="font-bold text-emerald-800 flex items-center gap-1">
+                    <span className="font-bold text-[#15803d] flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Address & QR Code Visible
                     </span>
                     <label className="font-extrabold text-rose-600 hover:text-rose-700 cursor-pointer flex items-center gap-1">
@@ -1328,14 +1328,14 @@ export function AadhaarPrintStudio() {
                   </div>
                 </div>
               ) : (
-                <label className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-slate-200 hover:border-rose-400 bg-slate-50 hover:bg-rose-50/20 rounded-2xl cursor-pointer min-h-[160px] transition-all group">
-                  <div className="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600 mb-2 group-hover:scale-105 transition-transform">
+                <label className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-[#e6e3dd] hover:border-rose-400 bg-[#faf9f7] hover:bg-rose-50/20 rounded-[12px] cursor-pointer min-h-[160px] transition-all group">
+                  <div className="w-12 h-12 rounded-[12px] bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600 mb-2 group-hover:scale-105 transition-transform">
                     <Upload className="w-6 h-6" />
                   </div>
-                  <span className="text-xs font-black text-slate-800 text-center">
+                  <span className="text-xs font-black text-[#242322] text-center">
                     Upload Back Side (Address & QR)
                   </span>
-                  <span className="text-[11px] font-medium text-slate-500 mt-0.5 text-center">
+                  <span className="text-[11px] font-medium text-[#5c5955] mt-0.5 text-center">
                     Shows official QR code and residential address
                   </span>
                   <input
@@ -1360,26 +1360,26 @@ export function AadhaarPrintStudio() {
         <>
           {/* Container 2: Live Interactive Print Sheet Preview (Placed DIRECTLY ABOVE Formatting so users see changes in real-time) */}
           <div className="space-y-3 print:space-y-0 print:m-0 print:p-0 animate-in fade-in">
-            <div className="flex flex-wrap items-center justify-between gap-2 bg-white px-5 py-3.5 rounded-2xl border border-slate-200 shadow-xs print:hidden">
+            <div className="flex flex-wrap items-center justify-between gap-2 bg-white px-5 py-3.5 rounded-[12px] border border-[#e6e3dd] shadow-xs print:hidden">
               <div className="flex items-center gap-2">
                 <Eye className="w-4 h-4 text-rose-600" />
-                <h3 className="text-xs font-black uppercase tracking-wider text-slate-800">
+                <h3 className="text-xs font-black uppercase tracking-wider text-[#242322]">
                   Live Print Sheet Preview ({paperLayout.toUpperCase()} Physical Scale)
                 </h3>
                 {frontImage || backImage ? (
-                  <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full flex items-center gap-1">
+                  <span className="text-[10px] font-bold text-[#15803d] bg-[#f0fdf4] border border-[#bbf7d0] px-2 py-0.5 rounded-full flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                     Candidate Card Active
                   </span>
                 ) : (
-                  <span className="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold text-[#5c5955] bg-[#f5f4f1] border border-[#e6e3dd] px-2 py-0.5 rounded-full">
                     Interactive Layout Guide
                   </span>
                 )}
               </div>
 
               <div className="flex items-center gap-2 text-xs">
-                <span className="font-bold text-slate-400 hidden sm:inline">
+                <span className="font-bold text-[#5c5955] hidden sm:inline">
                   Card Size: {CARD_WIDTH_MM} × {CARD_HEIGHT_MM} mm
                 </span>
                 <span className="text-[10px] font-black text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
@@ -1390,9 +1390,9 @@ export function AadhaarPrintStudio() {
 
             <div
               id="printable-aadhaar-canvas"
-              className="p-4 sm:p-8 bg-slate-100/90 rounded-3xl border border-slate-200 flex items-center justify-center overflow-auto shadow-inner print:p-0 print:m-0 print:bg-transparent print:border-none print:shadow-none print:rounded-none"
+              className="p-4 sm:p-8 bg-[#f5f4f1] rounded-[14px] border border-[#e6e3dd] flex items-center justify-center overflow-auto shadow-inner print:p-0 print:m-0 print:bg-transparent print:border-none print:shadow-none print:rounded-none"
             >
-              <div className="bg-white shadow-2xl rounded-xl p-2 max-w-full overflow-hidden border border-slate-300 print:p-0 print:m-0 print:bg-transparent print:border-none print:shadow-none print:rounded-none">
+              <div className="bg-white shadow-2xl rounded-xl p-2 max-w-full overflow-hidden border border-[#d6d2ca] print:p-0 print:m-0 print:bg-transparent print:border-none print:shadow-none print:rounded-none">
                 <canvas
                   ref={previewCanvasRef}
                   className="max-w-full h-auto object-contain block mx-auto print:w-full print:max-w-full print:h-auto"
@@ -1400,20 +1400,20 @@ export function AadhaarPrintStudio() {
                 />
               </div>
             </div>
-            <p className="text-[11px] text-slate-500 font-medium text-center print:hidden">
+            <p className="text-[11px] text-[#5c5955] font-medium text-center print:hidden">
               💡 Live sheet preview above — adjust paper layout, alignment, copies, and brightness sliders below to see changes instantly.
             </p>
           </div>
 
           {/* Container 3: Print Configuration Controls & Action Buttons (Directly below preview) */}
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-md space-y-6 print:hidden animate-in fade-in">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-              <h3 className="text-xs font-black uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
+          <div className="bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-6 print:hidden animate-in fade-in">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e6e3dd] pb-3">
+              <h3 className="text-xs font-black uppercase tracking-wider text-[#242322] flex items-center gap-1.5">
                 <Sliders className="w-4 h-4 text-rose-600" />
                 <span>Print Sheet Settings & Formatting</span>
               </h3>
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-bold text-slate-400 hidden sm:inline">
+                <span className="text-[11px] font-bold text-[#5c5955] hidden sm:inline">
                   Changes reflect live on sheet preview above
                 </span>
                 <button
@@ -1427,7 +1427,7 @@ export function AadhaarPrintStudio() {
                     setContrast(0);
                     toast.info('Formatting reset to default');
                   }}
-                  className="text-xs font-bold text-slate-500 hover:text-rose-600 flex items-center gap-1 cursor-pointer bg-slate-50 hover:bg-rose-50 px-2.5 py-1 rounded-lg border border-slate-200 transition-colors"
+                  className="text-xs font-bold text-[#5c5955] hover:text-rose-600 flex items-center gap-1 cursor-pointer bg-[#faf9f7] hover:bg-rose-50 px-2.5 py-1 rounded-lg border border-[#e6e3dd] transition-colors"
                   title="Reset formatting to default"
                 >
                   <RefreshCw className="w-3 h-3" />
@@ -1439,11 +1439,11 @@ export function AadhaarPrintStudio() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {/* Paper Layout */}
               <div className="space-y-1.5">
-                <label className="block text-xs font-bold text-slate-600">Paper Size Layout</label>
+                <label className="block text-xs font-bold text-[#474542]">Paper Size Layout</label>
                 <select
                   value={paperLayout}
                   onChange={(e) => setPaperLayout(e.target.value as any)}
-                  className="w-full p-3 rounded-xl border border-slate-300 bg-slate-50 font-bold text-xs focus:ring-2 focus:ring-rose-500 focus:outline-none"
+                  className="w-full p-3 rounded-xl border border-[#d6d2ca] bg-[#faf9f7] font-bold text-xs focus:ring-2 focus:ring-rose-500 focus:outline-none"
                 >
                   <option value="a4">Standard A4 Sheet (Lamination Ready)</option>
                   <option value="4x6">4×6 inch Photo Glossy Paper</option>
@@ -1453,11 +1453,11 @@ export function AadhaarPrintStudio() {
 
               {/* Card Alignment */}
               <div className="space-y-1.5">
-                <label className="block text-xs font-bold text-slate-600">Card Alignment</label>
+                <label className="block text-xs font-bold text-[#474542]">Card Alignment</label>
                 <select
                   value={arrangement}
                   onChange={(e) => setArrangement(e.target.value as any)}
-                  className="w-full p-3 rounded-xl border border-slate-300 bg-slate-50 font-bold text-xs focus:ring-2 focus:ring-rose-500 focus:outline-none"
+                  className="w-full p-3 rounded-xl border border-[#d6d2ca] bg-[#faf9f7] font-bold text-xs focus:ring-2 focus:ring-rose-500 focus:outline-none"
                 >
                   <option value="sideBySide">Side by Side (Front & Back)</option>
                   <option value="stacked">Stacked Vertically</option>
@@ -1467,11 +1467,11 @@ export function AadhaarPrintStudio() {
               {/* Number of Copies */}
               {paperLayout === 'a4' && (
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-slate-600">Copies on A4 Page</label>
+                  <label className="block text-xs font-bold text-[#474542]">Copies on A4 Page</label>
                   <select
                     value={copies}
                     onChange={(e) => setCopies(Number(e.target.value) as any)}
-                    className="w-full p-3 rounded-xl border border-slate-300 bg-slate-50 font-bold text-xs focus:ring-2 focus:ring-rose-500 focus:outline-none"
+                    className="w-full p-3 rounded-xl border border-[#d6d2ca] bg-[#faf9f7] font-bold text-xs focus:ring-2 focus:ring-rose-500 focus:outline-none"
                   >
                     <option value={1}>1 Copy (Top Aligned)</option>
                     <option value={2}>2 Copies (Family Duplicate)</option>
@@ -1483,7 +1483,7 @@ export function AadhaarPrintStudio() {
 
             {/* Enhancements Slider and Border Toggle */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-              <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div className="flex items-center gap-3 p-3 rounded-xl bg-[#faf9f7] border border-[#e6e3dd]">
                 <input
                   type="checkbox"
                   id="cutBorderToggle"
@@ -1491,14 +1491,14 @@ export function AadhaarPrintStudio() {
                   onChange={(e) => setShowCutBorder(e.target.checked)}
                   className="w-4 h-4 rounded text-rose-600 focus:ring-rose-500"
                 />
-                <label htmlFor="cutBorderToggle" className="text-xs font-bold text-slate-800 cursor-pointer flex items-center gap-1.5">
-                  <Scissors className="w-3.5 h-3.5 text-slate-600" />
+                <label htmlFor="cutBorderToggle" className="text-xs font-bold text-[#242322] cursor-pointer flex items-center gap-1.5">
+                  <Scissors className="w-3.5 h-3.5 text-[#474542]" />
                   Show Scissors Cut Boundary
                 </label>
               </div>
 
-              <div className="space-y-1 p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <div className="flex justify-between text-[11px] font-bold text-slate-600">
+              <div className="space-y-1 p-3 rounded-xl bg-[#faf9f7] border border-[#e6e3dd]">
+                <div className="flex justify-between text-[11px] font-bold text-[#474542]">
                   <span>Brightness</span>
                   <span>{brightness > 0 ? `+${brightness}` : brightness}%</span>
                 </div>
@@ -1508,12 +1508,12 @@ export function AadhaarPrintStudio() {
                   max="40"
                   value={brightness}
                   onChange={(e) => setBrightness(Number(e.target.value))}
-                  className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-rose-600"
+                  className="w-full h-1.5 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
                 />
               </div>
 
-              <div className="space-y-1 p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <div className="flex justify-between text-[11px] font-bold text-slate-600">
+              <div className="space-y-1 p-3 rounded-xl bg-[#faf9f7] border border-[#e6e3dd]">
+                <div className="flex justify-between text-[11px] font-bold text-[#474542]">
                   <span>Contrast</span>
                   <span>{contrast > 0 ? `+${contrast}` : contrast}%</span>
                 </div>
@@ -1523,13 +1523,13 @@ export function AadhaarPrintStudio() {
                   max="40"
                   value={contrast}
                   onChange={(e) => setContrast(Number(e.target.value))}
-                  className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-rose-600"
+                  className="w-full h-1.5 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
                 />
               </div>
             </div>
 
             {/* Quick Action Buttons */}
-            <div className="flex flex-wrap gap-3 pt-4 border-t border-slate-100">
+            <div className="flex flex-wrap gap-3 pt-4 border-t border-[#e6e3dd]">
               <button
                 onClick={handlePrintNow}
                 className="flex-1 min-w-[200px] py-3.5 bg-[#c93b35] hover:bg-[#b8322c] text-white font-medium text-sm rounded-[8px] flex items-center justify-center gap-2.5 transition-all cursor-pointer"
@@ -1549,9 +1549,9 @@ export function AadhaarPrintStudio() {
 
               <button
                 onClick={handleDownloadImage}
-                className="px-5 py-4 bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm rounded-2xl flex items-center justify-center gap-2 transition-all cursor-pointer"
+                className="px-5 py-4 bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] font-extrabold text-sm rounded-[12px] flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
-                <ImageIcon className="w-4 h-4 text-slate-600" />
+                <ImageIcon className="w-4 h-4 text-[#474542]" />
                 <span>Save 300 DPI Image</span>
               </button>
             </div>

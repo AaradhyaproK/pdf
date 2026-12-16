@@ -164,8 +164,8 @@ export default function WatermarkPDFPage() {
         />
 
         {isLoadingPages && (
-          <div className="py-12 text-center text-slate-600 animate-pulse text-sm font-medium flex flex-col items-center justify-center gap-3">
-            <RefreshCw className="w-7 h-7 animate-spin text-indigo-600" />
+          <div className="py-12 text-center text-[#474542] animate-pulse text-sm font-medium flex flex-col items-center justify-center gap-3">
+            <RefreshCw className="w-7 h-7 animate-spin text-[#b8322c]" />
             <span>Rendering PDF document pages for live watermark preview...</span>
           </div>
         )}
@@ -174,10 +174,10 @@ export default function WatermarkPDFPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
             {/* Left Column: Live PDF Page Watermark Preview Canvas */}
             <div className="lg:col-span-6 space-y-3">
-              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+              <div className="p-5 rounded-[12px] bg-white border border-[#e6e3dd] shadow-sm space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
-                    <Eye className="w-4 h-4 text-indigo-600" />
+                  <span className="text-xs font-black uppercase tracking-wider text-[#242322] flex items-center gap-1.5">
+                    <Eye className="w-4 h-4 text-[#b8322c]" />
                     Live Watermark Preview
                   </span>
 
@@ -186,7 +186,7 @@ export default function WatermarkPDFPage() {
                     <button
                       type="button"
                       onClick={() => setIsFullViewerOpen(true)}
-                      className="p-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 hover:bg-indigo-100 transition-colors flex items-center gap-1 text-xs font-extrabold cursor-pointer"
+                      className="p-1.5 rounded-lg bg-[#f5f4f1] border border-[#e6e3dd] text-[#b8322c] hover:bg-[#f5f4f1] transition-colors flex items-center gap-1 text-xs font-extrabold cursor-pointer"
                       title="Zoom Full Page View"
                     >
                       <Maximize2 className="w-3.5 h-3.5" />
@@ -196,19 +196,19 @@ export default function WatermarkPDFPage() {
                       type="button"
                       onClick={() => setActivePageIndex((prev) => Math.max(0, prev - 1))}
                       disabled={activePageIndex === 0}
-                      className="p-1.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 disabled:opacity-30 hover:bg-slate-200 transition-colors"
+                      className="p-1.5 rounded-lg bg-[#f5f4f1] border border-[#e6e3dd] text-[#474542] disabled:opacity-30 hover:bg-[#e6e3dd] transition-colors"
                       title="Previous Page"
                     >
                       <ChevronLeft className="w-4 h-4" />
                     </button>
-                    <span className="text-xs font-bold text-slate-800">
+                    <span className="text-xs font-bold text-[#242322]">
                       Page {activePageIndex + 1} of {thumbnails.length}
                     </span>
                     <button
                       type="button"
                       onClick={() => setActivePageIndex((prev) => Math.min(thumbnails.length - 1, prev + 1))}
                       disabled={activePageIndex === thumbnails.length - 1}
-                      className="p-1.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 disabled:opacity-30 hover:bg-slate-200 transition-colors"
+                      className="p-1.5 rounded-lg bg-[#f5f4f1] border border-[#e6e3dd] text-[#474542] disabled:opacity-30 hover:bg-[#e6e3dd] transition-colors"
                       title="Next Page"
                     >
                       <ChevronRight className="w-4 h-4" />
@@ -217,7 +217,7 @@ export default function WatermarkPDFPage() {
                 </div>
 
                 {/* PDF Page Canvas Preview Container */}
-                <div className="relative w-full h-[420px] flex items-center justify-center bg-slate-50 rounded-xl p-3 border border-slate-200 overflow-hidden shadow-2xs">
+                <div className="relative w-full h-[420px] flex items-center justify-center bg-[#faf9f7] rounded-xl p-3 border border-[#e6e3dd] overflow-hidden shadow-2xs">
                   <img
                     src={thumbnails[activePageIndex]?.dataUrl}
                     alt={`Page ${activePageIndex + 1}`}
@@ -251,14 +251,14 @@ export default function WatermarkPDFPage() {
                         }}
                       />
                     ) : (
-                      <div className="px-3 py-1.5 rounded-lg bg-slate-800/80 text-white font-bold text-xs">
+                      <div className="px-3 py-1.5 rounded-lg bg-[#292826]/80 text-white font-bold text-xs">
                         Upload Logo Image below
                       </div>
                     )}
                   </div>
                 </div>
 
-                <p className="text-[11px] text-slate-500 text-center font-medium">
+                <p className="text-[11px] text-[#5c5955] text-center font-medium">
                   Live preview reflects real-time position, opacity, scale, and rotation settings.
                 </p>
               </div>
@@ -266,21 +266,21 @@ export default function WatermarkPDFPage() {
 
             {/* Right Column: Interactive Watermark Controls */}
             <div className="lg:col-span-6 space-y-4">
-              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+              <div className="p-5 rounded-[12px] bg-white border border-[#e6e3dd] shadow-sm space-y-4">
                 {/* Watermark Type Selector Tabs */}
                 <div className="space-y-2">
-                  <label className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
-                    <Stamp className="w-4 h-4 text-indigo-600" />
+                  <label className="text-xs font-black uppercase tracking-wider text-[#242322] flex items-center gap-1.5">
+                    <Stamp className="w-4 h-4 text-[#b8322c]" />
                     Select Watermark Type
                   </label>
-                  <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl border border-slate-200">
+                  <div className="grid grid-cols-2 gap-2 p-1 bg-[#f5f4f1] rounded-xl border border-[#e6e3dd]">
                     <button
                       type="button"
                       onClick={() => setWatermarkType('text')}
                       className={`py-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                         watermarkType === 'text'
-                          ? 'bg-indigo-600 text-white shadow-xs'
-                          : 'text-slate-700 hover:bg-slate-200'
+                          ? 'bg-[#242322] text-white shadow-xs'
+                          : 'text-[#474542] hover:bg-[#e6e3dd]'
                       }`}
                     >
                       <Type className="w-4 h-4" />
@@ -291,8 +291,8 @@ export default function WatermarkPDFPage() {
                       onClick={() => setWatermarkType('image')}
                       className={`py-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                         watermarkType === 'image'
-                          ? 'bg-indigo-600 text-white shadow-xs'
-                          : 'text-slate-700 hover:bg-slate-200'
+                          ? 'bg-[#242322] text-white shadow-xs'
+                          : 'text-[#474542] hover:bg-[#e6e3dd]'
                       }`}
                     >
                       <ImageIcon className="w-4 h-4" />
@@ -305,13 +305,13 @@ export default function WatermarkPDFPage() {
                 {watermarkType === 'text' ? (
                   <div className="space-y-3.5">
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-slate-800">Watermark Text</label>
+                      <label className="text-xs font-bold text-[#242322]">Watermark Text</label>
                       <input
                         type="text"
                         value={watermarkText}
                         onChange={(e) => setWatermarkText(e.target.value)}
                         placeholder="e.g. CONFIDENTIAL"
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-2xs"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#d6d2ca] bg-white text-[#242322] font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#242322]/15 shadow-2xs"
                       />
                     </div>
 
@@ -322,7 +322,7 @@ export default function WatermarkPDFPage() {
                           key={presetStr}
                           type="button"
                           onClick={() => setWatermarkText(presetStr)}
-                          className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 border border-slate-200 text-slate-800 hover:bg-indigo-50 hover:text-indigo-600 transition-all cursor-pointer"
+                          className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322] hover:bg-[#f5f4f1] hover:text-[#b8322c] transition-all cursor-pointer"
                         >
                           {presetStr}
                         </button>
@@ -331,26 +331,26 @@ export default function WatermarkPDFPage() {
 
                     <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1">
-                        <label className="text-xs font-bold text-slate-800">Font Size ({fontSize}px)</label>
+                        <label className="text-xs font-bold text-[#242322]">Font Size ({fontSize}px)</label>
                         <input
                           type="range"
                           min="16"
                           max="72"
                           value={fontSize}
                           onChange={(e) => setFontSize(Number(e.target.value))}
-                          className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                          className="w-full h-2 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="text-xs font-bold text-slate-800">Text Color</label>
+                        <label className="text-xs font-bold text-[#242322]">Text Color</label>
                         <div className="flex items-center gap-2">
                           <input
                             type="color"
                             value={colorHex}
                             onChange={(e) => setColorHex(e.target.value)}
-                            className="w-10 h-9 rounded-lg border border-slate-300 cursor-pointer p-0.5 bg-white"
+                            className="w-10 h-9 rounded-lg border border-[#d6d2ca] cursor-pointer p-0.5 bg-white"
                           />
-                          <span className="font-mono text-xs font-bold text-slate-800 uppercase">{colorHex}</span>
+                          <span className="font-mono text-xs font-bold text-[#242322] uppercase">{colorHex}</span>
                         </div>
                       </div>
                     </div>
@@ -359,9 +359,9 @@ export default function WatermarkPDFPage() {
                   /* Image / Logo Watermark Controls */
                   <div className="space-y-3.5">
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-slate-800">Upload Image / Logo (PNG, JPG)</label>
+                      <label className="text-xs font-bold text-[#242322]">Upload Image / Logo (PNG, JPG)</label>
                       <div className="flex items-center gap-3">
-                        <label className="px-4 py-2.5 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 font-bold text-xs flex items-center gap-2 hover:bg-indigo-50 hover:text-indigo-600 transition-all cursor-pointer">
+                        <label className="px-4 py-2.5 rounded-xl bg-[#f5f4f1] border border-[#d6d2ca] text-[#242322] font-bold text-xs flex items-center gap-2 hover:bg-[#f5f4f1] hover:text-[#b8322c] transition-all cursor-pointer">
                           <Upload className="w-4 h-4" />
                           <span>{watermarkImageFile ? 'Change Logo Image' : 'Select Logo File'}</span>
                           <input
@@ -372,7 +372,7 @@ export default function WatermarkPDFPage() {
                           />
                         </label>
                         {watermarkImageFile && (
-                          <span className="text-xs font-semibold text-emerald-700 truncate max-w-[180px]">
+                          <span className="text-xs font-semibold text-[#15803d] truncate max-w-[180px]">
                             ✓ {watermarkImageFile.name}
                           </span>
                         )}
@@ -380,27 +380,27 @@ export default function WatermarkPDFPage() {
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-xs font-bold text-slate-800">Logo Size / Scale ({fontSize}%)</label>
+                      <label className="text-xs font-bold text-[#242322]">Logo Size / Scale ({fontSize}%)</label>
                       <input
                         type="range"
                         min="15"
                         max="80"
                         value={fontSize}
                         onChange={(e) => setFontSize(Number(e.target.value))}
-                        className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                        className="w-full h-2 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
                       />
                     </div>
                   </div>
                 )}
 
                 {/* Common Watermark Controls: Position, Opacity & Rotation */}
-                <div className="space-y-3 pt-3 border-t border-slate-200">
+                <div className="space-y-3 pt-3 border-t border-[#e6e3dd]">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-800">Stamp Position</label>
+                    <label className="text-xs font-bold text-[#242322]">Stamp Position</label>
                     <select
                       value={position}
                       onChange={(e) => setPosition(e.target.value as any)}
-                      className="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-2xs"
+                      className="w-full px-3 py-2.5 rounded-xl border border-[#d6d2ca] bg-white text-[#242322] font-bold text-xs focus:outline-none focus:ring-2 focus:ring-[#242322]/15 shadow-2xs"
                     >
                       <option value="center">Center of Page</option>
                       <option value="top-left">Top Left Corner</option>
@@ -412,26 +412,26 @@ export default function WatermarkPDFPage() {
 
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <label className="text-xs font-bold text-slate-800">Opacity ({opacity}%)</label>
+                      <label className="text-xs font-bold text-[#242322]">Opacity ({opacity}%)</label>
                       <input
                         type="range"
                         min="10"
                         max="100"
                         value={opacity}
                         onChange={(e) => setOpacity(Number(e.target.value))}
-                        className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                        className="w-full h-2 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
                       />
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-xs font-bold text-slate-800">Rotation ({rotation}°)</label>
+                      <label className="text-xs font-bold text-[#242322]">Rotation ({rotation}°)</label>
                       <input
                         type="range"
                         min="-90"
                         max="90"
                         value={rotation}
                         onChange={(e) => setRotation(Number(e.target.value))}
-                        className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                        className="w-full h-2 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
                       />
                     </div>
                   </div>
@@ -441,7 +441,7 @@ export default function WatermarkPDFPage() {
                 <button
                   onClick={handleApplyWatermark}
                   disabled={isProcessing}
-                  className="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-black text-base shadow-lg shadow-indigo-500/20 disabled:opacity-40 transition-all cursor-pointer"
+                  className="w-full py-4 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-black text-base shadow-lg disabled:opacity-40 transition-all cursor-pointer"
                 >
                   {isProcessing ? 'Stamping Watermark onto PDF...' : 'Apply Watermark & Save PDF'}
                 </button>
@@ -451,17 +451,17 @@ export default function WatermarkPDFPage() {
         )}
 
         {downloadUrl && (
-          <div className="p-6 rounded-3xl bg-emerald-50 border border-emerald-200 text-emerald-950 flex items-center justify-between gap-4 animate-in fade-in duration-200">
+          <div className="p-6 rounded-[14px] bg-[#f0fdf4] border border-[#bbf7d0] text-[#15803d] flex items-center justify-between gap-4 animate-in fade-in duration-200">
             <div>
-              <h4 className="font-black text-emerald-950">Watermarked PDF Ready!</h4>
-              <p className="text-xs text-emerald-800 font-medium">
+              <h4 className="font-black text-[#15803d]">Watermarked PDF Ready!</h4>
+              <p className="text-xs text-[#15803d] font-medium">
                 {watermarkType === 'text' ? `Stamped text "${watermarkText}"` : 'Stamped logo image'} cleanly on all document pages.
               </p>
             </div>
             <a
               href={downloadUrl}
               download="watermarked-document.pdf"
-              className="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md flex items-center gap-2"
+              className="px-6 py-3 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-bold text-sm shadow-md flex items-center gap-2"
             >
               <Download className="w-4 h-4" />
               <span>Download Watermarked PDF</span>

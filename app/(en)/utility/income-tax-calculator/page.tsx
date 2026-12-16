@@ -29,56 +29,56 @@ export default function IncomeTaxCalculatorPage() {
       subtitle="Compare Income Tax liability side-by-side under Old Regime vs New Regime. Calculate deductions and maximize your tax savings."
       badgeText="Tax Season"
     >
-      <div className="space-y-6 text-slate-900">
+      <div className="space-y-6 text-[#242322]">
         {/* Income & Deductions Input Panel */}
-        <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-md space-y-4">
-          <h3 className="text-sm font-black uppercase text-slate-700 tracking-wider">Salary & Tax Deduction Inputs</h3>
+        <div className="bg-white p-5 sm:p-6 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-4">
+          <h3 className="text-sm font-black uppercase text-[#474542] tracking-wider">Salary & Tax Deduction Inputs</h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="block text-xs font-bold text-slate-700">Gross Annual Income (₹ CTC)</label>
+              <label className="block text-xs font-bold text-[#474542]">Gross Annual Income (₹ CTC)</label>
               <input
                 type="number"
                 value={grossIncome}
                 onChange={(e) => setGrossIncome(Number(e.target.value))}
-                className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-black text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] font-black text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-bold text-slate-700">Section 80C Deductions (PPF, ELSS, EPF, LIC - Max 1.5L)</label>
+              <label className="block text-xs font-bold text-[#474542]">Section 80C Deductions (PPF, ELSS, EPF, LIC - Max 1.5L)</label>
               <input
                 type="number"
                 value={deductions80C}
                 onChange={(e) => setDeductions80C(Number(e.target.value))}
-                className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-black text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] font-black text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-bold text-slate-700">Section 80D Health Insurance (Mediclaim)</label>
+              <label className="block text-xs font-bold text-[#474542]">Section 80D Health Insurance (Mediclaim)</label>
               <input
                 type="number"
                 value={deductions80D}
                 onChange={(e) => setDeductions80D(Number(e.target.value))}
-                className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-black text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] font-black text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-bold text-slate-700">HRA Exemption / Home Loan Interest</label>
+              <label className="block text-xs font-bold text-[#474542]">HRA Exemption / Home Loan Interest</label>
               <input
                 type="number"
                 value={hra}
                 onChange={(e) => setHra(Number(e.target.value))}
-                className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-black text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] font-black text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
             </div>
           </div>
         </div>
 
         {/* Highlight Recommendation */}
-        <div className="bg-gradient-to-r from-emerald-600 to-teal-700 text-white p-5 rounded-3xl shadow-lg flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div className="bg-[#1e1d1c] border border-[#353431] text-white p-5 rounded-[14px] shadow-lg flex flex-col sm:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-3">
             <Sparkles className="w-8 h-8 text-amber-300 shrink-0" />
             <div>
@@ -94,7 +94,7 @@ export default function IncomeTaxCalculatorPage() {
 
           <button
             onClick={handleShareWhatsApp}
-            className="px-5 py-3 rounded-2xl bg-white text-emerald-800 font-extrabold text-xs flex items-center gap-2 shadow-sm hover:bg-slate-100 transition shrink-0"
+            className="px-5 py-3 rounded-[12px] bg-white text-[#15803d] font-extrabold text-xs flex items-center gap-2 shadow-sm hover:bg-[#f5f4f1] transition shrink-0"
           >
             <Share2 className="w-4 h-4 text-emerald-600" /> Share Tax Breakdown
           </button>
@@ -103,22 +103,22 @@ export default function IncomeTaxCalculatorPage() {
         {/* Side-by-Side Comparison */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* New Tax Regime Card */}
-          <div className={`p-6 rounded-3xl border ${taxData.recommendedRegime === 'NEW' ? 'bg-emerald-50/70 border-emerald-300 ring-2 ring-emerald-500' : 'bg-white border-slate-200'} space-y-4 shadow-md`}>
+          <div className={`p-6 rounded-[14px] border ${taxData.recommendedRegime === 'NEW' ? 'bg-[#f0fdf4] border-[#bbf7d0] ring-2 ring-emerald-500' : 'bg-white border-[#e6e3dd]'} space-y-4 shadow-md`}>
             <div className="flex justify-between items-center">
-              <h4 className="text-base font-black text-slate-900">New Tax Regime (FY 2026-27)</h4>
+              <h4 className="text-base font-black text-[#242322]">New Tax Regime (FY 2026-27)</h4>
               {taxData.recommendedRegime === 'NEW' && (
-                <span className="px-3 py-1 bg-emerald-600 text-white text-xs font-extrabold rounded-full">Lowest Tax</span>
+                <span className="px-3 py-1 bg-[#242322] text-white text-xs font-extrabold rounded-full">Lowest Tax</span>
               )}
             </div>
 
-            <div className="space-y-2 text-xs font-medium text-slate-700">
+            <div className="space-y-2 text-xs font-medium text-[#474542]">
               <div className="flex justify-between border-b pb-1.5">
                 <span>Gross Income</span>
                 <span className="font-bold">₹{taxData.grossIncome.toLocaleString('en-IN')}</span>
               </div>
               <div className="flex justify-between border-b pb-1.5">
                 <span>Standard Deduction</span>
-                <span className="font-bold text-emerald-700">-₹75,000</span>
+                <span className="font-bold text-[#15803d]">-₹75,000</span>
               </div>
               <div className="flex justify-between border-b pb-1.5">
                 <span>Taxable Income</span>
@@ -130,29 +130,29 @@ export default function IncomeTaxCalculatorPage() {
               </div>
             </div>
 
-            <div className="pt-2 border-t border-slate-200">
-              <p className="text-xs font-bold text-slate-500">Total Tax Payable</p>
-              <p className="text-3xl font-black text-emerald-700 mt-1">₹{taxData.totalTaxNew.toLocaleString('en-IN')}</p>
+            <div className="pt-2 border-t border-[#e6e3dd]">
+              <p className="text-xs font-bold text-[#5c5955]">Total Tax Payable</p>
+              <p className="text-3xl font-black text-[#15803d] mt-1">₹{taxData.totalTaxNew.toLocaleString('en-IN')}</p>
             </div>
           </div>
 
           {/* Old Tax Regime Card */}
-          <div className={`p-6 rounded-3xl border ${taxData.recommendedRegime === 'OLD' ? 'bg-emerald-50/70 border-emerald-300 ring-2 ring-emerald-500' : 'bg-white border-slate-200'} space-y-4 shadow-md`}>
+          <div className={`p-6 rounded-[14px] border ${taxData.recommendedRegime === 'OLD' ? 'bg-[#f0fdf4] border-[#bbf7d0] ring-2 ring-emerald-500' : 'bg-white border-[#e6e3dd]'} space-y-4 shadow-md`}>
             <div className="flex justify-between items-center">
-              <h4 className="text-base font-black text-slate-900">Old Tax Regime (FY 2026-27)</h4>
+              <h4 className="text-base font-black text-[#242322]">Old Tax Regime (FY 2026-27)</h4>
               {taxData.recommendedRegime === 'OLD' && (
-                <span className="px-3 py-1 bg-emerald-600 text-white text-xs font-extrabold rounded-full">Lowest Tax</span>
+                <span className="px-3 py-1 bg-[#242322] text-white text-xs font-extrabold rounded-full">Lowest Tax</span>
               )}
             </div>
 
-            <div className="space-y-2 text-xs font-medium text-slate-700">
+            <div className="space-y-2 text-xs font-medium text-[#474542]">
               <div className="flex justify-between border-b pb-1.5">
                 <span>Gross Income</span>
                 <span className="font-bold">₹{taxData.grossIncome.toLocaleString('en-IN')}</span>
               </div>
               <div className="flex justify-between border-b pb-1.5">
                 <span>Total Deductions (80C, 80D, HRA)</span>
-                <span className="font-bold text-emerald-700">-₹{taxData.totalDeductionsOld.toLocaleString('en-IN')}</span>
+                <span className="font-bold text-[#15803d]">-₹{taxData.totalDeductionsOld.toLocaleString('en-IN')}</span>
               </div>
               <div className="flex justify-between border-b pb-1.5">
                 <span>Taxable Income</span>
@@ -164,9 +164,9 @@ export default function IncomeTaxCalculatorPage() {
               </div>
             </div>
 
-            <div className="pt-2 border-t border-slate-200">
-              <p className="text-xs font-bold text-slate-500">Total Tax Payable</p>
-              <p className="text-3xl font-black text-slate-900 mt-1">₹{taxData.totalTaxOld.toLocaleString('en-IN')}</p>
+            <div className="pt-2 border-t border-[#e6e3dd]">
+              <p className="text-xs font-bold text-[#5c5955]">Total Tax Payable</p>
+              <p className="text-3xl font-black text-[#242322] mt-1">₹{taxData.totalTaxOld.toLocaleString('en-IN')}</p>
             </div>
           </div>
         </div>

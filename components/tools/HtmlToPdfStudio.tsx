@@ -859,15 +859,15 @@ export function HtmlToPdfStudio() {
   return (
     <div className="w-full space-y-5">
       {/* 1. Main Navigation Mode Tabs (Matching FileZenith Signature & PAN Studio) */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-1.5 sm:p-2 bg-slate-200/60 rounded-2xl border border-slate-300/70">
+      <div className="flex flex-wrap items-center justify-between gap-3 p-1.5 sm:p-2 bg-[#e6e3dd] rounded-[12px] border border-[#d6d2ca]/70">
         <div className="flex items-center gap-1.5 flex-wrap">
           <button
             type="button"
             onClick={() => setActiveTab('url')}
             className={`px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'url'
-                ? 'bg-white text-blue-900 shadow-xs border border-white'
-                : 'text-slate-700 hover:text-slate-900'
+                ? 'bg-white text-[#242322] shadow-xs border border-white'
+                : 'text-[#474542] hover:text-[#242322]'
             }`}
           >
             <Globe className="w-4 h-4 text-emerald-600" />
@@ -879,11 +879,11 @@ export function HtmlToPdfStudio() {
             onClick={() => setActiveTab('editor')}
             className={`px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'editor'
-                ? 'bg-white text-blue-900 shadow-xs border border-white'
-                : 'text-slate-700 hover:text-slate-900'
+                ? 'bg-white text-[#242322] shadow-xs border border-white'
+                : 'text-[#474542] hover:text-[#242322]'
             }`}
           >
-            <Code2 className="w-4 h-4 text-blue-600" />
+            <Code2 className="w-4 h-4 text-[#b8322c]" />
             <span>HTML &amp; CSS Editor</span>
           </button>
 
@@ -892,11 +892,11 @@ export function HtmlToPdfStudio() {
             onClick={() => setActiveTab('upload')}
             className={`px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'upload'
-                ? 'bg-white text-blue-900 shadow-xs border border-white'
-                : 'text-slate-700 hover:text-slate-900'
+                ? 'bg-white text-[#242322] shadow-xs border border-white'
+                : 'text-[#474542] hover:text-[#242322]'
             }`}
           >
-            <UploadCloud className="w-4 h-4 text-purple-600" />
+            <UploadCloud className="w-4 h-4 text-[#b8322c]" />
             <span>Upload .HTML File</span>
           </button>
         </div>
@@ -906,16 +906,16 @@ export function HtmlToPdfStudio() {
           <button
             type="button"
             onClick={handleInsertPageBreak}
-            className="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95 flex items-center gap-1"
+            className="px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#f5f4f1] text-[#474542] border border-[#e6e3dd] text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95 flex items-center gap-1"
             title="Insert a page break element"
           >
-            <Split className="w-3.5 h-3.5 text-blue-600" />
+            <Split className="w-3.5 h-3.5 text-[#b8322c]" />
             <span className="hidden sm:inline">+ Page Break</span>
           </button>
           <button
             type="button"
             onClick={handleCopyCode}
-            className="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95 flex items-center gap-1"
+            className="px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#f5f4f1] text-[#474542] border border-[#e6e3dd] text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95 flex items-center gap-1"
             title="Copy HTML to clipboard"
           >
             <Copy className="w-3.5 h-3.5" />
@@ -924,7 +924,7 @@ export function HtmlToPdfStudio() {
           <button
             type="button"
             onClick={handleReset}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
+            className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-[#474542] hover:text-rose-700 border border-[#e6e3dd] text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
             title="Reset to default template"
           >
             <RotateCcw className="w-3.5 h-3.5 text-rose-500" />
@@ -934,14 +934,14 @@ export function HtmlToPdfStudio() {
       </div>
 
       {/* 2. Global Page Settings & Export Actions Toolbar */}
-      <div className="bg-white p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200 shadow-xs space-y-4">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+      <div className="bg-white p-4 sm:p-5 rounded-[12px] sm:rounded-[14px] border border-[#e6e3dd] shadow-xs space-y-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-[#e6e3dd] pb-3.5">
           <div className="flex items-center gap-2">
-            <Sliders className="w-4 h-4 text-blue-600" />
-            <h3 className="font-extrabold text-xs sm:text-sm text-slate-900 uppercase tracking-wider">
+            <Sliders className="w-4 h-4 text-[#b8322c]" />
+            <h3 className="font-extrabold text-xs sm:text-sm text-[#242322] uppercase tracking-wider">
               Page Format &amp; Print Controls
             </h3>
-            <span className="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 font-extrabold text-[10px] border border-blue-200/60">
+            <span className="px-2 py-0.5 rounded-full bg-[#f5f4f1] text-[#b8322c] font-extrabold text-[10px] border border-[#e6e3dd]">
               {PAGE_DIMENSIONS[pageSize].name}
             </span>
           </div>
@@ -951,10 +951,10 @@ export function HtmlToPdfStudio() {
               type="button"
               onClick={handleVectorPrint}
               disabled={isExporting}
-              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm shadow-2xs transition active:scale-95 disabled:opacity-50 min-h-[40px]"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-[#d6d2ca] bg-white hover:bg-[#faf9f7] text-[#474542] font-bold text-xs sm:text-sm shadow-2xs transition active:scale-95 disabled:opacity-50 min-h-[40px]"
               title="Prints vector PDF with 100% selectable text & clickable links"
             >
-              <Printer className="w-4 h-4 text-slate-600" />
+              <Printer className="w-4 h-4 text-[#474542]" />
               <span>Vector Print</span>
             </button>
 
@@ -983,11 +983,11 @@ export function HtmlToPdfStudio() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 text-xs">
           {/* Page Format */}
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">Page Format</label>
+            <label className="block font-semibold text-[#474542] mb-1">Page Format</label>
             <select
               value={pageSize}
               onChange={(e) => setPageSize(e.target.value as PageSize)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-slate-800 font-medium focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none transition min-h-[42px] sm:min-h-0"
+              className="w-full bg-[#faf9f7] border border-[#e6e3dd] rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-[#242322] font-medium focus:ring-2 focus:ring-[#242322]/15 focus:bg-white outline-none transition min-h-[42px] sm:min-h-0"
             >
               <option value="a4">A4 (210×297 mm)</option>
               <option value="letter">US Letter (8.5×11")</option>
@@ -999,11 +999,11 @@ export function HtmlToPdfStudio() {
 
           {/* Orientation */}
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">Orientation</label>
+            <label className="block font-semibold text-[#474542] mb-1">Orientation</label>
             <select
               value={orientation}
               onChange={(e) => setOrientation(e.target.value as PageOrientation)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-slate-800 font-medium focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none transition min-h-[42px] sm:min-h-0"
+              className="w-full bg-[#faf9f7] border border-[#e6e3dd] rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-[#242322] font-medium focus:ring-2 focus:ring-[#242322]/15 focus:bg-white outline-none transition min-h-[42px] sm:min-h-0"
             >
               <option value="portrait">Portrait</option>
               <option value="landscape">Landscape</option>
@@ -1012,11 +1012,11 @@ export function HtmlToPdfStudio() {
 
           {/* Margins */}
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">Margins</label>
+            <label className="block font-semibold text-[#474542] mb-1">Margins</label>
             <select
               value={margin}
               onChange={(e) => setMargin(e.target.value as MarginOption)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-slate-800 font-medium focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none transition min-h-[42px] sm:min-h-0"
+              className="w-full bg-[#faf9f7] border border-[#e6e3dd] rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-[#242322] font-medium focus:ring-2 focus:ring-[#242322]/15 focus:bg-white outline-none transition min-h-[42px] sm:min-h-0"
             >
               <option value="normal">Normal (15 mm)</option>
               <option value="narrow">Narrow (8 mm)</option>
@@ -1027,11 +1027,11 @@ export function HtmlToPdfStudio() {
 
           {/* Zoom / Scale */}
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">Scale / Zoom</label>
+            <label className="block font-semibold text-[#474542] mb-1">Scale / Zoom</label>
             <select
               value={zoomScale}
               onChange={(e) => setZoomScale(Number(e.target.value))}
-              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-slate-800 font-medium focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none transition min-h-[42px] sm:min-h-0"
+              className="w-full bg-[#faf9f7] border border-[#e6e3dd] rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs text-[#242322] font-medium focus:ring-2 focus:ring-[#242322]/15 focus:bg-white outline-none transition min-h-[42px] sm:min-h-0"
             >
               <option value={75}>75% (Compact)</option>
               <option value={90}>90%</option>
@@ -1043,14 +1043,14 @@ export function HtmlToPdfStudio() {
 
           {/* Background Colors */}
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">CSS Backgrounds</label>
+            <label className="block font-semibold text-[#474542] mb-1">CSS Backgrounds</label>
             <button
               type="button"
               onClick={() => setEnableBackgrounds(!enableBackgrounds)}
               className={`w-full flex items-center justify-between px-2.5 py-2 sm:py-1.5 rounded-lg border font-medium transition min-h-[42px] sm:min-h-0 ${
                 enableBackgrounds
-                  ? 'bg-blue-50 border-blue-200 text-blue-700'
-                  : 'bg-slate-50 border-slate-200 text-slate-600'
+                  ? 'bg-[#f5f4f1] border-[#e6e3dd] text-[#b8322c]'
+                  : 'bg-[#faf9f7] border-[#e6e3dd] text-[#474542]'
               }`}
             >
               <span className="text-xs">{enableBackgrounds ? 'Vibrant Colors' : 'Economy (White)'}</span>
@@ -1060,27 +1060,27 @@ export function HtmlToPdfStudio() {
 
           {/* Output Filename */}
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">File Name</label>
+            <label className="block font-semibold text-[#474542] mb-1">File Name</label>
             <div className="relative">
               <input
                 type="text"
                 value={fileName}
                 onChange={(e) => setFileName(e.target.value)}
                 placeholder="document"
-                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 pr-8 text-base sm:text-xs text-slate-800 font-medium focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none transition min-h-[42px] sm:min-h-0"
+                className="w-full bg-[#faf9f7] border border-[#e6e3dd] rounded-lg px-2.5 py-2 sm:py-1.5 pr-8 text-base sm:text-xs text-[#242322] font-medium focus:ring-2 focus:ring-[#242322]/15 focus:bg-white outline-none transition min-h-[42px] sm:min-h-0"
               />
-              <span className="absolute right-2 top-2.5 sm:top-1.5 text-slate-400 font-semibold text-[11px]">.pdf</span>
+              <span className="absolute right-2 top-2.5 sm:top-1.5 text-[#5c5955] font-semibold text-[11px]">.pdf</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* Mobile Tab Switcher */}
-      <div className="lg:hidden flex rounded-xl bg-slate-200/90 p-1 shadow-inner">
+      <div className="lg:hidden flex rounded-xl bg-[#e6e3dd] p-1 shadow-inner">
         <button
           onClick={() => setMobileView('editor')}
           className={`flex-1 py-2.5 text-xs sm:text-sm font-bold rounded-lg transition flex items-center justify-center gap-1.5 min-h-[44px] ${
-            mobileView === 'editor' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+            mobileView === 'editor' ? 'bg-white text-[#b8322c] shadow-sm' : 'text-[#474542] hover:text-[#242322]'
           }`}
         >
           <Code2 className="w-4 h-4" />
@@ -1089,7 +1089,7 @@ export function HtmlToPdfStudio() {
         <button
           onClick={() => setMobileView('preview')}
           className={`flex-1 py-2.5 text-xs sm:text-sm font-bold rounded-lg transition flex items-center justify-center gap-1.5 min-h-[44px] ${
-            mobileView === 'preview' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+            mobileView === 'preview' ? 'bg-white text-[#b8322c] shadow-sm' : 'text-[#474542] hover:text-[#242322]'
           }`}
         >
           <Eye className="w-4 h-4" />
@@ -1101,30 +1101,30 @@ export function HtmlToPdfStudio() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Code Editor, File Upload & URL Fetcher (Columns 1-6) */}
         <div className={`lg:col-span-6 space-y-4 ${mobileView === 'preview' ? 'hidden lg:block' : 'block'}`}>
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col">
+          <div className="bg-white rounded-[12px] border border-[#e6e3dd] shadow-xs overflow-hidden flex flex-col">
             {/* Active Mode Header */}
-            <div className="px-4 py-3 border-b border-slate-200 bg-slate-50/70 flex items-center justify-between">
+            <div className="px-4 py-3 border-b border-[#e6e3dd] bg-[#faf9f7] flex items-center justify-between">
               <div className="flex items-center gap-2">
                 {activeTab === 'url' ? (
                   <>
                     <Globe className="w-4 h-4 text-emerald-600" />
-                    <span className="font-bold text-xs text-slate-800">Webpage URL Link Source</span>
+                    <span className="font-bold text-xs text-[#242322]">Webpage URL Link Source</span>
                   </>
                 ) : activeTab === 'editor' ? (
                   <>
-                    <Code2 className="w-4 h-4 text-blue-600" />
-                    <span className="font-bold text-xs text-slate-800">HTML &amp; CSS Source Code</span>
+                    <Code2 className="w-4 h-4 text-[#b8322c]" />
+                    <span className="font-bold text-xs text-[#242322]">HTML &amp; CSS Source Code</span>
                   </>
                 ) : (
                   <>
-                    <UploadCloud className="w-4 h-4 text-purple-600" />
-                    <span className="font-bold text-xs text-slate-800">Uploaded .HTML Document</span>
+                    <UploadCloud className="w-4 h-4 text-[#b8322c]" />
+                    <span className="font-bold text-xs text-[#242322]">Uploaded .HTML Document</span>
                   </>
                 )}
               </div>
 
               {activeTab === 'editor' && (
-                <div className="text-[11px] font-mono text-slate-500">
+                <div className="text-[11px] font-mono text-[#5c5955]">
                   {htmlCode.length.toLocaleString()} chars
                 </div>
               )}
@@ -1134,8 +1134,8 @@ export function HtmlToPdfStudio() {
             {activeTab === 'editor' && (
               <>
                 {/* Template Selector Bar */}
-                <div className="px-4 py-2.5 bg-slate-100/60 border-b border-slate-200 flex items-center gap-2 overflow-x-auto text-xs scrollbar-thin">
-                  <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider shrink-0">Presets:</span>
+                <div className="px-4 py-2.5 bg-[#f5f4f1] border-b border-[#e6e3dd] flex items-center gap-2 overflow-x-auto text-xs scrollbar-thin">
+                  <span className="text-[11px] font-semibold text-[#5c5955] uppercase tracking-wider shrink-0">Presets:</span>
                   {(Object.keys(STARTER_TEMPLATES) as Array<keyof typeof STARTER_TEMPLATES>).map((key) => {
                     const item = STARTER_TEMPLATES[key];
                     return (
@@ -1157,7 +1157,7 @@ export function HtmlToPdfStudio() {
 
                 {/* Source status indicator if fetched from URL or file */}
                 {(fetchedUrlDomain || uploadedFileName) && (
-                  <div className="px-4 py-2 bg-emerald-50/90 border-b border-emerald-100 flex items-center justify-between text-xs text-emerald-800">
+                  <div className="px-4 py-2 bg-[#f0fdf4] border-b border-[#bbf7d0] flex items-center justify-between text-xs text-[#15803d]">
                     <span className="flex items-center gap-1.5 font-medium">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                       Loaded from: <strong>{fetchedUrlDomain || uploadedFileName}</strong>
@@ -1167,7 +1167,7 @@ export function HtmlToPdfStudio() {
                         setFetchedUrlDomain(null);
                         setUploadedFileName(null);
                       }}
-                      className="text-emerald-700 hover:text-emerald-900 text-[11px] font-semibold underline"
+                      className="text-[#15803d] hover:text-[#15803d] text-[11px] font-semibold underline"
                     >
                       Clear
                     </button>
@@ -1184,9 +1184,9 @@ export function HtmlToPdfStudio() {
                     rows={20}
                     spellCheck={false}
                     placeholder="Paste or write HTML & CSS markup here..."
-                    className="w-full font-mono text-base sm:text-xs text-slate-800 bg-white p-4 focus:outline-none resize-y min-h-[420px] sm:min-h-[460px] leading-relaxed selection:bg-blue-100"
+                    className="w-full font-mono text-base sm:text-xs text-[#242322] bg-white p-4 focus:outline-none resize-y min-h-[420px] sm:min-h-[460px] leading-relaxed selection:bg-[#f5f4f1]"
                   />
-                  <div className="absolute right-3 bottom-3 px-2 py-1 bg-slate-900/70 text-white text-[10px] rounded font-mono pointer-events-none">
+                  <div className="absolute right-3 bottom-3 px-2 py-1 bg-[#1e1d1c]/70 text-white text-[10px] rounded font-mono pointer-events-none">
                     {htmlCode.length.toLocaleString()} characters
                   </div>
                 </div>
@@ -1199,22 +1199,22 @@ export function HtmlToPdfStudio() {
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
                     <Globe className="w-5 h-5 text-emerald-600" />
-                    <h3 className="font-bold text-slate-900 text-base">
+                    <h3 className="font-bold text-[#242322] text-base">
                       Convert Webpage URL Link to PDF
                     </h3>
                   </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <p className="text-xs text-[#474542] leading-relaxed">
                     Enter any public webpage address. Our backend fetches the live HTML document, injects origin base paths for CSS and images, and loads it straight into the live PDF renderer.
                   </p>
                 </div>
 
                 <div className="space-y-3">
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-semibold text-[#474542]">
                     Webpage URL Address
                   </label>
                   <div className="flex flex-col sm:flex-row gap-2">
                     <div className="relative flex-1">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#5c5955]">
                         <Link2 className="w-4 h-4" />
                       </div>
                       <input
@@ -1225,7 +1225,7 @@ export function HtmlToPdfStudio() {
                           if (e.key === 'Enter') handleFetchUrl();
                         }}
                         placeholder="https://example.com/invoice-or-article"
-                        className="w-full pl-9 pr-3 py-3 sm:py-2.5 text-base sm:text-sm bg-slate-50 border border-slate-300 rounded-xl text-slate-900 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition min-h-[46px]"
+                        className="w-full pl-9 pr-3 py-3 sm:py-2.5 text-base sm:text-sm bg-[#faf9f7] border border-[#d6d2ca] rounded-xl text-[#242322] placeholder:text-[#5c5955] focus:bg-white focus:ring-2 focus:ring-[#242322]/15 focus:border-[#242322] outline-none transition min-h-[46px]"
                       />
                     </div>
                     <button
@@ -1249,38 +1249,38 @@ export function HtmlToPdfStudio() {
                 </div>
 
                 {/* Popular sample URLs */}
-                <div className="pt-2 border-t border-slate-100">
-                  <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block mb-2">
+                <div className="pt-2 border-t border-[#e6e3dd]">
+                  <span className="text-[11px] font-semibold text-[#5c5955] uppercase tracking-wider block mb-2">
                     Quick Sample URLs:
                   </span>
                   <div className="flex flex-wrap gap-2 text-xs">
                     <button
                       onClick={() => handleLoadDemoUrl('https://en.wikipedia.org/wiki/Portable_Document_Format')}
-                      className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition"
+                      className="px-3 py-1.5 rounded-lg bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#474542] font-medium transition"
                     >
                       Wikipedia: PDF Article
                     </button>
                     <button
                       onClick={() => handleLoadDemoUrl('https://example.com')}
-                      className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition"
+                      className="px-3 py-1.5 rounded-lg bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#474542] font-medium transition"
                     >
                       Example.com (Clean Minimal)
                     </button>
                     <button
                       onClick={() => handleLoadDemoUrl('https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.html')}
-                      className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition"
+                      className="px-3 py-1.5 rounded-lg bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#474542] font-medium transition"
                     >
                       W3C HTML Sample
                     </button>
                   </div>
                 </div>
 
-                <div className="p-3.5 bg-blue-50/70 border border-blue-200/60 rounded-xl text-xs text-blue-900 space-y-1">
+                <div className="p-3.5 bg-[#f5f4f1] border border-[#e6e3dd] rounded-xl text-xs text-[#242322] space-y-1">
                   <div className="font-semibold flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#b8322c]" />
                     How URL to PDF works:
                   </div>
-                  <p className="text-slate-600 leading-relaxed text-[11px]">
+                  <p className="text-[#474542] leading-relaxed text-[11px]">
                     Once fetched, you can edit the HTML text directly, adjust margins, and click <strong>Download PDF</strong> or <strong>Vector Print</strong> to save it as a cleanly formatted A4 document.
                   </p>
                 </div>
@@ -1325,14 +1325,14 @@ export function HtmlToPdfStudio() {
                 </div>
 
                 {uploadedFileName && (
-                  <div className="mt-4 p-3 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center justify-between text-xs text-emerald-800">
+                  <div className="mt-4 p-3 bg-[#f0fdf4] border border-[#bbf7d0] rounded-xl flex items-center justify-between text-xs text-[#15803d]">
                     <div className="flex items-center gap-2">
                       <FileCheck className="w-4 h-4 text-emerald-600" />
                       <span className="font-semibold">{uploadedFileName} loaded</span>
                     </div>
                     <button
                       onClick={() => setActiveTab('editor')}
-                      className="text-emerald-700 hover:text-emerald-900 font-bold underline"
+                      className="text-[#15803d] hover:text-[#15803d] font-bold underline"
                     >
                       View &amp; Edit in Code Tab &rarr;
                     </button>
@@ -1342,14 +1342,14 @@ export function HtmlToPdfStudio() {
             )}
 
             {/* Footer helper */}
-            <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-200 text-xs text-slate-500 flex items-center justify-between">
+            <div className="px-4 py-2.5 bg-[#faf9f7] border-t border-[#e6e3dd] text-xs text-[#5c5955] flex items-center justify-between">
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                 100% In-Browser Privacy
               </span>
               <button
                 onClick={handleDownloadHtml}
-                className="text-blue-600 hover:text-blue-800 font-semibold"
+                className="text-[#b8322c] hover:text-[#242322] font-semibold"
               >
                 Save as .html file
               </button>
@@ -1359,13 +1359,13 @@ export function HtmlToPdfStudio() {
 
         {/* Right Column: Live Paper Sheet Preview (Columns 7-12) */}
         <div className={`lg:col-span-6 space-y-4 ${mobileView === 'editor' ? 'hidden lg:block' : 'block'}`}>
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col">
+          <div className="bg-white rounded-[12px] border border-[#e6e3dd] shadow-xs overflow-hidden flex flex-col">
             {/* Preview Sheet Header */}
-            <div className="px-4 py-3 border-b border-slate-200 bg-slate-50/70 flex items-center justify-between gap-2">
+            <div className="px-4 py-3 border-b border-[#e6e3dd] bg-[#faf9f7] flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
-                <Eye className="w-4 h-4 text-slate-500 shrink-0" />
-                <span className="font-bold text-xs text-slate-800 truncate">Live Paper Sheet Preview</span>
-                <span className="px-2 py-0.5 rounded-full bg-slate-200/80 text-[10px] font-semibold text-slate-600 uppercase shrink-0">
+                <Eye className="w-4 h-4 text-[#5c5955] shrink-0" />
+                <span className="font-bold text-xs text-[#242322] truncate">Live Paper Sheet Preview</span>
+                <span className="px-2 py-0.5 rounded-full bg-[#e6e3dd] text-[10px] font-semibold text-[#474542] uppercase shrink-0">
                   {pageSize.toUpperCase()} {orientation}
                 </span>
               </div>
@@ -1373,7 +1373,7 @@ export function HtmlToPdfStudio() {
               <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   onClick={() => setIsMobilePreviewModalOpen(true)}
-                  className="px-2.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg transition flex items-center gap-1 shadow-2xs"
+                  className="px-2.5 py-1.5 text-xs font-semibold text-[#474542] bg-white border border-[#e6e3dd] hover:bg-[#f5f4f1] rounded-lg transition flex items-center gap-1 shadow-2xs"
                   title="Expand to Fullscreen View"
                 >
                   <Maximize2 className="w-3.5 h-3.5" />
@@ -1381,7 +1381,7 @@ export function HtmlToPdfStudio() {
                 </button>
                 <button
                   onClick={handleVectorPrint}
-                  className="px-2.5 py-1.5 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-lg transition flex items-center gap-1"
+                  className="px-2.5 py-1.5 text-xs font-semibold text-[#b8322c] bg-[#f5f4f1] hover:bg-[#f5f4f1] rounded-lg transition flex items-center gap-1"
                   title="Print preview"
                 >
                   <Printer className="w-3.5 h-3.5" />
@@ -1391,7 +1391,7 @@ export function HtmlToPdfStudio() {
             </div>
 
             {/* Paper Mockup Container */}
-            <div className="bg-slate-200/50 p-4 sm:p-6 overflow-x-auto flex justify-center items-start min-h-[520px]">
+            <div className="bg-[#e6e3dd] p-4 sm:p-6 overflow-x-auto flex justify-center items-start min-h-[520px]">
               {/* Scaled Physical Paper Mockup */}
               <div
                 className="bg-white shadow-xl rounded-xs transition-all duration-200 relative overflow-hidden"
@@ -1413,8 +1413,8 @@ export function HtmlToPdfStudio() {
             </div>
 
             {/* Quick action bar beneath preview */}
-            <div className="px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-xs text-slate-600">
+            <div className="px-4 py-3 bg-[#faf9f7] border-t border-[#e6e3dd] flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-xs text-[#474542]">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                 <span>Live Rendering Active</span>
               </div>
@@ -1422,7 +1422,7 @@ export function HtmlToPdfStudio() {
               <div className="flex items-center gap-2 w-full sm:w-auto">
                 <button
                   onClick={handleVectorPrint}
-                  className="flex-1 sm:flex-none px-3.5 py-2.5 sm:py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition min-h-[44px] sm:min-h-0 flex items-center justify-center gap-1.5"
+                  className="flex-1 sm:flex-none px-3.5 py-2.5 sm:py-1.5 rounded-lg border border-[#d6d2ca] bg-white hover:bg-[#faf9f7] text-[#474542] font-semibold text-xs sm:text-sm transition min-h-[44px] sm:min-h-0 flex items-center justify-center gap-1.5"
                 >
                   <Printer className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                   <span>Vector Print</span>
@@ -1447,11 +1447,11 @@ export function HtmlToPdfStudio() {
 
       {/* Fullscreen Document Preview Modal */}
       {isMobilePreviewModalOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-slate-900/90 backdrop-blur-md animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex flex-col bg-[#1e1d1c]/90 backdrop-blur-md animate-in fade-in duration-200">
           {/* Modal Header */}
-          <div className="px-4 py-3 bg-slate-900 border-b border-slate-800 text-white flex items-center justify-between shrink-0">
+          <div className="px-4 py-3 bg-[#1e1d1c] border-b border-[#353431] text-white flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2 min-w-0">
-              <Eye className="w-4 h-4 text-blue-400 shrink-0" />
+              <Eye className="w-4 h-4 text-[#d6d3ce] shrink-0" />
               <span className="font-bold text-sm truncate">
                 {fileName}.pdf — Preview ({pageSize.toUpperCase()} {orientation})
               </span>
@@ -1460,7 +1460,7 @@ export function HtmlToPdfStudio() {
             <div className="flex items-center gap-2 shrink-0">
               <button
                 onClick={handleVectorPrint}
-                className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 flex items-center gap-1.5 transition"
+                className="px-3 py-1.5 rounded-lg bg-[#292826] hover:bg-[#353431] text-[#d6d3ce] text-xs font-semibold border border-[#353431] flex items-center gap-1.5 transition"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Vector Print</span>
@@ -1475,7 +1475,7 @@ export function HtmlToPdfStudio() {
               </button>
               <button
                 onClick={() => setIsMobilePreviewModalOpen(false)}
-                className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition ml-1"
+                className="p-1.5 text-[#d6d3ce] hover:text-white rounded-lg hover:bg-[#141413] transition ml-1"
                 aria-label="Close Fullscreen Preview"
               >
                 <X className="w-5 h-5" />
@@ -1484,7 +1484,7 @@ export function HtmlToPdfStudio() {
           </div>
 
           {/* Modal Body: Scrollable Paper Sheet */}
-          <div className="flex-1 overflow-auto p-4 sm:p-8 flex justify-center items-start bg-slate-950/70">
+          <div className="flex-1 overflow-auto p-4 sm:p-8 flex justify-center items-start bg-[#1e1d1c]/70">
             <div
               className="bg-white rounded-sm shadow-2xl relative overflow-hidden transition-all my-auto"
               style={{
@@ -1506,37 +1506,37 @@ export function HtmlToPdfStudio() {
 
       {/* Success Celebration Modal */}
       {showSuccessModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 text-center relative">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1e1d1c]/60 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="bg-white rounded-[14px] max-w-md w-full p-6 sm:p-8 shadow-2xl border border-[#e6e3dd] text-center relative">
             <button
               onClick={() => setShowSuccessModal(false)}
-              className="absolute right-4 top-4 p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition"
+              className="absolute right-4 top-4 p-2 text-[#d6d3ce] hover:text-[#242322] rounded-full hover:bg-[#f5f4f1] transition"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+            <div className="w-16 h-16 rounded-[12px] bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
               <CheckCircle2 className="w-9 h-9" />
             </div>
 
-            <h3 className="text-xl font-bold text-slate-900 mb-2">
+            <h3 className="text-xl font-bold text-[#242322] mb-2">
               PDF Generated Successfully!
             </h3>
-            <p className="text-sm text-slate-600 mb-6">
-              Your document <strong className="text-slate-800">{fileName}.pdf</strong> ({lastDownloadedSize}) has been downloaded directly to your device.
+            <p className="text-sm text-[#242322] mb-6">
+              Your document <strong className="text-[#242322]">{fileName}.pdf</strong> ({lastDownloadedSize}) has been downloaded directly to your device.
             </p>
 
-            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 text-left text-xs text-slate-700 mb-6 space-y-2">
+            <div className="bg-[#faf9f7] border border-[#e6e3dd] rounded-[12px] p-4 text-left text-xs text-[#242322] mb-6 space-y-2">
               <div className="flex justify-between">
-                <span className="text-slate-500">Page Format:</span>
-                <span className="font-semibold text-slate-800">{PAGE_DIMENSIONS[pageSize].name}</span>
+                <span className="text-[#d6d3ce]">Page Format:</span>
+                <span className="font-semibold text-[#242322]">{PAGE_DIMENSIONS[pageSize].name}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">Orientation:</span>
-                <span className="font-semibold text-slate-800 capitalize">{orientation}</span>
+                <span className="text-[#d6d3ce]">Orientation:</span>
+                <span className="font-semibold text-[#242322] capitalize">{orientation}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">Client-Side Security:</span>
+                <span className="text-[#d6d3ce]">Client-Side Security:</span>
                 <span className="font-semibold text-emerald-600">Zero Server Upload</span>
               </div>
             </div>
@@ -1547,7 +1547,7 @@ export function HtmlToPdfStudio() {
                   setShowSuccessModal(false);
                   handleVectorPrint();
                 }}
-                className="flex-1 py-2.5 px-4 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition"
+                className="flex-1 py-2.5 px-4 rounded-xl border border-[#d6d2ca] text-[#242322] hover:bg-[#faf9f7] text-xs font-semibold transition"
               >
                 Print / Vector Copy
               </button>

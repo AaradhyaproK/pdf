@@ -245,9 +245,9 @@ export default function RedactPDFPage() {
       subtitle="Black out sensitive text, SSN, bank accounts & PAN numbers. Flattens vector layers to permanently destroy text underneath—100% client-side."
       badgeText="Permanent Pixel Redaction"
     >
-      <div className="space-y-6 text-slate-800">
+      <div className="space-y-6 text-[#242322]">
         {/* Security Alert Banner */}
-        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-start gap-3">
+        <div className="p-4 rounded-[12px] bg-amber-50 border border-amber-200 flex items-start gap-3">
           <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
           <div className="text-xs text-amber-950 space-y-1">
             <p className="font-bold">
@@ -261,7 +261,7 @@ export default function RedactPDFPage() {
 
         {/* Upload Box */}
         {!file ? (
-          <div className="border-2 border-dashed border-slate-300 rounded-3xl p-8 sm:p-14 text-center bg-white hover:border-indigo-400 transition-colors cursor-pointer relative shadow-sm">
+          <div className="border-2 border-dashed border-[#d6d2ca] rounded-[14px] p-8 sm:p-14 text-center bg-white hover:border-[#242322] transition-colors cursor-pointer relative shadow-sm">
             <input
               type="file"
               accept="application/pdf"
@@ -269,13 +269,13 @@ export default function RedactPDFPage() {
               className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
             />
             <div className="max-w-md mx-auto space-y-3">
-              <div className="w-14 h-14 mx-auto rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center">
+              <div className="w-14 h-14 mx-auto rounded-[12px] bg-rose-50 text-rose-600 flex items-center justify-center">
                 <Eraser className="w-7 h-7" />
               </div>
-              <h3 className="text-base sm:text-lg font-bold text-slate-900">
+              <h3 className="text-base sm:text-lg font-bold text-[#242322]">
                 Upload PDF Document to Redact
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#5c5955]">
                 Select legal contracts, tax returns, bank statements, or Aadhaar scans. Processed 100% on your device with 0 cloud uploads.
               </p>
             </div>
@@ -283,23 +283,23 @@ export default function RedactPDFPage() {
         ) : (
           <div className="space-y-6">
             {/* Top Toolbar */}
-            <div className="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div className="bg-white p-4 sm:p-5 rounded-[14px] border border-[#e6e3dd] shadow-sm flex flex-wrap items-center justify-between gap-4">
               {/* Pagination controls */}
               <div className="flex items-center gap-2">
                 <button
                   disabled={activePageIndex === 0}
                   onClick={() => setActivePageIndex(activePageIndex - 1)}
-                  className="p-2 rounded-xl border border-slate-200 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+                  className="p-2 rounded-xl border border-[#e6e3dd] hover:bg-[#faf9f7] disabled:opacity-40 cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
-                <span className="text-xs font-bold text-slate-700 px-2">
+                <span className="text-xs font-bold text-[#474542] px-2">
                   Page {activePageIndex + 1} of {pages.length}
                 </span>
                 <button
                   disabled={activePageIndex === pages.length - 1}
                   onClick={() => setActivePageIndex(activePageIndex + 1)}
-                  className="p-2 rounded-xl border border-slate-200 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+                  className="p-2 rounded-xl border border-[#e6e3dd] hover:bg-[#faf9f7] disabled:opacity-40 cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -323,7 +323,7 @@ export default function RedactPDFPage() {
                     setRedactions([]);
                     setDownloadUrl(null);
                   }}
-                  className="px-3 py-1.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-bold cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl border border-[#e6e3dd] text-[#474542] hover:bg-[#faf9f7] text-xs font-bold cursor-pointer"
                 >
                   Upload Another File
                 </button>
@@ -333,7 +333,7 @@ export default function RedactPDFPage() {
               <button
                 onClick={handleExportSecurePDF}
                 disabled={isExporting}
-                className="px-5 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                className="px-5 py-2.5 rounded-[12px] bg-[#1e1d1c] hover:bg-[#141413] text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {isExporting ? (
                   <>
@@ -351,19 +351,19 @@ export default function RedactPDFPage() {
 
             {/* Ready for Download Banner */}
             {downloadUrl && (
-              <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-300 flex items-center justify-between gap-3 animate-in fade-in">
+              <div className="p-4 rounded-[12px] bg-[#f0fdf4] border border-[#bbf7d0] flex items-center justify-between gap-3 animate-in fade-in">
                 <div>
-                  <div className="text-xs font-black text-emerald-950">
+                  <div className="text-xs font-black text-[#15803d]">
                     True Redacted PDF Ready for Download!
                   </div>
-                  <div className="text-[11px] text-emerald-800">
+                  <div className="text-[11px] text-[#15803d]">
                     All vector layers flattened. Sensitive text is completely destroyed and unselectable.
                   </div>
                 </div>
                 <a
                   href={downloadUrl}
                   download={`Redacted_${file.name}`}
-                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center gap-1.5 shadow-xs transition-colors shrink-0"
+                  className="px-4 py-2 rounded-xl bg-[#242322] hover:bg-[#141413] text-white text-xs font-black flex items-center gap-1.5 shadow-xs transition-colors shrink-0"
                 >
                   <Download className="w-3.5 h-3.5" />
                   Download Secure PDF
@@ -372,24 +372,24 @@ export default function RedactPDFPage() {
             )}
 
             {/* Interactive Canvas Redaction Workspace */}
-            <div className="bg-slate-900 p-4 sm:p-6 rounded-3xl border border-slate-800 shadow-xl space-y-3">
-              <div className="flex items-center justify-between text-xs text-slate-300 font-bold px-1">
+            <div className="bg-[#1e1d1c] p-4 sm:p-6 rounded-[14px] border border-[#353431] shadow-xl space-y-3">
+              <div className="flex items-center justify-between text-xs text-[#d6d3ce] font-bold px-1">
                 <span>🖱️ Click &amp; Drag a rectangle over any sensitive area on the document</span>
-                <span className="text-rose-400 font-bold">
+                <span className="text-[#fca5a5] font-bold">
                   {currentPageRedactions.length} Blackouts on Page {activePageIndex + 1}
                 </span>
               </div>
 
               <div
                 ref={containerRef}
-                className="overflow-auto max-h-[700px] flex items-center justify-center bg-slate-950/70 p-4 rounded-2xl border border-slate-800 select-none cursor-crosshair"
+                className="overflow-auto max-h-[700px] flex items-center justify-center bg-[#1e1d1c]/70 p-4 rounded-[12px] border border-[#353431] select-none cursor-crosshair"
               >
                 <canvas
                   ref={canvasRef}
                   onMouseDown={handleMouseDown}
                   onMouseMove={handleMouseMove}
                   onMouseUp={handleMouseUp}
-                  className="rounded-lg shadow-2xl max-w-full h-auto border border-slate-700"
+                  className="rounded-lg shadow-2xl max-w-full h-auto border border-[#353431]"
                 />
               </div>
             </div>

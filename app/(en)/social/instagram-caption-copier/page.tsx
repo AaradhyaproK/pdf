@@ -162,16 +162,16 @@ export default function InstagramCaptionCopierPage() {
       subtitle="Clean Instagram caption formatting, remove unwanted clutter/linebreaks, generate trending viral hashtags by niche, and copy text with 1-click."
       badgeText="Instagram Caption Helper"
     >
-      <div className="space-y-6 pb-24 md:pb-6 text-slate-900">
+      <div className="space-y-6 pb-24 md:pb-6 text-[#242322]">
         {/* Caption Editor Workspace */}
-        <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-md space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div className="bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#e6e3dd] pb-4">
             <div>
-              <h2 className="text-xl font-black text-slate-900 flex items-center gap-2">
+              <h2 className="text-xl font-black text-[#242322] flex items-center gap-2">
                 <Camera className="w-6 h-6 text-pink-600" />
                 <span>Caption Cleaner & Formatter</span>
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-[#5c5955] mt-0.5">
                 Paste draft captions, trim unwanted spaces, and append trending hashtags.
               </p>
             </div>
@@ -179,7 +179,7 @@ export default function InstagramCaptionCopierPage() {
               <button
                 type="button"
                 onClick={handleCleanText}
-                className="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-1.5 rounded-xl bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#474542] font-extrabold text-xs flex items-center gap-1.5 cursor-pointer"
               >
                 <Scissors className="w-3.5 h-3.5 text-pink-600" />
                 <span>Clean Formatting</span>
@@ -187,7 +187,7 @@ export default function InstagramCaptionCopierPage() {
               <button
                 type="button"
                 onClick={handleCopyCaption}
-                className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 text-white font-black text-xs flex items-center gap-1.5 shadow-md cursor-pointer active:scale-95"
+                className="px-4 py-1.5 rounded-xl bg-[#242322] hover:bg-[#141413] text-white font-black text-xs flex items-center gap-1.5 shadow-md cursor-pointer active:scale-95"
               >
                 <Copy className="w-3.5 h-3.5" />
                 <span>Copy Caption</span>
@@ -202,17 +202,17 @@ export default function InstagramCaptionCopierPage() {
               value={captionInput}
               onChange={(e) => setCaptionInput(e.target.value)}
               placeholder="Paste or write your Instagram Reel caption..."
-              className="w-full p-4 rounded-2xl border border-slate-300 font-sans text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-pink-500 bg-slate-50 focus:bg-white shadow-inner"
+              className="w-full p-4 rounded-[12px] border border-[#d6d2ca] font-sans text-base text-[#242322] focus:outline-none focus:ring-2 focus:ring-pink-500 bg-[#faf9f7] focus:bg-white shadow-inner"
             />
 
             {/* Live Stats Bar */}
-            <div className="flex flex-wrap items-center justify-between text-xs text-slate-500 px-1 font-semibold">
+            <div className="flex flex-wrap items-center justify-between text-xs text-[#5c5955] px-1 font-semibold">
               <div className="flex items-center gap-4">
                 <span>{stats.characters} Characters</span>
                 <span>{stats.words} Words</span>
                 <span>{stats.lines} Lines</span>
               </div>
-              <span className={stats.characters > 2200 ? 'text-rose-600 font-bold' : 'text-slate-400'}>
+              <span className={stats.characters > 2200 ? 'text-rose-600 font-bold' : 'text-[#5c5955]'}>
                 Max Limit: 2,200 chars
               </span>
             </div>
@@ -220,14 +220,14 @@ export default function InstagramCaptionCopierPage() {
         </div>
 
         {/* Viral Hashtag Generator Box */}
-        <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-md space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div className="bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#e6e3dd] pb-4">
             <div>
-              <h3 className="text-lg font-black text-slate-900 flex items-center gap-2">
-                <Hash className="w-5 h-5 text-purple-600" />
+              <h3 className="text-lg font-black text-[#242322] flex items-center gap-2">
+                <Hash className="w-5 h-5 text-[#b8322c]" />
                 <span>Viral Hashtags Generator by Niche</span>
               </h3>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-[#5c5955] mt-0.5">
                 Select category to fetch high-engagement hashtags.
               </p>
             </div>
@@ -236,7 +236,7 @@ export default function InstagramCaptionCopierPage() {
               <button
                 type="button"
                 onClick={handleCopyHashtagsOnly}
-                className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#474542] font-extrabold text-xs flex items-center gap-1.5 cursor-pointer"
               >
                 <Copy className="w-3.5 h-3.5" />
                 <span>Copy Tags</span>
@@ -244,7 +244,7 @@ export default function InstagramCaptionCopierPage() {
               <button
                 type="button"
                 onClick={handleAppendHashtags}
-                className="px-4 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-black text-xs flex items-center gap-1.5 shadow-md cursor-pointer active:scale-95"
+                className="px-4 py-1.5 rounded-xl bg-[#242322] hover:bg-[#141413] text-white font-black text-xs flex items-center gap-1.5 shadow-md cursor-pointer active:scale-95"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Append to Caption</span>
@@ -261,8 +261,8 @@ export default function InstagramCaptionCopierPage() {
                 onClick={() => setSelectedCategory(key)}
                 className={`px-4 py-2 rounded-xl text-xs font-black transition-all cursor-pointer ${
                   selectedCategory === key
-                    ? 'bg-purple-600 text-white shadow-sm'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    ? 'bg-[#242322] text-white shadow-sm'
+                    : 'bg-[#f5f4f1] text-[#474542] hover:bg-[#e6e3dd]'
                 }`}
               >
                 {data.label}
@@ -271,11 +271,11 @@ export default function InstagramCaptionCopierPage() {
           </div>
 
           {/* Hashtag Pills Grid */}
-          <div className="p-4 rounded-2xl bg-purple-50/50 border border-purple-100 flex flex-wrap gap-2">
+          <div className="p-4 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] flex flex-wrap gap-2">
             {currentTags.map((tag) => (
               <span
                 key={tag}
-                className="px-3 py-1.5 rounded-xl bg-white text-purple-700 font-mono text-xs font-bold border border-purple-200 shadow-2xs select-all"
+                className="px-3 py-1.5 rounded-xl bg-white text-[#b8322c] font-mono text-xs font-bold border border-[#e6e3dd] shadow-2xs select-all"
               >
                 {tag}
               </span>

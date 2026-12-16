@@ -41,19 +41,19 @@ export default function GSTCalculatorPage() {
       subtitle="Calculate GST online free for 5%, 12%, 18%, and 28% slab rates with CGST and SGST split."
       badgeText="B2B Tax Tool"
     >
-      <div className="space-y-6 text-slate-900">
+      <div className="space-y-6 text-[#242322]">
         {/* Controls */}
-        <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-md space-y-4">
-          <div className="flex bg-slate-100 p-1.5 rounded-2xl gap-2 max-w-md">
+        <div className="bg-white p-5 sm:p-6 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-4">
+          <div className="flex bg-[#f5f4f1] p-1.5 rounded-[12px] gap-2 max-w-md">
             <button
               onClick={() => setIsInclusive(false)}
-              className={`flex-1 py-2.5 rounded-xl font-black text-xs transition ${!isInclusive ? 'bg-white text-emerald-800 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
+              className={`flex-1 py-2.5 rounded-xl font-black text-xs transition ${!isInclusive ? 'bg-white text-[#15803d] shadow-sm' : 'text-[#474542] hover:text-[#242322]'}`}
             >
               Add GST (Exclusive)
             </button>
             <button
               onClick={() => setIsInclusive(true)}
-              className={`flex-1 py-2.5 rounded-xl font-black text-xs transition ${isInclusive ? 'bg-white text-emerald-800 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
+              className={`flex-1 py-2.5 rounded-xl font-black text-xs transition ${isInclusive ? 'bg-white text-[#15803d] shadow-sm' : 'text-[#474542] hover:text-[#242322]'}`}
             >
               Remove GST (Inclusive)
             </button>
@@ -61,23 +61,23 @@ export default function GSTCalculatorPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
             <div className="space-y-1.5">
-              <label className="block text-xs font-bold text-slate-700">Amount (₹)</label>
+              <label className="block text-xs font-bold text-[#474542]">Amount (₹)</label>
               <input
                 type="number"
                 value={amount}
                 onChange={(e) => setAmount(Number(e.target.value))}
-                className="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-black text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] font-black text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-bold text-slate-700">GST Slab Rate (%)</label>
+              <label className="block text-xs font-bold text-[#474542]">GST Slab Rate (%)</label>
               <div className="flex gap-2">
                 {[5, 12, 18, 28].map((s) => (
                   <button
                     key={s}
                     onClick={() => setRate(s)}
-                    className={`flex-1 py-3 rounded-2xl font-black text-xs border transition ${rate === s ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100'}`}
+                    className={`flex-1 py-3 rounded-[12px] font-black text-xs border transition ${rate === s ? 'bg-[#242322] text-white border-emerald-600' : 'bg-[#faf9f7] text-[#474542] border-[#d6d2ca] hover:bg-[#f5f4f1]'}`}
                   >
                     {s}%
                   </button>
@@ -88,10 +88,10 @@ export default function GSTCalculatorPage() {
         </div>
 
         {/* GST Output Cards */}
-        <div className="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-6 sm:p-8 rounded-3xl shadow-xl space-y-6">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-700/60 pb-6">
+        <div className="bg-[#1e1d1c] border border-[#353431] text-white p-6 sm:p-8 rounded-[14px] shadow-xl space-y-6">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-[#353431]/60 pb-6">
             <div>
-              <p className="text-xs font-black uppercase tracking-wider text-emerald-400">Total Gross Amount (Including GST)</p>
+              <p className="text-xs font-black uppercase tracking-wider text-[#4ade80]">Total Gross Amount (Including GST)</p>
               <h2 className="text-4xl sm:text-5xl font-black text-white tracking-tight mt-1">
                 ₹{gstData.totalAmount.toLocaleString('en-IN')}
               </h2>
@@ -100,14 +100,14 @@ export default function GSTCalculatorPage() {
             <div className="flex gap-2">
               <button
                 onClick={handleCopySummary}
-                className="px-4 py-2.5 rounded-2xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs flex items-center gap-2 transition"
+                className="px-4 py-2.5 rounded-[12px] bg-[#2b2a28] hover:bg-[#3a3835] border border-[#45433f] text-white font-bold text-xs flex items-center gap-2 transition cursor-pointer"
               >
-                {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                {copied ? <Check className="w-4 h-4 text-[#4ade80]" /> : <Copy className="w-4 h-4" />}
                 {copied ? 'Copied!' : 'Copy GST Breakup'}
               </button>
               <button
                 onClick={handleShareWhatsApp}
-                className="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-2 transition"
+                className="px-4 py-2.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] border border-[#45433f] text-white font-bold text-xs flex items-center gap-2 transition cursor-pointer"
               >
                 <Share2 className="w-4 h-4" /> Share WhatsApp
               </button>
@@ -115,31 +115,31 @@ export default function GSTCalculatorPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="bg-slate-800/80 p-4 rounded-2xl border border-slate-700">
-              <p className="text-xs font-bold text-slate-400">Net Amount (Pre-Tax)</p>
+            <div className="bg-[#292826]/80 p-4 rounded-[12px] border border-[#353431]">
+              <p className="text-xs font-bold text-[#d6d3ce]">Net Amount (Pre-Tax)</p>
               <p className="text-xl font-black text-white mt-1">₹{gstData.netAmount.toLocaleString('en-IN')}</p>
             </div>
-            <div className="bg-slate-800/80 p-4 rounded-2xl border border-slate-700">
-              <p className="text-xs font-bold text-slate-400">CGST ({rate / 2}%)</p>
-              <p className="text-xl font-black text-amber-400 mt-1">₹{gstData.cgst.toLocaleString('en-IN')}</p>
+            <div className="bg-[#292826]/80 p-4 rounded-[12px] border border-[#353431]">
+              <p className="text-xs font-bold text-[#d6d3ce]">CGST ({rate / 2}%)</p>
+              <p className="text-xl font-black text-[#fcd34d] mt-1">₹{gstData.cgst.toLocaleString('en-IN')}</p>
             </div>
-            <div className="bg-slate-800/80 p-4 rounded-2xl border border-slate-700">
-              <p className="text-xs font-bold text-slate-400">SGST ({rate / 2}%)</p>
-              <p className="text-xl font-black text-amber-400 mt-1">₹{gstData.sgst.toLocaleString('en-IN')}</p>
+            <div className="bg-[#292826]/80 p-4 rounded-[12px] border border-[#353431]">
+              <p className="text-xs font-bold text-[#d6d3ce]">SGST ({rate / 2}%)</p>
+              <p className="text-xl font-black text-[#fcd34d] mt-1">₹{gstData.sgst.toLocaleString('en-IN')}</p>
             </div>
           </div>
         </div>
 
         {/* E-Way Bill Compliance Banner */}
-        <div className={`p-5 rounded-3xl border transition-all ${
+        <div className={`p-5 rounded-[14px] border transition-all ${
           gstData.totalAmount >= 50000
             ? 'bg-amber-50 border-amber-300 text-amber-950 shadow-sm'
-            : 'bg-white border-slate-200 text-slate-800'
+            : 'bg-white border-[#e6e3dd] text-[#242322]'
         }`}>
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
-              <div className={`p-2.5 rounded-2xl shrink-0 ${
-                gstData.totalAmount >= 50000 ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700'
+              <div className={`p-2.5 rounded-[12px] shrink-0 ${
+                gstData.totalAmount >= 50000 ? 'bg-amber-100 text-amber-800' : 'bg-[#f5f4f1] text-[#474542]'
               }`}>
                 <Truck className="w-5 h-5" />
               </div>
@@ -156,7 +156,7 @@ export default function GSTCalculatorPage() {
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-slate-600 mt-1 max-w-2xl leading-relaxed">
+                <p className="text-xs text-[#474542] mt-1 max-w-2xl leading-relaxed">
                   {gstData.totalAmount >= 50000
                     ? `Your consignment total is ₹${gstData.totalAmount.toLocaleString('en-IN')}. Under GST rules, inter-state movement of goods exceeding ₹50,000 requires generating Part A & Part B on ewaybillgst.gov.in before physical dispatch.`
                     : 'Moving goods across state lines? Any consignment valued above ₹50,000 requires generating an electronic E-Way bill with Part A invoice data and Part B vehicle details.'}
@@ -166,7 +166,7 @@ export default function GSTCalculatorPage() {
 
             <Link
               href="/utility/invoice-generator"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shrink-0 transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[12px] bg-[#1e1d1c] hover:bg-[#141413] text-white font-bold text-xs shrink-0 transition"
             >
               <span>Create GST PDF Invoice</span>
               <ArrowRight className="w-3.5 h-3.5" />

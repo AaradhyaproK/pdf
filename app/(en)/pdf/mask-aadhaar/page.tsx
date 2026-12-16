@@ -688,15 +688,15 @@ export default function MaskAadhaarPage() {
       subtitle="Safely mask the first 8 digits of your Aadhaar card into XXXX-XXXX-1234. Drag, rotate and adjust proper solid blackout with zero server uploads."
       badgeText="Local Pixel Masking"
     >
-      <div className="space-y-6 text-slate-800">
+      <div className="space-y-6 text-[#242322]">
         {/* Trust Banner */}
-        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
+        <div className="p-4 rounded-[12px] bg-[#f0fdf4] border border-[#bbf7d0] flex items-start gap-3">
           <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-          <div className="text-xs text-emerald-950 space-y-1">
+          <div className="text-xs text-[#15803d] space-y-1">
             <p className="font-bold">
               Local Browser Redaction (Not Affiliated with UIDAI)
             </p>
-            <p className="text-emerald-800 leading-relaxed">
+            <p className="text-[#15803d] leading-relaxed">
               Your Aadhaar document is processed inside your browser memory so your PDF and numbers stay on your device during masking. Always review the exported file before sharing, and use official UIDAI masked e-Aadhaar downloads where required.
             </p>
           </div>
@@ -704,7 +704,7 @@ export default function MaskAadhaarPage() {
 
         {/* Upload Box */}
         {!file ? (
-          <div className="border-2 border-dashed border-slate-300 rounded-3xl p-8 sm:p-12 text-center bg-white hover:border-indigo-400 transition-colors cursor-pointer relative shadow-sm">
+          <div className="border-2 border-dashed border-[#d6d2ca] rounded-[14px] p-8 sm:p-12 text-center bg-white hover:border-[#242322] transition-colors cursor-pointer relative shadow-sm">
             <input
               type="file"
               accept="image/png, image/jpeg, image/jpg, application/pdf"
@@ -715,10 +715,10 @@ export default function MaskAadhaarPage() {
               <div className="w-14 h-14 mx-auto rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#b8322c] flex items-center justify-center">
                 <UploadCloud className="w-7 h-7" />
               </div>
-              <h3 className="text-base sm:text-lg font-bold text-slate-900">
+              <h3 className="text-base sm:text-lg font-bold text-[#242322]">
                 Upload Aadhaar Card (Image or PDF)
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#5c5955]">
                 Drag and drop your front or full Aadhaar scan (JPG, PNG, PDF). Supported by all Indian hotels, banks &amp; KYC portals.
               </p>
             </div>
@@ -726,13 +726,13 @@ export default function MaskAadhaarPage() {
         ) : (
           <div className="space-y-6">
             {/* Header / Active File Info */}
-            <div className="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div className="bg-white p-4 sm:p-5 rounded-[14px] border border-[#e6e3dd] shadow-sm flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <FileCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span className="text-xs font-bold text-slate-800 truncate max-w-[240px]">
+                <span className="text-xs font-bold text-[#242322] truncate max-w-[240px]">
                   {file.name}
                 </span>
-                <span className="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md font-bold">
+                <span className="text-[10px] bg-[#f5f4f1] text-[#474542] px-2 py-0.5 rounded-md font-bold">
                   {masks.length} {masks.length === 1 ? 'Blackout Box' : 'Blackout Boxes'}
                 </span>
               </div>
@@ -751,8 +751,8 @@ export default function MaskAadhaarPage() {
             </div>
 
             {/* Presets & Quick Mode Bar */}
-            <div className="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3">
-              <label className="text-xs font-black text-slate-800 block">
+            <div className="bg-white p-4 sm:p-5 rounded-[14px] border border-[#e6e3dd] shadow-sm space-y-3">
+              <label className="text-xs font-black text-[#242322] block">
                 Select Masking Style:
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -802,25 +802,25 @@ export default function MaskAadhaarPage() {
                     <span>Custom Blackout Filter</span>
                     {activePreset === 'custom' && <Check className="w-3.5 h-3.5 text-[#b8322c]" />}
                   </div>
-                  <div className="text-[11px] text-slate-500 font-medium mt-0.5">
+                  <div className="text-[11px] text-[#5c5955] font-medium mt-0.5">
                     Draw, drag, resize &amp; rotate any black box
                   </div>
                 </button>
               </div>
 
               {/* Custom Quick Add Buttons */}
-              <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-bold text-slate-500">Quick Add Blackout:</span>
+              <div className="pt-2 border-t border-[#e6e3dd] flex flex-wrap items-center gap-2">
+                <span className="text-[11px] font-bold text-[#5c5955]">Quick Add Blackout:</span>
                 <button
                   onClick={() => addCustomBlackout('generic')}
-                  className="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1 transition-all"
+                  className="px-2.5 py-1.5 rounded-xl bg-[#1e1d1c] hover:bg-[#141413] text-white text-xs font-bold flex items-center gap-1 transition-all"
                 >
                   <Plus className="w-3 h-3" />
                   + Blackout Box
                 </button>
                 <button
                   onClick={() => addCustomBlackout('qr')}
-                  className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1 transition-all"
+                  className="px-2.5 py-1.5 rounded-xl bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] text-xs font-bold flex items-center gap-1 transition-all"
                 >
                   <Plus className="w-3 h-3 text-[#b8322c]" />
                   + QR Code Box
@@ -843,37 +843,37 @@ export default function MaskAadhaarPage() {
             </div>
 
             {/* Interactive Canvas Viewer with Direct Finger Touch / Mouse */}
-            <div className="bg-slate-900 p-3 sm:p-5 rounded-3xl border border-slate-800 shadow-xl space-y-3">
-              <div className="flex flex-wrap items-center justify-between text-xs text-slate-300 font-bold px-1 gap-2">
+            <div className="bg-[#1e1d1c] p-3 sm:p-5 rounded-[14px] border border-[#353431] shadow-xl space-y-3">
+              <div className="flex flex-wrap items-center justify-between text-xs text-[#d6d3ce] font-bold px-1 gap-2">
                 <div className="flex items-center gap-1.5">
-                  <Eye className="w-4 h-4 text-indigo-400" />
+                  <Eye className="w-4 h-4 text-[#d6d3ce]" />
                   <span>Interactive Live Canvas</span>
                 </div>
-                <div className="flex items-center gap-3 text-[11px] text-slate-400">
+                <div className="flex items-center gap-3 text-[11px] text-[#d6d3ce]">
                   <span className="flex items-center gap-1">
-                    <Move className="w-3 h-3 text-sky-400" /> Drag to move
+                    <Move className="w-3 h-3 text-[#d6d3ce]" /> Drag to move
                   </span>
                   <span className="flex items-center gap-1">
-                    <RotateCw className="w-3 h-3 text-indigo-400" /> Blue top knob to rotate
+                    <RotateCw className="w-3 h-3 text-[#d6d3ce]" /> Blue top knob to rotate
                   </span>
                 </div>
               </div>
 
               {/* Canvas viewport */}
-              <div className="overflow-auto max-h-[550px] flex items-center justify-center bg-slate-950/80 p-2 sm:p-4 rounded-2xl border border-slate-800 touch-none select-none">
+              <div className="overflow-auto max-h-[550px] flex items-center justify-center bg-[#1e1d1c]/80 p-2 sm:p-4 rounded-[12px] border border-[#353431] touch-none select-none">
                 <canvas
                   ref={canvasRef}
                   onPointerDown={handlePointerDown}
                   onPointerMove={handlePointerMove}
                   onPointerUp={handlePointerUp}
                   onPointerCancel={handlePointerUp}
-                  className="max-w-full h-auto rounded-lg shadow-2xl border border-slate-700 cursor-crosshair touch-none"
+                  className="max-w-full h-auto rounded-lg shadow-2xl border border-[#353431] cursor-crosshair touch-none"
                   style={{ touchAction: 'none' }}
                 />
               </div>
 
-              <div className="text-center text-[11px] text-slate-400 font-medium">
-                💡 <strong className="text-slate-300">Finger Controls:</strong> Touch inside the black box to drag • Touch the blue top knob to rotate • Touch corners to resize.
+              <div className="text-center text-[11px] text-[#d6d3ce] font-medium">
+                💡 <strong className="text-[#d6d3ce]">Finger Controls:</strong> Touch inside the black box to drag • Touch the blue top knob to rotate • Touch corners to resize.
               </div>
             </div>
 
@@ -883,7 +883,7 @@ export default function MaskAadhaarPage() {
                 <div className="flex items-center justify-between border-b border-[#e6e3dd] pb-3">
                   <div className="flex items-center gap-2">
                     <span className="w-3 h-3 rounded-full bg-[#c93b35] shrink-0" />
-                    <span className="text-xs font-black text-slate-900">
+                    <span className="text-xs font-black text-[#242322]">
                       Selected: {selectedMask.label}
                     </span>
                   </div>
@@ -898,7 +898,7 @@ export default function MaskAadhaarPage() {
 
                 {/* 1. Proper Solid Black Style Toggle */}
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-black uppercase tracking-wider text-slate-600 block">
+                  <label className="text-[11px] font-black uppercase tracking-wider text-[#474542] block">
                     Redaction Blackout Style:
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -906,8 +906,8 @@ export default function MaskAadhaarPage() {
                       onClick={() => updateSelectedMask({ fillType: 'solid-black', text: '' })}
                       className={`p-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all ${
                         selectedMask.fillType === 'solid-black'
-                          ? 'border-slate-900 bg-slate-900 text-white shadow-xs'
-                          : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                          ? 'border-slate-900 bg-[#1e1d1c] text-white shadow-xs'
+                          : 'border-[#e6e3dd] bg-[#faf9f7] text-[#474542] hover:bg-[#f5f4f1]'
                       }`}
                     >
                       <span className="w-3.5 h-3.5 bg-black rounded-sm border border-slate-600" />
@@ -997,9 +997,9 @@ export default function MaskAadhaarPage() {
                 </div>
 
                 {/* 3. Size Sliders (Width & Height) */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-slate-100">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-[#e6e3dd]">
                   <div className="space-y-1">
-                    <div className="flex items-center justify-between text-[11px] font-bold text-slate-600">
+                    <div className="flex items-center justify-between text-[11px] font-bold text-[#474542]">
                       <span>Box Width:</span>
                       <span>{selectedMask.width} px</span>
                     </div>
@@ -1011,12 +1011,12 @@ export default function MaskAadhaarPage() {
                       onChange={(e) =>
                         updateSelectedMask({ width: Number(e.target.value) })
                       }
-                      className="w-full accent-indigo-600"
+                      className="w-full accent-[#c93b35]"
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <div className="flex items-center justify-between text-[11px] font-bold text-slate-600">
+                    <div className="flex items-center justify-between text-[11px] font-bold text-[#474542]">
                       <span>Box Height:</span>
                       <span>{selectedMask.height} px</span>
                     </div>
@@ -1028,7 +1028,7 @@ export default function MaskAadhaarPage() {
                       onChange={(e) =>
                         updateSelectedMask({ height: Number(e.target.value) })
                       }
-                      className="w-full accent-indigo-600"
+                      className="w-full accent-[#c93b35]"
                     />
                   </div>
                 </div>
@@ -1036,7 +1036,7 @@ export default function MaskAadhaarPage() {
             )}
 
             {/* Generate Action Buttons */}
-            <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+            <div className="bg-white p-5 rounded-[14px] border border-[#e6e3dd] shadow-sm space-y-3">
                     <button
                       onClick={handleGenerateMaskedFile}
                       disabled={isProcessing}
@@ -1057,8 +1057,8 @@ export default function MaskAadhaarPage() {
 
               {/* Ready Downloads Bar (Both PDF & JPG) */}
               {(downloadPdfUrl || downloadJpgUrl) && (
-                <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-300 space-y-3 animate-in fade-in">
-                  <div className="flex items-center gap-2 text-emerald-950 font-black text-xs">
+                <div className="p-4 rounded-[12px] bg-[#f0fdf4] border border-[#bbf7d0] space-y-3 animate-in fade-in">
+                  <div className="flex items-center gap-2 text-[#15803d] font-black text-xs">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>Masked Aadhaar Ready! Choose Download Format:</span>
                   </div>
@@ -1072,7 +1072,7 @@ export default function MaskAadhaarPage() {
                             triggerBrowserDownload(downloadPdfUrl, `Masked_Aadhaar_${Date.now()}.pdf`);
                           }
                         }}
-                        className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer"
+                        className="w-full py-3 rounded-xl bg-[#242322] hover:bg-[#141413] text-white text-xs font-black flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer"
                       >
                         <Download className="w-4 h-4" />
                         Download Masked PDF
@@ -1086,7 +1086,7 @@ export default function MaskAadhaarPage() {
                             triggerBrowserDownload(downloadJpgUrl, `Masked_Aadhaar_${Date.now()}.jpg`);
                           }
                         }}
-                        className="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-black flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer"
+                        className="w-full py-3 rounded-xl bg-[#1e1d1c] hover:bg-[#141413] text-white text-xs font-black flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer"
                       >
                         <Download className="w-4 h-4" />
                         Download Masked JPG Image
@@ -1116,10 +1116,10 @@ export default function MaskAadhaarPage() {
           }}
         />
         {/* Independent Notice */}
-        <div className="p-4 rounded-2xl bg-slate-100/90 border border-slate-200/90 text-[11px] text-slate-600 leading-relaxed space-y-1">
-          <p className="font-bold text-slate-800">Independent Masking &amp; Privacy Notice</p>
+        <div className="p-4 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] text-[#474542] leading-relaxed space-y-1">
+          <p className="font-bold text-[#242322]">Independent Masking &amp; Privacy Notice</p>
           <p>
-            FileZenith is an independent browser-based privacy utility and is not affiliated with UIDAI, the RBI, or the Government of India. UIDAI advises masking the first 8 digits of Aadhaar where allowed, and official masked e-Aadhaar PDFs can also be downloaded directly from <a href="https://myaadhaar.uidai.gov.in" target="_blank" rel="noopener noreferrer" className="underline text-slate-800">myaadhaar.uidai.gov.in</a>.
+            FileZenith is an independent browser-based privacy utility and is not affiliated with UIDAI, the RBI, or the Government of India. UIDAI advises masking the first 8 digits of Aadhaar where allowed, and official masked e-Aadhaar PDFs can also be downloaded directly from <a href="https://myaadhaar.uidai.gov.in" target="_blank" rel="noopener noreferrer" className="underline text-[#242322]">myaadhaar.uidai.gov.in</a>.
           </p>
         </div>
       </div>

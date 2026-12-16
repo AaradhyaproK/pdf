@@ -7,36 +7,36 @@ export function HomepageTrustSection() {
       icon: ShieldCheck,
       title: 'Client-Side Privacy',
       badge: 'Local Processing',
-      badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-      iconBg: 'bg-emerald-50 text-emerald-600 border-emerald-100',
-      accentBorder: 'border-emerald-200/80',
+      badgeColor: 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]',
+      iconBg: 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]',
+      accentBorder: 'border-[#e6e3dd]',
       desc: 'Documents and images are processed directly inside your browser memory via WebAssembly. Files never touch remote servers.',
     },
     {
       icon: Zap,
       title: 'Instant Browser Speed',
       badge: 'Instant Processing',
-      badgeColor: 'bg-rose-100 text-rose-800 border-rose-200',
-      iconBg: 'bg-rose-50 text-rose-600 border-rose-100',
-      accentBorder: 'border-rose-200/80',
+      badgeColor: 'bg-[#fdf2f2] text-[#b8322c] border-[#f5d0ce]',
+      iconBg: 'bg-[#fdf2f2] text-[#b8322c] border-[#f5d0ce]',
+      accentBorder: 'border-[#e6e3dd]',
       desc: 'No cloud server queueing or upload bottlenecks. Documents process directly on your device CPU without waiting in server queues.',
     },
     {
       icon: Cpu,
       title: 'Browser-Native Technology',
       badge: 'WebAssembly Engine',
-      badgeColor: 'bg-indigo-100 text-indigo-800 border-indigo-200',
-      iconBg: 'bg-indigo-50 text-indigo-600 border-indigo-100',
-      accentBorder: 'border-indigo-200/80',
+      badgeColor: 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]',
+      iconBg: 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]',
+      accentBorder: 'border-[#e6e3dd]',
       desc: 'Engineered for complete document protection. Processing executes directly on your local hardware without external server bottlenecks.',
     },
     {
       icon: Globe,
       title: 'Cross-Platform App',
       badge: '100% Mobile Ready',
-      badgeColor: 'bg-amber-100 text-amber-900 border-amber-200',
-      iconBg: 'bg-amber-50 text-amber-600 border-amber-100',
-      accentBorder: 'border-amber-200/80',
+      badgeColor: 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]',
+      iconBg: 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]',
+      accentBorder: 'border-[#e6e3dd]',
       desc: 'Works seamlessly on iPhone, Android, Mac, Windows, and Linux devices. No app store installation or subscription required.',
     },
   ];
@@ -92,8 +92,8 @@ export function HomepageTrustSection() {
                 <p className="text-sm text-[#5c5955] leading-relaxed">{item.desc}</p>
               </div>
 
-              <div className="pt-3 border-t border-[#e5e7eb] flex items-center text-xs font-medium text-[#374151] gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#10b981]" aria-hidden="true" />
+              <div className="pt-3 border-t border-[#e6e3dd] flex items-center text-xs font-medium text-[#474542] gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" aria-hidden="true" />
                 <span>100% Free &amp; Unlimited</span>
               </div>
             </div>
@@ -104,27 +104,27 @@ export function HomepageTrustSection() {
       {/* Crisp Hairline Trust Metrics Bar */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
         <div className="fz-tmet">
-          <span className="fz-display text-2xl sm:text-3xl text-[#111111] block">100+ Tools</span>
-          <span className="text-xs text-[#4b5563] font-medium flex items-center justify-center gap-1 mt-1">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#10b981]" aria-hidden="true" /> PDF, Image &amp; Utility
+          <span className="fz-display text-2xl sm:text-3xl text-[#242322] block">100+ Tools</span>
+          <span className="text-xs text-[#474542] font-medium flex items-center justify-center gap-1 mt-1">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" aria-hidden="true" /> PDF, Image &amp; Utility
           </span>
         </div>
 
         <div className="fz-tmet">
-          <span className="fz-display text-2xl sm:text-3xl text-[#111111] block">Private</span>
-          <span className="text-xs text-[#4b5563] font-medium flex items-center justify-center gap-1 mt-1">
-            <Lock className="w-3.5 h-3.5 text-[#111111]" aria-hidden="true" /> In-Browser Compute
+          <span className="fz-display text-2xl sm:text-3xl text-[#242322] block">Private</span>
+          <span className="text-xs text-[#474542] font-medium flex items-center justify-center gap-1 mt-1">
+            <Lock className="w-3.5 h-3.5 text-[#242322]" aria-hidden="true" /> In-Browser Compute
           </span>
         </div>
 
         <div className="fz-tmet">
-          <span className="fz-display text-2xl sm:text-3xl text-[#111111] block">100% Free</span>
-          <span className="text-xs text-[#4b5563] font-medium mt-1 block">No Fees or Watermarks</span>
+          <span className="fz-display text-2xl sm:text-3xl text-[#242322] block">100% Free</span>
+          <span className="text-xs text-[#474542] font-medium mt-1 block">No Fees or Watermarks</span>
         </div>
 
         <div className="fz-tmet">
-          <span className="fz-display text-2xl sm:text-3xl text-[#111111] block">Offline Ready</span>
-          <span className="text-xs text-[#4b5563] font-medium mt-1 block">Mobile PWA Support</span>
+          <span className="fz-display text-2xl sm:text-3xl text-[#242322] block">Offline Ready</span>
+          <span className="text-xs text-[#474542] font-medium mt-1 block">Mobile PWA Support</span>
         </div>
       </div>
     </section>
