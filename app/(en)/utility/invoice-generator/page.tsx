@@ -1,5 +1,6 @@
 'use client';
 
+import { useReleaseUrl } from '@/lib/use-release-url';
 import { useState } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import { toast } from 'sonner';
@@ -11,16 +12,12 @@ import {
   Download,
   Building,
   User,
-  DollarSign,
-  Calendar,
-  CheckCircle2,
   Sparkles,
-  ShieldCheck,
   Home,
   ExternalLink,
 } from 'lucide-react';
 import { FileReadyModal } from '@/components/FileReadyModal';
-import { renderPDFPagesToImages } from '@/lib/pdf-engine';
+import { renderPDFPageToImage } from '@/lib/pdf-engine';
 
 interface InvoiceItem {
   id: string;
@@ -73,6 +70,7 @@ export default function InvoiceGeneratorPage() {
 
   const [isGenerating, setIsGenerating] = useState(false);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  useReleaseUrl(downloadUrl);
   const [downloadFileName, setDownloadFileName] = useState<string>('');
   const [invoicePreviewUrl, setInvoicePreviewUrl] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -416,10 +414,8 @@ export default function InvoiceGeneratorPage() {
       let preview: string | null = null;
       try {
         const dummyFile = new File([blob], filename, { type: 'application/pdf' });
-        const rendered = await renderPDFPagesToImages(dummyFile, 1.2);
-        if (rendered.length > 0) {
-          preview = rendered[0].dataUrl;
-        }
+        const rendered = await renderPDFPageToImage(dummyFile, 1, 1.2);
+        preview = rendered.dataUrl;
       } catch (renderErr) {
         console.warn('PDF preview render error:', renderErr);
       }
@@ -440,24 +436,10 @@ export default function InvoiceGeneratorPage() {
   return (
     <ToolLayout
       slug="/utility/invoice-generator"
-      title="Free Proforma Invoice & Tax Invoice Generator (No Sign-Up PDF)"
-      subtitle="Create professional proforma invoices, freelance tax invoices, and HRA rent receipts for free. 100% free with instant clean vector PDF download—no account or login required."
-      badgeText="Zero Sign-Up Proforma & Invoice Maker"
+      title="Invoice generator"
+      subtitle="Add your business details, items and taxes, then save the invoice as a PDF."
     >
       <div className="space-y-6 text-[#242322]">
-        {/* Banner */}
-        <div className="p-4 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] flex items-start gap-3">
-          <ShieldCheck className="w-5 h-5 text-[#b8322c] shrink-0 mt-0.5" />
-          <div className="text-xs text-[#242322] space-y-1">
-            <p className="font-bold">
-              100% Free, Private &amp; Zero Sign-Up Required
-            </p>
-            <p className="text-[#242322] leading-relaxed">
-              Unlike accounting SaaS tools that lock your files behind paywalls and email gates, FileZenith renders your PDF directly in your browser. Your financial numbers and client details remain completely private on your machine.
-            </p>
-          </div>
-        </div>
-
         {/* Mode Selector */}
         <div className="bg-white p-3 sm:p-4 rounded-[14px] border border-[#e6e3dd] shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <button
@@ -807,7 +789,7 @@ export default function InvoiceGeneratorPage() {
           <button
             onClick={handleGeneratePDF}
             disabled={isGenerating}
-            className="w-full py-4 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-black text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            className="fz-action w-full py-4 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-black text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
             <Download className="w-4 h-4" />
             {isGenerating

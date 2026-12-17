@@ -1,23 +1,13 @@
 'use client';
 
+import { useReleaseUrl } from '@/lib/use-release-url';
+import { DownloadActions } from '@/components/DownloadActions';
+import { FilePicker } from '@/components/FilePicker';
 import { useState } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import { renderPDFPagesToImages } from '@/lib/pdf-engine';
 import { toast } from 'sonner';
-import {
-  GraduationCap,
-  UploadCloud,
-  Download,
-  Trash2,
-  ArrowUp,
-  ArrowDown,
-  RefreshCw,
-  FileCheck,
-  CheckCircle2,
-  ShieldCheck,
-  Sliders,
-  Plus,
-} from 'lucide-react';
+import { Trash2, ArrowUp, ArrowDown, RefreshCw, CheckCircle2 } from 'lucide-react';
 
 import { FileReadyModal } from '@/components/FileReadyModal';
 
@@ -42,12 +32,12 @@ export default function CombineMarksheetsPage() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [progressMsg, setProgressMsg] = useState('');
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  useReleaseUrl(downloadUrl);
   const [outputSizeKb, setOutputSizeKb] = useState<number | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [firstPagePreview, setFirstPagePreview] = useState<string | null>(null);
 
-  const handleFilesUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
+  const handleFilesUpload = (files: File[]) => {
     if (!files || files.length === 0) return;
 
     const newItems: MarksheetItem[] = Array.from(files).map((f, idx) => {
@@ -72,6 +62,7 @@ export default function CombineMarksheetsPage() {
     const temp = newItems[index];
     newItems[index] = newItems[targetIdx];
     newItems[targetIdx] = temp;
+    setDownloadUrl(null);
     setItems(newItems);
   };
 
@@ -81,6 +72,7 @@ export default function CombineMarksheetsPage() {
   };
 
   const updateLabel = (id: string, newLabel: string) => {
+    setDownloadUrl(null);
     setItems(items.map((i) => (i.id === id ? { ...i, label: newLabel } : i)));
   };
 
@@ -225,45 +217,11 @@ export default function CombineMarksheetsPage() {
   return (
     <ToolLayout
       slug="/pdf/combine-marksheets"
-      title="Combine Marksheets & Transcripts into Single PDF (<500KB)"
-      subtitle="Merge multiple academic transcripts, degree certificates & scanned PDFs into 1 crisp A4 PDF under 500KB or 300KB locally in your browser."
-      badgeText="University & Academic Ready"
+      title="Combine marksheets into one PDF"
+      subtitle="Arrange scans and certificates in order, then choose a 300 KB, 500 KB or 1 MB target."
     >
       <div className="space-y-6 text-[#242322]">
-        {/* Banner */}
-        <div className="p-4 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] flex items-start gap-3">
-          <GraduationCap className="w-5 h-5 text-[#b8322c] shrink-0 mt-0.5" />
-          <div className="text-xs text-[#242322] space-y-1">
-            <p className="font-bold">
-              Standardized for University Admission &amp; Application Portals
-            </p>
-            <p className="text-[#242322] leading-relaxed">
-              Academic application portals often require one combined multi-page PDF strictly under 300KB or 500KB instead of separate attachments. This tool merges your scans in order and compresses them locally to meet upload limits cleanly.
-            </p>
-          </div>
-        </div>
-
-        {/* Upload Box */}
-        <div className="border-2 border-dashed border-[#d6d2ca] rounded-[14px] p-6 sm:p-10 text-center bg-white hover:border-[#242322] transition-colors cursor-pointer relative shadow-sm">
-          <input
-            type="file"
-            multiple
-            accept="application/pdf, image/jpeg, image/png, image/jpg"
-            onChange={handleFilesUpload}
-            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-          />
-          <div className="max-w-md mx-auto space-y-2">
-            <div className="w-12 h-12 mx-auto rounded-[12px] bg-[#f5f4f1] text-[#b8322c] flex items-center justify-center">
-              <UploadCloud className="w-6 h-6" />
-            </div>
-            <h3 className="text-sm sm:text-base font-bold text-[#242322]">
-              Select or Drag Marksheets &amp; Certificates
-            </h3>
-            <p className="text-xs text-[#5c5955]">
-              Upload 10th, 12th, Degree marksheet scans (PDF or Images). You can re-order them below.
-            </p>
-          </div>
-        </div>
+        <FilePicker kind="scan" multiple compact={items.length > 0} disabled={isProcessing} onFiles={handleFilesUpload} />
 
         {/* Queue & Settings */}
         {items.length > 0 && (
@@ -282,7 +240,7 @@ export default function CombineMarksheetsPage() {
                   ].map((target) => (
                     <button
                       key={target.kb}
-                      onClick={() => setTargetSizeKb(target.kb)}
+                      onClick={() => { setTargetSizeKb(target.kb); setDownloadUrl(null); }}
                       className={`p-3 rounded-[12px] border text-left transition-all cursor-pointer ${
                         targetSizeKb === target.kb
                           ? 'border-[#242322] bg-[#f5f4f1] text-[#242322] shadow-xs'
@@ -361,7 +319,7 @@ export default function CombineMarksheetsPage() {
                 <button
                   onClick={handleCombineAndCompress}
                   disabled={isProcessing}
-                  className="w-full py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="fz-action w-full py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {isProcessing ? (
                     <>
@@ -389,21 +347,13 @@ export default function CombineMarksheetsPage() {
                       Strictly under {targetSizeKb} KB limit. Text is sharp and portal-verified.
                     </div>
                   </div>
-                  <a
-                    href={downloadUrl}
-                    download={`Combined_Marksheet_${targetSizeKb}KB.pdf`}
-                    className="px-4 py-2 rounded-xl bg-[#242322] hover:bg-[#141413] text-white text-xs font-black flex items-center gap-1.5 shadow-xs transition-colors shrink-0"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    Download PDF
-                  </a>
+                  <DownloadActions source={downloadUrl} fileName={`Combined_Marksheet_${targetSizeKb}KB.pdf`} />
                 </div>
               )}
             </div>
           </div>
         )}
 
-        {/* Celebratory Completion Modal with Preview & Confetti */}
         <FileReadyModal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}

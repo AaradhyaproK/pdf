@@ -1,19 +1,21 @@
 'use client';
 
+import { useReleaseUrl } from '@/lib/use-release-url';
+import { DownloadActions } from '@/components/DownloadActions';
 import { useState } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import { FileUploader, FileItem } from '@/components/FileUploader';
 import { convertDocxToPdf } from '@/lib/pdf-word-engine';
-import { Download, FileText, CheckCircle2, Sparkles, RefreshCw } from 'lucide-react';
+import { FileText, CheckCircle2, Sparkles, RefreshCw } from 'lucide-react';
 import { toast } from 'sonner';
-import { triggerBrowserDownload } from '@/lib/download-helper';
 import { FileReadyModal } from '@/components/FileReadyModal';
-import { renderPDFPagesToImages } from '@/lib/pdf-engine';
+import { renderPDFPageToImage } from '@/lib/pdf-engine';
 
 export default function WordToPdfPage() {
   const [files, setFiles] = useState<FileItem[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  useReleaseUrl(downloadUrl);
   const [downloadName, setDownloadName] = useState('converted-document.pdf');
   const [stats, setStats] = useState<{ pageCount: number; fileSizeKB: number } | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -21,6 +23,7 @@ export default function WordToPdfPage() {
 
   const handleFilesChange = (selected: FileItem[]) => {
     setFiles(selected);
+    setPreviewUrl(null);
     setDownloadUrl(null);
     setStats(null);
   };
@@ -68,10 +71,8 @@ export default function WordToPdfPage() {
       // Generate preview of page 1
       try {
         const dummy = new File([blob], outName, { type: 'application/pdf' });
-        const rendered = await renderPDFPagesToImages(dummy, 1.2);
-        if (rendered.length > 0) {
-          setPreviewUrl(rendered[0].dataUrl);
-        }
+        const rendered = await renderPDFPageToImage(dummy, 1, 1.2);
+        setPreviewUrl(rendered.dataUrl);
       } catch (e) {
         console.warn('Word to PDF preview render error:', e);
       }
@@ -89,18 +90,17 @@ export default function WordToPdfPage() {
   return (
     <ToolLayout
       slug="/pdf/word-to-pdf"
-      title="Word to PDF Converter Online"
-      subtitle="Convert Microsoft Word (.docx) documents to PDF format directly in your browser. 100% free with zero server uploads."
+      title="Word to PDF converter"
+      subtitle="Convert a DOCX document into a PDF you can print or share."
     >
       <div className="space-y-5">
         <FileUploader
-          accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          kind="word"
           multiple={false}
           files={files}
+          isProcessing={isProcessing}
           onFilesSelected={handleFilesChange}
           onRemoveFile={handleReset}
-          title="Upload Word (.docx) document to convert to PDF"
-          subtitle="Drag & drop or tap to browse Word document from your device."
         />
 
         {files.length > 0 && !downloadUrl && (
@@ -152,23 +152,11 @@ export default function WordToPdfPage() {
                 <span className="hidden sm:inline">New File</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => {
-                  if (downloadUrl) {
-                    triggerBrowserDownload(downloadUrl, downloadName);
-                  }
-                }}
-                className="flex-1 sm:flex-initial px-6 py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Download className="w-4 h-4" />
-                <span>Download PDF File</span>
-              </button>
+              <DownloadActions source={downloadUrl} fileName={downloadName} />
             </div>
           </div>
         )}
 
-        {/* Celebratory Completion Modal with Preview & Confetti */}
         <FileReadyModal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}

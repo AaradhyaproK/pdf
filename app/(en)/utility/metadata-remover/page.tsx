@@ -1,19 +1,16 @@
 'use client';
 
+import { useReleaseUrl } from '@/lib/use-release-url';
+import { imageFilename } from '@/lib/file-selection';
+import { DownloadActions } from '@/components/DownloadActions';
+import { FilePicker } from '@/components/FilePicker';
 import { useState } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import { toast } from 'sonner';
 import {
-  ShieldCheck,
-  FileCheck,
-  Download,
   Trash2,
   RefreshCw,
   Sparkles,
-  Info,
-  Lock,
-  UploadCloud,
-  EyeOff,
   Eye,
   CheckCircle2,
   MapPin,
@@ -23,9 +20,7 @@ import {
   ExternalLink,
   Layers,
   Sliders,
-  Calendar,
   AlertTriangle,
-  Check,
 } from 'lucide-react';
 import { FileReadyModal } from '@/components/FileReadyModal';
 import { parseFileMetadata, ParsedMetadataResult } from '@/lib/metadata-parser';
@@ -33,18 +28,20 @@ import { parseFileMetadata, ParsedMetadataResult } from '@/lib/metadata-parser';
 export default function MetadataRemoverPage() {
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  useReleaseUrl(previewUrl);
   const [metaResult, setMetaResult] = useState<ParsedMetadataResult | null>(null);
   const [isParsing, setIsParsing] = useState(false);
   const [isStripping, setIsStripping] = useState(false);
   const [activeTab, setActiveTab] = useState<'overview' | 'gps' | 'ai' | 'camera' | 'all'>('overview');
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  useReleaseUrl(downloadUrl);
   const [downloadName, setDownloadName] = useState<string>('');
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const uploaded = e.target.files?.[0];
+  const handleFileUpload = async ([uploaded]: File[]) => {
     if (!uploaded) return;
     setFile(uploaded);
+    setMetaResult(null);
     setDownloadUrl(null);
     setIsParsing(true);
 
@@ -95,35 +92,22 @@ export default function MetadataRemoverPage() {
         setIsModalOpen(true);
         toast.success('Stripped all PDF metadata headers!');
       } else {
-        // Image metadata removal via canvas redraw (erases EXIF, GPS, XMP, device tags)
-        const reader = new FileReader();
-        reader.onload = (event) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            canvas.width = img.width;
-            canvas.height = img.height;
-            const ctx = canvas.getContext('2d');
-            if (ctx) {
-              ctx.drawImage(img, 0, 0);
-              canvas.toBlob(
-                (blob) => {
-                  if (blob) {
-                    const url = URL.createObjectURL(blob);
-                    setDownloadUrl(url);
-                    setDownloadName(`Sanitized_${file.name}`);
-                    setIsModalOpen(true);
-                    toast.success('Sanitized image! All EXIF, GPS & device headers erased.');
-                  }
-                },
-                file.type === 'image/png' ? 'image/png' : 'image/jpeg',
-                0.95
-              );
-            }
-          };
-          img.src = event.target?.result as string;
-        };
-        reader.readAsDataURL(file);
+        if (!previewUrl) throw new Error('Image unavailable');
+        const img = new Image();
+        img.src = previewUrl;
+        await img.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Canvas unavailable');
+        ctx.drawImage(img, 0, 0);
+        const blob = await new Promise<Blob>((resolve, reject) => {
+          canvas.toBlob(value => value ? resolve(value) : reject(new Error('Could not export image')), file.type, 0.95);
+        });
+        setDownloadUrl(URL.createObjectURL(blob));
+        setDownloadName(imageFilename('Sanitized_' + file.name, blob.type));
+        setIsModalOpen(true);
       }
     } catch (err) {
       console.error(err);
@@ -136,45 +120,12 @@ export default function MetadataRemoverPage() {
   return (
     <ToolLayout
       slug="/utility/metadata-remover"
-      title="Remove PDF & Image Metadata (EXIF, GPS & AI Detector)"
-      subtitle="Inspect exact GPS coordinates, camera optics & AI-generated signatures. Scrub all hidden tracking metadata from photos and documents 100% in-browser."
-      badgeText="Zero-Leak Metadata Sanitizer"
+      title="Remove image and PDF metadata"
+      subtitle="Inspect the metadata in a photo or PDF and download a cleaned copy."
     >
       <div className="space-y-6 text-[#242322]">
-        {/* Privacy Alert Banner */}
-        <div className="p-4 rounded-[12px] bg-[#f0fdf4] border border-[#bbf7d0] flex items-start gap-3">
-          <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-          <div className="text-xs text-[#15803d] space-y-1">
-            <p className="font-bold">
-              Why Inspecting &amp; Stripping Metadata Protects Your Identity
-            </p>
-            <p className="text-[#15803d] leading-relaxed">
-              Camera photos and smartphone screenshots embed your exact GPS home coordinates, device model, editing software, and timestamps. FileZenith extracts and displays every hidden byte locally, letting you erase them before sharing online.
-            </p>
-          </div>
-        </div>
-
-        {/* Upload Box */}
         {!file ? (
-          <div className="border-2 border-dashed border-[#d6d2ca] rounded-[14px] p-8 sm:p-14 text-center bg-white hover:border-[#242322] transition-colors cursor-pointer relative shadow-sm">
-            <input
-              type="file"
-              accept="application/pdf, image/jpeg, image/png, image/webp"
-              onChange={handleFileUpload}
-              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-            />
-            <div className="max-w-md mx-auto space-y-3">
-              <div className="w-14 h-14 mx-auto rounded-[12px] bg-[#f5f4f1] text-[#b8322c] flex items-center justify-center">
-                <UploadCloud className="w-7 h-7" />
-              </div>
-              <h3 className="text-base sm:text-lg font-bold text-[#242322]">
-                Select Photo or Document to Inspect Metadata
-              </h3>
-              <p className="text-xs text-[#5c5955]">
-                Supports JPG, PNG, WebP photos &amp; PDF files. Scans GPS, Camera EXIF &amp; AI-generation signatures.
-              </p>
-            </div>
-          </div>
+          <FilePicker kind="metadata" onFiles={handleFileUpload} />
         ) : (
           /* File Information Header */
           <div className="bg-white p-4 rounded-[12px] border border-[#e6e3dd] flex flex-wrap items-center justify-between gap-3 shadow-xs">
@@ -195,15 +146,7 @@ export default function MetadataRemoverPage() {
               </div>
             </div>
 
-            <label className="text-xs font-bold text-[#b8322c] hover:text-[#242322] cursor-pointer py-1.5 px-3 rounded-xl border border-[#e6e3dd] hover:bg-[#faf9f7] transition-colors">
-              Upload Different File
-              <input
-                type="file"
-                accept="application/pdf, image/jpeg, image/png, image/webp"
-                onChange={handleFileUpload}
-                className="hidden"
-              />
-            </label>
+            <FilePicker kind="metadata" onFiles={handleFileUpload} disabled={isParsing || isStripping} compact />
           </div>
         )}
 
@@ -640,17 +583,17 @@ export default function MetadataRemoverPage() {
               <button
                 onClick={handleStripMetadata}
                 disabled={isStripping}
-                className="w-full py-4 rounded-[12px] bg-rose-600 hover:bg-rose-700 text-white font-black text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="fz-action w-full py-4 rounded-[12px] bg-rose-600 hover:bg-rose-700 text-white font-black text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {isStripping ? (
                   <>
                     <RefreshCw className="w-4 h-4 animate-spin" />
-                    Purging All Identifying Metadata Headers...
+                    Creating a clean copy…
                   </>
                 ) : (
                   <>
                     <Trash2 className="w-4 h-4" />
-                    Scrub &amp; Strip All Hidden Metadata ({metaResult.rawAttributesCount} Attributes)
+                    Remove metadata
                   </>
                 )}
               </button>
@@ -658,7 +601,7 @@ export default function MetadataRemoverPage() {
           </div>
         )}
 
-        {/* Celebratory Completion Modal with Preview & Confetti */}
+        {downloadUrl && <DownloadActions source={downloadUrl} fileName={downloadName} />}
         <FileReadyModal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
@@ -666,8 +609,8 @@ export default function MetadataRemoverPage() {
           fileName={downloadName || 'Sanitized_File'}
           previewUrl={previewUrl}
           fileType={metaResult?.fileType || 'image'}
-          title="Your File is Sanitized"
-          subtitle="All hidden GPS tags, camera optics, device models & edit history erased with zero cloud uploads."
+          title="Your copy is ready"
+          subtitle="Inspect the new copy before sharing. Visible content and some embedded PDF data may remain."
           onReset={() => {
             setFile(null);
             setDownloadUrl(null);

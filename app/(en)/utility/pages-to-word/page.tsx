@@ -1,24 +1,13 @@
 'use client';
 
+import { useReleaseUrl } from '@/lib/use-release-url';
+import { DownloadActions } from '@/components/DownloadActions';
 import { useState } from 'react';
 import Link from 'next/link';
 import { ToolLayout } from '@/components/ToolLayout';
 import { FileUploader, FileItem } from '@/components/FileUploader';
 import { convertPagesToDocx } from '@/lib/apple-engine';
-import {
-  Download,
-  FileText,
-  CheckCircle2,
-  Sparkles,
-  RefreshCw,
-  ArrowLeftRight,
-  ShieldCheck,
-  Zap,
-  Lock,
-  Layers,
-  Laptop,
-  BookOpen,
-} from 'lucide-react';
+import { FileText, CheckCircle2, Sparkles, RefreshCw, Layers } from 'lucide-react';
 import { toast } from 'sonner';
 
 export default function PagesToWordPage() {
@@ -27,6 +16,7 @@ export default function PagesToWordPage() {
   const [progressPercent, setProgressPercent] = useState(0);
   const [progressMessage, setProgressMessage] = useState('');
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  useReleaseUrl(downloadUrl);
   const [downloadName, setDownloadName] = useState('converted-document.docx');
   const [stats, setStats] = useState<{ wordCount: number; pageCount: number; fileSizeKB: number } | null>(null);
 
@@ -92,120 +82,19 @@ export default function PagesToWordPage() {
   return (
     <ToolLayout
       slug="/utility/pages-to-word"
-      title="Pages to Word Converter Online"
-      subtitle="Convert Apple Pages (.pages) documents to editable Microsoft Word (.docx) format directly in your browser. 100% free with zero server uploads."
+      title="Pages to Word converter"
+      subtitle="Convert an Apple Pages document into a Word file you can edit on Windows or Mac."
     >
       <div className="space-y-8">
-        {/* Bidirectional Mode Switcher */}
-        <div className="bg-[#f5f4f1] p-1.5 rounded-[12px] flex items-center justify-center max-w-xl mx-auto border border-[#e6e3dd] shadow-2xs">
-          <Link
-            href="/utility/word-to-pages"
-            className="flex-1 py-2.5 px-3 sm:px-4 rounded-xl text-[#474542] hover:text-[#242322] font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 sm:gap-2 group"
-          >
-            <ArrowLeftRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#b8322c] transition-transform" />
-            <span className="hidden xs:inline">Word → Apple Pages</span>
-            <span className="xs:hidden">Word → Pages</span>
-          </Link>
-
-          <div className="flex-1 py-2.5 px-3 sm:px-4 rounded-xl bg-white text-[#b8322c] font-extrabold text-xs sm:text-sm shadow-xs flex items-center justify-center gap-1.5 sm:gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#242322] animate-pulse"></span>
-            <span>Pages (.pages) → Word (.docx)</span>
-          </div>
-        </div>
-
-        {/* Visual Format Flow Hero */}
-        <div className="relative overflow-hidden rounded-[14px] bg-white border border-[#e6e3dd] p-6 sm:p-8 shadow-sm">
-          <div className="absolute top-0 right-0 -mr-16 -mt-16 w-56 h-56 bg-orange-400/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 -ml-16 -mb-16 w-56 h-56 bg-blue-400/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="relative flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6 max-w-2xl mx-auto">
-            {/* Source: Apple Pages */}
-            <div className="flex items-center gap-3 w-full sm:w-auto p-4 rounded-[12px] bg-white border border-orange-100 shadow-2xs">
-              <div className="w-12 h-12 rounded-xl bg-[#242322] text-white flex items-center justify-center shrink-0 shadow-xs">
-                <BookOpen className="w-6 h-6" />
-              </div>
-              <div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-orange-700 block">Source Format</span>
-                <h3 className="text-base font-black text-[#242322]">Apple Pages</h3>
-                <span className="text-xs text-[#5c5955] font-medium">.pages document package</span>
-              </div>
-            </div>
-
-            {/* Middle Pipeline Arrow */}
-            <div className="flex flex-col items-center justify-center shrink-0">
-              <div className="p-3 rounded-full bg-[#f5f4f1] text-[#b8322c] border border-[#e6e3dd] shadow-2xs">
-                <ArrowLeftRight className="w-5 h-5" />
-              </div>
-              <span className="text-[10px] font-bold text-[#5c5955] mt-1 uppercase tracking-wider">Client Bridge</span>
-            </div>
-
-            {/* Target: Word */}
-            <div className="flex items-center gap-3 w-full sm:w-auto p-4 rounded-[12px] bg-white border border-[#e6e3dd] shadow-2xs">
-              <div className="w-12 h-12 rounded-xl bg-[#242322] text-white flex items-center justify-center shrink-0 shadow-xs">
-                <FileText className="w-6 h-6" />
-              </div>
-              <div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-[#b8322c] block">Target Format</span>
-                <h3 className="text-base font-black text-[#242322]">Microsoft Word</h3>
-                <span className="text-xs text-[#5c5955] font-medium">.docx Editable Document</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Conversion Trust Badges */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
-          <div className="p-3 sm:p-4 rounded-[12px] bg-white border border-[#e6e3dd] shadow-2xs flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-[#f0fdf4] text-emerald-600 shrink-0">
-              <ShieldCheck className="w-4 h-4" />
-            </div>
-            <div>
-              <h4 className="text-xs font-black text-[#242322]">100% Private</h4>
-              <p className="text-[10px] text-[#5c5955] font-medium">Zero server uploads</p>
-            </div>
-          </div>
-
-          <div className="p-3 sm:p-4 rounded-[12px] bg-white border border-[#e6e3dd] shadow-2xs flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-[#f5f4f1] text-[#b8322c] shrink-0">
-              <Laptop className="w-4 h-4" />
-            </div>
-            <div>
-              <h4 className="text-xs font-black text-[#242322]">Opens on Windows</h4>
-              <p className="text-[10px] text-[#5c5955] font-medium">No Mac or iCloud needed</p>
-            </div>
-          </div>
-
-          <div className="p-3 sm:p-4 rounded-[12px] bg-white border border-[#e6e3dd] shadow-2xs flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-orange-50 text-orange-600 shrink-0">
-              <Zap className="w-4 h-4" />
-            </div>
-            <div>
-              <h4 className="text-xs font-black text-[#242322]">Fully Editable</h4>
-              <p className="text-[10px] text-[#5c5955] font-medium">Standard Word DOCX</p>
-            </div>
-          </div>
-
-          <div className="p-3 sm:p-4 rounded-[12px] bg-white border border-[#e6e3dd] shadow-2xs flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-[#f5f4f1] text-[#b8322c] shrink-0">
-              <Lock className="w-4 h-4" />
-            </div>
-            <div>
-              <h4 className="text-xs font-black text-[#242322]">No Login Needed</h4>
-              <p className="text-[10px] text-[#5c5955] font-medium">Zero watermarks or signup</p>
-            </div>
-          </div>
-        </div>
-
         {/* Uploader Section */}
         <div className="space-y-4">
           <FileUploader
-            accept=".pages,application/vnd.apple.pages,application/x-iwork-pages-sffpages,application/zip"
+            kind="pages"
             multiple={false}
             files={files}
+            isProcessing={isProcessing}
             onFilesSelected={handleFilesChange}
             onRemoveFile={handleReset}
-            title="Upload Apple Pages (.pages) file to convert to Word"
-            subtitle="Drag & drop or tap to select .pages document from your Mac, Windows PC, or mobile."
           />
 
           {files.length > 0 && !downloadUrl && (
@@ -213,7 +102,7 @@ export default function PagesToWordPage() {
               <button
                 onClick={handleConvert}
                 disabled={isProcessing}
-                className="w-full py-4 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-black text-sm sm:text-base shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="fz-action w-full py-4 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-black text-sm sm:text-base shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {isProcessing ? (
                   <>
@@ -279,14 +168,7 @@ export default function PagesToWordPage() {
                   <span className="hidden sm:inline">New File</span>
                 </button>
 
-                <a
-                  href={downloadUrl}
-                  download={downloadName}
-                  className="flex-1 sm:flex-initial px-6 py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Download Word (.docx)</span>
-                </a>
+                <DownloadActions source={downloadUrl} fileName={downloadName} />
               </div>
             </div>
           )}
@@ -387,6 +269,7 @@ export default function PagesToWordPage() {
           </div>
         </section>
       </div>
+      <Link prefetch={false} className="fz-more mt-4" href="/utility/word-to-pages">Also try Word to Pages</Link>
     </ToolLayout>
   );
 }

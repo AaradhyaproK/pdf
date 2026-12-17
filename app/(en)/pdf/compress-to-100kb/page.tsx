@@ -1,29 +1,27 @@
 'use client';
 
+import { useReleaseUrl } from '@/lib/use-release-url';
+import { DownloadActions } from '@/components/DownloadActions';
 import { useState } from 'react';
 import Link from 'next/link';
 import { ToolLayout } from '@/components/ToolLayout';
 import { FileUploader, FileItem } from '@/components/FileUploader';
 import { compressPDF } from '@/lib/pdf-engine';
 import { toast } from 'sonner';
-import {
-  Download,
-  Sliders,
-  Minimize2,
-  CheckCircle2,
-  Sparkles,
-  Target,
-  Info,
-  ShieldCheck,
-  Zap,
-} from 'lucide-react';
+import { Minimize2, CheckCircle2, Sparkles, Target } from 'lucide-react';
 
 export default function CompressPDFTo100KBPage() {
   const [files, setFiles] = useState<FileItem[]>([]);
   const [targetKB, setTargetKB] = useState<number>(100);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  useReleaseUrl(downloadUrl);
   const [resultInfo, setResultInfo] = useState<{ origSize: number; compSize: number } | null>(null);
+
+  function clearResult() {
+    setDownloadUrl(null);
+    setResultInfo(null);
+  }
 
   const handleCompress = async () => {
     if (files.length === 0) {
@@ -52,10 +50,10 @@ export default function CompressPDFTo100KBPage() {
       });
 
       const actualKB = blob.size / 1024;
-      if (actualKB <= targetKB * 1.08) {
+      if (actualKB <= targetKB) {
         toast.success(`PDF compressed successfully to ${formatBytes(blob.size)}!`);
       } else {
-        toast.success(`PDF compressed down to ${formatBytes(blob.size)}.`);
+        toast.warning(`The result is ${formatBytes(blob.size)}, above the ${targetKB} KB target.`);
       }
     } catch (err: any) {
       toast.error(err?.message || 'Compression failed.');
@@ -82,24 +80,22 @@ export default function CompressPDFTo100KBPage() {
   return (
     <ToolLayout
       slug="/pdf/compress-to-100kb"
-      title="Compress PDF to 100KB Online Free"
-      subtitle="Reduce PDF file size under 100KB for government job portals, marksheets, certificates, and exam applications. 100% private in-browser compression."
-      badgeText="Target 100KB Compressor"
+      title="Compress PDF to 100 KB"
+      subtitle="Set a target size and check the final file before you submit it."
     >
       <div className="space-y-6">
         {/* Upload Container */}
         <FileUploader
-          accept="application/pdf,image/*,.pdf,.png,.jpg,.jpeg,.webp,.heic,.heif,.bmp,.tiff,*"
+          kind="document"
           multiple={false}
           files={files}
-          onFilesSelected={setFiles}
+          isProcessing={isProcessing}
+          onFilesSelected={selected => { setFiles(selected); setDownloadUrl(null); setResultInfo(null); }}
           onRemoveFile={() => {
             setFiles([]);
             setDownloadUrl(null);
             setResultInfo(null);
           }}
-          title="Upload file to compress under 100KB (PDF or Image)"
-          subtitle="Drag & drop or tap to browse all document and image types without restriction"
         />
 
         {/* Compression Controls */}
@@ -117,7 +113,7 @@ export default function CompressPDFTo100KBPage() {
                 <button
                   key={size}
                   type="button"
-                  onClick={() => setTargetKB(size)}
+                  onClick={() => { clearResult(); setTargetKB(size); }}
                   className={`px-3 py-1 text-xs font-mono font-medium rounded-[6px] border transition-colors cursor-pointer ${
                     targetKB === size
                       ? 'bg-[#242322] text-white border-[#242322]'
@@ -142,7 +138,7 @@ export default function CompressPDFTo100KBPage() {
               max="300"
               step="5"
               value={targetKB}
-              onChange={(e) => setTargetKB(Number(e.target.value))}
+              onChange={(e) => { clearResult(); setTargetKB(Number(e.target.value)); }}
               className="w-full h-2 bg-[#e6e3dd] rounded-lg appearance-none cursor-pointer accent-[#c93b35]"
             />
             <div className="flex justify-between text-[11px] font-mono text-[#5c5955]">
@@ -219,14 +215,7 @@ export default function CompressPDFTo100KBPage() {
               </div>
             </div>
 
-            <a
-              href={downloadUrl}
-              download={`compressed_${targetKB}kb_${files[0]?.file.name || 'document.pdf'}`}
-              className="w-full py-3.5 bg-[#242322] hover:bg-[#141413] text-white font-black text-sm sm:text-base rounded-[12px] shadow-md transition-all flex items-center justify-center gap-2"
-            >
-              <Download className="w-5 h-5" />
-              Download Compressed PDF ({formatBytes(resultInfo.compSize)})
-            </a>
+            <DownloadActions source={downloadUrl} fileName={`compressed_${targetKB}kb_${(files[0]?.file.name || 'document').replace(/\.[^.]+$/, '') + '.pdf'}`} />
           </div>
         )}
       </div>

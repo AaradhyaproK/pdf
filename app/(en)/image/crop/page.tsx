@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, useRef, useEffect, ChangeEvent, useCallback } from 'react';
+import { useReleaseUrl } from '@/lib/use-release-url';
+import { FilePicker } from '@/components/FilePicker';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import {
   Crop,
-  Upload,
   Download,
   RotateCw,
   RotateCcw,
@@ -40,6 +41,7 @@ interface CustomRatio {
 
 export default function ImageCropPage() {
   const [imageSrc, setImageSrc] = useState<string | null>(null);
+  useReleaseUrl(imageSrc);
   const [imageName, setImageName] = useState<string>('image');
   const [naturalDimensions, setNaturalDimensions] = useState<{ width: number; height: number }>({
     width: 0,
@@ -125,9 +127,8 @@ export default function ImageCropPage() {
   }, [aspectRatio, customRatio]);
 
   // Handle file upload
-  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      const file = e.target.files[0];
+  const handleFileChange = ([file]: File[]) => {
+    if (file) {
       setImageName(file.name.replace(/\.[^/.]+$/, ''));
       const url = URL.createObjectURL(file);
       setImageSrc(url);
@@ -360,36 +361,12 @@ export default function ImageCropPage() {
   return (
     <ToolLayout
       slug="/image/crop"
-      title="Image Cropper & Precision Straightener"
-      subtitle="Crop photos to pixel-accurate aspect ratios, straighten horizon angles with precision alignment, rotate, and flip 100% client-side."
+      title="Crop and straighten an image"
+      subtitle="Choose an aspect ratio, rotate or flip your photo and preview the crop."
     >
       <div className="space-y-6">
         {!imageSrc ? (
-          /* Upload Card */
-          <div className="border-2 border-dashed border-[#d6d2ca] rounded-[14px] p-10 text-center bg-[#faf9f7] hover:bg-[#f5f4f1] transition-all cursor-pointer shadow-xs">
-            <label className="cursor-pointer space-y-4 flex flex-col items-center">
-              <input
-                type="file"
-                accept="image/*"
-                onChange={handleFileChange}
-                className="hidden"
-              />
-              <div className="w-16 h-16 rounded-[12px] bg-[#f5f4f1] text-[#242322] flex items-center justify-center border border-[#e6e3dd] shadow-sm">
-                <Crop className="w-8 h-8" />
-              </div>
-              <div>
-                <h3 className="text-lg font-black text-[#242322]">
-                  Select or Drop an Image to Crop & Straighten
-                </h3>
-                <p className="text-xs text-[#5c5955] mt-1 font-medium max-w-md">
-                  Supports JPG, PNG, WEBP, HEIC & GIF. 100% Private local browser processing with zero upload.
-                </p>
-              </div>
-              <div className="px-6 py-3 bg-[#1e1d1c] hover:bg-[#141413] text-white rounded-full font-bold text-xs shadow-md transition-all">
-                Browse Image from Device
-              </div>
-            </label>
-          </div>
+          <FilePicker kind="image" onFiles={handleFileChange} />
         ) : (
           /* Main Workspace Area */
           <div className="space-y-6">
@@ -427,11 +404,7 @@ export default function ImageCropPage() {
                   ))}
                 </div>
 
-                <label className="px-3 py-1.5 rounded-xl bg-[#e6e3dd] hover:bg-[#e6e3dd] text-[#242322] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all shrink-0">
-                  <Upload className="w-3.5 h-3.5" />
-                  <span>Change Image</span>
-                  <input type="file" accept="image/*" onChange={handleFileChange} className="hidden" />
-                </label>
+                <FilePicker kind="image" onFiles={handleFileChange} compact />
               </div>
 
               {/* Custom Ratio Input Bar */}
@@ -812,7 +785,7 @@ export default function ImageCropPage() {
                     {(['png', 'jpeg', 'webp'] as const).map((fmt) => (
                       <button
                         key={fmt}
-                        onClick={() => setExportFormat(fmt)}
+                        onClick={() => { setCroppedOutputUrl(null); setExportFormat(fmt); }}
                         className={`px-3 py-1 rounded-lg text-xs font-black uppercase transition-all ${
                           exportFormat === fmt ? 'bg-white text-[#242322] shadow-xs' : 'text-[#d6d3ce] hover:text-[#242322]'
                         }`}
@@ -851,7 +824,7 @@ export default function ImageCropPage() {
               <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
                 <button
                   onClick={generateCrop}
-                  className="w-full sm:w-auto px-7 py-3.5 bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-extrabold text-xs sm:text-sm rounded-full flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
+                  className="fz-action w-full sm:w-auto px-7 py-3.5 bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-extrabold text-xs sm:text-sm rounded-full flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
                 >
                   <Crop className="w-4 h-4" />
                   <span>Apply & Render Crop</span>
@@ -875,7 +848,7 @@ export default function ImageCropPage() {
                           triggerBrowserDownload(croppedOutputUrl, `${imageName}-cropped.${ext}`);
                         }
                       }}
-                      className="flex-1 sm:flex-none px-6 py-3.5 bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-extrabold text-xs sm:text-sm rounded-full flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer animate-in zoom-in-95 duration-200"
+                      className="fz-action flex-1 sm:flex-none px-6 py-3.5 bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-extrabold text-xs sm:text-sm rounded-full flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer animate-in zoom-in-95 duration-200"
                     >
                       <Download className="w-4 h-4" />
                       <span>Download {exportFormat.toUpperCase()}</span>

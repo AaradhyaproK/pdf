@@ -1,12 +1,13 @@
 'use client';
 
+import { useReleaseUrl } from '@/lib/use-release-url';
+import { DownloadActions } from '@/components/DownloadActions';
 import { useState } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import { FileUploader, FileItem } from '@/components/FileUploader';
 import { renderPDFPagesToImages, organizePDFPages } from '@/lib/pdf-engine';
 import { PDFPageGridList } from '@/components/PDFPageGridList';
 import { toast } from 'sonner';
-import { Download } from 'lucide-react';
 
 interface VisualPageCard {
   originalIndex: number;
@@ -20,14 +21,13 @@ export default function OrganizePDFPage() {
   const [isLoadingPages, setIsLoadingPages] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  useReleaseUrl(downloadUrl);
 
   const handleFileSelect = async (selected: FileItem[]) => {
     setFiles(selected);
     setDownloadUrl(null);
-    if (selected.length === 0) {
-      setPageCards([]);
-      return;
-    }
+    setPageCards([]);
+    if (!selected.length) return;
 
     setIsLoadingPages(true);
     try {
@@ -49,10 +49,12 @@ export default function OrganizePDFPage() {
   const rotatePageCard = (index: number) => {
     const updated = [...pageCards];
     updated[index].rotation = (updated[index].rotation + 90) % 360;
+    setDownloadUrl(null);
     setPageCards(updated);
   };
 
   const deletePageCard = (index: number) => {
+    setDownloadUrl(null);
     setPageCards(pageCards.filter((_, idx) => idx !== index));
   };
 
@@ -63,6 +65,7 @@ export default function OrganizePDFPage() {
     const temp = updated[index];
     updated[index] = updated[targetIdx];
     updated[targetIdx] = temp;
+    setDownloadUrl(null);
     setPageCards(updated);
   };
 
@@ -92,21 +95,21 @@ export default function OrganizePDFPage() {
   return (
     <ToolLayout
       slug="/pdf/organize"
-      title="Visual PDF Organizer (Rotate, Delete & Reorder)"
-      subtitle="Interactive visual page grid. Rotate sideways pages, delete unwanted blank pages, and reorder document structure."
+      title="Organize PDF pages"
+      subtitle="Preview, rotate, reorder and remove pages before downloading a new PDF."
     >
       <div className="space-y-6">
         <FileUploader
-          accept="application/pdf"
+          kind="pdf"
           multiple={false}
           files={files}
+          isProcessing={isProcessing || isLoadingPages}
           onFilesSelected={handleFileSelect}
           onRemoveFile={() => {
             setFiles([]);
             setPageCards([]);
             setDownloadUrl(null);
           }}
-          title="Upload PDF to organize pages"
         />
 
         {isLoadingPages && (
@@ -135,7 +138,7 @@ export default function OrganizePDFPage() {
             <button
               onClick={handleSaveOrganized}
               disabled={isProcessing}
-              className="w-full py-4 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-base shadow-md transition-all cursor-pointer"
+              className="fz-action w-full py-4 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-base shadow-md transition-all cursor-pointer"
             >
               {isProcessing ? 'Generating Organized PDF...' : 'Save Organized PDF'}
             </button>
@@ -148,14 +151,7 @@ export default function OrganizePDFPage() {
               <h4 className="font-bold text-base text-[#15803d]">Organized PDF Ready!</h4>
               <p className="text-xs text-[#15803d]">Exported new page layout structure cleanly.</p>
             </div>
-            <a
-              href={downloadUrl}
-              download="organized-document.pdf"
-              className="w-full sm:w-auto px-6 py-3 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-bold text-sm shadow-md flex items-center justify-center gap-2"
-            >
-              <Download className="w-4 h-4" />
-              <span>Download Organized PDF</span>
-            </a>
+            <DownloadActions source={downloadUrl} fileName="organized-document.pdf" />
           </div>
         )}
       </div>

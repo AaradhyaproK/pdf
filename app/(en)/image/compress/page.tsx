@@ -1,5 +1,8 @@
 'use client';
 
+import { useReleaseUrl } from '@/lib/use-release-url';
+import { DownloadActions } from '@/components/DownloadActions';
+import { imageFilename } from '@/lib/file-selection';
 import { useState, useEffect } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import { FileUploader, FileItem } from '@/components/FileUploader';
@@ -17,6 +20,7 @@ export default function CompressImagePage() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [resultFile, setResultFile] = useState<File | null>(null);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  useReleaseUrl(downloadUrl);
 
   useEffect(() => {
     const applyHashTarget = () => {
@@ -44,6 +48,11 @@ export default function CompressImagePage() {
     window.addEventListener('hashchange', applyHashTarget);
     return () => window.removeEventListener('hashchange', applyHashTarget);
   }, []);
+
+  function clearResult() {
+    setDownloadUrl(null);
+    setResultFile(null);
+  }
 
   const handleCompress = async () => {
     if (files.length === 0) {
@@ -83,15 +92,15 @@ export default function CompressImagePage() {
   return (
     <ToolLayout
       slug="/image/compress"
-      title="Compress Image to 50KB, 20KB, 100KB Online (Photo Resizer)"
-      subtitle="Compress JPG, PNG, and WebP photos to exact target file sizes (20KB, 50KB, 100KB, 200KB) or custom quality. Fast & 100% private."
-      badgeText="Target KB Photo Resizer"
+      title="Compress image"
+      subtitle="Choose a quality level or target size and compare the original and compressed file sizes."
     >
       <div className="space-y-6 pb-24 md:pb-6">
         <FileUploader
-          accept="image/*,application/pdf,.png,.jpg,.jpeg,.webp,.heic,.heif,.gif,.bmp,.svg,.pdf,*"
+          kind="image"
           multiple={false}
           files={files}
+          isProcessing={isProcessing}
           onFilesSelected={(selected) => {
             setFiles(selected);
             setResultFile(null);
@@ -102,8 +111,6 @@ export default function CompressImagePage() {
             setResultFile(null);
             setDownloadUrl(null);
           }}
-          title="Upload image or file to compress"
-          subtitle="Drag & drop or tap to browse all image and document formats without restriction"
         />
 
         {files.length > 0 && (
@@ -112,7 +119,7 @@ export default function CompressImagePage() {
             <div className="flex rounded-[12px] bg-[#f5f4f1] p-1.5 border border-[#e6e3dd]">
               <button
                 type="button"
-                onClick={() => setMode('target')}
+                onClick={() => { clearResult(); setMode('target'); }}
                 className={`flex-1 py-2.5 rounded-[8px] font-medium text-xs sm:text-sm transition-all cursor-pointer ${
                   mode === 'target'
                     ? 'bg-white text-[#242322] border border-[#e6e3dd]'
@@ -123,7 +130,7 @@ export default function CompressImagePage() {
               </button>
               <button
                 type="button"
-                onClick={() => setMode('quality')}
+                onClick={() => { clearResult(); setMode('quality'); }}
                 className={`flex-1 py-2.5 rounded-[8px] font-medium text-xs sm:text-sm transition-all cursor-pointer ${
                   mode === 'quality'
                     ? 'bg-white text-[#242322] border border-[#e6e3dd]'
@@ -152,7 +159,7 @@ export default function CompressImagePage() {
                     <button
                       key={kb}
                       type="button"
-                      onClick={() => setTargetKB(kb)}
+                      onClick={() => { clearResult(); setTargetKB(kb); }}
                       className={`px-3 py-2.5 rounded-[8px] text-xs sm:text-sm font-mono font-medium border transition-all cursor-pointer ${
                         targetKB === kb
                           ? 'bg-[#242322] text-white border-[#242322]'
@@ -182,7 +189,7 @@ export default function CompressImagePage() {
                   min="10"
                   max="90"
                   value={qualityPercent}
-                  onChange={(e) => setQualityPercent(Number(e.target.value))}
+                  onChange={(e) => { clearResult(); setQualityPercent(Number(e.target.value)); }}
                   className="w-full accent-[#c93b35] cursor-pointer h-2 bg-[#e6e3dd] rounded-lg"
                 />
                 <div className="flex justify-between text-[11px] font-mono text-[#5c5955]">
@@ -235,27 +242,21 @@ export default function CompressImagePage() {
               </div>
             </div>
 
-            <a
-              href={downloadUrl}
-              download={resultFile.name}
-              className="w-full sm:w-auto px-6 py-3 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-black text-sm shadow-md flex items-center justify-center gap-2 shrink-0 cursor-pointer"
-            >
-              <Download className="w-4.5 h-4.5" />
-              <span>Download Compressed Image</span>
-            </a>
+            <DownloadActions source={downloadUrl} fileName={imageFilename(resultFile.name, resultFile.type)} />
           </div>
         )}
       </div>
 
       {/* Liquid Glass Floating Mobile Action Navbar for 100% Mobile Accessibility */}
       {files.length > 0 && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[94vw] max-w-lg bg-white/90 backdrop-blur-xl border border-[#e6e3dd] shadow-2xl rounded-[14px] p-2.5 flex items-center justify-between gap-2 md:hidden text-[#242322] pointer-events-auto">
+        <div className="fz-floating-tools fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[94vw] max-w-lg bg-white/90 backdrop-blur-xl border border-[#e6e3dd] shadow-2xl rounded-[14px] p-2.5 flex items-center justify-between gap-2 md:hidden text-[#242322] pointer-events-auto">
           {/* Quick KB Presets Pill Scroller */}
           <div className="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 px-1 max-w-[65vw]">
             {TARGET_KB_OPTIONS.map((kb) => (
               <button
                 key={kb}
                 onClick={() => {
+                  clearResult();
                   setMode('target');
                   setTargetKB(kb);
                 }}
@@ -274,8 +275,8 @@ export default function CompressImagePage() {
           {resultFile && downloadUrl ? (
             <a
               href={downloadUrl}
-              download={resultFile.name}
-              className="px-3.5 py-2 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-xs flex items-center gap-1.5 shrink-0 shadow-md cursor-pointer whitespace-nowrap"
+              download={imageFilename(resultFile.name, resultFile.type)}
+              className="fz-action px-3.5 py-2 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-xs flex items-center gap-1.5 shrink-0 shadow-md cursor-pointer whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download</span>

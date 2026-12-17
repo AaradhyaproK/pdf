@@ -1,12 +1,13 @@
 'use client';
 
+import { useReleaseUrl } from '@/lib/use-release-url';
+import { DownloadActions } from '@/components/DownloadActions';
 import { useState } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import { FileUploader, FileItem } from '@/components/FileUploader';
 import { unprotectPDF } from '@/lib/unprotect';
 import { toast } from 'sonner';
-import { triggerBrowserDownload } from '@/lib/download-helper';
-import { Download, Unlock, Eye, EyeOff, ShieldAlert, CheckCircle2 } from 'lucide-react';
+import { Unlock, Eye, EyeOff, ShieldAlert, CheckCircle2 } from 'lucide-react';
 
 export default function RemovePasswordPDFPage() {
   const [files, setFiles] = useState<FileItem[]>([]);
@@ -15,9 +16,12 @@ export default function RemovePasswordPDFPage() {
 
   const [isProcessing, setIsProcessing] = useState(false);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  useReleaseUrl(downloadUrl);
 
   const handleFileSelect = (selected: FileItem[]) => {
     setFiles(selected);
+    setPassword('');
+    setShowPassword(false);
     setDownloadUrl(null);
   };
 
@@ -43,21 +47,20 @@ export default function RemovePasswordPDFPage() {
   return (
     <ToolLayout
       slug="/pdf/remove-password"
-      title="Remove PDF Password Online"
-      subtitle="Unlock your protected PDF documents and remove passwords locally in your browser."
-      badgeText="Secure & Private"
+      title="Remove a PDF password"
+      subtitle="Enter the current password to save an unlocked copy of a PDF you can open."
     >
       <div className="space-y-6">
         <FileUploader
-          accept="application/pdf"
+          kind="pdf"
           multiple={false}
           files={files}
+          isProcessing={isProcessing}
           onFilesSelected={handleFileSelect}
           onRemoveFile={() => {
             setFiles([]);
             setDownloadUrl(null);
           }}
-          title="Upload protected PDF document to unlock"
         />
 
         {files.length > 0 && (
@@ -93,7 +96,7 @@ export default function RemovePasswordPDFPage() {
                     <input
                       type={showPassword ? 'text' : 'password'}
                       value={password}
-                      onChange={(e) => setPassword(e.target.value)}
+                      onChange={(e) => { setDownloadUrl(null); setPassword(e.target.value); }}
                       placeholder="Enter the password (if required to open)"
                       className="w-full px-4 py-3 pr-10 rounded-xl border border-[#d6d2ca] bg-white text-[#242322] font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#242322]/15 shadow-2xs"
                     />
@@ -134,18 +137,7 @@ export default function RemovePasswordPDFPage() {
                 </p>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                if (downloadUrl) {
-                  triggerBrowserDownload(downloadUrl, `unlocked-${files[0]?.file.name || 'document.pdf'}`);
-                }
-              }}
-              className="w-full sm:w-auto px-6 py-3 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 shrink-0 cursor-pointer"
-            >
-              <Download className="w-4 h-4" />
-              <span>Download Unlocked PDF</span>
-            </button>
+            <DownloadActions source={downloadUrl} fileName={`unlocked-${files[0]?.file.name || 'document.pdf'}`} />
           </div>
         )}
       </div>

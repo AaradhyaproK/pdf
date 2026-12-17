@@ -302,13 +302,13 @@ function getPixelColor(data: Uint8ClampedArray, x: number, y: number, width: num
 /**
  * Converts Apple HEIC / HEIF files to JPG/PNG images client-side.
  */
-export async function convertHEICToJPG(file: File): Promise<Blob> {
+export async function convertHEICToJPG(file: File, quality = 0.9): Promise<Blob> {
   try {
     const heic2any = (await import('heic2any')).default;
     const converted = await heic2any({
       blob: file,
       toType: 'image/jpeg',
-      quality: 0.9,
+      quality,
     });
     return Array.isArray(converted) ? converted[0] : converted;
   } catch {
@@ -319,7 +319,7 @@ export async function convertHEICToJPG(file: File): Promise<Blob> {
     const ctx = canvas.getContext('2d');
     ctx?.drawImage(img, 0, 0);
     return new Promise((res, rej) => {
-      canvas.toBlob((b) => (b ? res(b) : rej(new Error('HEIC fallback failed'))), 'image/jpeg', 0.9);
+      canvas.toBlob((b) => (b ? res(b) : rej(new Error('HEIC fallback failed'))), 'image/jpeg', quality);
     });
   }
 }

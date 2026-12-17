@@ -1,5 +1,6 @@
 'use client';
 
+import { FilePicker } from '@/components/FilePicker';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import confetti from 'canvas-confetti';
@@ -8,30 +9,15 @@ import {
   Type,
   UploadCloud,
   Download,
-  RotateCcw,
   RotateCw,
   Undo2,
   Trash2,
   Copy,
   Check,
   Sparkles,
-  ShieldCheck,
   CheckCircle2,
-  Sliders,
-  Layers,
-  FileCheck,
-  Printer,
-  Stamp,
-  Maximize2,
-  FileText,
-  Info,
-  RefreshCw,
   Palette,
-  FileUp,
   X,
-  ExternalLink,
-  Smartphone,
-  Eye,
   Pencil,
   Feather,
   Highlighter,
@@ -541,13 +527,11 @@ export function SignatureMakerStudio() {
   const [typeSlant, setTypeSlant] = useState<number>(0);
 
   // Upload Clean Paper Signature State
-  const uploadInputRef = useRef<HTMLInputElement>(null);
   const paperCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const [uploadedImg, setUploadedImg] = useState<HTMLImageElement | null>(null);
   const [bwThreshold, setBwThreshold] = useState<number>(165);
   const [paperPreviewBg, setPaperPreviewBg] = useState<'transparent' | 'white' | 'original'>('transparent');
   const [paperRotation, setPaperRotation] = useState<number>(0);
-  const [isDraggingOver, setIsDraggingOver] = useState<boolean>(false);
 
   // Clipboard Copied Indicator
   const [isCopied, setIsCopied] = useState<boolean>(false);
@@ -1243,37 +1227,6 @@ export function SignatureMakerStudio() {
   };
 
   // Upload Paper Image Handler
-  const handlePaperImageSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      processPaperFile(file);
-    }
-    e.target.value = '';
-  };
-
-  // Drag and Drop Handlers for Paper Upload Zone
-  const handleDragOver = (e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDraggingOver(true);
-  };
-
-  const handleDragLeave = (e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDraggingOver(false);
-  };
-
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDraggingOver(false);
-    const file = e.dataTransfer.files?.[0];
-    if (file) {
-      processPaperFile(file);
-    }
-  };
-
   return (
     <div className="space-y-6">
       {/* ========================================================================= */}
@@ -1642,61 +1595,8 @@ export function SignatureMakerStudio() {
       {/* ========================================================================= */}
       {activeTab === 'upload' && (
         <div className="p-6 sm:p-8 rounded-[14px] bg-white border border-[#e6e3dd] shadow-sm space-y-6">
-          <input
-            id="paper-signature-upload-input"
-            ref={uploadInputRef}
-            type="file"
-            accept="image/*,.heic,.heif,.jpg,.jpeg,.png,.webp"
-            onChange={handlePaperImageSelect}
-            className="hidden"
-          />
-
           {!uploadedImg ? (
-            <div
-              role="button"
-              tabIndex={0}
-              onClick={() => uploadInputRef.current?.click()}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  uploadInputRef.current?.click();
-                }
-              }}
-              onDragOver={handleDragOver}
-              onDragLeave={handleDragLeave}
-              onDrop={handleDrop}
-              className={`flex flex-col items-center justify-center p-8 sm:p-14 border-2 border-dashed rounded-[14px] transition-all cursor-pointer group text-center space-y-4 select-none ${
-                isDraggingOver
-                  ? 'border-[#c93b35] bg-[#fdf2f2] scale-[1.01]'
-                  : 'border-[#d6d2ca] hover:border-[#242322] bg-[#faf9f7] hover:bg-[#f5f4f1]'
-              }`}
-            >
-              <div className="w-16 h-16 rounded-[12px] bg-white border border-[#e6e3dd] text-[#b8322c] flex items-center justify-center transition-transform group-hover:scale-105">
-                <UploadCloud className="w-8 h-8" />
-              </div>
-              <div className="space-y-1 max-w-md">
-                <p className="text-base sm:text-lg font-medium text-[#242322]">
-                  Upload Photo of Hand-Signed Signature on Paper
-                </p>
-                <p className="text-xs text-[#474542] leading-relaxed">
-                  Takes any phone camera snapshot or scan and automatically wipes away desk shadows, yellowing, and grey paper tint.
-                </p>
-              </div>
-              <div className="flex flex-col sm:flex-row items-center gap-2 pt-1">
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    uploadInputRef.current?.click();
-                  }}
-                  className="fz-btn-primary text-xs pointer-events-auto"
-                >
-                  Select Photo File
-                </button>
-                <span className="text-[11px] font-semibold text-[#5c5955]">
-                  or drag &amp; drop here (JPG, PNG, WebP)
-                </span>
-              </div>
-            </div>
+            <FilePicker kind="image" onFiles={([file]) => processPaperFile(file)} />
           ) : (
             <div className="space-y-5">
               {/* Top Action Bar */}
@@ -1725,14 +1625,7 @@ export function SignatureMakerStudio() {
                     <RotateCw className="w-3.5 h-3.5" />
                     <span>Rotate 90°</span>
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => uploadInputRef.current?.click()}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#f5f4f1] hover:bg-[#f5f4f1] text-xs font-bold text-[#b8322c] transition-all cursor-pointer active:scale-95"
-                  >
-                    <FileUp className="w-3.5 h-3.5" />
-                    <span>Replace Photo</span>
-                  </button>
+                  <FilePicker kind="image" compact onFiles={([file]) => processPaperFile(file)} />
                   <button
                     type="button"
                     onClick={() => {
@@ -1952,7 +1845,7 @@ export function SignatureMakerStudio() {
             <button
               type="button"
               onClick={handleDownloadGovtFormat}
-              className="w-full py-3 rounded-xl bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="fz-action w-full py-3 rounded-xl bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>Download 10–20KB</span>
@@ -1973,7 +1866,7 @@ export function SignatureMakerStudio() {
             <button
               type="button"
               onClick={handleDownloadPanFormat}
-              className="w-full py-3 rounded-xl bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="fz-action w-full py-3 rounded-xl bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>Download 300 DPI JPG</span>
@@ -1994,7 +1887,7 @@ export function SignatureMakerStudio() {
             <button
               type="button"
               onClick={handleDownloadSvg}
-              className="w-full py-3 rounded-xl bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="fz-action w-full py-3 rounded-xl bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>Download Vector</span>
@@ -2096,7 +1989,7 @@ export function SignatureMakerStudio() {
                         toast.success('Downloaded again!');
                       }
                     }}
-                    className="py-2.5 rounded-xl bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] font-bold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="fz-action py-2.5 rounded-xl bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] font-bold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5 text-[#474542]" />
                     <span>Download Again</span>

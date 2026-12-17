@@ -1,11 +1,11 @@
 'use client';
 
+import { FilePicker } from '@/components/FilePicker';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import { toast } from 'sonner';
 import { triggerBrowserDownload } from '@/lib/download-helper';
 import {
-  Upload,
   Type,
   Eraser,
   PenTool,
@@ -21,20 +21,14 @@ import {
   XCircle,
   Bold,
   Italic,
-  Target,
-  Sparkles,
   Move,
   Check,
   Grid,
-  Calendar,
-  CheckSquare,
   Minus,
   Plus,
   Hand,
   SlidersHorizontal,
-  ChevronUp,
   X,
-  Settings2,
 } from 'lucide-react';
 
 interface TextAnnotation {
@@ -334,8 +328,7 @@ export default function PDFEditPage() {
   }, []);
 
   // Handle PDF Upload
-  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const uploaded = e.target.files?.[0];
+  const handleFileChange = async ([uploaded]: File[]) => {
     if (!uploaded) return;
     if (uploaded.type !== 'application/pdf') {
       toast.error('Please upload a valid PDF document.');
@@ -1209,29 +1202,12 @@ export default function PDFEditPage() {
   return (
     <ToolLayout
       slug="/pdf/edit"
-      title="Edit PDF Online (Interactive PDF Editor)"
-      subtitle="Auto-detect existing text to erase and edit in matching font size, or drag manually to erase & type replacement text live on page."
-      badgeText="Seamless Whiteout & Authentic Text Engine"
+      title="Edit PDF online"
+      subtitle="Add text, annotations and signatures or cover existing text and type a replacement."
       noCardWrapper={Boolean(file)}
     >
       {!file ? (
-        <div className="max-w-2xl mx-auto p-8 sm:p-12 border-2 border-dashed border-[#d6d2ca] hover:border-[#242322] rounded-[14px] bg-white shadow-sm transition-all text-center space-y-4 my-6">
-          <div className="w-16 h-16 rounded-[12px] bg-[#f5f4f1] text-[#b8322c] flex items-center justify-center mx-auto shadow-sm">
-            <Upload className="w-8 h-8" />
-          </div>
-          <div>
-            <h3 className="text-xl font-black text-[#242322]">Upload PDF to Edit</h3>
-            <p className="text-xs text-[#5c5955] mt-1 max-w-sm mx-auto font-medium">
-              Select any PDF file to open in the visual interactive editor. 100% private client-side processing.
-            </p>
-          </div>
-
-          <label className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-sm shadow-md transition-all cursor-pointer">
-            <FileText className="w-4 h-4" />
-            <span>Select PDF File</span>
-            <input type="file" accept="application/pdf" onChange={handleFileChange} className="hidden" />
-          </label>
-        </div>
+        <FilePicker kind="pdf" onFiles={handleFileChange} />
       ) : (
         <div className="space-y-2.5 pb-24 sm:pb-6 text-[#242322]">
           {/* Top Studio Header Toolbar */}
@@ -1290,7 +1266,7 @@ export default function PDFEditPage() {
               <button
                 onClick={handleExportPDF}
                 disabled={isExporting}
-                className="hidden sm:flex px-4 py-2 rounded-xl bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-xs shadow-sm transition-all items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                className="fz-action hidden sm:flex px-4 py-2 rounded-xl bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-xs shadow-sm transition-all items-center justify-center gap-1.5 cursor-pointer shrink-0"
               >
                 {isExporting ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
                 <span>Download PDF</span>
@@ -2020,7 +1996,7 @@ export default function PDFEditPage() {
           <button
             onClick={handleExportPDF}
             disabled={isExporting}
-            className="w-full sm:w-auto px-6 py-3 rounded-xl sm:rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-xs sm:text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0"
+            className="fz-action w-full sm:w-auto px-6 py-3 rounded-xl sm:rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-xs sm:text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0"
           >
             {isExporting ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
             <span>Download PDF</span>
@@ -2033,7 +2009,7 @@ export default function PDFEditPage() {
       {file && (
         <>
           {/* Floating Mobile Dynamic Action Island */}
-          <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94vw] max-w-lg bg-white/90 backdrop-blur-xl border border-[#e6e3dd] shadow-2xl rounded-[14px] p-1.5 flex items-center justify-between gap-1 sm:hidden text-[#242322] pointer-events-auto touch-manipulation select-none">
+          <div className="fz-floating-tools fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94vw] max-w-lg bg-white/90 backdrop-blur-xl border border-[#e6e3dd] shadow-2xl rounded-[14px] p-1.5 flex items-center justify-between gap-1 sm:hidden text-[#242322] pointer-events-auto touch-manipulation select-none">
             <div className="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 px-1 max-w-full">
               {/* 1. Edit Text */}
               <button
@@ -2336,7 +2312,7 @@ export default function PDFEditPage() {
                 handleExportPDF();
               }}
               disabled={isExporting}
-              className="w-full py-3 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="fz-action w-full py-3 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               {isExporting ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
               <span>Download PDF Document</span>

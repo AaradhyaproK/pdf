@@ -1,8 +1,9 @@
 'use client';
 
+import { FilePicker } from '@/components/FilePicker';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Download, FileText, UploadCloud } from 'lucide-react';
+import { Download, FileText } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 import { hasGlobalPrivacyControl, readStoredConsent } from '@/lib/consent';
 import { triggerBrowserDownload } from '@/lib/download-helper';
@@ -194,23 +195,7 @@ export function PdfPaperStudio({ initialMode, slug }: { initialMode: PaperMode; 
           </>
         ) : (
           <div className="space-y-3">
-            <label className="block relative cursor-pointer text-center rounded-xl p-6 sm:p-8 bg-[#f7f9fd] border border-dashed border-[#c8c5bf] hover:border-[#142440] focus-within:ring-2"
-              onDragOver={event => event.preventDefault()}
-              onDrop={event => {
-                event.preventDefault();
-                if (event.dataTransfer.files.length === 1) void open(event.dataTransfer.files[0]);
-                else setError('Choose one PDF at a time.');
-              }}>
-              <input type="file" className="sr-only" accept=".pdf,application/pdf" aria-label="Choose a PDF"
-                onChange={event => {
-                  const file = event.target.files?.[0];
-                  event.target.value = '';
-                  if (file) void open(file);
-                }} />
-              <UploadCloud className="mx-auto mb-3 size-7" aria-hidden="true" />
-              <span className="fz-btn-primary">Choose a PDF</span>
-              <span className="block mt-3 text-[#566780]">Or drop one PDF here. Your file stays on this device.</span>
-            </label>
+            <FilePicker kind="pdf" onFiles={([file]) => open(file)} disabled={!!status} />
             <button className="block mx-auto underline underline-offset-4 py-2 cursor-pointer"
               onClick={() => open()}>Try an 8-page sample PDF</button>
           </div>
@@ -261,7 +246,7 @@ export function PdfPaperStudio({ initialMode, slug }: { initialMode: PaperMode; 
                         <p className="mt-1 text-xs text-[#566780] select-all break-words">Original pages {pageRanges(group.pages)}</p>
                       </div>
                       {mode === 'split' && (
-                        <button aria-label={'Download ' + group.name + ' PDF'} className="fz-btn-secondary" onClick={() => download(group)}>
+                        <button aria-label={'Download ' + group.name + ' PDF'} className="fz-action fz-btn-secondary" onClick={() => download(group)}>
                           <Download size={16} /> PDF
                         </button>
                       )}

@@ -1,23 +1,11 @@
 'use client';
 
+import { triggerBrowserDownload } from '@/lib/download-helper';
 import { useState, useMemo, useEffect } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import { calculateDetailedAge } from '@/lib/utility-engine';
 import { toast } from 'sonner';
-import {
-  Calendar,
-  Clock,
-  Heart,
-  Sparkles,
-  Share2,
-  Copy,
-  Gift,
-  Star,
-  RefreshCw,
-  Sun,
-  Activity,
-  Check,
-} from 'lucide-react';
+import { Heart, Sparkles, Share2, Copy, Download, Gift, Star, Sun, Activity, Check } from 'lucide-react';
 
 export default function AgeCalculatorPage() {
   const [birthDate, setBirthDate] = useState('2000-01-01');
@@ -46,9 +34,10 @@ export default function AgeCalculatorPage() {
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank');
   };
 
+  const summary = ageData ? `Date of birth: ${birthDate}\nAge as of: ${targetDate}\nExact age: ${ageData.years} Years, ${ageData.months} Months, ${ageData.days} Days\nTotal Days: ${ageData.totalDays.toLocaleString()}\nBorn on: ${ageData.dayOfWeekBorn}\nZodiac: ${ageData.zodiacSymbol} ${ageData.zodiacSign} (${ageData.chineseZodiac})\nNext Birthday: In ${ageData.nextBirthday.months}M ${ageData.nextBirthday.days}D (${ageData.nextBirthday.dayOfWeek})` : '';
+
   const handleCopySummary = async () => {
     if (!ageData) return;
-    const summary = `Exact Age: ${ageData.years} Years, ${ageData.months} Months, ${ageData.days} Days\nTotal Days: ${ageData.totalDays.toLocaleString()}\nBorn on: ${ageData.dayOfWeekBorn}\nZodiac: ${ageData.zodiacSymbol} ${ageData.zodiacSign} (${ageData.chineseZodiac})\nNext Birthday: In ${ageData.nextBirthday.months}M ${ageData.nextBirthday.days}D (${ageData.nextBirthday.dayOfWeek})`;
     try {
       await navigator.clipboard.writeText(summary);
       setCopied(true);
@@ -62,9 +51,8 @@ export default function AgeCalculatorPage() {
   return (
     <ToolLayout
       slug="/utility/age-calculator"
-      title="Exact Age Calculator & Birthday Countdown"
-      subtitle="Calculate your exact age in years, months, days, hours, minutes, and seconds. Discover your zodiac sign, day of week born, and next birthday countdown."
-      badgeText="#1 Age Tool"
+      title="Age calculator"
+      subtitle="Calculate age on any date, check the next birthday and save a summary."
     >
       <div className="space-y-6 pb-24 md:pb-6 text-[#242322]">
         {/* Date Selector Inputs */}
@@ -76,10 +64,10 @@ export default function AgeCalculatorPage() {
               </label>
               <div className="relative">
                 <input
-                  type="date"
+                  type="date" aria-label="Date of birth"
                   value={birthDate}
                   onChange={(e) => setBirthDate(e.target.value)}
-                  className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] text-[#242322] font-bold text-sm focus:outline-none focus:ring-2 focus:ring-rose-500 shadow-2xs"
+                  className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] text-[#242322] font-bold text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs"
                 />
               </div>
             </div>
@@ -92,17 +80,17 @@ export default function AgeCalculatorPage() {
                   <button
                     type="button"
                     onClick={() => setTargetDate(new Date().toISOString().split('T')[0])}
-                    className="text-[11px] font-bold text-rose-600 hover:text-rose-700 underline cursor-pointer"
+                    className="text-[11px] font-bold text-blue-600 hover:text-blue-700 underline cursor-pointer"
                   >
                     Reset to Today
                   </button>
                 </div>
                 <div className="relative">
                   <input
-                    type="date"
+                    type="date" aria-label="Calculate age on"
                     value={targetDate}
                     onChange={(e) => setTargetDate(e.target.value)}
-                    className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] text-[#242322] font-bold text-sm focus:outline-none focus:ring-2 focus:ring-rose-500 shadow-2xs"
+                    className="w-full p-3.5 rounded-[12px] border border-[#d6d2ca] bg-[#faf9f7] text-[#242322] font-bold text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs"
                   />
                 </div>
               </div>
@@ -111,7 +99,7 @@ export default function AgeCalculatorPage() {
             {/* Target Date Quick Selectors */}
             <div className="pt-2 border-t border-[#e6e3dd] space-y-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-black text-rose-600 uppercase flex items-center gap-1">
+                <span className="text-[11px] font-black text-blue-600 uppercase flex items-center gap-1">
                   Target Date Presets:
                 </span>
                 {[
@@ -127,8 +115,8 @@ export default function AgeCalculatorPage() {
                     onClick={() => setTargetDate(preset.date)}
                     className={`px-2.5 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                       targetDate === preset.date
-                        ? 'bg-rose-600 text-white shadow-xs'
-                        : 'bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200'
+                        ? 'bg-blue-600 text-white shadow-xs'
+                        : 'bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200'
                     }`}
                   >
                     {preset.label}
@@ -162,20 +150,24 @@ export default function AgeCalculatorPage() {
         {ageData && (
           <>
             {/* Main Primary Age Card */}
-            <div className="p-6 sm:p-8 rounded-[14px] bg-[#1e1d1c] border border-[#353431] text-white shadow-xl space-y-6 relative overflow-hidden">
+            <div className="p-6 sm:p-8 rounded-[14px] bg-[#142440] border border-[#233d69] text-white shadow-xl space-y-6 relative overflow-hidden">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="space-y-1">
-                  <span className="text-xs font-black uppercase tracking-wider text-rose-100 flex items-center gap-1.5">
-                    <Sparkles className="w-4 h-4 text-amber-300" /> Your Exact Age Today
+                  <span className="text-xs font-black uppercase tracking-wider text-blue-100 flex items-center gap-1.5">
+                    <Sparkles className="w-4 h-4 text-amber-300" /> Age on {targetDate}
                   </span>
                   <div className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
-                    {ageData.years} <span className="text-xl sm:text-2xl font-bold text-rose-100">Years</span>{' '}
-                    {ageData.months} <span className="text-xl sm:text-2xl font-bold text-rose-100">Months</span>{' '}
-                    {ageData.days} <span className="text-xl sm:text-2xl font-bold text-rose-100">Days</span>
+                    {ageData.years} <span className="text-xl sm:text-2xl font-bold text-blue-100">Years</span>{' '}
+                    {ageData.months} <span className="text-xl sm:text-2xl font-bold text-blue-100">Months</span>{' '}
+                    {ageData.days} <span className="text-xl sm:text-2xl font-bold text-blue-100">Days</span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <button type="button" className="fz-btn-primary" onClick={() =>
+                    triggerBrowserDownload(new Blob([summary], { type: 'text/plain;charset=utf-8' }), 'age-summary.txt')}>
+                    <Download size={17} />Download TXT
+                  </button>
                   <button
                     type="button"
                     onClick={handleShareWhatsApp}
@@ -234,7 +226,7 @@ export default function AgeCalculatorPage() {
                       className={`p-2.5 rounded-xl border flex flex-col justify-between ${
                         item.met
                           ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-100'
-                          : 'bg-rose-900/30 border-rose-400/30 text-rose-200'
+                          : 'bg-blue-900/30 border-blue-400/30 text-blue-200'
                       }`}
                     >
                       <div className="flex items-center justify-between text-[11px]">
@@ -264,7 +256,7 @@ export default function AgeCalculatorPage() {
 
               <div className="bg-white p-4 rounded-[12px] border border-[#e6e3dd] shadow-2xs space-y-1">
                 <div className="text-[11px] font-black uppercase text-[#5c5955]">Total Days Lived</div>
-                <div className="text-xl sm:text-2xl font-black text-rose-600">{ageData.totalDays.toLocaleString()}</div>
+                <div className="text-xl sm:text-2xl font-black text-blue-600">{ageData.totalDays.toLocaleString()}</div>
                 <div className="text-[10px] text-[#5c5955] font-semibold">Days</div>
               </div>
 
@@ -294,7 +286,7 @@ export default function AgeCalculatorPage() {
                   </div>
                   <div className="p-3 bg-[#faf9f7] rounded-[12px] border border-[#e6e3dd] col-span-2">
                     <span className="text-[10px] font-bold text-[#5c5955] block">Day of the Week You Were Born</span>
-                    <span className="text-sm font-black text-rose-600">{ageData.dayOfWeekBorn}</span>
+                    <span className="text-sm font-black text-blue-600">{ageData.dayOfWeekBorn}</span>
                   </div>
                 </div>
               </div>
@@ -302,15 +294,15 @@ export default function AgeCalculatorPage() {
               {/* Life Milestone Estimates */}
               <div className="bg-white p-5 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-4">
                 <h3 className="text-xs font-black uppercase tracking-wider text-[#242322] flex items-center gap-2">
-                  <Activity className="w-4 h-4 text-rose-600" /> Life Stats & Milestones
+                  <Activity className="w-4 h-4 text-blue-600" /> Life Stats & Milestones
                 </h3>
 
                 <div className="space-y-2 text-xs">
-                  <div className="flex items-center justify-between p-2.5 bg-rose-50/50 rounded-xl border border-rose-100">
+                  <div className="flex items-center justify-between p-2.5 bg-blue-50/50 rounded-xl border border-blue-100">
                     <span className="font-bold text-[#474542] flex items-center gap-1.5">
-                      <Heart className="w-3.5 h-3.5 text-rose-600" /> Estimated Heartbeats:
+                      <Heart className="w-3.5 h-3.5 text-blue-600" /> Estimated Heartbeats:
                     </span>
-                    <strong className="font-black text-rose-700">{ageData.milestones.heartbeats}</strong>
+                    <strong className="font-black text-blue-700">{ageData.milestones.heartbeats}</strong>
                   </div>
 
                   <div className="flex items-center justify-between p-2.5 bg-[#f5f4f1] rounded-xl border border-[#e6e3dd]">

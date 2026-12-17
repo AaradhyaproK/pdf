@@ -1,5 +1,6 @@
 'use client';
 
+import { DownloadActions } from '@/components/DownloadActions';
 import { useState } from 'react';
 import '../../blog/prose.css';
 import { ToolLayout } from '@/components/ToolLayout';
@@ -9,11 +10,9 @@ import {
   KindleConversionOptions,
   KindleConversionResult,
 } from '@/lib/kindle-azw3-engine';
-import { triggerBrowserDownload } from '@/lib/download-helper';
 import { toast } from 'sonner';
 import {
   BookOpen,
-  Download,
   Send,
   Usb,
   Laptop,
@@ -21,17 +20,11 @@ import {
   RefreshCw,
   Sliders,
   Type,
-  Maximize2,
   ChevronLeft,
   ChevronRight,
   Sun,
   Moon,
   Clock,
-  FileText,
-  Sparkles,
-  Info,
-  Check,
-  Smartphone,
   Tablet,
   FolderDown,
 } from 'lucide-react';
@@ -120,20 +113,18 @@ export default function PdfToAzw3Page() {
   return (
     <ToolLayout
       slug="/pdf/pdf-to-azw3"
-      title="PDF to AZW3 Converter — Convert PDF to Kindle eBook (Free, Fast, Private)"
-      subtitle="Convert PDF documents into authentic reflowable Amazon Kindle eBooks (.azw3, .epub, .mobi). Optimized for Kindle Paperwhite, Oasis, Scribe & Basic with zero server uploads."
-      badgeText="Kindle KF8 & EPUB Engine"
+      title="PDF to AZW3 converter"
+      subtitle="Create a reflowable Kindle ebook from PDF text. Download AZW3 or EPUB."
     >
       <div className="space-y-6">
         {/* Upload Zone */}
         <FileUploader
-          accept="application/pdf,.pdf"
+          kind="pdf"
           multiple={false}
           files={files}
+          isProcessing={isProcessing}
           onFilesSelected={handleFilesSelected}
           onRemoveFile={handleReset}
-          title="Upload PDF document to convert to Kindle eBook"
-          subtitle="Drag & drop any book, academic thesis, textbook, or document (PDF)"
         />
 
         {files.length > 0 && (
@@ -301,7 +292,7 @@ export default function PdfToAzw3Page() {
                     <button
                       type="button"
                       onClick={handleConvert}
-                      className="flex-1 py-4 px-6 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-black text-sm shadow-lg active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="fz-action flex-1 py-4 px-6 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-black text-sm shadow-lg active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <BookOpen className="w-5 h-5" />
                       <span>Convert PDF to Kindle AZW3 &amp; EPUB</span>
@@ -371,16 +362,7 @@ export default function PdfToAzw3Page() {
                         </p>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() =>
-                          triggerBrowserDownload(result.azw3Blob, `${result.fileNameBase}.azw3`)
-                        }
-                        className="w-full py-3 px-4 rounded-xl bg-[#242322] hover:bg-[#141413] text-white font-black text-xs flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer active:scale-95"
-                      >
-                        <Download className="w-4 h-4" />
-                        <span>Download Kindle AZW3 (.azw3)</span>
-                      </button>
+                      <DownloadActions source={result.azw3Blob} fileName={`${result.fileNameBase}.azw3`} />
                     </div>
 
                     {/* Secondary Button: Kindle EPUB for Send to Kindle */}
@@ -400,16 +382,7 @@ export default function PdfToAzw3Page() {
                         </p>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() =>
-                          triggerBrowserDownload(result.epubBlob, `${result.fileNameBase}.epub`)
-                        }
-                        className="w-full py-3 px-4 rounded-xl bg-[#242322] hover:bg-[#141413] text-white font-black text-xs flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer active:scale-95"
-                      >
-                        <Download className="w-4 h-4" />
-                        <span>Download Kindle EPUB (.epub)</span>
-                      </button>
+                      <DownloadActions source={result.epubBlob} fileName={`${result.fileNameBase}.epub`} />
                     </div>
                   </div>
                 </div>

@@ -1,22 +1,10 @@
+import { ToolWorkspace } from '@/components/ToolWorkspace';
 import { FaqSection } from '@/components/FaqSection';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { SignatureMakerStudio } from '@/components/tools/SignatureMakerStudio';
 import { AdSlot } from '@/components/AdSlot';
-import {
-  ChevronRight,
-  Sparkles,
-  CheckCircle2,
-  Lock,
-  Layers,
-  FileText,
-  Printer,
-  UserCheck,
-  Stamp,
-  BookOpen,
-  PenTool,
-  Award,
-} from 'lucide-react';
+import { Sparkles, Layers, FileText, Printer, UserCheck, Stamp, BookOpen, PenTool } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Online Signature Maker — Draw & Export Free PNG',
@@ -197,7 +185,7 @@ export default function OnlineSignatureMakerPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#faf9f7] py-8 sm:py-12 text-[#242322]">
+    <main className="fz-studio-page">
       {/* Inject Structured JSON-LD Schemas */}
       <script
         type="application/ld+json"
@@ -212,149 +200,16 @@ export default function OnlineSignatureMakerPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs sm:text-sm text-[#5c5955]">
-          <Link href="/" className="hover:text-[#242322] transition-colors">
-            Home
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-[#5c5955]" />
-          <Link href="/utility-tools" className="hover:text-[#242322] transition-colors">
-            Office &amp; Utility Tools
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-[#5c5955]" />
-          <span className="text-[#242322] font-semibold truncate">
-            Online Signature Maker
-          </span>
-        </nav>
-
-        {/* Hero Header */}
-        <div className="space-y-4 text-center sm:text-left">
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] text-xs font-semibold bg-white text-[#242322] border border-[#e6e3dd]">
-              <Sparkles className="w-3.5 h-3.5 text-[#c93b35]" />
-              No Account &bull; No Watermark
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] text-xs font-semibold bg-white text-[#242322] border border-[#e6e3dd]">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" />
-              Transparent PNG &bull; SVG &bull; 10–20KB JPEG
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] text-xs font-semibold bg-white text-[#242322] border border-[#e6e3dd]">
-              <PenTool className="w-3.5 h-3.5 text-[#242322]" />
-              4 Pen Styles (Fountain, Ballpoint, Calligraphy, Marker)
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] text-xs font-semibold bg-white text-[#242322] border border-[#e6e3dd]">
-              <Lock className="w-3.5 h-3.5 text-[#15803d]" />
-              100% In-Browser Private
-            </span>
-          </div>
-
-          <span className="fz-eyebrow block">Vector &amp; Raster Sign Pad</span>
-          <h1 className="fz-display text-2xl sm:text-4xl lg:text-5xl text-[#242322]">
-            Online Signature Maker &amp; Digital Drawer
-          </h1>
-
-          <p className="text-sm sm:text-base text-[#474542] max-w-3xl leading-relaxed">
-            Draw handwritten signatures with mouse, trackpad, stylus, or touchscreen using <strong className="text-[#242322]">4 pen presets (Fountain, Ballpoint, Calligraphy, Marker)</strong>, or generate cursive signatures from typed text. Export as a <strong className="text-[#242322]">transparent PNG</strong>, <strong className="text-[#242322]">vector SVG</strong>, or <strong className="text-[#242322]">compact 10–20KB JPEG</strong> directly in your browser.
-          </p>
-        </div>
-
-        {/* Top Leaderboard AdSlot */}
-        <div className="w-full">
-          <AdSlot slotType="header-leaderboard" />
-        </div>
-
-        {/* The Core Interactive Signature Studio Suite */}
+      <ToolWorkspace slug="/tools/online-signature-maker" title="Online Signature Maker"
+        subtitle="Draw, type or clean up a signature from a photo. Download it as a transparent PNG, SVG or JPG." noCardWrapper>
         <SignatureMakerStudio />
+      </ToolWorkspace>
+      <div className="fz-studio-below space-y-8">
 
         {/* Post-Tool Mid AdSlot — kept clear of the studio's download button */}
         <div className="w-full pt-12 sm:pt-14 border-t border-[#e6e3dd]">
           <AdSlot slotType="post-download" />
         </div>
-
-        {/* Competitor Comparison Matrix */}
-        <section className="bg-white rounded-[14px] border border-[#e6e3dd] p-6 sm:p-8 space-y-6">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <Award className="w-5 h-5 text-[#c93b35]" />
-              <h2 className="fz-display text-xl sm:text-2xl text-[#242322]">
-                Why FileZenith Is the Best Free Signature Creator Online
-              </h2>
-            </div>
-            <p className="text-sm text-[#474542]">
-              Unlike other online signature generators that force you to create an account, demand your email, or add ugly watermarks, FileZenith is built specifically for users who need fast, clean, and private results:
-            </p>
-          </div>
-
-          <div className="overflow-x-auto rounded-[12px] border border-[#e6e3dd]">
-            <table className="w-full text-left text-sm border-collapse">
-              <thead>
-                <tr className="bg-[#f5f4f1] border-b border-[#e6e3dd] text-[#242322]">
-                  <th className="py-3 px-4 font-semibold">Feature</th>
-                  <th className="py-3 px-4 font-semibold text-[#242322] bg-[#f5f4f1]">
-                    FileZenith Signature Maker
-                  </th>
-                  <th className="py-3 px-4 font-semibold text-[#5c5955]">
-                    DocuSign / PandaDoc
-                  </th>
-                  <th className="py-3 px-4 font-semibold text-[#5c5955]">
-                    Other Free Tools
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#e6e3dd] text-[#474542]">
-                <tr className="hover:bg-[#faf9f7] transition-colors">
-                  <td className="py-3 px-4 font-semibold text-[#242322]">Sign Up / Email Required</td>
-                  <td className="py-3 px-4 font-semibold text-[#15803d] bg-[#faf9f7]">
-                    None (Zero Signup)
-                  </td>
-                  <td className="py-3 px-4 text-[#5c5955]">Mandatory Registration</td>
-                  <td className="py-3 px-4 text-[#5c5955]">Requires Email</td>
-                </tr>
-                <tr className="hover:bg-[#faf9f7] transition-colors">
-                  <td className="py-3 px-4 font-semibold text-[#242322]">Watermark Free</td>
-                  <td className="py-3 px-4 font-semibold text-[#15803d] bg-[#faf9f7]">
-                    100% Watermark Free
-                  </td>
-                  <td className="py-3 px-4 text-[#5c5955]">Watermarked in trial</td>
-                  <td className="py-3 px-4 text-[#5c5955]">Branded Logo Watermark</td>
-                </tr>
-                <tr className="hover:bg-[#faf9f7] transition-colors">
-                  <td className="py-3 px-4 font-semibold text-[#242322]">Transparent PNG Export</td>
-                  <td className="py-3 px-4 font-semibold text-[#242322] bg-[#faf9f7]">
-                    Lossless 32-bit Alpha
-                  </td>
-                  <td className="py-3 px-4 text-[#5c5955]">Locked behind paywall</td>
-                  <td className="py-3 px-4 text-[#5c5955]">Low resolution</td>
-                </tr>
-                <tr className="hover:bg-[#faf9f7] transition-colors">
-                  <td className="py-3 px-4 font-semibold text-[#242322]">Strict KB &amp; DPI Presets</td>
-                  <td className="py-3 px-4 font-semibold text-[#15803d] bg-[#faf9f7]">
-                    10–20KB JPG &amp; 300 DPI Mode
-                  </td>
-                  <td className="py-3 px-4 text-[#5c5955]">Not supported</td>
-                  <td className="py-3 px-4 text-[#5c5955]">Not supported</td>
-                </tr>
-                <tr className="hover:bg-[#faf9f7] transition-colors">
-                  <td className="py-3 px-4 font-semibold text-[#242322]">Server Privacy &amp; Security</td>
-                  <td className="py-3 px-4 font-semibold text-[#15803d] bg-[#faf9f7]">
-                    100% In-Browser (Zero Upload)
-                  </td>
-                  <td className="py-3 px-4 text-[#5c5955]">Stored on cloud servers</td>
-                  <td className="py-3 px-4 text-[#5c5955]">Stored on remote servers</td>
-                </tr>
-                <tr className="hover:bg-[#faf9f7] transition-colors">
-                  <td className="py-3 px-4 font-semibold text-[#242322]">1-Click OS Clipboard Copy</td>
-                  <td className="py-3 px-4 font-semibold text-[#242322] bg-[#faf9f7]">
-                    Yes (Native Ctrl+V support)
-                  </td>
-                  <td className="py-3 px-4 text-[#5c5955]">No</td>
-                  <td className="py-3 px-4 text-[#5c5955]">No</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
 
         {/* 4 Practical Everyday Use Cases */}
         <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -524,6 +379,7 @@ export default function OnlineSignatureMakerPage() {
         </section>
 
         <FaqSection items={SIGNATURE_FAQS} />
+        <AdSlot slotType="header-leaderboard" />
       </div>
     </main>
   );

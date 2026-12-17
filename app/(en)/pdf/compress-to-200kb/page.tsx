@@ -1,10 +1,12 @@
 'use client';
 
+import { useReleaseUrl } from '@/lib/use-release-url';
+import { DownloadActions } from '@/components/DownloadActions';
 import { useState } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import { FileUploader, FileItem } from '@/components/FileUploader';
 import { toast } from 'sonner';
-import { Download, Sliders, Minimize2, CheckCircle2, Sparkles, Target, Info } from 'lucide-react';
+import { Minimize2, CheckCircle2, Sparkles, Target, Info } from 'lucide-react';
 
 export default function CompressPDFTo200KBPage() {
   const [files, setFiles] = useState<FileItem[]>([]);
@@ -12,7 +14,13 @@ export default function CompressPDFTo200KBPage() {
   const [targetUnit, setTargetUnit] = useState<'KB' | 'MB'>('KB');
   const [isProcessing, setIsProcessing] = useState(false);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  useReleaseUrl(downloadUrl);
   const [resultInfo, setResultInfo] = useState<{ origSize: number; compSize: number } | null>(null);
+
+  function clearResult() {
+    setDownloadUrl(null);
+    setResultInfo(null);
+  }
 
   const handleCompress = async () => {
     if (files.length === 0) {
@@ -43,7 +51,7 @@ export default function CompressPDFTo200KBPage() {
       });
 
       const actualKB = blob.size / 1024;
-      if (actualKB <= targetKB * 1.05) {
+      if (actualKB <= targetKB) {
         toast.success(`PDF compressed successfully to ${formatBytes(blob.size)}!`);
       } else {
         toast.success(`PDF compressed down to ${formatBytes(blob.size)}.`);
@@ -94,22 +102,21 @@ export default function CompressPDFTo200KBPage() {
   return (
     <ToolLayout
       slug="/pdf/compress-to-200kb"
-      title="Compress PDF to 200KB Online"
-      subtitle="Reduce PDF size to under 200KB (or custom target size) for government forms, job portals, and online applications. 100% Client-Side."
+      title="Compress PDF to 200 KB"
+      subtitle="Reduce a PDF for an upload limit, or enter your own target in KB or MB."
     >
       <div className="space-y-6">
         <FileUploader
-          accept="application/pdf,image/*,.pdf,.png,.jpg,.jpeg,.webp,.heic,.heif,.bmp,.tiff,*"
+          kind="document"
           multiple={false}
           files={files}
-          onFilesSelected={setFiles}
+          isProcessing={isProcessing}
+          onFilesSelected={selected => { setFiles(selected); setDownloadUrl(null); setResultInfo(null); }}
           onRemoveFile={() => {
             setFiles([]);
             setDownloadUrl(null);
             setResultInfo(null);
           }}
-          title="Upload file to compress under 200KB (PDF or Image)"
-          subtitle="Drag & drop or tap to browse all document and image types without restriction"
         />
 
         {files.length > 0 && (
@@ -138,14 +145,14 @@ export default function CompressPDFTo200KBPage() {
                         min="10"
                         max="50000"
                         value={targetVal}
-                        onChange={(e) => setTargetVal(Number(e.target.value))}
+                        onChange={(e) => { clearResult(); setTargetVal(Number(e.target.value)); }}
                         className="w-full pl-3.5 pr-20 py-2.5 rounded-[8px] border border-[#e6e3dd] focus:border-[#242322] focus:ring-2 focus:ring-[#242322]/15 text-[#242322] font-mono font-semibold text-sm outline-hidden transition-all bg-[#faf9f7] focus:bg-white"
                         placeholder="e.g. 200"
                       />
                       <div className="absolute right-1.5 top-1.5 bottom-1.5 flex items-center bg-[#f5f4f1] border border-[#e6e3dd] rounded-[6px] p-0.5">
                         <button
                           type="button"
-                          onClick={() => setTargetUnit('KB')}
+                          onClick={() => { clearResult(); setTargetUnit('KB'); }}
                           className={`px-2.5 py-1 rounded-[5px] text-[10px] font-mono font-semibold transition-all cursor-pointer ${
                             targetUnit === 'KB'
                               ? 'bg-[#242322] text-white'
@@ -156,7 +163,7 @@ export default function CompressPDFTo200KBPage() {
                         </button>
                         <button
                           type="button"
-                          onClick={() => setTargetUnit('MB')}
+                          onClick={() => { clearResult(); setTargetUnit('MB'); }}
                           className={`px-2.5 py-1 rounded-[5px] text-[10px] font-mono font-semibold transition-all cursor-pointer ${
                             targetUnit === 'MB'
                               ? 'bg-[#242322] text-white'
@@ -186,6 +193,7 @@ export default function CompressPDFTo200KBPage() {
                           key={`${item.val}-${item.unit}`}
                           type="button"
                           onClick={() => {
+                            clearResult();
                             setTargetVal(item.val);
                             setTargetUnit(item.unit as 'KB' | 'MB');
                           }}
@@ -269,14 +277,7 @@ export default function CompressPDFTo200KBPage() {
                 </div>
               </div>
 
-              <a
-                href={downloadUrl}
-                download={`compressed-${targetVal}${targetUnit.toLowerCase()}-${files[0]?.file.name || 'document.pdf'}`}
-                className="w-full sm:w-auto px-6 py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Download className="w-4 h-4 text-white" />
-                <span>Download PDF</span>
-              </a>
+              <DownloadActions source={downloadUrl} fileName={`compressed-${targetVal}${targetUnit.toLowerCase()}-${(files[0]?.file.name || 'document').replace(/\.[^.]+$/, '') + '.pdf'}`} />
             </div>
           </div>
         )}

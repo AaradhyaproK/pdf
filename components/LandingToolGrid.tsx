@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo, useRef, useSyncExternalStore } from 'react';
+import { readBookmarks, subscribeToBookmarks, toggleBookmark } from '@/lib/tool-bookmarks';
 import Link from 'next/link';
 import { matchTool, rankToolsForSearch } from '@/lib/tool-search';
 import { TOOLS_NAV_LIST, type NavToolItem } from '@/lib/tools-nav-list';
@@ -146,35 +147,6 @@ function inGroup(tool: ToolItem, group: Filter, saved: Set<string>) {
       ['online-signature-maker', 'crop-image', 'resize-image', 'remove-background'].includes(tool.id);
     default: return tool.tags.includes(group);
   }
-}
-
-// Store only tool IDs. A blocked storage API still allows saving during this visit.
-const savedKey = 'filezenith.savedTools.v1';
-let sessionBookmarks: string | undefined;
-
-function readBookmarks() {
-  try { return sessionBookmarks ?? localStorage.getItem(savedKey) ?? ''; }
-  catch { return sessionBookmarks ?? ''; }
-}
-
-function subscribeToBookmarks(refresh: () => void) {
-  window.addEventListener('storage', refresh);
-  window.addEventListener('fz-bookmarks', refresh);
-  return () => {
-    window.removeEventListener('storage', refresh);
-    window.removeEventListener('fz-bookmarks', refresh);
-  };
-}
-
-function toggleBookmark(id: string, saved: Set<string>) {
-  const next = new Set(saved);
-  if (!next.delete(id)) next.add(id);
-  const ids = [...next].join(',');
-  try {
-    localStorage.setItem(savedKey, ids);
-    sessionBookmarks = undefined;
-  } catch { sessionBookmarks = ids; }
-  window.dispatchEvent(new window.Event('fz-bookmarks'));
 }
 
 function ToolDirectory({ initialQuery }: { initialQuery: string }) {

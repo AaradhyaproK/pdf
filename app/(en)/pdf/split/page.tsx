@@ -1,17 +1,14 @@
 'use client';
 
+import { useReleaseUrl } from '@/lib/use-release-url';
+import { DownloadActions } from '@/components/DownloadActions';
 import { useState, useEffect } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import { FileUploader, FileItem } from '@/components/FileUploader';
 import { splitPDF, renderPDFPagesToImages } from '@/lib/pdf-engine';
 import { PDFPageGridList } from '@/components/PDFPageGridList';
 import { toast } from 'sonner';
-import {
-  Download,
-  Scissors,
-  CheckCircle2,
-  RefreshCw,
-} from 'lucide-react';
+import { Scissors, RefreshCw } from 'lucide-react';
 
 interface PageThumbnail {
   pageNumber: number; // 1-based
@@ -73,6 +70,7 @@ export default function SplitPDFPage() {
   const [isLoadingPages, setIsLoadingPages] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  useReleaseUrl(downloadUrl);
 
   useEffect(() => {
     if (previewModalPage) {
@@ -87,12 +85,10 @@ export default function SplitPDFPage() {
   const handleFileSelect = async (selected: FileItem[]) => {
     setFiles(selected);
     setDownloadUrl(null);
-    if (selected.length === 0) {
-      setThumbnails([]);
-      setSelectedPages([]);
-      setRangeStr('');
-      return;
-    }
+    setThumbnails([]);
+    setSelectedPages([]);
+    setRangeStr('');
+    if (!selected.length) return;
 
     setIsLoadingPages(true);
     try {
@@ -121,29 +117,34 @@ export default function SplitPDFPage() {
     } else {
       updated = [...selectedPages, pageNum];
     }
+    setDownloadUrl(null);
     setSelectedPages(updated);
     setRangeStr(formatPageNumbersToRange(updated));
   };
 
   const handleSelectAll = () => {
     const all = thumbnails.map((t) => t.pageNumber);
+    setDownloadUrl(null);
     setSelectedPages(all);
     setRangeStr(formatPageNumbersToRange(all));
   };
 
   const handleDeselectAll = () => {
+    setDownloadUrl(null);
     setSelectedPages([]);
     setRangeStr('');
   };
 
   const handleSelectOdd = () => {
     const odd = thumbnails.map((t) => t.pageNumber).filter((p) => p % 2 !== 0);
+    setDownloadUrl(null);
     setSelectedPages(odd);
     setRangeStr(formatPageNumbersToRange(odd));
   };
 
   const handleSelectEven = () => {
     const even = thumbnails.map((t) => t.pageNumber).filter((p) => p % 2 === 0);
+    setDownloadUrl(null);
     setSelectedPages(even);
     setRangeStr(formatPageNumbersToRange(even));
   };
@@ -152,6 +153,7 @@ export default function SplitPDFPage() {
     setRangeStr(inputVal);
     if (thumbnails.length > 0) {
       const parsed = parseRangeToPageNumbers(inputVal, thumbnails.length);
+      setDownloadUrl(null);
       setSelectedPages(parsed);
     }
   };
@@ -183,14 +185,15 @@ export default function SplitPDFPage() {
   return (
     <ToolLayout
       slug="/pdf/split"
-      title="Split PDF Online Free — Extract & Separate Pages"
-      subtitle="Visual PDF splitter. Preview all PDF pages with checkmarks, adjust page zoom size, and extract or split PDF pages instantly."
+      title="Split PDF"
+      subtitle="Select individual pages, enter a range or choose odd or even pages to make a new PDF."
     >
       <div className="space-y-6">
         <FileUploader
-          accept="application/pdf"
+          kind="pdf"
           multiple={false}
           files={files}
+          isProcessing={isProcessing || isLoadingPages}
           onFilesSelected={handleFileSelect}
           onRemoveFile={() => {
             setFiles([]);
@@ -199,7 +202,6 @@ export default function SplitPDFPage() {
             setRangeStr('');
             setDownloadUrl(null);
           }}
-          title="Upload PDF file to preview & split"
         />
 
         {isLoadingPages && (
@@ -250,14 +252,7 @@ export default function SplitPDFPage() {
                 {selectedPages.length} pages extracted cleanly into a new PDF document.
               </p>
             </div>
-            <a
-              href={downloadUrl}
-              download="split-extracted.pdf"
-              className="px-6 py-3 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-bold text-sm shadow-md flex items-center gap-2"
-            >
-              <Download className="w-4 h-4" />
-              <span>Download Extracted PDF</span>
-            </a>
+            <DownloadActions source={downloadUrl} fileName="split-extracted.pdf" />
           </div>
         )}
       </div>

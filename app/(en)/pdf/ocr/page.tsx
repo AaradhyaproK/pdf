@@ -6,7 +6,7 @@ import { FileUploader, FileItem } from '@/components/FileUploader';
 import { extractTextOCR } from '@/lib/pdf-engine';
 import { toast } from 'sonner';
 import { triggerBrowserDownload } from '@/lib/download-helper';
-import { Copy, Download, FileCheck, RefreshCw, Sparkles, Check, FileText, Globe } from 'lucide-react';
+import { Copy, Download, RefreshCw, Sparkles, Check, FileText, Globe } from 'lucide-react';
 
 const OCR_LANGUAGES = [
   {
@@ -151,14 +151,13 @@ export default function PDFOCRPage() {
   return (
     <ToolLayout
       slug="/pdf/ocr"
-      title="Client-Side PDF OCR (Text Extractor)"
-      subtitle="Extract editable plain text from scanned PDFs in Hindi, Marathi, English & world languages locally via Tesseract WASM OCR."
-      badgeText="Hindi, Marathi & Global OCR"
+      title="PDF OCR text extractor"
+      subtitle="Extract and copy text from scanned pages in English, Hindi, Marathi and more."
     >
       <div className="space-y-6">
         {/* Upload Container */}
         <FileUploader
-          accept="application/pdf"
+          kind="pdf"
           multiple={false}
           files={files}
           onFilesSelected={handleFileSelect}
@@ -169,7 +168,6 @@ export default function PDFOCRPage() {
           isProcessing={isProcessing}
           progressPercent={progressPercent}
           progressStatus={progressStatus}
-          title="Upload Scanned PDF Document"
         />
 
         {/* OCR Language Selection & Process Button */}
@@ -250,7 +248,7 @@ export default function PDFOCRPage() {
                 </button>
                 <button
                   onClick={downloadTextFile}
-                  className="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-[#242322] hover:bg-[#141413] text-white text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-xs"
+                  className="fz-action flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-[#242322] hover:bg-[#141413] text-white text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-xs"
                 >
                   <Download className="w-4 h-4" />
                   <span>Download .txt</span>

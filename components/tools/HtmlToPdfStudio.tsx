@@ -1,10 +1,9 @@
 'use client';
 
+import { FilePicker } from '@/components/FilePicker';
 import { useState, useRef, useEffect, useCallback } from 'react';
-import Link from 'next/link';
 import confetti from 'canvas-confetti';
 import {
-  FileCode,
   UploadCloud,
   Download,
   Printer,
@@ -12,33 +11,18 @@ import {
   ShieldCheck,
   CheckCircle2,
   Sliders,
-  Layers,
   FileCheck,
   Maximize2,
-  FileText,
-  Info,
   RefreshCw,
-  Palette,
-  FileUp,
   X,
-  ExternalLink,
-  Smartphone,
   Eye,
   Check,
   Copy,
-  Scissors,
   Split,
-  ZoomIn,
-  ZoomOut,
   RotateCcw,
   Code2,
-  Settings2,
-  HelpCircle,
-  AlertTriangle,
-  FolderOpen,
   Globe,
-  ArrowRight,
-  Link2
+  Link2,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { triggerBrowserDownload } from '@/lib/download-helper';
@@ -421,7 +405,6 @@ export function HtmlToPdfStudio() {
 
   const iframePreviewRef = useRef<HTMLIFrameElement>(null);
   const modalIframePreviewRef = useRef<HTMLIFrameElement>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Derive dimensions according to orientation
   const baseDim = PAGE_DIMENSIONS[pageSize];
@@ -597,8 +580,7 @@ export function HtmlToPdfStudio() {
   };
 
   // Handle file upload
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+  const handleFileUpload = ([file]: File[]) => {
     if (!file) return;
 
     setUploadedFileName(file.name);
@@ -1290,40 +1272,7 @@ export function HtmlToPdfStudio() {
             {/* TAB 3: FILE UPLOAD */}
             {activeTab === 'upload' && (
               <div className="p-6 text-center">
-                <input
-                  type="file"
-                  ref={fileInputRef}
-                  accept=".html,.htm,.txt"
-                  onChange={handleFileUpload}
-                  className="hidden"
-                />
-                <div
-                  role="button"
-                  tabIndex={0}
-                  aria-label="Upload HTML file"
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      fileInputRef.current?.click();
-                    }
-                  }}
-                  onClick={() => fileInputRef.current?.click()}
-                  className="border-2 border-dashed border-[#d6d2ca] hover:border-[#242322] bg-[#faf9f7] hover:bg-[#f5f4f1] rounded-[12px] p-8 cursor-pointer transition flex flex-col items-center justify-center group"
-                >
-                  <div className="w-14 h-14 rounded-[12px] bg-white border border-[#e6e3dd] flex items-center justify-center text-[#b8322c] mb-4 group-hover:scale-105 transition">
-                    <FileCode className="w-7 h-7" aria-hidden="true" />
-                  </div>
-                  <h3 className="font-medium text-[#242322] text-base mb-1">
-                    Upload HTML Document
-                  </h3>
-                  <p className="text-xs text-[#474542] max-w-sm mb-4">
-                    Drag and drop your <code className="text-[#b8322c] font-mono">.html</code>, <code className="text-[#b8322c] font-mono">.htm</code>, or text file here, or click to browse.
-                  </p>
-                  <span className="fz-btn-primary text-xs">
-                    Select Local File
-                  </span>
-                </div>
-
+                <FilePicker kind="html" onFiles={handleFileUpload} />
                 {uploadedFileName && (
                   <div className="mt-4 p-3 bg-[#f0fdf4] border border-[#bbf7d0] rounded-xl flex items-center justify-between text-xs text-[#15803d]">
                     <div className="flex items-center gap-2">
@@ -1430,7 +1379,7 @@ export function HtmlToPdfStudio() {
                 <button
                   onClick={handleDownloadPdf}
                   disabled={isExporting}
-                  className="flex-1 sm:flex-none px-4 py-2.5 sm:py-1.5 rounded-[8px] bg-[#242322] hover:bg-[#141413] text-white font-medium text-xs sm:text-sm transition flex items-center justify-center gap-2 min-h-[44px] sm:min-h-0 cursor-pointer"
+                  className="fz-action flex-1 sm:flex-none px-4 py-2.5 sm:py-1.5 rounded-[8px] bg-[#242322] hover:bg-[#141413] text-white font-medium text-xs sm:text-sm transition flex items-center justify-center gap-2 min-h-[44px] sm:min-h-0 cursor-pointer"
                 >
                   {isExporting ? (
                     <RefreshCw className="w-4 h-4 animate-spin" />
@@ -1468,7 +1417,7 @@ export function HtmlToPdfStudio() {
               <button
                 onClick={handleDownloadPdf}
                 disabled={isExporting}
-                className="px-3.5 py-1.5 rounded-[8px] bg-[#c93b35] hover:bg-[#b8322c] text-white text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
+                className="fz-action px-3.5 py-1.5 rounded-[8px] bg-[#c93b35] hover:bg-[#b8322c] text-white text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download</span>

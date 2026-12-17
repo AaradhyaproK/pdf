@@ -1,12 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { imageFilename, uniqueName } from '@/lib/file-selection';
+import { FilePicker } from '@/components/FilePicker';
+import { useState, useRef, useEffect } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import { toast } from 'sonner';
 import JSZip from 'jszip';
 import { triggerBrowserDownload } from '@/lib/download-helper';
 import {
-  Upload,
   Download,
   RefreshCw,
   Link as LinkIcon,
@@ -16,7 +17,6 @@ import {
   Sparkles,
   Archive,
   Trash2,
-  Maximize2,
   Check,
 } from 'lucide-react';
 
@@ -71,24 +71,34 @@ export default function ResizeImagePage() {
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   };
 
+  const previews = useRef(new Set<string>());
+  useEffect(() => {
+    const urls = previews.current;
+    return () => {
+      for (const url of urls) URL.revokeObjectURL(url);
+      urls.clear();
+    };
+  }, []);
+
   // Helper to load image dimensions
   const loadImageDimensions = (file: File): Promise<{ width: number; height: number; url: string }> => {
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
       const url = URL.createObjectURL(file);
       const img = new Image();
       img.onload = () => {
+        previews.current.add(url);
         resolve({ width: img.width, height: img.height, url });
       };
       img.onerror = () => {
-        resolve({ width: 800, height: 600, url });
+        URL.revokeObjectURL(url);
+        reject(new Error('Image decoding failed'));
       };
       img.src = url;
     });
   };
 
   // Handle Upload
-  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const selected = Array.from(e.target.files || []);
+  const handleFileChange = async (selected: File[]) => {
     if (!selected.length) return;
 
     setLoadingFiles(true);
@@ -98,7 +108,11 @@ export default function ResizeImagePage() {
 
     for (const f of selected) {
       if (!f.type.startsWith('image/')) continue;
-      const dims = await loadImageDimensions(f);
+      const dims = await loadImageDimensions(f).catch(() => null);
+      if (!dims) {
+        toast.error('Could not read ' + f.name);
+        continue;
+      }
 
       newItems.push({
         id: `img_${Math.random()}_${Date.now()}`,
@@ -151,6 +165,8 @@ export default function ResizeImagePage() {
   };
 
   const handleRemoveItem = (id: string) => {
+    const url = items.find(item => item.id === id)?.previewUrl;
+    if (url && previews.current.delete(url)) URL.revokeObjectURL(url);
     setItems(items.filter((item) => item.id !== id));
   };
 
@@ -252,10 +268,10 @@ export default function ResizeImagePage() {
     toast.info('Packaging images into ZIP archive...');
     const zip = new JSZip();
 
+    const names = new Set<string>();
     resizedItems.forEach((item) => {
-      const ext = outputFormat === 'image/png' ? 'png' : outputFormat === 'image/webp' ? 'webp' : 'jpg';
       const baseName = item.name.substring(0, item.name.lastIndexOf('.')) || item.name;
-      const fileName = `resized_${baseName}_${item.targetW}x${item.targetH}.${ext}`;
+      const fileName = uniqueName(imageFilename(`resized_${baseName}_${item.targetW}x${item.targetH}.jpg`, item.resizedBlob!.type), names);
       zip.file(fileName, item.resizedBlob!);
     });
 
@@ -269,36 +285,12 @@ export default function ResizeImagePage() {
   return (
     <ToolLayout
       slug="/image/resize"
-      title="Batch Image Resizer (Pixels & % Scaling)"
-      subtitle="Resize JPG, PNG, and WebP photos in batch by exact pixel dimensions with auto-linked aspect ratio, percentage scaling, or social media presets."
-      badgeText="Batch Image Resizer"
+      title="Resize images"
+      subtitle="Set the width and height, scale by percentage or choose a preset for a batch of images."
     >
       <div className="max-w-4xl mx-auto space-y-8 pb-24 md:pb-6">
         {!items.length ? (
-          <div className="p-8 sm:p-14 border border-[#e6e3dd] hover:border-[#353431] rounded-[14px] bg-[#faf9f7] hover:bg-[#faf9f7] transition-all text-center space-y-4 shadow-2xs">
-            <div className="w-16 h-16 rounded-[12px] bg-[#1e1d1c] text-white flex items-center justify-center mx-auto shadow-md">
-              <Maximize2 className="w-8 h-8" />
-            </div>
-            <div>
-              <h3 className="text-xl font-black text-[#242322] tracking-tight">Upload Multiple Images to Resize</h3>
-              <p className="text-xs text-[#474542] mt-1 max-w-md mx-auto font-medium">
-                Select one or multiple photos to scale by exact pixels, percentage (%), or social media formats.
-              </p>
-            </div>
-
-            <label className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[12px] bg-[#1e1d1c] hover:bg-[#141413] text-white font-extrabold text-sm shadow-md active:scale-95 transition-all cursor-pointer">
-              {loadingFiles ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
-              <span>Select Images to Resize</span>
-              <input
-                type="file"
-                accept="image/*"
-                multiple
-                onChange={handleFileChange}
-                className="hidden"
-                disabled={loadingFiles}
-              />
-            </label>
-          </div>
+          <FilePicker kind="image" onFiles={handleFileChange} multiple disabled={loadingFiles} />
         ) : (
           <div className="space-y-6">
             <div className="bg-white p-4 sm:p-6 rounded-[14px] border border-[#e6e3dd] shadow-md space-y-6 text-[#242322]">
@@ -483,17 +475,7 @@ export default function ResizeImagePage() {
             <div className="bg-white p-4 sm:p-6 rounded-[14px] border border-[#e6e3dd] space-y-4 text-[#242322]">
               <div className="flex items-center justify-between">
                 <h4 className="text-xs font-mono uppercase text-[#474542]">Image Batch Queue ({items.length} Files)</h4>
-                <label className="text-xs text-[#b8322c] font-medium hover:underline cursor-pointer">
-                  + Add More Images
-                  <input
-                    type="file"
-                    accept="image/*"
-                    multiple
-                    onChange={handleFileChange}
-                    className="hidden"
-                    disabled={loadingFiles}
-                  />
-                </label>
+                <FilePicker kind="image" onFiles={handleFileChange} multiple disabled={loadingFiles || isProcessing} compact />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
@@ -532,7 +514,7 @@ export default function ResizeImagePage() {
                           type="button"
                           onClick={() => {
                             if (item.resizedBlob) {
-                              triggerBrowserDownload(item.resizedBlob, `resized-${item.name}`);
+                              triggerBrowserDownload(item.resizedBlob, imageFilename(`resized-${item.name}`, item.resizedBlob.type));
                             } else if (item.resizedUrl) {
                               triggerBrowserDownload(item.resizedUrl, `resized-${item.name}`);
                             }
@@ -546,6 +528,7 @@ export default function ResizeImagePage() {
                       )}
 
                       <button
+                        disabled={loadingFiles || isProcessing}
                         onClick={() => handleRemoveItem(item.id)}
                         className="p-1.5 rounded-lg hover:bg-rose-100 text-rose-600 transition-colors cursor-pointer"
                         title="Remove"
@@ -561,10 +544,10 @@ export default function ResizeImagePage() {
               {hasResizedItems && items.length > 1 && (
                 <button
                   onClick={handleDownloadZip}
-                  className="w-full py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 mt-4 cursor-pointer"
+                  className="fz-action w-full py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 mt-4 cursor-pointer"
                 >
                   <Archive className="w-4 h-4" />
-                  <span>Download All Resized Images (ZIP Archive)</span>
+                  <span>Download all as ZIP</span>
                 </button>
               )}
             </div>
@@ -574,7 +557,7 @@ export default function ResizeImagePage() {
 
       {/* Floating Mobile Action Navbar */}
       {items.length > 0 && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[94vw] max-w-lg bg-white/95 backdrop-blur-xl border border-[#e6e3dd] shadow-2xl rounded-[14px] p-2.5 flex items-center justify-between gap-2 md:hidden text-[#242322]">
+        <div className="fz-floating-tools fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[94vw] max-w-lg bg-white/95 backdrop-blur-xl border border-[#e6e3dd] shadow-2xl rounded-[14px] p-2.5 flex items-center justify-between gap-2 md:hidden text-[#242322]">
           {/* Quick Mode Pills Scroller */}
           <div className="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 px-1 max-w-[60vw]">
             <button
@@ -607,7 +590,7 @@ export default function ResizeImagePage() {
           {hasResizedItems ? (
             <button
               onClick={handleDownloadZip}
-              className="px-3.5 py-2 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-xs flex items-center gap-1.5 shrink-0 shadow-md cursor-pointer whitespace-nowrap"
+              className="fz-action px-3.5 py-2 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-xs flex items-center gap-1.5 shrink-0 shadow-md cursor-pointer whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download</span>

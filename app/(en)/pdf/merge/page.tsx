@@ -1,25 +1,36 @@
 'use client';
 
+import { useReleaseUrl } from '@/lib/use-release-url';
+import { DownloadActions } from '@/components/DownloadActions';
 import { useState } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import { FileUploader, FileItem } from '@/components/FileUploader';
 import { mergePDFs } from '@/lib/pdf-engine';
 import { toast } from 'sonner';
-import { Download, Combine, CheckCircle2, Sparkles, AlertCircle } from 'lucide-react';
+import { Combine, CheckCircle2, Sparkles, AlertCircle } from 'lucide-react';
 import { FileReadyModal } from '@/components/FileReadyModal';
-import { renderPDFPagesToImages } from '@/lib/pdf-engine';
+import { renderPDFPageToImage } from '@/lib/pdf-engine';
 
 export default function MergePDFPage() {
   const [files, setFiles] = useState<FileItem[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  useReleaseUrl(downloadUrl);
   const [mergedSizeKb, setMergedSizeKb] = useState<number | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  function updateFiles(next: FileItem[]) {
+    setFiles(next);
+    setDownloadUrl(null);
+    setPreviewUrl(null);
+    setMergedSizeKb(null);
+    setIsModalOpen(false);
+  }
+
   const handleMerge = async () => {
     if (files.length < 2) {
-      toast.error('Please upload at least 2 PDF files to merge.');
+      toast.error('Please upload at least 2 files to merge.');
       return;
     }
 
@@ -36,18 +47,16 @@ export default function MergePDFPage() {
       // Generate visual page 1 preview
       try {
         const dummy = new File([blob], 'merged-document.pdf', { type: 'application/pdf' });
-        const rendered = await renderPDFPagesToImages(dummy, 1.2);
-        if (rendered.length > 0) {
-          setPreviewUrl(rendered[0].dataUrl);
-        }
+        const rendered = await renderPDFPageToImage(dummy, 1, 1.2);
+        setPreviewUrl(rendered.dataUrl);
       } catch (e) {
         console.warn('Merge preview render error:', e);
       }
 
       setIsModalOpen(true);
       toast.success('PDF files merged successfully!');
-    } catch (err: any) {
-      toast.error(err?.message || 'Failed to merge PDF files.');
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Failed to merge PDF files.');
     } finally {
       setIsProcessing(false);
     }
@@ -56,25 +65,24 @@ export default function MergePDFPage() {
   return (
     <ToolLayout
       slug="/pdf/merge"
-      title="Merge PDF Files Online"
-      subtitle="Combine multiple PDF documents, images, and photos into a single organized PDF directly in your browser. Reorder files easily."
+      title="Merge PDF files"
+      subtitle="Combine PDFs and images into one document. Add files, arrange them in order and save one PDF."
     >
       <div className="space-y-5">
         <FileUploader
-          accept="application/pdf,image/*,.pdf,.png,.jpg,.jpeg,.webp,.heic,.heif,.bmp,.tiff,*"
+          kind="document"
           multiple={true}
           files={files}
-          onFilesSelected={setFiles}
-          onRemoveFile={(id) => setFiles(files.filter((f) => f.id !== id))}
-          onReorderFiles={setFiles}
-          title="Upload multiple files to merge (PDFs & Images)"
-          subtitle="Drag & drop or tap to browse all file types. Reorder sequence with # numbers."
+          isProcessing={isProcessing}
+          onFilesSelected={updateFiles}
+          onRemoveFile={(id) => updateFiles(files.filter((f) => f.id !== id))}
+          onReorderFiles={updateFiles}
         />
 
         {files.length === 1 && (
           <div className="p-3.5 rounded-[12px] bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold flex items-center gap-2">
             <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
-            <span>Select at least <strong>1 more PDF file</strong> to activate the Merge action.</span>
+            <span>Add <strong>one more file</strong> to merge.</span>
           </div>
         )}
 
@@ -87,12 +95,12 @@ export default function MergePDFPage() {
             {isProcessing ? (
               <>
                 <Sparkles className="w-4 h-4 animate-spin" />
-                <span>Merging PDFs Locally...</span>
+                <span>Merging files…</span>
               </>
             ) : (
               <>
                 <Combine className="w-5 h-5" />
-                <span>Merge {files.length} PDF Documents</span>
+                <span>Merge {files.length} files</span>
               </>
             )}
           </button>
@@ -106,26 +114,18 @@ export default function MergePDFPage() {
               </div>
               <div>
                 <h4 className="font-black text-sm sm:text-base text-[#242322] flex items-center gap-1.5">
-                  <span>Merged PDF Document Ready!</span>
+                  <span>Merged PDF ready</span>
                 </h4>
                 <p className="text-xs text-[#474542] font-medium">
-                  Combined {files.length} PDF files with 100% data privacy.
+                  Combined {files.length} files into one document.
                 </p>
               </div>
             </div>
 
-            <a
-              href={downloadUrl}
-              download="merged-document.pdf"
-              className="w-full sm:w-auto px-6 py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2"
-            >
-              <Download className="w-4 h-4" />
-              <span>Download Merged PDF</span>
-            </a>
+            <DownloadActions source={downloadUrl} fileName="merged-document.pdf" />
           </div>
         )}
 
-        {/* Celebratory Completion Modal with Preview & Confetti */}
         <FileReadyModal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
@@ -135,7 +135,7 @@ export default function MergePDFPage() {
           previewUrl={previewUrl}
           fileType="pdf"
           title="Your Merged PDF is Ready"
-          subtitle={`Successfully combined ${files.length} PDF documents into 1 unified file with zero cloud uploads.`}
+          subtitle={`Successfully combined ${files.length} files into one PDF.`}
           onReset={() => {
             setFiles([]);
             setDownloadUrl(null);

@@ -1,12 +1,14 @@
 'use client';
 
+import { useReleaseUrl } from '@/lib/use-release-url';
+import { DownloadActions } from '@/components/DownloadActions';
 import { useState, useEffect } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import { FileUploader, FileItem } from '@/components/FileUploader';
 import { compressPDF, renderPDFPagesToImages } from '@/lib/pdf-engine';
 import { PDFPageGridList } from '@/components/PDFPageGridList';
 import { toast } from 'sonner';
-import { Download, Sliders, Minimize2, CheckCircle2, Sparkles, Target, Zap, Info, X } from 'lucide-react';
+import { Download, Sliders, CheckCircle2, Sparkles, Target, Info, X } from 'lucide-react';
 import { FileReadyModal } from '@/components/FileReadyModal';
 
 export default function CompressPDFPage() {
@@ -17,6 +19,7 @@ export default function CompressPDFPage() {
   const [targetUnit, setTargetUnit] = useState<'KB' | 'MB'>('KB');
   const [isProcessing, setIsProcessing] = useState(false);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  useReleaseUrl(downloadUrl);
   const [resultInfo, setResultInfo] = useState<{ origSize: number; compSize: number } | null>(null);
   const [thumbnails, setThumbnails] = useState<{ pageNumber: number; dataUrl: string }[]>([]);
   const [isLoadingPages, setIsLoadingPages] = useState(false);
@@ -70,14 +73,11 @@ export default function CompressPDFPage() {
 
   const handleFileSelect = async (selected: FileItem[]) => {
     setFiles(selected);
+    setThumbnails([]);
     setDownloadUrl(null);
     setResultInfo(null);
     window.dispatchEvent(new CustomEvent('compress-pdf-reset'));
-
-    if (selected.length === 0) {
-      setThumbnails([]);
-      return;
-    }
+    if (!selected.length) return;
 
     setIsLoadingPages(true);
     try {
@@ -89,6 +89,12 @@ export default function CompressPDFPage() {
       setIsLoadingPages(false);
     }
   };
+
+  function clearResult() {
+    setDownloadUrl(null);
+    setResultInfo(null);
+    window.dispatchEvent(new CustomEvent('compress-pdf-reset'));
+  }
 
   const handleCompress = async () => {
     if (files.length === 0) {
@@ -129,7 +135,7 @@ export default function CompressPDFPage() {
       // Notify Navbar of ready download URL
       window.dispatchEvent(
         new CustomEvent('compress-pdf-ready', {
-          detail: { downloadUrl: url, filename: originalFile.name },
+          detail: { downloadUrl: url, filename: originalFile.name.replace(/\.[^.]+$/, '') + '.pdf' },
         })
       );
 
@@ -193,23 +199,21 @@ export default function CompressPDFPage() {
   return (
     <ToolLayout
       slug="/pdf/compress"
-      title="Compress PDF to 200KB, 100KB, 500KB Online"
-      subtitle="Reduce PDF file size to exact target 50KB, 100KB, 200KB, or 500KB without losing quality. 100% private in-browser compression."
+      title="Compress PDF"
+      subtitle="Choose a compression level or set a target file size for email and application forms."
     >
       <div className="space-y-5">
         <FileUploader
-          accept="application/pdf,image/*,.pdf,.png,.jpg,.jpeg,.webp,.heic,.heif,.bmp,.tiff,*"
+          kind="document"
           multiple={false}
           files={files}
+          isProcessing={isProcessing || isLoadingPages}
           onFilesSelected={handleFileSelect}
           onRemoveFile={() => {
+            clearResult();
             setFiles([]);
-            setDownloadUrl(null);
-            setResultInfo(null);
             setThumbnails([]);
           }}
-          title="Upload your file to compress (PDF or Image)"
-          subtitle="Drag & drop single PDF file to compress"
         />
 
         {thumbnails.length > 0 && !isLoadingPages && (
@@ -240,7 +244,7 @@ export default function CompressPDFPage() {
               <div className="grid grid-cols-2 gap-2 p-1 bg-[#f5f4f1] rounded-[10px] border border-[#e6e3dd]">
                 <button
                   type="button"
-                  onClick={() => setMode('preset')}
+                  onClick={() => { clearResult(); setMode('preset'); }}
                   className={`py-2 px-3 rounded-[7px] text-xs font-medium transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                     mode === 'preset'
                       ? 'bg-[#242322] text-white'
@@ -252,7 +256,7 @@ export default function CompressPDFPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setMode('target')}
+                  onClick={() => { clearResult(); setMode('target'); }}
                   className={`py-2 px-3 rounded-[7px] text-xs font-medium transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                     mode === 'target'
                       ? 'bg-[#242322] text-white'
@@ -270,7 +274,7 @@ export default function CompressPDFPage() {
                   {/* Extreme */}
                   <button
                     type="button"
-                    onClick={() => setPreset('extreme')}
+                    onClick={() => { clearResult(); setPreset('extreme'); }}
                     className={`p-3 sm:p-4 rounded-[12px] border text-center transition-all flex flex-col items-center justify-between gap-1 cursor-pointer active:scale-95 ${
                       preset === 'extreme'
                         ? 'border-2 border-[#242322] bg-white/90 text-[#242322] font-black shadow-md ring-2 ring-[#242322]/15'
@@ -292,7 +296,7 @@ export default function CompressPDFPage() {
                   {/* Recommended */}
                   <button
                     type="button"
-                    onClick={() => setPreset('recommended')}
+                    onClick={() => { clearResult(); setPreset('recommended'); }}
                     className={`p-3 sm:p-4 rounded-[12px] border text-center transition-all flex flex-col items-center justify-between gap-1 cursor-pointer active:scale-95 ${
                       preset === 'recommended'
                         ? 'border-2 border-[#242322] bg-white/90 text-[#242322] font-black shadow-md ring-2 ring-[#242322]/15'
@@ -314,7 +318,7 @@ export default function CompressPDFPage() {
                   {/* Light */}
                   <button
                     type="button"
-                    onClick={() => setPreset('low')}
+                    onClick={() => { clearResult(); setPreset('low'); }}
                     className={`p-3 sm:p-4 rounded-[12px] border text-center transition-all flex flex-col items-center justify-between gap-1 cursor-pointer active:scale-95 ${
                       preset === 'low'
                         ? 'border-2 border-[#242322] bg-white/90 text-[#242322] font-black shadow-md ring-2 ring-[#242322]/15'
@@ -349,14 +353,14 @@ export default function CompressPDFPage() {
                           min="10"
                           max="50000"
                           value={targetVal}
-                          onChange={(e) => setTargetVal(Number(e.target.value))}
+                          onChange={(e) => { clearResult(); setTargetVal(Number(e.target.value)); }}
                           className="w-full pl-3.5 pr-20 py-2.5 rounded-[12px] border border-[#d6d2ca] focus:border-[#242322] focus:ring-2 focus:ring-[#242322]/15 text-[#242322] font-black text-sm outline-hidden transition-all bg-white"
                           placeholder="e.g. 200"
                         />
                         <div className="absolute right-1.5 top-1.5 bottom-1.5 flex items-center bg-[#f5f4f1] border border-[#e6e3dd] rounded-[7px] p-0.5">
                           <button
                             type="button"
-                            onClick={() => setTargetUnit('KB')}
+                            onClick={() => { clearResult(); setTargetUnit('KB'); }}
                             className={`px-2.5 py-1 rounded-[5px] text-[10px] font-mono font-semibold transition-all cursor-pointer ${
                               targetUnit === 'KB'
                                 ? 'bg-[#242322] text-white'
@@ -367,7 +371,7 @@ export default function CompressPDFPage() {
                           </button>
                           <button
                             type="button"
-                            onClick={() => setTargetUnit('MB')}
+                            onClick={() => { clearResult(); setTargetUnit('MB'); }}
                             className={`px-2.5 py-1 rounded-[5px] text-[10px] font-mono font-semibold transition-all cursor-pointer ${
                               targetUnit === 'MB'
                                 ? 'bg-[#242322] text-white'
@@ -397,6 +401,7 @@ export default function CompressPDFPage() {
                             key={`${item.val}-${item.unit}`}
                             type="button"
                             onClick={() => {
+                              clearResult();
                               setTargetVal(item.val);
                               setTargetUnit(item.unit as 'KB' | 'MB');
                             }}
@@ -460,7 +465,7 @@ export default function CompressPDFPage() {
 
         {/* MOBILE LIQUID GLASS DYNAMIC ISLAND ACTION CAPSULE */}
         {files.length > 0 && (
-          <div className="sm:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-sm apple-dynamic-island luma-glass-texture rounded-full p-1.5 shadow-2xl flex items-center justify-between gap-2 border border-white/80 animate-in slide-in-from-bottom-3 duration-200">
+          <div className="sm:hidden fz-floating-tools fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-sm apple-dynamic-island luma-glass-texture rounded-full p-1.5 shadow-2xl flex items-center justify-between gap-2 border border-white/80 animate-in slide-in-from-bottom-3 duration-200">
             <button
               type="button"
               onClick={() => setIsSettingsModalOpen(true)}
@@ -473,8 +478,8 @@ export default function CompressPDFPage() {
             {downloadUrl ? (
               <a
                 href={downloadUrl}
-                download={`compressed-${files[0]?.file.name || 'document.pdf'}`}
-                className="flex-1 py-2.5 px-4 rounded-full bg-[#242322] hover:bg-[#141413] text-white font-black text-xs shadow-md flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+                download={`compressed-${(files[0]?.file.name || 'document').replace(/\.[^.]+$/, '') + '.pdf'}`}
+                className="fz-action flex-1 py-2.5 px-4 rounded-full bg-[#242322] hover:bg-[#141413] text-white font-black text-xs shadow-md flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5 text-white" />
                 <span>Download PDF</span>
@@ -483,7 +488,7 @@ export default function CompressPDFPage() {
               <button
                 onClick={handleCompress}
                 disabled={isProcessing}
-                className="flex-1 py-2.5 px-4 rounded-full bg-[#1e1d1c] text-white font-black text-xs shadow-md flex items-center justify-center gap-1.5 disabled:opacity-50 active:scale-95 transition-all cursor-pointer"
+                className="fz-action flex-1 py-2.5 px-4 rounded-full bg-[#1e1d1c] text-white font-black text-xs shadow-md flex items-center justify-center gap-1.5 disabled:opacity-50 active:scale-95 transition-all cursor-pointer"
               >
                 {isProcessing && <Sparkles className="w-3.5 h-3.5 animate-spin text-amber-300" />}
                 <span>Compress PDF</span>
@@ -518,6 +523,7 @@ export default function CompressPDFPage() {
               <div className="space-y-3">
                 <button
                   onClick={() => {
+                    clearResult();
                     setMode('preset');
                     setPreset('extreme');
                     setIsSettingsModalOpen(false);
@@ -539,6 +545,7 @@ export default function CompressPDFPage() {
 
                 <button
                   onClick={() => {
+                    clearResult();
                     setMode('preset');
                     setPreset('recommended');
                     setIsSettingsModalOpen(false);
@@ -560,6 +567,7 @@ export default function CompressPDFPage() {
 
                 <button
                   onClick={() => {
+                    clearResult();
                     setMode('preset');
                     setPreset('low');
                     setIsSettingsModalOpen(false);
@@ -614,33 +622,25 @@ export default function CompressPDFPage() {
                 </div>
               </div>
 
-              <a
-                href={downloadUrl}
-                download={`compressed-${files[0]?.file.name || 'document.pdf'}`}
-                className="w-full sm:w-auto px-6 py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Download className="w-4 h-4 text-white" />
-                <span>Download Compressed PDF</span>
-              </a>
+              <DownloadActions source={downloadUrl} fileName={`compressed-${(files[0]?.file.name || 'document').replace(/\.[^.]+$/, '') + '.pdf'}`} />
             </div>
           </div>
         )}
 
-        {/* Celebratory Completion Modal with Preview & Confetti */}
         <FileReadyModal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
           downloadUrl={downloadUrl}
-          fileName={`compressed-${files[0]?.file.name || 'document.pdf'}`}
+          fileName={`compressed-${(files[0]?.file.name || 'document').replace(/\.[^.]+$/, '') + '.pdf'}`}
           fileSizeKb={resultInfo ? Math.round(resultInfo.compSize / 1024) : null}
           previewUrl={thumbnails[0]?.dataUrl || null}
           fileType="pdf"
           title="Your Compressed PDF is Ready"
           subtitle={`Size reduced by ${getSavedPercent()}% (${resultInfo ? formatBytes(resultInfo.origSize) : ''} → ${resultInfo ? formatBytes(resultInfo.compSize) : ''}) with zero cloud uploads.`}
           onReset={() => {
+            clearResult();
             setFiles([]);
-            setDownloadUrl(null);
-            setResultInfo(null);
+            setThumbnails([]);
           }}
         />
       </div>

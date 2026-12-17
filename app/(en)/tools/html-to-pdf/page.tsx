@@ -1,23 +1,10 @@
+import { ToolWorkspace } from '@/components/ToolWorkspace';
 import { FaqSection } from '@/components/FaqSection';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { HtmlToPdfStudio } from '@/components/tools/HtmlToPdfStudio';
 import { AdSlot } from '@/components/AdSlot';
-import {
-  ChevronRight,
-  Sparkles,
-  FileCheck,
-  Lock,
-  Layers,
-  FileText,
-  CheckCircle2,
-  BookOpen,
-  Code2,
-  Globe,
-  Check,
-  X as XIcon,
-  Award,
-} from 'lucide-react';
+import { FileCheck, Layers, FileText, BookOpen, Code2, Globe } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'HTML & URL to PDF Converter — Free, No Watermark',
@@ -201,7 +188,7 @@ export default function HtmlToPdfPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#faf9f7] py-8 sm:py-12 text-[#242322]">
+    <main className="fz-studio-page">
       {/* Inject Structured JSON-LD Schemas */}
       <script
         type="application/ld+json"
@@ -216,169 +203,16 @@ export default function HtmlToPdfPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs sm:text-sm text-[#5c5955]">
-          <Link href="/" className="hover:text-[#242322] transition-colors">
-            Home
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-[#5c5955]" />
-          <Link href="/pdf-tools" className="hover:text-[#242322] transition-colors">
-            PDF Tools
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-[#5c5955]" />
-          <span className="text-[#242322] font-semibold truncate">
-            HTML &amp; URL to PDF Converter
-          </span>
-        </nav>
-
-        {/* Hero Header */}
-        <div className="space-y-4 text-center sm:text-left">
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] text-xs font-semibold bg-white text-[#242322] border border-[#e6e3dd]">
-              <Sparkles className="w-3.5 h-3.5 text-[#c93b35]" />
-              No Watermarks &bull; Local HTML Render
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] text-xs font-semibold bg-white text-[#242322] border border-[#e6e3dd]">
-              <Globe className="w-3.5 h-3.5 text-[#15803d]" />
-              URL to PDF &bull; HTML Code &bull; .HTML Files
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] text-xs font-semibold bg-white text-[#242322] border border-[#e6e3dd]">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#242322]" />
-              A4 &bull; US Letter &bull; Vector Print
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] text-xs font-semibold bg-white text-[#242322] border border-[#e6e3dd]">
-              <Lock className="w-3.5 h-3.5 text-[#15803d]" />
-              Local HTML Code Engine
-            </span>
-          </div>
-
-          <span className="fz-eyebrow block">Developer &amp; Print Engine</span>
-          <h1 className="fz-display text-2xl sm:text-4xl lg:text-5xl text-[#242322]">
-            HTML &amp; URL to PDF Converter Online
-          </h1>
-
-          <p className="text-sm sm:text-base text-[#474542] max-w-3xl leading-relaxed">
-            Convert <strong className="text-[#242322]">raw HTML code</strong>, <strong className="text-[#242322]">local .html files</strong>, or <strong className="text-[#242322]">public website URLs</strong> into clean printable PDF documents. Raw HTML and local files render in your browser without uploading document code, while fetching an external URL uses FileZenith&apos;s temporary server fetch proxy to retrieve that page&apos;s HTML (see <a href="/data-processing" className="text-[#242322] font-semibold underline underline-offset-4">Data Processing</a>).
-          </p>
-        </div>
-
-        {/* Top Leaderboard AdSlot */}
-        <div className="w-full">
-          <AdSlot slotType="header-leaderboard" />
-        </div>
-
-        {/* The Core Interactive Studio */}
+      <ToolWorkspace slug="/tools/html-to-pdf" title="HTML &amp; URL to PDF Converter"
+        subtitle="Paste HTML, add a local file or fetch a public URL. Preview the layout and save a PDF. Only URL fetching uses our server." noCardWrapper>
         <HtmlToPdfStudio />
+      </ToolWorkspace>
+      <div className="fz-studio-below space-y-8">
 
         {/* Mid-Content AdSlot — kept clear of the studio's download button */}
         <div className="w-full pt-12 sm:pt-14 border-t border-[#e6e3dd]">
           <AdSlot slotType="post-download" />
         </div>
-
-        {/* Competitor Comparison Matrix */}
-        <section className="bg-white rounded-[14px] border border-[#e6e3dd] p-6 sm:p-8 space-y-6">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="p-2 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322]">
-                <Award className="w-5 h-5" />
-              </span>
-              <h2 className="fz-display text-xl sm:text-2xl text-[#242322]">
-                Browser HTML Rendering vs Server PDF Queues
-              </h2>
-            </div>
-            <p className="text-sm text-[#474542]">
-              Sending invoices or internal HTML templates to remote conversion servers creates third-party document exposure. Comparing local browser previewing against server-side converters:
-            </p>
-          </div>
-
-          <div className="overflow-x-auto rounded-[12px] border border-[#e6e3dd]">
-            <table className="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead>
-                <tr className="border-b border-[#e6e3dd] bg-[#f5f4f1] text-[#242322] font-semibold">
-                  <th className="py-3 px-4 font-semibold">Feature / Capability</th>
-                  <th className="py-3 px-4 font-semibold text-[#242322] bg-[#f5f4f1]">FileZenith Studio</th>
-                  <th className="py-3 px-4 font-semibold text-[#5c5955]">Standard Cloud Converters (iLovePDF, CloudConvert)</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#e6e3dd] text-[#474542]">
-                <tr>
-                  <td className="py-3.5 px-4 font-medium text-[#242322]">Fetch Webpage from URL</td>
-                  <td className="py-3.5 px-4 font-semibold text-[#15803d] bg-[#faf9f7]">
-                    <Check className="w-4 h-4 inline-block mr-1 text-[#15803d]" />
-                    Preview with Base URL Resolution
-                  </td>
-                  <td className="py-3.5 px-4 text-[#5c5955]">
-                    Often blocked by paywalls or captcha
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 px-4 font-medium text-[#242322]">Confidentiality &amp; Privacy</td>
-                  <td className="py-3.5 px-4 font-semibold text-[#15803d] bg-[#faf9f7]">
-                    <Check className="w-4 h-4 inline-block mr-1 text-[#15803d]" />
-                    No Document Storage (URL Fetch Proxy Noted)
-                  </td>
-                  <td className="py-3.5 px-4 text-[#5c5955]">
-                    <XIcon className="w-4 h-4 inline-block mr-1 text-[#b8322c]" />
-                    Uploaded to remote cloud servers
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 px-4 font-medium text-[#242322]">Live Real-Time Preview</td>
-                  <td className="py-3.5 px-4 font-semibold text-[#15803d] bg-[#faf9f7]">
-                    <Check className="w-4 h-4 inline-block mr-1 text-[#15803d]" />
-                    Side-by-Side Live Sheet Preview
-                  </td>
-                  <td className="py-3.5 px-4 text-[#5c5955]">
-                    <XIcon className="w-4 h-4 inline-block mr-1 text-[#b8322c]" />
-                    None (Blind conversion queue)
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 px-4 font-medium text-[#242322]">Vector Text &amp; Selectable Text</td>
-                  <td className="py-3.5 px-4 font-semibold text-[#15803d] bg-[#faf9f7]">
-                    <Check className="w-4 h-4 inline-block mr-1 text-[#15803d]" />
-                    Vector print option for selectable HTML text
-                  </td>
-                  <td className="py-3.5 px-4 text-[#5c5955]">
-                    Often flattened into blurry images
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 px-4 font-medium text-[#242322]">CSS Background Colors &amp; Gradients</td>
-                  <td className="py-3.5 px-4 font-semibold text-[#15803d] bg-[#faf9f7]">
-                    <Check className="w-4 h-4 inline-block mr-1 text-[#15803d]" />
-                    Automatic exact print color adjust
-                  </td>
-                  <td className="py-3.5 px-4 text-[#5c5955]">
-                    Often strips background colors to save ink
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 px-4 font-medium text-[#242322]">Starter Design Templates</td>
-                  <td className="py-3.5 px-4 font-semibold text-[#15803d] bg-[#faf9f7]">
-                    <Check className="w-4 h-4 inline-block mr-1 text-[#15803d]" />
-                    Built-in Invoices, Reports, Resumes, Receipts
-                  </td>
-                  <td className="py-3.5 px-4 text-[#5c5955]">
-                    <XIcon className="w-4 h-4 inline-block mr-1 text-[#b8322c]" />
-                    None provided
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 px-4 font-medium text-[#242322]">File Limits &amp; Watermarks</td>
-                  <td className="py-3.5 px-4 font-semibold text-[#15803d] bg-[#faf9f7]">
-                    <Check className="w-4 h-4 inline-block mr-1 text-[#15803d]" />
-                    No Watermarks or Mandatory Account
-                  </td>
-                  <td className="py-3.5 px-4 text-[#5c5955]">
-                    Paid paywalls, daily conversion caps
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
 
         {/* 4 Practical Everyday Use Cases Grid */}
         <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">

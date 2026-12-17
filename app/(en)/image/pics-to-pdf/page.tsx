@@ -1,11 +1,11 @@
 'use client';
 
+import { FilePicker } from '@/components/FilePicker';
 import { useState, useRef, useEffect } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import { toast } from 'sonner';
 import { triggerBrowserDownload } from '@/lib/download-helper';
 import {
-  Upload,
   RefreshCw,
   Camera,
   MoveUp,
@@ -16,21 +16,13 @@ import {
   Plus,
   SlidersHorizontal,
   Download,
-  ChevronDown,
-  ChevronUp,
   Image as ImageIcon,
   Contrast,
-  Eye,
   X,
-  ChevronLeft,
-  ChevronRight,
   RotateCw,
   Check,
   Sun,
-  Layout,
   Maximize2,
-  FileCheck,
-  Settings2,
   Crop,
   RotateCcw,
 } from 'lucide-react';
@@ -242,7 +234,18 @@ export default function PicsToPDFPage() {
 
     const newItems: MediaItem[] = [];
 
-    for (const f of filesToProcess) {
+    for (const source of filesToProcess) {
+      let f = source;
+      if (/\.hei[cf]$/i.test(source.name)) {
+        try {
+          const { convertHEICToJPG } = await import('@/lib/image-engine');
+          const jpg = await convertHEICToJPG(source);
+          f = new File([jpg], source.name.replace(/\.hei[cf]$/i, '.jpg'), { type: 'image/jpeg' });
+        } catch {
+          toast.error('Could not decode ' + source.name);
+          continue;
+        }
+      }
       const isImage = f.type.startsWith('image/');
       const isPdf = f.type === 'application/pdf';
 
@@ -641,19 +644,22 @@ export default function PicsToPDFPage() {
   return (
     <ToolLayout
       slug="/image/pics-to-pdf"
-      title="JPG to PDF Converter Online Free"
-      subtitle="Convert JPG to PDF online free inside your browser. Combine multiple JPG, PNG, WebP, or HEIC images into an A4 PDF with custom margins, scan cleanup filters, and size presets."
-      badgeText="JPG, PNG & WebP to PDF"
+      title="JPG to PDF converter"
+      subtitle="Arrange photos and scans, adjust the paper size and margins, then save one PDF."
     >
       {/* Hidden File & Camera Inputs */}
       <input
         ref={fileInputRef}
         type="file"
-        accept="image/*,application/pdf"
+        accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.pdf"
         multiple
-        onChange={(e) => handleFileChange(Array.from(e.target.files || []))}
+        onChange={(e) => {
+          const files = Array.from(e.target.files || []);
+          e.target.value = '';
+          void handleFileChange(files);
+        }}
         className="hidden"
-        disabled={loadingFiles}
+        disabled={loadingFiles || isGenerating}
       />
 
       <input
@@ -661,48 +667,22 @@ export default function PicsToPDFPage() {
         type="file"
         accept="image/*"
         capture="environment"
-        onChange={(e) => handleFileChange(Array.from(e.target.files || []))}
+        onChange={(e) => {
+          const files = Array.from(e.target.files || []);
+          e.target.value = '';
+          void handleFileChange(files);
+        }}
         className="hidden"
-        disabled={loadingFiles}
+        disabled={loadingFiles || isGenerating}
       />
 
       <div className="max-w-4xl mx-auto space-y-4 pb-20 sm:pb-6">
         {!items.length ? (
-          /* Upload Hero Box */
-          <div className="p-6 sm:p-12 border border-[#e6e3dd] hover:border-[#353431] rounded-[14px] bg-[#faf9f7] hover:bg-[#faf9f7] transition-all text-center space-y-4 shadow-2xs">
-            <div className="w-14 h-14 sm:w-18 sm:h-18 rounded-[12px] bg-[#1e1d1c] text-white flex items-center justify-center mx-auto shadow-md">
-              <Camera className="w-7 h-7 sm:w-9 sm:h-9" />
-            </div>
-
-            <div>
-              <h3 className="text-lg sm:text-2xl font-black text-[#242322] tracking-tight">
-                Upload JPG, PNG, WebP Images or Snap Camera Document
-              </h3>
-              <p className="text-xs sm:text-sm text-[#474542] mt-1 max-w-lg mx-auto font-medium">
-                Combine JPG, PNG, WebP, HEIC photos, receipts & document pages into a clean PDF document.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-2 pt-2">
-              <button
-                onClick={() => fileInputRef.current?.click()}
-                disabled={loadingFiles}
-                className="w-full sm:w-auto px-5 py-3 rounded-[12px] bg-[#1e1d1c] hover:bg-[#141413] text-white font-extrabold text-xs sm:text-sm shadow-sm active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
-              >
-                {loadingFiles ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
-                <span>Select Photos & PDFs</span>
-              </button>
-
-              <button
-                onClick={() => cameraInputRef.current?.click()}
-                disabled={loadingFiles}
-                className="w-full sm:w-auto px-5 py-3 rounded-[12px] bg-white border border-[#d6d2ca] hover:border-[#353431] text-[#242322] font-extrabold text-xs sm:text-sm shadow-2xs active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Camera className="w-4 h-4 text-[#242322]" />
-                <span>Snap Camera Document</span>
-              </button>
-            </div>
-          </div>
+          <FilePicker kind="pictures" onFiles={handleFileChange} multiple disabled={loadingFiles || isGenerating}>
+            <button type="button" className="fz-btn-secondary mb-5" disabled={loadingFiles || isGenerating} onClick={() => cameraInputRef.current?.click()}>
+              <Camera size={17} /> Use camera
+            </button>
+          </FilePicker>
         ) : (
           <div className="space-y-4">
             {/* Frameless App-Style Controls Bar */}
@@ -851,7 +831,7 @@ export default function PicsToPDFPage() {
 
                   <button
                     onClick={() => fileInputRef.current?.click()}
-                    disabled={loadingFiles}
+                    disabled={loadingFiles || isGenerating}
                     className="px-2.5 py-1.5 rounded-xl bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] text-[11px] sm:text-xs font-extrabold flex items-center gap-1 cursor-pointer transition-all"
                   >
                     <Plus className="w-3.5 h-3.5" />
@@ -860,7 +840,7 @@ export default function PicsToPDFPage() {
 
                   <button
                     onClick={() => cameraInputRef.current?.click()}
-                    disabled={loadingFiles}
+                    disabled={loadingFiles || isGenerating}
                     className="px-2.5 py-1.5 rounded-xl bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] text-[11px] sm:text-xs font-extrabold flex items-center gap-1 cursor-pointer transition-all"
                   >
                     <Camera className="w-3.5 h-3.5" />
@@ -1051,7 +1031,7 @@ export default function PicsToPDFPage() {
 
       {/* MOBILE LIQUID GLASS DYNAMIC ISLAND TOOL ACTION CAPSULE */}
       {items.length > 0 && (
-        <div className="sm:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-sm apple-dynamic-island luma-glass-texture rounded-full p-1.5 shadow-2xl flex items-center justify-between gap-2 border border-white/80 animate-in slide-in-from-bottom-3 duration-200">
+        <div className="sm:hidden fz-floating-tools fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-sm apple-dynamic-island luma-glass-texture rounded-full p-1.5 shadow-2xl flex items-center justify-between gap-2 border border-white/80 animate-in slide-in-from-bottom-3 duration-200">
           <button
             type="button"
             onClick={handleResetAll}
@@ -1071,7 +1051,7 @@ export default function PicsToPDFPage() {
 
           <button
             onClick={() => fileInputRef.current?.click()}
-            disabled={loadingFiles}
+            disabled={loadingFiles || isGenerating}
             className="p-2 rounded-full luma-glass-pill text-[#242322] shrink-0 active:scale-95 transition-all cursor-pointer"
             title="Add Pages"
           >
@@ -1081,7 +1061,7 @@ export default function PicsToPDFPage() {
           <button
             onClick={handleGeneratePDF}
             disabled={isGenerating || loadingFiles}
-            className="flex-1 py-2.5 px-4 rounded-full bg-[#1e1d1c] text-white font-black text-xs shadow-md flex items-center justify-center gap-1.5 disabled:opacity-50 active:scale-95 transition-all cursor-pointer"
+            className="fz-action flex-1 py-2.5 px-4 rounded-full bg-[#1e1d1c] text-white font-black text-xs shadow-md flex items-center justify-center gap-1.5 disabled:opacity-50 active:scale-95 transition-all cursor-pointer"
           >
             {isGenerating && <RefreshCw className="w-3.5 h-3.5 animate-spin text-white" />}
             <span>Create PDF ({items.length === 1 ? '1 Page' : `${items.length} Pages`})</span>
@@ -1272,7 +1252,7 @@ export default function PicsToPDFPage() {
                 <button
                   onClick={handleGeneratePDF}
                   disabled={isGenerating}
-                  className="px-3.5 py-1.5 rounded-[8px] bg-[#242322] hover:bg-[#141413] text-white font-medium text-xs flex items-center gap-1.5 disabled:opacity-50 active:scale-95 cursor-pointer"
+                  className="fz-action px-3.5 py-1.5 rounded-[8px] bg-[#242322] hover:bg-[#141413] text-white font-medium text-xs flex items-center gap-1.5 disabled:opacity-50 active:scale-95 cursor-pointer"
                 >
                   {isGenerating ? <RefreshCw className="w-3.5 h-3.5 animate-spin text-white" /> : <Download className="w-3.5 h-3.5 text-white" />}
                   <span>Create PDF</span>

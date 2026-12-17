@@ -19,7 +19,6 @@ import {
   RotateCcw,
   Undo2,
   Redo2,
-  CheckCircle2,
 } from 'lucide-react';
 
 export default function RemoveBackgroundPage() {
@@ -255,15 +254,15 @@ export default function RemoveBackgroundPage() {
   return (
     <ToolLayout
       slug="/image/remove-background"
-      title="AI Background Remover (100% Client-Side Wasm)"
-      subtitle="Instantly isolate subjects and erase backgrounds. Use manual Erase/Restore brushes and pixel zoom for absolute perfection."
+      title="Remove image background"
+      subtitle="Cut out the subject of a photo and refine the edges with the erase and restore brushes."
     >
       <div className="space-y-6">
         <FileUploader
-          accept="image/*"
+          kind="image"
           multiple={false}
           files={files}
-          onFilesSelected={setFiles}
+          onFilesSelected={selected => { setFiles(selected); setResultBlob(null); setHistoryStack([]); setHistoryIndex(-1); }}
           onRemoveFile={() => {
             setFiles([]);
             setResultBlob(null);
@@ -271,7 +270,6 @@ export default function RemoveBackgroundPage() {
           isProcessing={isProcessing}
           progressPercent={progressPercent}
           progressStatus="Processing background removal locally..."
-          title="Upload portrait, product, or object photo"
         />
 
         {files.length > 0 && (
@@ -377,7 +375,7 @@ export default function RemoveBackgroundPage() {
 
               <button
                 onClick={handleDownloadEdited}
-                className="w-full sm:w-auto px-6 py-3 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer"
+                className="fz-action w-full sm:w-auto px-6 py-3 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>Download Cutout</span>

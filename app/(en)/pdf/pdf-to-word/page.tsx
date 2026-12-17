@@ -1,19 +1,21 @@
 'use client';
 
+import { useReleaseUrl } from '@/lib/use-release-url';
+import { DownloadActions } from '@/components/DownloadActions';
 import { useState } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import { FileUploader, FileItem } from '@/components/FileUploader';
 import { convertPdfToDocx } from '@/lib/pdf-word-engine';
-import { Download, FileText, CheckCircle2, Sparkles, RefreshCw } from 'lucide-react';
+import { FileText, CheckCircle2, Sparkles, RefreshCw } from 'lucide-react';
 import { toast } from 'sonner';
-import { triggerBrowserDownload } from '@/lib/download-helper';
 import { FileReadyModal } from '@/components/FileReadyModal';
-import { renderPDFPagesToImages } from '@/lib/pdf-engine';
+import { renderPDFPageToImage } from '@/lib/pdf-engine';
 
 export default function PdfToWordPage() {
   const [files, setFiles] = useState<FileItem[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  useReleaseUrl(downloadUrl);
   const [downloadName, setDownloadName] = useState('converted-document.docx');
   const [stats, setStats] = useState<{ wordCount: number; pageCount: number; fileSizeKB: number } | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -21,6 +23,7 @@ export default function PdfToWordPage() {
 
   const handleFilesChange = (selected: FileItem[]) => {
     setFiles(selected);
+    setPreviewUrl(null);
     setDownloadUrl(null);
     setStats(null);
   };
@@ -61,10 +64,8 @@ export default function PdfToWordPage() {
 
       // Generate preview of page 1
       try {
-        const rendered = await renderPDFPagesToImages(sourceFile, 1.2);
-        if (rendered.length > 0) {
-          setPreviewUrl(rendered[0].dataUrl);
-        }
+        const rendered = await renderPDFPageToImage(sourceFile, 1, 1.2);
+        setPreviewUrl(rendered.dataUrl);
       } catch (e) {
         console.warn('PDF preview render error:', e);
       }
@@ -82,18 +83,17 @@ export default function PdfToWordPage() {
   return (
     <ToolLayout
       slug="/pdf/pdf-to-word"
-      title="PDF to Word Converter Online"
-      subtitle="Convert PDF documents to editable Microsoft Word (.docx) format directly in your browser. 100% free with zero server uploads."
+      title="PDF to Word converter"
+      subtitle="Turn PDF text into an editable Word document and save it as a DOCX file."
     >
       <div className="space-y-5">
         <FileUploader
-          accept="application/pdf,.pdf"
+          kind="pdf"
           multiple={false}
           files={files}
+          isProcessing={isProcessing}
           onFilesSelected={handleFilesChange}
           onRemoveFile={handleReset}
-          title="Upload PDF document to convert to Word"
-          subtitle="Drag & drop or tap to browse PDF from your device."
         />
 
         {files.length > 0 && !downloadUrl && (
@@ -145,23 +145,11 @@ export default function PdfToWordPage() {
                 <span className="hidden sm:inline">New File</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => {
-                  if (downloadUrl) {
-                    triggerBrowserDownload(downloadUrl, downloadName);
-                  }
-                }}
-                className="flex-1 sm:flex-initial px-6 py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Download className="w-4 h-4" />
-                <span>Download Word (.docx)</span>
-              </button>
+              <DownloadActions source={downloadUrl} fileName={downloadName} />
             </div>
           </div>
         )}
 
-        {/* Celebratory Completion Modal with Preview & Confetti */}
         <FileReadyModal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}

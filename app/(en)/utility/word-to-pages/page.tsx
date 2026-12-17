@@ -1,24 +1,13 @@
 'use client';
 
+import { DownloadActions } from '@/components/DownloadActions';
 import { useState } from 'react';
 import Link from 'next/link';
 import { ToolLayout } from '@/components/ToolLayout';
 import { FileUploader, FileItem } from '@/components/FileUploader';
 import { convertWordToPagesCompat } from '@/lib/apple-engine';
-import {
-  Download,
-  FileText,
-  CheckCircle2,
-  RefreshCw,
-  ArrowLeftRight,
-  ShieldCheck,
-  Zap,
-  Lock,
-  BookOpen,
-  Info,
-} from 'lucide-react';
+import { CheckCircle2, RefreshCw, ShieldCheck, Zap, Lock, BookOpen, Info } from 'lucide-react';
 import { toast } from 'sonner';
-import { triggerBrowserDownload } from '@/lib/download-helper';
 
 export default function WordToPagesPage() {
   const [files, setFiles] = useState<FileItem[]>([]);
@@ -91,121 +80,70 @@ export default function WordToPagesPage() {
   return (
     <ToolLayout
       slug="/utility/word-to-pages"
-      title="Word to Pages Converter (DOCX to Apple Pages)"
-      subtitle="Prepare Microsoft Word (.docx) files for Apple Pages cleanly in your browser as editable Rich Text (.rtf) or stripped clean DOCX without uploading drafts."
-      badgeText="DOCX to Apple Pages"
+      title="Word to Apple Pages"
+      subtitle="Make a Word document easier to open in Apple Pages. Save as RTF or a simplified DOCX."
     >
       <div className="space-y-6">
-        {/* Bidirectional Navigation Tab */}
-        <div className="bg-[#f5f4f1] p-1.5 rounded-[12px] flex items-center justify-center max-w-xl mx-auto border border-[#e6e3dd]">
-          <div className="flex-1 py-2.5 px-3 sm:px-4 rounded-xl bg-white text-[#b8322c] font-bold text-xs sm:text-sm shadow-xs flex items-center justify-center gap-2">
-            <span>Word (.docx) → Apple Pages</span>
-          </div>
-
-          <Link
-            href="/utility/pages-to-word"
-            className="flex-1 py-2.5 px-3 sm:px-4 rounded-xl text-[#474542] hover:text-[#242322] font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5"
-          >
-            <ArrowLeftRight className="w-3.5 h-3.5 text-[#5c5955]" />
-            <span>Pages (.pages) → Word</span>
-          </Link>
-        </div>
-
-        {/* Visual Flow Card */}
-        <div className="rounded-[14px] bg-white border border-[#e6e3dd] p-5 sm:p-6">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 max-w-2xl mx-auto">
-            <div className="flex items-center gap-3 w-full sm:w-auto p-3.5 rounded-[12px] bg-[#faf9f7] border border-[#e6e3dd]">
-              <div className="w-10 h-10 rounded-[10px] bg-[#242322] text-white flex items-center justify-center shrink-0">
-                <FileText className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#b8322c] block">Input</span>
-                <p className="text-sm font-semibold text-[#242322]">Word Document</p>
-                <span className="text-xs text-[#5c5955]">.docx (OOXML)</span>
-              </div>
-            </div>
-
-            <div className="flex flex-col items-center justify-center shrink-0">
-              <div className="p-2.5 rounded-full bg-[#f5f4f1] text-[#b8322c] border border-[#e6e3dd]">
-                <ArrowLeftRight className="w-4 h-4" />
-              </div>
-              <span className="text-[10px] font-mono text-[#5c5955] mt-1">Browser RAM</span>
-            </div>
-
-            <div className="flex items-center gap-3 w-full sm:w-auto p-3.5 rounded-[12px] bg-[#faf9f7] border border-[#e6e3dd]">
-              <div className="w-10 h-10 rounded-[10px] bg-[#242322] text-white flex items-center justify-center shrink-0">
-                <BookOpen className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#242322] block">Output</span>
-                <p className="text-sm font-semibold text-[#242322]">Apple Pages Ready</p>
-                <span className="text-xs text-[#5c5955]">.rtf (Editable) or clean .docx</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Output Format Selection */}
-        <div className="bg-white rounded-[14px] border border-[#e6e3dd] p-4 sm:p-5 space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-mono uppercase tracking-wider text-[#474542]">Select Pages Import Format</span>
-          </div>
-          <div className="grid sm:grid-cols-2 gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                setOutputMode('rtf');
-                setDownloadBlob(null);
-              }}
-              className={`p-3.5 rounded-[12px] border text-left transition-all cursor-pointer ${
-                outputMode === 'rtf'
-                  ? 'border-[#b8322c] bg-[#faf9f7] ring-1 ring-[#b8322c]'
-                  : 'border-[#e6e3dd] bg-white hover:bg-[#faf9f7]'
-              }`}
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold text-[#242322]">Rich Text (.rtf)</span>
-                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#f5f4f1] text-[#b8322c] border border-[#e6e3dd]">Recommended</span>
-              </div>
-              <p className="text-xs text-[#474542] mt-1">
-                Opens cleanly in Apple Pages on macOS, iPad, and iPhone with headings, lists, and bold/italic text intact.
-              </p>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setOutputMode('docx');
-                setDownloadBlob(null);
-              }}
-              className={`p-3.5 rounded-[12px] border text-left transition-all cursor-pointer ${
-                outputMode === 'docx'
-                  ? 'border-[#b8322c] bg-[#faf9f7] ring-1 ring-[#b8322c]'
-                  : 'border-[#e6e3dd] bg-white hover:bg-[#faf9f7]'
-              }`}
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold text-[#242322]">Normalized Clean DOCX (.docx)</span>
-                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#f5f4f1] text-[#474542] border border-[#e6e3dd]">Alternate</span>
-              </div>
-              <p className="text-xs text-[#474542] mt-1">
-                Strips Word macros and XML bloat into plain paragraphs so Apple Pages / iCloud opens without warnings.
-              </p>
-            </button>
-          </div>
-        </div>
-
         {/* Uploader Section */}
         <div className="space-y-4">
           <FileUploader
-            accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            kind="word"
             multiple={false}
             files={files}
+            isProcessing={isProcessing}
             onFilesSelected={handleFilesChange}
             onRemoveFile={handleReset}
-            title="Upload Word (.docx) file to prepare for Apple Pages"
-            subtitle="Files stay inside your browser memory without uploading to external servers."
           />
+          {files.length > 0 && (
+            <div className="bg-white rounded-[14px] border border-[#e6e3dd] p-4 sm:p-5 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#474542]">Select Pages Import Format</span>
+              </div>
+              <div className="grid sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOutputMode('rtf');
+                    setDownloadBlob(null);
+                  }}
+                  className={`p-3.5 rounded-[12px] border text-left transition-all cursor-pointer ${
+                    outputMode === 'rtf'
+                      ? 'border-[#b8322c] bg-[#faf9f7] ring-1 ring-[#b8322c]'
+                      : 'border-[#e6e3dd] bg-white hover:bg-[#faf9f7]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-semibold text-[#242322]">Rich Text (.rtf)</span>
+                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#f5f4f1] text-[#b8322c] border border-[#e6e3dd]">Recommended</span>
+                  </div>
+                  <p className="text-xs text-[#474542] mt-1">
+                    Opens cleanly in Apple Pages on macOS, iPad, and iPhone with headings, lists, and bold/italic text intact.
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOutputMode('docx');
+                    setDownloadBlob(null);
+                  }}
+                  className={`p-3.5 rounded-[12px] border text-left transition-all cursor-pointer ${
+                    outputMode === 'docx'
+                      ? 'border-[#b8322c] bg-[#faf9f7] ring-1 ring-[#b8322c]'
+                      : 'border-[#e6e3dd] bg-white hover:bg-[#faf9f7]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-semibold text-[#242322]">Normalized Clean DOCX (.docx)</span>
+                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#f5f4f1] text-[#474542] border border-[#e6e3dd]">Alternate</span>
+                  </div>
+                  <p className="text-xs text-[#474542] mt-1">
+                    Strips Word macros and XML bloat into plain paragraphs so Apple Pages / iCloud opens without warnings.
+                  </p>
+                </button>
+              </div>
+            </div>
+          )}
 
           {files.length > 0 && !downloadBlob && (
             <div className="space-y-3">
@@ -257,14 +195,7 @@ export default function WordToPagesPage() {
               </div>
 
               <div className="flex items-center gap-2 w-full sm:w-auto">
-                <button
-                  type="button"
-                  onClick={() => triggerBrowserDownload(downloadBlob, downloadName)}
-                  className="flex-1 sm:flex-none fz-btn-primary px-5 py-2.5 text-sm flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Download .{outputMode.toUpperCase()}</span>
-                </button>
+                <DownloadActions source={downloadBlob} fileName={downloadName} />
                 <button
                   type="button"
                   onClick={handleReset}
@@ -305,6 +236,7 @@ export default function WordToPagesPage() {
           </div>
         </div>
       </div>
+      <Link prefetch={false} className="fz-more mt-4" href="/utility/pages-to-word">Also try Pages to Word</Link>
     </ToolLayout>
   );
 }

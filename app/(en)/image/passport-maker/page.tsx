@@ -1,11 +1,12 @@
 'use client';
 
+import { useReleaseUrl } from '@/lib/use-release-url';
+import { FilePicker } from '@/components/FilePicker';
 import { useState, useRef, useEffect } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import { toast } from 'sonner';
 import { triggerBrowserDownload } from '@/lib/download-helper';
 import {
-  Upload,
   Download,
   RefreshCw,
   UserCheck,
@@ -73,8 +74,8 @@ const SHEET_LAYOUTS = [
 ];
 
 export default function PassportMakerPage() {
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [filePreview, setFilePreview] = useState<string | null>(null);
+  useReleaseUrl(filePreview);
   const [isCropperOpen, setIsCropperOpen] = useState<boolean>(false);
 
   // Preset Selection
@@ -101,20 +102,25 @@ export default function PassportMakerPage() {
   // Output URLs
   const [singlePhotoUrl, setSinglePhotoUrl] = useState<string | null>(null);
   const [sheetPhotoUrl, setSheetPhotoUrl] = useState<string | null>(null);
+  useReleaseUrl(singlePhotoUrl);
+  useReleaseUrl(sheetPhotoUrl);
+  const settings = JSON.stringify([selectedPreset.id, isCustom, customWidth, customHeight,
+    zoom, rotation, flipX, panX, panY, brightness, contrast, bgColor, drawCutLines, selectedSheetLayout.id]);
+  const [generatedWith, setGeneratedWith] = useState('');
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
 
   const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
   // Handle File Selection
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+  const handleFileChange = ([file]: File[]) => {
     if (!file) return;
     if (!file.type.startsWith('image/')) {
       toast.error('Please upload an image file (JPG, PNG, WebP, HEIC).');
       return;
     }
 
-    setSelectedFile(file);
+    setSinglePhotoUrl(null);
+    setSheetPhotoUrl(null);
     const url = URL.createObjectURL(file);
     setFilePreview(url);
     // Reset studio adjustments
@@ -144,7 +150,6 @@ export default function PassportMakerPage() {
 
     const img = new Image();
     img.crossOrigin = 'anonymous';
-    img.src = filePreview;
 
     img.onload = () => {
       ctx.clearRect(0, 0, targetW, targetH);
@@ -175,6 +180,8 @@ export default function PassportMakerPage() {
       ctx.drawImage(img, -finalW / 2, -finalH / 2, finalW, finalH);
       ctx.restore();
     };
+    img.src = filePreview;
+    return () => { img.onload = null; };
   }, [
     filePreview,
     selectedPreset,
@@ -193,6 +200,7 @@ export default function PassportMakerPage() {
 
   // Handle Save Cropped Image from DocCropperModal
   const handleSaveCrop = (croppedDataUrl: string) => {
+    setGeneratedWith('');
     setFilePreview(croppedDataUrl);
     setIsCropperOpen(false);
     setPanX(0);
@@ -204,6 +212,7 @@ export default function PassportMakerPage() {
   // Generate Passport Photos and Sheet
   const handleGeneratePassport = async () => {
     if (!previewCanvasRef.current) return;
+    setGeneratedWith('');
     setIsGenerating(true);
     toast.info('Generating high-resolution passport photos & print sheet...');
 
@@ -212,9 +221,7 @@ export default function PassportMakerPage() {
       const singleBlob = await new Promise<Blob | null>((resolve) =>
         singleCanvas.toBlob(resolve, 'image/jpeg', 0.95)
       );
-      if (singleBlob) {
-        setSinglePhotoUrl(URL.createObjectURL(singleBlob));
-      }
+      if (!singleBlob) throw new Error('Could not save the portrait');
 
       // Render Print Sheet Canvas
       const sheet = selectedSheetLayout;
@@ -223,42 +230,41 @@ export default function PassportMakerPage() {
       sheetCanvas.height = sheet.sheetH;
       const sheetCtx = sheetCanvas.getContext('2d');
 
-      if (sheetCtx) {
-        sheetCtx.fillStyle = '#FFFFFF';
-        sheetCtx.fillRect(0, 0, sheet.sheetW, sheet.sheetH);
+      if (!sheetCtx) throw new Error('Could not create the sheet');
+      sheetCtx.fillStyle = '#FFFFFF';
+      sheetCtx.fillRect(0, 0, sheet.sheetW, sheet.sheetH);
 
-        const cardW = singleCanvas.width * 0.75;
-        const cardH = singleCanvas.height * 0.75;
-        const totalW = sheet.cols * cardW + (sheet.cols - 1) * 30;
-        const totalH = sheet.rows * cardH + (sheet.rows - 1) * 30;
-        const startX = (sheet.sheetW - totalW) / 2;
-        const startY = (sheet.sheetH - totalH) / 2;
+      const cardW = singleCanvas.width * 0.75;
+      const cardH = singleCanvas.height * 0.75;
+      const totalW = sheet.cols * cardW + (sheet.cols - 1) * 30;
+      const totalH = sheet.rows * cardH + (sheet.rows - 1) * 30;
+      const startX = (sheet.sheetW - totalW) / 2;
+      const startY = (sheet.sheetH - totalH) / 2;
 
-        for (let r = 0; r < sheet.rows; r++) {
-          for (let c = 0; c < sheet.cols; c++) {
-            const posX = startX + c * (cardW + 30);
-            const posY = startY + r * (cardH + 30);
+      for (let r = 0; r < sheet.rows; r++) {
+        for (let c = 0; c < sheet.cols; c++) {
+          const posX = startX + c * (cardW + 30);
+          const posY = startY + r * (cardH + 30);
 
-            sheetCtx.drawImage(singleCanvas, posX, posY, cardW, cardH);
+          sheetCtx.drawImage(singleCanvas, posX, posY, cardW, cardH);
 
-            if (drawCutLines) {
-              sheetCtx.strokeStyle = '#D1D5DB';
-              sheetCtx.lineWidth = 2;
-              sheetCtx.setLineDash([6, 6]);
-              sheetCtx.strokeRect(posX, posY, cardW, cardH);
-              sheetCtx.setLineDash([]);
-            }
+          if (drawCutLines) {
+            sheetCtx.strokeStyle = '#D1D5DB';
+            sheetCtx.lineWidth = 2;
+            sheetCtx.setLineDash([6, 6]);
+            sheetCtx.strokeRect(posX, posY, cardW, cardH);
+            sheetCtx.setLineDash([]);
           }
-        }
-
-        const sheetBlob = await new Promise<Blob | null>((resolve) =>
-          sheetCanvas.toBlob(resolve, 'image/jpeg', 0.95)
-        );
-        if (sheetBlob) {
-          setSheetPhotoUrl(URL.createObjectURL(sheetBlob));
         }
       }
 
+      const sheetBlob = await new Promise<Blob | null>((resolve) =>
+        sheetCanvas.toBlob(resolve, 'image/jpeg', 0.95)
+      );
+      if (!sheetBlob) throw new Error('Could not save the sheet');
+      setSinglePhotoUrl(URL.createObjectURL(singleBlob));
+      setSheetPhotoUrl(URL.createObjectURL(sheetBlob));
+      setGeneratedWith(settings);
       toast.success('Passport photos & printable sheet generated!');
     } catch {
       toast.error('Failed to generate passport photo sheet.');
@@ -270,9 +276,8 @@ export default function PassportMakerPage() {
   return (
     <ToolLayout
       slug="/image/passport-maker"
-      title="Passport & Visa Photo Maker (US, Schengen, UK, India, Canada)"
-      subtitle="Studio-grade biometric passport photo creator with interactive cropping, face alignment nudging, background color changer, and multi-photo A4/4x6 print sheet generator."
-      badgeText="Biometric Passport Studio"
+      title="Passport and visa photo maker"
+      subtitle="Crop a portrait to a preset size. Save one photo or arrange multiple copies on a print sheet."
     >
       {/* Doc Cropper Modal with Biometric Face Guide */}
       {filePreview && (
@@ -287,25 +292,7 @@ export default function PassportMakerPage() {
 
       <div className="max-w-5xl mx-auto space-y-8 pb-24 md:pb-6">
         {!filePreview ? (
-          <div className="p-8 sm:p-14 border border-[#e6e3dd] hover:border-[#353431] rounded-[14px] bg-[#faf9f7] hover:bg-[#faf9f7] transition-all text-center space-y-4 shadow-2xs">
-            <div className="w-16 h-16 rounded-[12px] bg-[#1e1d1c] text-white flex items-center justify-center mx-auto shadow-md">
-              <UserCheck className="w-8 h-8" />
-            </div>
-            <div>
-              <h3 className="text-xl font-black text-[#242322] tracking-tight">
-                Upload Front-Facing Portrait Photo
-              </h3>
-              <p className="text-xs text-[#474542] mt-1 max-w-md mx-auto font-medium">
-                Upload a clear portrait photo taken against a plain wall. Works with smartphone photos, camera rolls, and digital portraits.
-              </p>
-            </div>
-
-            <label className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[12px] bg-[#1e1d1c] hover:bg-[#141413] text-white font-extrabold text-sm shadow-md active:scale-95 transition-all cursor-pointer">
-              <Upload className="w-4 h-4" />
-              <span>Select Portrait Photo</span>
-              <input type="file" accept="image/*" onChange={handleFileChange} className="hidden" />
-            </label>
-          </div>
+          <FilePicker kind="image" onFiles={handleFileChange} />
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Live Interactive Studio Canvas (Left Column) */}
@@ -322,10 +309,7 @@ export default function PassportMakerPage() {
                     >
                       <Crop className="w-3.5 h-3.5 text-[#b8322c]" /> Crop Photo
                     </button>
-                    <label className="text-[11px] font-bold text-[#5c5955] hover:text-[#242322] cursor-pointer">
-                      Change
-                      <input type="file" accept="image/*" onChange={handleFileChange} className="hidden" />
-                    </label>
+                    <FilePicker kind="image" onFiles={handleFileChange} disabled={isGenerating} compact />
                   </div>
                 </div>
 
@@ -712,7 +696,7 @@ export default function PassportMakerPage() {
         )}
 
         {/* Results & Download Cards */}
-        {singlePhotoUrl && sheetPhotoUrl && (
+        {generatedWith === settings && singlePhotoUrl && sheetPhotoUrl && (
           <div className="space-y-6 pt-6 border-t border-[#e6e3dd] animate-in fade-in duration-300">
             <h3 className="text-lg font-black text-[#242322] text-center">🎉 Passport Photos & Print Sheet Ready</h3>
 
@@ -735,7 +719,7 @@ export default function PassportMakerPage() {
                       triggerBrowserDownload(singlePhotoUrl, `passport-single-${selectedPreset.id}.jpg`);
                     }
                   }}
-                  className="w-full py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
+                  className="fz-action w-full py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   <span>Download Single Biometric Photo</span>
@@ -761,7 +745,7 @@ export default function PassportMakerPage() {
                       triggerBrowserDownload(sheetPhotoUrl, `passport-sheet-${selectedSheetLayout.id}.jpg`);
                     }
                   }}
-                  className="w-full py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
+                  className="fz-action w-full py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   <span>Download Multi-Photo Print Sheet</span>
@@ -774,7 +758,7 @@ export default function PassportMakerPage() {
 
       {/* Floating Mobile Action Navbar for Mobile */}
       {filePreview && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[94vw] max-w-lg bg-white/90 backdrop-blur-xl border border-[#e6e3dd] shadow-2xl rounded-[14px] p-2.5 flex items-center justify-between gap-2 md:hidden text-[#242322]">
+        <div className="fz-floating-tools fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[94vw] max-w-lg bg-white/90 backdrop-blur-xl border border-[#e6e3dd] shadow-2xl rounded-[14px] p-2.5 flex items-center justify-between gap-2 md:hidden text-[#242322]">
           <button
             onClick={() => setIsCropperOpen(true)}
             className="px-3.5 py-2 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#b8322c] font-extrabold text-xs flex items-center gap-1.5 shrink-0 cursor-pointer"
@@ -798,7 +782,7 @@ export default function PassportMakerPage() {
           <button
             onClick={handleGeneratePassport}
             disabled={isGenerating}
-            className="px-3.5 py-2 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-xs flex items-center gap-1.5 shrink-0 shadow-md cursor-pointer"
+            className="fz-action px-3.5 py-2 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-xs flex items-center gap-1.5 shrink-0 shadow-md cursor-pointer"
           >
             {isGenerating ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-[#d6d3ce]" />}
             <span>Generate</span>

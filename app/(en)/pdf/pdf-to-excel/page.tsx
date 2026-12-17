@@ -1,5 +1,7 @@
 'use client';
 
+import { useReleaseUrl } from '@/lib/use-release-url';
+import { DownloadActions } from '@/components/DownloadActions';
 import { useState } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import { FileUploader, FileItem } from '@/components/FileUploader';
@@ -7,12 +9,9 @@ import { convertPdfToExcel, PdfToExcelResult, PdfToExcelOptions } from '@/lib/pd
 import { renderPDFPagesToImages } from '@/lib/pdf-engine';
 import { PDFPageGridList } from '@/components/PDFPageGridList';
 import { FileReadyModal } from '@/components/FileReadyModal';
-import { triggerBrowserDownload } from '@/lib/download-helper';
 import {
   FileSpreadsheet,
-  Download,
   Sliders,
-  Sparkles,
   CheckCircle2,
   Copy,
   Check,
@@ -22,12 +21,8 @@ import {
   DollarSign,
   Eye,
   RefreshCw,
-  Info,
-  ShieldCheck,
   ChevronDown,
   ChevronUp,
-  FileCode,
-  FileText,
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -38,6 +33,7 @@ export default function PdfToExcelPage() {
   const [progressMsg, setProgressMsg] = useState('');
   const [result, setResult] = useState<PdfToExcelResult | null>(null);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  useReleaseUrl(downloadUrl);
   const [activePreviewSheet, setActivePreviewSheet] = useState(0);
   const [copied, setCopied] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -60,11 +56,8 @@ export default function PdfToExcelPage() {
     setFiles(selected);
     setResult(null);
     setDownloadUrl(null);
-
-    if (selected.length === 0) {
-      setThumbnails([]);
-      return;
-    }
+    setThumbnails([]);
+    if (!selected.length) return;
 
     setIsLoadingPages(true);
     try {
@@ -172,20 +165,18 @@ export default function PdfToExcelPage() {
   return (
     <ToolLayout
       slug="/pdf/pdf-to-excel"
-      title="PDF to Excel Converter Online — High Accuracy (XLSX, CSV)"
-      subtitle="Extract tables from PDF to editable Microsoft Excel (.xlsx), CSV, and TSV spreadsheets with highest accuracy. 100% private in-browser WebAssembly."
-      badgeText="High-Precision Table Extractor"
+      title="PDF to Excel converter"
+      subtitle="Extract tables from a PDF, review the results and export an Excel or CSV file."
     >
       <div className="space-y-6">
         {/* File Uploader */}
         <FileUploader
-          accept="application/pdf,.pdf"
+          kind="pdf"
           multiple={false}
           files={files}
+          isProcessing={isProcessing || isLoadingPages}
           onFilesSelected={handleFileSelect}
           onRemoveFile={handleReset}
-          title="Upload PDF document to convert to Excel"
-          subtitle="Drag & drop any bank statement, invoice, report, or data table (PDF)"
         />
 
         {/* Thumbnail Preview if available */}
@@ -484,7 +475,7 @@ export default function PdfToExcelPage() {
                     <button
                       type="button"
                       onClick={() => handleConvert()}
-                      className="flex-1 py-4 px-6 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-black text-sm shadow-lg active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="fz-action flex-1 py-4 px-6 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-black text-sm shadow-lg active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <FileSpreadsheet className="w-5 h-5" />
                       <span>Convert PDF to {exportFormat.toUpperCase()}</span>
@@ -537,14 +528,7 @@ export default function PdfToExcelPage() {
                       {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-[#474542]" />}
                       <span>{copied ? 'Copied Table!' : 'Copy to Clipboard'}</span>
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => triggerBrowserDownload(result.blob, result.fileName)}
-                      className="flex-1 sm:flex-initial py-2.5 px-5 rounded-xl bg-[#242322] hover:bg-[#141413] text-white text-xs font-black flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer whitespace-nowrap active:scale-95"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>Download {exportFormat.toUpperCase()}</span>
-                    </button>
+                    <DownloadActions source={result.blob} fileName={result.fileName} />
                   </div>
                 </div>
 
@@ -649,72 +633,6 @@ export default function PdfToExcelPage() {
             )}
           </div>
         )}
-
-        {/* Competitor Comparison Section */}
-        <div className="p-6 sm:p-8 rounded-[14px] bg-white border border-[#e6e3dd] shadow-sm space-y-4">
-          <div className="space-y-1">
-            <span className="text-[10px] bg-emerald-100 text-[#15803d] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-              Engine Benchmark
-            </span>
-            <h3 className="text-lg sm:text-xl font-black text-[#242322]">
-              Why FileZenith Beats Other PDF to Excel Converters
-            </h3>
-            <p className="text-xs sm:text-sm text-[#474542] font-medium">
-              See how our client-side WebAssembly table extractor compares against standard cloud upload tools.
-            </p>
-          </div>
-
-          <div className="overflow-x-auto rounded-[12px] border border-[#e6e3dd]">
-            <table className="w-full text-left text-xs border-collapse">
-              <thead>
-                <tr className="bg-[#1e1d1c] text-white font-black">
-                  <th className="p-3 sm:p-4">Feature & Capability</th>
-                  <th className="p-3 sm:p-4 text-emerald-400">FileZenith Wasm</th>
-                  <th className="p-3 sm:p-4 text-[#d6d3ce]">Smallpdf / iLovePDF</th>
-                  <th className="p-3 sm:p-4 text-[#d6d3ce]">Adobe Acrobat Online</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#e6e3dd] font-medium text-[#474542]">
-                <tr className="hover:bg-[#faf9f7]">
-                  <td className="p-3 sm:p-4 font-bold text-[#242322]">Data Privacy</td>
-                  <td className="p-3 sm:p-4 text-[#15803d] font-bold bg-[#f0fdf4]">100% In-Browser (0 Uploads)</td>
-                  <td className="p-3 sm:p-4 text-rose-600">Uploaded to Cloud Servers</td>
-                  <td className="p-3 sm:p-4 text-rose-600">Uploaded to Cloud Servers</td>
-                </tr>
-                <tr className="hover:bg-[#faf9f7]">
-                  <td className="p-3 sm:p-4 font-bold text-[#242322]">File Size & Page Limits</td>
-                  <td className="p-3 sm:p-4 text-[#15803d] font-bold bg-[#f0fdf4]">Unlimited (Device RAM)</td>
-                  <td className="p-3 sm:p-4 text-rose-600">15MB or 2 docs/day</td>
-                  <td className="p-3 sm:p-4 text-rose-600">Limited without sign-in</td>
-                </tr>
-                <tr className="hover:bg-[#faf9f7]">
-                  <td className="p-3 sm:p-4 font-bold text-[#242322]">Stitch Multi-Line Row Wraps</td>
-                  <td className="p-3 sm:p-4 text-[#15803d] font-bold bg-[#f0fdf4]">Included (No orphan rows)</td>
-                  <td className="p-3 sm:p-4 text-[#5c5955]">Splits across random rows</td>
-                  <td className="p-3 sm:p-4 text-[#5c5955]">Inconsistent</td>
-                </tr>
-                <tr className="hover:bg-[#faf9f7]">
-                  <td className="p-3 sm:p-4 font-bold text-[#242322]">Auto-Detect Numbers for Math</td>
-                  <td className="p-3 sm:p-4 text-[#15803d] font-bold bg-[#f0fdf4]">Real Numbers (=SUM works)</td>
-                  <td className="p-3 sm:p-4 text-[#5c5955]">Often text strings</td>
-                  <td className="p-3 sm:p-4 text-[#5c5955]">Partial</td>
-                </tr>
-                <tr className="hover:bg-[#faf9f7]">
-                  <td className="p-3 sm:p-4 font-bold text-[#242322]">Recurring Header Deduplication</td>
-                  <td className="p-3 sm:p-4 text-[#15803d] font-bold bg-[#f0fdf4]">Automatic (Continuous sheet)</td>
-                  <td className="p-3 sm:p-4 text-rose-600">Repeats header every page</td>
-                  <td className="p-3 sm:p-4 text-rose-600">Repeats header every page</td>
-                </tr>
-                <tr className="hover:bg-[#faf9f7]">
-                  <td className="p-3 sm:p-4 font-bold text-[#242322]">Live Preview & Copy to Clipboard</td>
-                  <td className="p-3 sm:p-4 text-[#15803d] font-bold bg-[#f0fdf4]">1-Click Instant Paste</td>
-                  <td className="p-3 sm:p-4 text-rose-600">Must download entire file</td>
-                  <td className="p-3 sm:p-4 text-rose-600">Must sign in to view</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
 
         {/* FileReadyModal */}
         <FileReadyModal

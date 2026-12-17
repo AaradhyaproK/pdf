@@ -1,20 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import {
-  Download,
-  Share2,
-  RefreshCw,
-  X,
-  FileCheck,
-  ShieldCheck,
-  Copy,
-  Check,
-  FileText,
-  ExternalLink,
-} from 'lucide-react';
-import { toast } from 'sonner';
-import { triggerBrowserDownload } from '@/lib/download-helper';
+import { useEffect, useId, useRef } from 'react';
+import { CheckCircle2, RotateCcw, Share2, X } from 'lucide-react';
+import { DownloadActions } from './DownloadActions';
+import { formatBytes } from '@/lib/file-selection';
 
 interface FileReadyModalProps {
   isOpen: boolean;
@@ -30,218 +19,50 @@ interface FileReadyModalProps {
 }
 
 export function FileReadyModal({
-  isOpen,
-  onClose,
-  downloadUrl,
-  fileName,
-  fileSizeKb,
-  previewUrl,
-  fileType = 'pdf',
-  title = 'Your Document is Ready',
-  subtitle = 'Processed entirely in your browser memory with zero cloud uploads.',
-  onReset,
+  isOpen, onClose, downloadUrl, fileName, fileSizeKb, previewUrl,
+  title = 'Your file is ready', subtitle, onReset,
 }: FileReadyModalProps) {
-  const [copied, setCopied] = useState(false);
-
-  // 1. Lock background scrolling when modal is open
+  const ref = useRef<HTMLDialogElement>(null);
+  const heading = useId();
   useEffect(() => {
-    if (isOpen) {
-      const originalOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
-
-      return () => {
-        document.body.style.overflow = originalOverflow;
-      };
-    }
-  }, [isOpen]);
+    const dialog = ref.current;
+    if (!dialog || !isOpen || !downloadUrl) return;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    dialog.showModal();
+    return () => {
+      dialog.close();
+      document.body.style.overflow = overflow;
+    };
+  }, [isOpen, downloadUrl]);
 
   if (!isOpen || !downloadUrl) return null;
-
-  const handleCopyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      toast.success('Tool link copied to clipboard!');
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      toast.error('Failed to copy link.');
-    }
-  };
-
-  const handleShareWhatsApp = () => {
-    const currentToolUrl = typeof window !== 'undefined' ? window.location.href : 'https://www.filezenith.com';
-    const text = `FileZenith browser tool link (${fileType.toUpperCase()}): ${currentToolUrl}`;
-    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
-  };
-
-  // Determine file extension cleanly
-  const ext = fileName.split('.').pop()?.toUpperCase() || fileType.toUpperCase();
-
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#242322]/65 backdrop-blur-md animate-in fade-in duration-200"
-      onClick={onClose}
-    >
-      <div
-        className="relative w-full max-w-[480px] bg-white rounded-[16px] border border-[#e6e3dd] shadow-[0_20px_50px_-15px_rgba(36,35,34,0.18)] overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-200"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Subtle Top Indicator Accent */}
-        <div className="h-1 w-full bg-[#c93b35]" />
-
-        {/* Header Bar */}
-        <div className="flex items-center justify-between px-6 pt-5 pb-3">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f5f4f1] border border-[#e6e3dd] text-[#15803d] text-[11px] font-semibold">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#15803d]" />
-              Processed in Browser
-            </span>
-          </div>
-
-          <button
-            onClick={onClose}
-            className="p-1.5 rounded-full text-[#5c5955] hover:text-[#242322] hover:bg-[#f5f4f1] transition-colors cursor-pointer"
-            aria-label="Close modal"
-          >
-            <X className="w-4 h-4" />
+    <dialog className="fz-ready" ref={ref} aria-labelledby={heading} onCancel={onClose}
+      onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
+      <div>
+        <div className="flex items-center justify-between">
+          <CheckCircle2 size={30} className="text-emerald-600" />
+          <button type="button" className="fz-rename" onClick={onClose} aria-label="Close"><X size={20} /></button>
+        </div>
+        <h2 className="fz-display text-2xl" id={heading}>{title}</h2>
+        {subtitle && <p className="text-sm text-slate-600">{subtitle}</p>}
+        {previewUrl && <div className="fz-ready-preview">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={previewUrl} alt="Output preview" />
+        </div>}
+        <p className="text-sm font-medium">File name {fileSizeKb != null && fileSizeKb > 0 && ' · ' + formatBytes(fileSizeKb * 1024)}</p>
+        <DownloadActions fileName={fileName} source={downloadUrl} showName />
+        <div className="fz-result-actions">
+          {onReset && <button type="button" onClick={() => { onClose(); onReset(); }}>
+            <RotateCcw size={16} />Start over
+          </button>}
+          <button type="button" onClick={() => window.open('https://api.whatsapp.com/send?text=' +
+            encodeURIComponent(window.location.origin + window.location.pathname), '_blank', 'noopener,noreferrer')}>
+            <Share2 size={16} />Share tool on WhatsApp
           </button>
         </div>
-
-        {/* Modal Scrollable Body */}
-        <div className="px-6 pb-6 overflow-y-auto space-y-4">
-          {/* Title & Description */}
-          <div className="space-y-1">
-            <h3 className="fz-display text-lg sm:text-xl text-[#242322]">
-              {title}
-            </h3>
-            <p className="text-xs text-[#5c5955] leading-relaxed">
-              {subtitle}
-            </p>
-          </div>
-
-          {/* Elevated Document / File Preview Showcase */}
-          {previewUrl ? (
-            <div className="space-y-1.5">
-              <div className="rounded-[12px] border border-[#e6e3dd] bg-[#f5f4f1] p-3 sm:p-4 flex items-center justify-center min-h-[180px] max-h-[260px] overflow-hidden">
-                {/* Physical Document Page Representation */}
-                <div className="relative bg-white rounded-[8px] shadow-md border border-[#e6e3dd] max-h-[230px] overflow-hidden flex items-center justify-center p-1">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={previewUrl}
-                    alt="Document Preview"
-                    className="max-h-[220px] w-auto max-w-full object-contain rounded"
-                  />
-                </div>
-              </div>
-            </div>
-          ) : (
-            /* Fallback Document Card */
-            <div className="p-4 rounded-[12px] bg-[#faf9f7] border border-[#e6e3dd] flex items-center gap-3">
-              <div className="w-12 h-12 rounded-[10px] bg-white border border-[#e6e3dd] flex items-center justify-center text-[#242322] shrink-0">
-                <FileText className="w-6 h-6" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="font-semibold text-xs text-[#242322] truncate" title={fileName}>
-                  {fileName}
-                </div>
-                <div className="text-[11px] text-[#5c5955] flex items-center gap-2 mt-0.5">
-                  <span>{ext} Document</span>
-                  {fileSizeKb && (
-                    <>
-                      <span>•</span>
-                      <span className="font-mono">{fileSizeKb} KB</span>
-                    </>
-                  )}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* File Details Bar with Protected Truncation */}
-          <div className="flex items-center justify-between p-3 rounded-[12px] bg-[#faf9f7] border border-[#e6e3dd] gap-3">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-[8px] bg-[#242322] text-white font-semibold text-[11px] flex items-center justify-center shrink-0">
-                {ext}
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="font-semibold text-xs text-[#242322] truncate" title={fileName}>
-                  {fileName}
-                </p>
-                <p className="text-[10px] text-[#5c5955]">
-                  {fileSizeKb ? `${fileSizeKb} KB • ` : ''}Ready to save
-                </p>
-              </div>
-            </div>
-
-            <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-semibold text-[#15803d] bg-[#f5f4f1] border border-[#e6e3dd] px-2 py-0.5 rounded-full">
-              <ShieldCheck className="w-3 h-3 text-[#15803d]" />
-              Local RAM
-            </span>
-          </div>
-
-          <div className="px-3.5 py-2.5 rounded-[10px] bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] text-[#474542] flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#242322] shrink-0" />
-            <p className="leading-tight">
-              <strong className="text-[#242322]">Processed locally in browser memory.</strong> Closing this tab releases temporary buffers.
-            </p>
-          </div>
-
-          <div className="space-y-2 pt-1">
-            <button
-              onClick={() => {
-                if (downloadUrl) {
-                  triggerBrowserDownload(downloadUrl, fileName);
-                  toast.success('Download started.');
-                }
-              }}
-              className="fz-btn-primary w-full py-3.5 px-4 text-sm cursor-pointer"
-            >
-              <Download className="w-4 h-4" />
-              <span>Download {ext} File</span>
-            </button>
-
-            <button
-              onClick={handleShareWhatsApp}
-              className="w-full py-2.5 px-4 rounded-[6px] bg-[#15803d] hover:bg-[#166534] active:scale-[0.99] text-white font-semibold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <Share2 className="w-3.5 h-3.5 text-white" />
-              <span>Share Tool Link on WhatsApp</span>
-            </button>
-
-            {/* Copy Link Utility */}
-            <button
-              onClick={handleCopyLink}
-              className="fz-btn-secondary w-full py-2 px-3 text-xs cursor-pointer"
-            >
-              {copied ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-[#15803d]" />
-                  <span className="text-[#15803d] font-semibold">Link Copied to Clipboard!</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5 text-[#5c5955]" />
-                  <span>Copy Free Tool Link</span>
-                </>
-              )}
-            </button>
-
-            {/* Process Another */}
-            {onReset && (
-              <button
-                onClick={() => {
-                  onClose();
-                  onReset();
-                }}
-                className="w-full py-2 text-xs font-semibold text-[#5c5955] hover:text-[#242322] transition-colors flex items-center justify-center gap-1.5 cursor-pointer mt-1"
-              >
-                <RefreshCw className="w-3 h-3" />
-                <span>Process Another Document</span>
-              </button>
-            )}
-          </div>
-        </div>
       </div>
-    </div>
+    </dialog>
   );
 }

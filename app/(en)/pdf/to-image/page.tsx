@@ -84,17 +84,17 @@ export default function PDFToImagePage() {
   return (
     <ToolLayout
       slug="/pdf/to-image"
-      title="Convert PDF to High-Res JPG/PNG"
-      subtitle="Export PDF pages into crisp, high-resolution PNG or JPG images. Download single images or batch ZIP."
+      title="PDF to JPG or PNG"
+      subtitle="Preview your pages and download each one as an image or save them all in a ZIP."
     >
       <div className="space-y-6">
         <FileUploader
-          accept="application/pdf"
+          kind="pdf"
           multiple={false}
           files={files}
+          isProcessing={isProcessing}
           onFilesSelected={handleFileSelect}
           onRemoveFile={() => void handleFileSelect([])}
-          title="Upload PDF document to convert to images"
         />
 
         {renderedImages.length > 0 && (
@@ -162,7 +162,7 @@ export default function PDFToImagePage() {
               <a
                 href={zipUrl}
                 download="pdf-page-images.zip"
-                className="px-6 py-3 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-bold text-sm shadow-md flex items-center gap-2"
+                className="fz-action px-6 py-3 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-bold text-sm shadow-md flex items-center gap-2"
               >
                 <Download className="w-4 h-4" />
                 <span>Download ZIP Archive</span>

@@ -1,25 +1,13 @@
 'use client';
 
+import { useReleaseUrl } from '@/lib/use-release-url';
+import { DownloadActions } from '@/components/DownloadActions';
 import { useState } from 'react';
 import Link from 'next/link';
 import { ToolLayout } from '@/components/ToolLayout';
 import { FileUploader, FileItem } from '@/components/FileUploader';
 import { convertNumbersToExcel } from '@/lib/apple-engine';
-import {
-  Download,
-  Table,
-  CheckCircle2,
-  Sparkles,
-  RefreshCw,
-  ArrowLeftRight,
-  ShieldCheck,
-  Zap,
-  Lock,
-  Layers,
-  FileSpreadsheet,
-  Laptop,
-  HelpCircle,
-} from 'lucide-react';
+import { CheckCircle2, Sparkles, RefreshCw, Layers, FileSpreadsheet } from 'lucide-react';
 import { toast } from 'sonner';
 
 export default function NumbersToExcelPage() {
@@ -28,6 +16,7 @@ export default function NumbersToExcelPage() {
   const [progressPercent, setProgressPercent] = useState(0);
   const [progressMessage, setProgressMessage] = useState('');
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  useReleaseUrl(downloadUrl);
   const [downloadName, setDownloadName] = useState('converted-spreadsheet.xlsx');
   const [stats, setStats] = useState<{ rowCount: number; sheetCount: number; fileSizeKB?: number } | null>(null);
 
@@ -93,120 +82,19 @@ export default function NumbersToExcelPage() {
   return (
     <ToolLayout
       slug="/utility/numbers-to-excel"
-      title="Numbers to Excel Converter Online"
-      subtitle="Convert Apple Numbers (.numbers) spreadsheets to Microsoft Excel (.xlsx) format directly in your browser. 100% free with zero server uploads."
+      title="Numbers to Excel converter"
+      subtitle="Convert an Apple Numbers spreadsheet into an Excel workbook."
     >
       <div className="space-y-8">
-        {/* Mode & Sister Tool Banner */}
-        <div className="bg-[#f5f4f1] p-1.5 rounded-[12px] flex items-center justify-center max-w-xl mx-auto border border-[#e6e3dd] shadow-2xs">
-          <Link
-            href="/pdf/pdf-to-excel"
-            className="flex-1 py-2.5 px-3 sm:px-4 rounded-xl text-[#474542] hover:text-[#242322] font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 sm:gap-2 group"
-          >
-            <ArrowLeftRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-emerald-600 transition-transform" />
-            <span className="hidden xs:inline">Also: PDF → Excel</span>
-            <span className="xs:hidden">PDF → XLSX</span>
-          </Link>
-
-          <div className="flex-1 py-2.5 px-3 sm:px-4 rounded-xl bg-white text-[#b8322c] font-extrabold text-xs sm:text-sm shadow-xs flex items-center justify-center gap-1.5 sm:gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#242322] animate-pulse"></span>
-            <span>Numbers (.numbers) → Excel (.xlsx)</span>
-          </div>
-        </div>
-
-        {/* Visual Format Flow Hero */}
-        <div className="relative overflow-hidden rounded-[14px] bg-white border border-[#e6e3dd] p-6 sm:p-8 shadow-sm">
-          <div className="absolute top-0 right-0 -mr-16 -mt-16 w-56 h-56 bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 -ml-16 -mb-16 w-56 h-56 bg-emerald-400/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="relative flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6 max-w-2xl mx-auto">
-            {/* Source: Apple Numbers */}
-            <div className="flex items-center gap-3 w-full sm:w-auto p-4 rounded-[12px] bg-white border border-amber-100 shadow-2xs">
-              <div className="w-12 h-12 rounded-xl bg-[#242322] text-white flex items-center justify-center shrink-0 shadow-xs">
-                <Table className="w-6 h-6" />
-              </div>
-              <div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 block">Source Format</span>
-                <h3 className="text-base font-black text-[#242322]">Apple Numbers</h3>
-                <span className="text-xs text-[#5c5955] font-medium">.numbers spreadsheet</span>
-              </div>
-            </div>
-
-            {/* Middle Pipeline Arrow */}
-            <div className="flex flex-col items-center justify-center shrink-0">
-              <div className="p-3 rounded-full bg-[#f0fdf4] text-emerald-600 border border-[#bbf7d0] shadow-2xs">
-                <ArrowLeftRight className="w-5 h-5" />
-              </div>
-              <span className="text-[10px] font-bold text-[#5c5955] mt-1 uppercase tracking-wider">Client Bridge</span>
-            </div>
-
-            {/* Target: Excel */}
-            <div className="flex items-center gap-3 w-full sm:w-auto p-4 rounded-[12px] bg-white border border-[#bbf7d0] shadow-2xs">
-              <div className="w-12 h-12 rounded-xl bg-[#242322] text-white flex items-center justify-center shrink-0 shadow-xs">
-                <FileSpreadsheet className="w-6 h-6" />
-              </div>
-              <div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-[#15803d] block">Target Format</span>
-                <h3 className="text-base font-black text-[#242322]">Microsoft Excel</h3>
-                <span className="text-xs text-[#5c5955] font-medium">.xlsx OpenXML Workbook</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Conversion Trust Badges */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
-          <div className="p-3 sm:p-4 rounded-[12px] bg-white border border-[#e6e3dd] shadow-2xs flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-[#f0fdf4] text-emerald-600 shrink-0">
-              <ShieldCheck className="w-4 h-4" />
-            </div>
-            <div>
-              <h4 className="text-xs font-black text-[#242322]">100% Private</h4>
-              <p className="text-[10px] text-[#5c5955] font-medium">Zero server uploads</p>
-            </div>
-          </div>
-
-          <div className="p-3 sm:p-4 rounded-[12px] bg-white border border-[#e6e3dd] shadow-2xs flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-[#f5f4f1] text-[#b8322c] shrink-0">
-              <Laptop className="w-4 h-4" />
-            </div>
-            <div>
-              <h4 className="text-xs font-black text-[#242322]">Opens on Windows</h4>
-              <p className="text-[10px] text-[#5c5955] font-medium">No iCloud needed</p>
-            </div>
-          </div>
-
-          <div className="p-3 sm:p-4 rounded-[12px] bg-white border border-[#e6e3dd] shadow-2xs flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-amber-50 text-amber-600 shrink-0">
-              <Zap className="w-4 h-4" />
-            </div>
-            <div>
-              <h4 className="text-xs font-black text-[#242322]">Instant Convert</h4>
-              <p className="text-[10px] text-[#5c5955] font-medium">In-browser processing</p>
-            </div>
-          </div>
-
-          <div className="p-3 sm:p-4 rounded-[12px] bg-white border border-[#e6e3dd] shadow-2xs flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-[#f5f4f1] text-[#b8322c] shrink-0">
-              <Lock className="w-4 h-4" />
-            </div>
-            <div>
-              <h4 className="text-xs font-black text-[#242322]">No Login Needed</h4>
-              <p className="text-[10px] text-[#5c5955] font-medium">Direct local export</p>
-            </div>
-          </div>
-        </div>
-
         {/* Uploader Section */}
         <div className="space-y-4">
           <FileUploader
-            accept=".numbers,application/vnd.apple.numbers,application/x-iwork-numbers-sffnumbers,application/zip"
+            kind="numbers"
             multiple={false}
             files={files}
+            isProcessing={isProcessing}
             onFilesSelected={handleFilesChange}
             onRemoveFile={handleReset}
-            title="Upload Apple Numbers (.numbers) spreadsheet to convert to Excel"
-            subtitle="Drag & drop or tap to select .numbers file from your Mac, PC, or phone."
           />
 
           {files.length > 0 && !downloadUrl && (
@@ -214,7 +102,7 @@ export default function NumbersToExcelPage() {
               <button
                 onClick={handleConvert}
                 disabled={isProcessing}
-                className="w-full py-4 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-black text-sm sm:text-base shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="fz-action w-full py-4 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-black text-sm sm:text-base shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {isProcessing ? (
                   <>
@@ -280,14 +168,7 @@ export default function NumbersToExcelPage() {
                   <span className="hidden sm:inline">New File</span>
                 </button>
 
-                <a
-                  href={downloadUrl}
-                  download={downloadName}
-                  className="flex-1 sm:flex-initial px-6 py-3.5 rounded-[12px] bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Download Excel (.xlsx)</span>
-                </a>
+                <DownloadActions source={downloadUrl} fileName={downloadName} />
               </div>
             </div>
           )}
@@ -388,6 +269,7 @@ export default function NumbersToExcelPage() {
           </div>
         </section>
       </div>
+      <Link prefetch={false} className="fz-more mt-4" href="/utility/pages-to-word">Also try Pages to Word</Link>
     </ToolLayout>
   );
 }

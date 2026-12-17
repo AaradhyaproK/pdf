@@ -1,80 +1,11 @@
-'use client';
-
-import { useState } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
-import { FileUploader, FileItem } from '@/components/FileUploader';
-import { compressImageToTargetKB } from '@/lib/image-engine';
-import { toast } from 'sonner';
-import { Download } from 'lucide-react';
+import { ImageTargetStudio } from '@/components/tools/ImageTargetStudio';
 
-export default function CompressImageTo50KBPage() {
-  const [files, setFiles] = useState<FileItem[]>([]);
-  const [isProcessing, setIsProcessing] = useState(false);
-  const [resultFile, setResultFile] = useState<File | null>(null);
-  const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
-
-  const handleCompress = async () => {
-    if (files.length === 0) return;
-    setIsProcessing(true);
-    try {
-      const res = await compressImageToTargetKB(files[0].file, 50);
-      setResultFile(res);
-      setDownloadUrl(URL.createObjectURL(res));
-      toast.success('Image compressed under 50KB!');
-    } catch (err: any) {
-      toast.error('Compression failed.');
-    } finally {
-      setIsProcessing(false);
-    }
-  };
-
+export default function CompressImagePage() {
   return (
-    <ToolLayout
-      slug="/image/compress-to-50kb"
-      title="Compress Image to 50KB Online Free"
-      subtitle="Reduce photo file size under 50KB for passport portals, visa applications, and student forms. 100% Client-Side."
-    >
-      <div className="space-y-6">
-        <FileUploader
-          accept="image/*,application/pdf,.png,.jpg,.jpeg,.webp,.heic,.heif,.gif,.bmp,.svg,.pdf,*"
-          multiple={false}
-          files={files}
-          onFilesSelected={setFiles}
-          onRemoveFile={() => {
-            setFiles([]);
-            setDownloadUrl(null);
-          }}
-          title="Upload image to compress under 50KB"
-          subtitle="Supports all image and document formats without restriction"
-        />
-
-        {files.length > 0 && (
-          <button
-            onClick={handleCompress}
-            disabled={isProcessing}
-            className="w-full py-4 fz-btn-primary text-base"
-          >
-            {isProcessing ? 'Optimizing under 50KB...' : 'Compress to < 50KB'}
-          </button>
-        )}
-
-        {resultFile && downloadUrl && (
-          <div className="p-6 rounded-[14px] bg-[#f0fdf4] border border-[#bbf7d0] text-[#15803d] flex items-center justify-between gap-4">
-            <div>
-              <h4 className="font-bold">Compliant Image Ready!</h4>
-              <p className="text-xs text-[#15803d]">File size: {(resultFile.size / 1024).toFixed(1)} KB</p>
-            </div>
-            <a
-              href={downloadUrl}
-              download="compressed-50kb.jpg"
-              className="px-6 py-3 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-bold text-sm shadow-md flex items-center gap-2"
-            >
-              <Download className="w-4 h-4" />
-              <span>Download Image</span>
-            </a>
-          </div>
-        )}
-      </div>
+    <ToolLayout slug="/image/compress-to-50kb" title="Compress Image to 50 KB"
+      subtitle="Reduce a photo or signature for an upload limit. Compare the original and compressed images before saving.">
+      <ImageTargetStudio target={50} />
     </ToolLayout>
   );
 }
