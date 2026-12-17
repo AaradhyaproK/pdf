@@ -408,124 +408,72 @@ export function CategoryHubPage({
     if (category.slug === 'pdf-tools' || category.slug === 'pdf') {
       return [
         {
-          title: 'Aadhaar Card Print Size Guide (85.6 × 54 mm PVC & A4)',
-          desc: 'ISO CR80 millimeter dimensions, e-Aadhaar password rules, and 100% browser print scaling.',
-          url: '/blog/aadhaar-card-print-size-guide',
+          title: 'JPG to PDF Online Free: Clean A4 Photo & Scan Guide',
+          desc: 'Combine multiple JPG, PNG, WebP, or HEIC images into an A4 PDF under 1MB in your browser.',
+          url: '/blog/jpg-to-pdf-guide',
+          tag: 'JPG to PDF',
+          readTime: '6 min read',
+        },
+        {
+          title: 'Word to Apple Pages: Clean .docx to RTF Workflow',
+          desc: 'Convert Microsoft Word .docx documents into clean Rich Text (.rtf) ready to open and edit in Pages.',
+          url: '/blog/word-to-apple-pages-guide',
+          tag: 'Apple Office',
+          readTime: '5 min read',
+        },
+        {
+          title: 'Passport Size Photo Dimensions & 4x6 Print Guide',
+          desc: 'Crop US 2x2", UK/Schengen 35x45mm, and print multi-up 4x6 or A4 cut sheets at 300 DPI.',
+          url: '/blog/passport-size-photo-maker-guide',
           tag: 'Print Specs',
-          readTime: '7 min read',
-        },
-        {
-          title: 'How to Mask First 8 Digits of Aadhaar Before Sharing KYC',
-          desc: 'Hide the first 8 digits (XXXX-XXXX-1234) offline before printing copies for verification.',
-          url: '/blog/how-to-mask-aadhaar-card-online-offline-protect-privacy',
-          tag: 'KYC Privacy',
           readTime: '6 min read',
-        },
-        {
-          title: 'PAN Card Photo, Signature & Supporting PDF Upload Guide',
-          desc: 'NSDL and UTIITSL 300KB combined PDF rules plus 213×213 px JPEG specs.',
-          url: '/blog/pan-card-photo-and-signature-size-guidelines-2026',
-          tag: 'PAN Form',
-          readTime: '6 min read',
-        },
-        {
-          title: 'SSC Photo & Signature Specifications (20–50KB & 10–20KB)',
-          desc: 'Matching dimensions, background rules, and upload validation across SSC notices.',
-          url: '/blog/ssc-gd-constable-photo-signature-resizer-guide-2026',
-          tag: 'Exam Specs',
-          readTime: '7 min read',
         },
       ];
     } else if (category.slug === 'image-tools' || category.slug === 'image') {
       return [
         {
+          title: 'JPG to PDF Online Free: Multi-Photo A4 Merger Guide',
+          desc: 'Sort camera scans cleanly, apply B&W contrast, and stay under 500KB or 1MB upload limits.',
+          url: '/blog/jpg-to-pdf-guide',
+          tag: 'JPG to PDF',
+          readTime: '6 min read',
+        },
+        {
           title: 'Passport Size Photo Dimensions & Print Grid Guide',
           desc: 'Official 2x2" and 3.5x4.5 cm dimensions, eye-height positioning, and 4x6" grids.',
           url: '/blog/passport-size-photo-maker-guide',
-          tag: 'Biometric Specs',
+          tag: 'Print Specs',
           readTime: '6 min read',
         },
         {
-          title: 'PAN Card Photo (213×213 px) & Signature Guidelines',
-          desc: 'Why NSDL and UTIITSL check JFIF 300 DPI headers alongside under-50KB file weights.',
-          url: '/blog/pan-card-photo-and-signature-size-guidelines-2026',
-          tag: 'PAN Specs',
-          readTime: '6 min read',
-        },
-        {
-          title: 'SSC Photo & Signature Upload Guidelines',
-          desc: 'Keeping 3.5×4.5 cm portraits between 20KB–50KB and cleaning paper signatures under 20KB.',
-          url: '/blog/ssc-gd-constable-photo-signature-resizer-guide-2026',
-          tag: 'Exam Forms',
-          readTime: '7 min read',
-        },
-        {
-          title: 'IBPS & SBI PO Photo, Signature & Declaration Specs',
-          desc: '200×230 px portrait, 10–20KB signature, 240×240 px thumb, and handwritten declaration limits.',
-          url: '/blog/ibps-sbi-po-photo-signature-guidelines',
-          tag: 'Banking Exam',
-          readTime: '6 min read',
-        },
-      ];
-    } else if (category.slug.includes('csc') || category.slug.includes('cafe')) {
-      return [
-        {
-          title: 'PAN Card Photo & Signature Size Guidelines',
-          desc: 'Official NSDL & UTIITSL 213×213 px photo, 300 DPI, and 444×205 px signature limits.',
-          url: '/blog/pan-card-photo-and-signature-size-guidelines-2026',
-          tag: 'PAN Card',
-          readTime: '6 min read',
-        },
-        {
-          title: 'Aadhaar Card Print Size Guide (PVC & A4)',
-          desc: 'ISO 85.60 × 53.98 mm sizing, Chrome 100% scale fix, and 65×95 mm pouch fit.',
-          url: '/blog/aadhaar-card-print-size-guide',
-          tag: 'Aadhaar Print',
-          readTime: '7 min read',
-        },
-        {
-          title: 'How to Mask First 8 Aadhaar Digits for Offline KYC',
-          desc: 'Keep customer Aadhaar copies safe with masked digits before verification printing.',
-          url: '/blog/how-to-mask-aadhaar-card-online-offline-protect-privacy',
-          tag: 'KYC Safety',
-          readTime: '6 min read',
-        },
-        {
-          title: 'Passport Size Photo Maker Guide',
-          desc: 'Standard 3.5×4.5 cm and 2×2" photo specs with multi-up print sheet layouts.',
-          url: '/blog/passport-size-photo-maker-guide',
-          tag: 'Passport Photo',
-          readTime: '6 min read',
+          title: 'Word to Apple Pages: Editing .docx Files on macOS',
+          desc: 'Bring Windows .docx reports into Apple Pages via clean browser-side RTF conversion.',
+          url: '/blog/word-to-apple-pages-guide',
+          tag: 'Cross-Platform',
+          readTime: '5 min read',
         },
       ];
     } else {
       return [
         {
-          title: 'SSC Photo & Signature Formatting Guide',
-          desc: 'Exact 20–50KB photo rules, live webcam notes, and 10–20KB signature cleanup.',
-          url: '/blog/ssc-gd-constable-photo-signature-resizer-guide-2026',
-          tag: 'SSC Exams',
-          readTime: '7 min read',
+          title: 'Word to Apple Pages: Honest .docx Conversion Guide',
+          desc: 'Why clean Rich Text (.rtf) opens natively inside Apple Pages without broken proprietary styling.',
+          url: '/blog/word-to-apple-pages-guide',
+          tag: 'Apple iWork',
+          readTime: '5 min read',
         },
         {
-          title: 'RRB NTPC & Group D Photo & Signature Guidelines',
-          desc: 'Avoid 30KB lower-bound rejection errors across Indian Railways CEN recruitment forms.',
-          url: '/blog/rrb-ntpc-photo-signature-guidelines-2026',
-          tag: 'Railways',
-          readTime: '7 min read',
-        },
-        {
-          title: 'IBPS & SBI Banking Exam Document Sizing',
-          desc: '200×230 px photos, 10–20KB signatures, left thumb prints, and handwritten declarations.',
-          url: '/blog/ibps-sbi-po-photo-signature-guidelines',
-          tag: 'Banking',
+          title: 'JPG to PDF Online Free: Clean A4 Document Assembly',
+          desc: 'Assemble JPG receipts and scanned contracts into crisp A4 PDFs without cloud storage.',
+          url: '/blog/jpg-to-pdf-guide',
+          tag: 'Document PDF',
           readTime: '6 min read',
         },
         {
-          title: 'NTA JEE Main & CUET Photo Requirements',
-          desc: '80% face coverage framing, visible ears, white background, and 4–30KB signatures.',
-          url: '/blog/jee-main-cuet-photo-signature-requirements',
-          tag: 'NTA Exams',
+          title: 'Passport Size Photo Maker & Print Layout Guide',
+          desc: 'Prepare 2x2" and 35x45mm print sheets for local photo kiosks and A4 home printers.',
+          url: '/blog/passport-size-photo-maker-guide',
+          tag: 'Print Studio',
           readTime: '6 min read',
         },
       ];
@@ -579,10 +527,8 @@ export function CategoryHubPage({
 
   const hubBgImage = useMemo(() => {
     const s = category.slug.toLowerCase();
-    if (s.includes('csc') || s.includes('cyber') || s.includes('cafe')) return '/bg-csc.webp';
     if (s.includes('pdf')) return '/bg-pdf.webp';
     if (s.includes('image')) return '/bg-image.webp';
-    if (s.includes('social')) return '/bg-social.webp';
     if (s.includes('utility') || s.includes('calc') || s.includes('tool')) return '/bg-utility.webp';
     return '/bging.webp';
   }, [category.slug]);

@@ -147,7 +147,7 @@ export default function CompressPDFTo100KBPage() {
             />
             <div className="flex justify-between text-[11px] font-mono text-[#5c5955]">
               <span>25 KB (Extreme)</span>
-              <span>100 KB (Recommended for Sarkari Portals)</span>
+              <span>100 KB (Strict Upload Limit Target)</span>
               <span>300 KB</span>
             </div>
           </div>

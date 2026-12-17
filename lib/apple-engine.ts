@@ -111,53 +111,167 @@ export async function convertPagesToDocx(
   };
 }
 
+function decodeHtmlEntities(input: string): string {
+  return input
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'");
+}
+
+function escapeRtfText(text: string): string {
+  let out = '';
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const code = text.charCodeAt(i);
+    if (ch === '\\' || ch === '{' || ch === '}') {
+      out += `\\${ch}`;
+    } else if (code > 127) {
+      // RTF signed 16-bit unicode escape with ASCII fallback '?'
+      const signed = code > 32767 ? code - 65536 : code;
+      out += `\\u${signed}?`;
+    } else {
+      out += ch;
+    }
+  }
+  return out;
+}
+
+function htmlToRtfBody(html: string): string {
+  // Normalize HTML blocks from Mammoth into deterministic Apple Pages-compatible RTF paragraphs.
+  const blockHtml = html
+    .replace(/<\/h([1-6])>/gi, '\n')
+    .replace(/<h1[^>]*>/gi, '\n@@H1@@')
+    .replace(/<h2[^>]*>/gi, '\n@@H2@@')
+    .replace(/<h[3-6][^>]*>/gi, '\n@@H3@@')
+    .replace(/<li[^>]*>/gi, '\n@@LI@@')
+    .replace(/<\/(p|li|tr|div|blockquote)>/gi, '\n')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<(strong|b)[^>]*>/gi, '@@B_ON@@')
+    .replace(/<\/(strong|b)>/gi, '@@B_OFF@@')
+    .replace(/<(em|i)[^>]*>/gi, '@@I_ON@@')
+    .replace(/<\/(em|i)>/gi, '@@I_OFF@@')
+    .replace(/<[^>]+>/g, '');
+
+  const lines = blockHtml
+    .split('\n')
+    .map((line) => decodeHtmlEntities(line).replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+
+  if (lines.length === 0) {
+    return '\\pard\\sa160\\sl276\\slmult1\\f0\\fs22 (Empty document)\\par\n';
+  }
+
+  return lines
+    .map((raw) => {
+      let prefix = '\\pard\\sa160\\sl276\\slmult1\\f0\\fs22 ';
+      let clean = raw;
+      if (clean.startsWith('@@H1@@')) {
+        clean = clean.slice(6);
+        prefix = '\\pard\\sb240\\sa140\\f0\\b\\fs36 ';
+      } else if (clean.startsWith('@@H2@@')) {
+        clean = clean.slice(6);
+        prefix = '\\pard\\sb200\\sa120\\f0\\b\\fs28 ';
+      } else if (clean.startsWith('@@H3@@')) {
+        clean = clean.slice(6);
+        prefix = '\\pard\\sb160\\sa100\\f0\\b\\fs24 ';
+      } else if (clean.startsWith('@@LI@@')) {
+        clean = `\\bullet  ${clean.slice(6)}`;
+        prefix = '\\pard\\li360\\sa100\\sl260\\slmult1\\f0\\fs22 ';
+      }
+
+      const body = escapeRtfText(clean)
+        .replace(/@@B_ON@@/g, '{\\b ')
+        .replace(/@@B_OFF@@/g, '}')
+        .replace(/@@I_ON@@/g, '{\\i ')
+        .replace(/@@I_OFF@@/g, '}');
+
+      const suffix = prefix.includes('\\b\\fs') ? '\\b0' : '';
+      return `${prefix}${body}${suffix}\\par`;
+    })
+    .join('\n');
+}
+
 /**
- * Converts a Microsoft Word (.docx) file into an Apple Pages (.pages) document package.
- * Generates an Apple Pages container containing QuickLook/Preview.pdf and document metadata.
+ * Converts a Microsoft Word (.docx) document into clean Apple Pages-compatible
+ * Rich Text Format (.rtf) or stripped normalized .docx entirely in browser RAM.
  */
-export async function convertWordToPages(
+export async function convertWordToPagesCompat(
   file: File,
+  outputMode: 'rtf' | 'docx' = 'rtf',
   onProgress?: (percent: number, message: string) => void
-): Promise<{ blob: Blob; pageCount: number; fileSizeKB: number }> {
-  onProgress?.(15, 'Reading Microsoft Word document...');
+): Promise<{
+  blob: Blob;
+  extension: 'rtf' | 'docx';
+  wordCount: number;
+  pageCount: number;
+  fileSizeKB: number;
+}> {
+  onProgress?.(15, 'Reading Microsoft Word (.docx) content...');
+  const mammoth = await import('mammoth');
   const arrayBuffer = await file.arrayBuffer();
 
-  onProgress?.(35, 'Rendering high-resolution vector preview for Apple Pages...');
-  const pdfResult = await convertDocxToPdf(file, { pageSize: 'A4', margin: 'normal' }, (pct, msg) => {
-    onProgress?.(35 + Math.round(pct * 0.35), msg);
-  });
+  onProgress?.(45, 'Extracting headings, lists, and text formatting...');
+  const [htmlResult, textResult] = await Promise.all([
+    mammoth.convertToHtml({ arrayBuffer }),
+    mammoth.extractRawText({ arrayBuffer }),
+  ]);
 
-  onProgress?.(75, 'Packaging Apple Pages (.pages) bundle...');
-  const zip = new JSZip();
+  const rawText = textResult.value.trim();
+  const words = rawText ? rawText.split(/\s+/).filter(Boolean).length : 0;
+  const pageCount = Math.max(1, Math.ceil(words / 350));
 
-  // 1. Add QuickLook Preview PDF so Pages and macOS/iOS Finder render immediately
-  zip.file('QuickLook/Preview.pdf', pdfResult.pdfBytes);
+  if (outputMode === 'docx') {
+    onProgress?.(75, 'Rebuilding stripped clean DOCX for Apple Pages import...');
+    const { Document, Paragraph, TextRun, Packer } = await import('docx');
+    const paras = rawText
+      .split(/\n\s*\n/)
+      .map((p) => p.trim())
+      .filter(Boolean);
 
-  // 2. Add document metadata & manifest
-  const manifestXml = `<?xml version="1.0" encoding="UTF-8"?>
-<document-metadata xmlns="http://developer.apple.com/namespaces/sfa">
-  <title>${escapeXml(file.name.replace(/\.[^/.]+$/, ''))}</title>
-  <creator>FileZenith Word to Pages Converter</creator>
-  <version>1.0</version>
-</document-metadata>`;
-  zip.file('metadata.xml', manifestXml);
+    const doc = new Document({
+      creator: 'FileZenith Clean DOCX Builder',
+      description: 'Normalized clean DOCX without macros or ActiveX blocks for Apple Pages.',
+      sections: [
+        {
+          properties: {},
+          children: (paras.length > 0 ? paras : ['']).map(
+            (text) =>
+              new Paragraph({
+                spacing: { after: 120, line: 276 },
+                children: [new TextRun({ text, size: 22 })],
+              })
+          ),
+        },
+      ],
+    });
+    const blob = await Packer.toBlob(doc);
+    onProgress?.(100, 'Clean Apple Pages-ready DOCX ready.');
+    return {
+      blob,
+      extension: 'docx',
+      wordCount: words,
+      pageCount,
+      fileSizeKB: Math.max(1, Math.round(blob.size / 1024)),
+    };
+  }
 
-  // 3. Store original docx structure for lossless round-tripping
-  zip.file('source/document.docx', arrayBuffer);
+  onProgress?.(75, 'Compiling Apple Pages-compatible RTF document...');
+  const rtfHeader =
+    '{\\rtf1\\ansi\\ansicpg1252\\deff0{\\fonttbl{\\f0\\fswiss Helvetica;}}\n\\viewkind4\\uc1\n';
+  const rtfBody = htmlToRtfBody(htmlResult.value || rawText);
+  const rtfContent = `${rtfHeader}${rtfBody}\n}`;
 
-  onProgress?.(90, 'Compressing Apple Pages package...');
-  const blob = await zip.generateAsync({
-    type: 'blob',
-    mimeType: 'application/x-iwork-pages-sffpages',
-    compression: 'DEFLATE',
-    compressionOptions: { level: 6 },
-  });
-
-  onProgress?.(100, 'Word to Pages conversion complete!');
+  const blob = new Blob([rtfContent], { type: 'application/rtf' });
+  onProgress?.(100, 'Apple Pages-compatible RTF ready.');
   return {
     blob,
-    pageCount: pdfResult.pageCount,
-    fileSizeKB: Math.round(blob.size / 1024),
+    extension: 'rtf',
+    wordCount: words,
+    pageCount,
+    fileSizeKB: Math.max(1, Math.round(blob.size / 1024)),
   };
 }
 

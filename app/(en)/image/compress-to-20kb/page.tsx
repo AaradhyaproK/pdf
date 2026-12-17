@@ -104,7 +104,7 @@ export default function CompressImageTo20KBPage() {
           </div>
           <div className="p-3.5 rounded-[10px] bg-[#f5f4f1] border border-[#e6e3dd] flex items-center gap-2.5">
             <CheckCircle2 className="w-4 h-4 text-[#b8322c] shrink-0" />
-            <span className="text-xs font-medium text-[#242322]">Govt Exam & SSC / UPSC Ready</span>
+            <span className="text-xs font-medium text-[#242322]">10–20KB Application Ready</span>
           </div>
           <div className="p-3.5 rounded-[10px] bg-[#f5f4f1] border border-[#e6e3dd] flex items-center gap-2.5">
             <Zap className="w-4 h-4 text-amber-600 shrink-0" />

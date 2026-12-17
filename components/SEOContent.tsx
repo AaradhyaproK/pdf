@@ -25,32 +25,32 @@ function getRelatedGuidesAndArticles(slug: string, category: string): ArticleRec
   if (slug.startsWith('/pdf')) {
     return [
       {
-        title: 'Aadhaar Card Print Size Guide (85.6 × 54 mm PVC & A4)',
-        desc: 'Physical CR80 dimensions, e-Aadhaar password format, and 100% print scale rules.',
-        url: '/blog/aadhaar-card-print-size-guide',
-        badge: 'Print Guide',
-        readTime: '7 min read',
-        type: 'blog',
-      },
-      {
-        title: 'How to Mask Aadhaar First 8 Digits for Offline KYC',
-        desc: 'Generate a masked e-Aadhaar copy locally before handing out verification prints.',
-        url: '/blog/how-to-mask-aadhaar-card-online-offline-protect-privacy',
-        badge: 'KYC Privacy',
+        title: 'JPG to PDF Online Free: Multi-Photo A4 Merger Guide',
+        desc: 'Combine camera scans, receipts, and JPG/HEIC photos into a single A4 PDF under 1MB.',
+        url: '/blog/jpg-to-pdf-guide',
+        badge: 'JPG to PDF',
         readTime: '6 min read',
         type: 'blog',
       },
       {
-        title: 'PAN Card Photo & Signature Size Guidelines',
-        desc: 'NSDL and UTIITSL Form 49A photo, signature, and 300KB PDF document rules.',
-        url: '/blog/pan-card-photo-and-signature-size-guidelines-2026',
-        badge: 'PAN Specs',
+        title: 'Word to Apple Pages: Clean .docx Conversion Workflow',
+        desc: 'Prepare Microsoft Word documents for Apple Pages using Rich Text (.rtf) or clean DOCX.',
+        url: '/blog/word-to-apple-pages-guide',
+        badge: 'Apple Office',
+        readTime: '5 min read',
+        type: 'blog',
+      },
+      {
+        title: 'Passport Size Photo Maker & 4x6 Print Grid Guide',
+        desc: 'Standard US 2x2 in and 3.5x4.5 cm print sheet specs across home and kiosk printers.',
+        url: '/blog/passport-size-photo-maker-guide',
+        badge: 'Print Specs',
         readTime: '6 min read',
         type: 'blog',
       },
       {
-        title: 'Combine Marksheets PDF (<500KB)',
-        desc: 'Merge 10th, 12th, and graduation scans onto A4 pages under 500KB.',
+        title: 'Merge & Align Transcripts PDF (<500KB)',
+        desc: 'Combine multi-page academic transcripts and scans onto A4 sheets under 500KB.',
         url: '/pdf/combine-marksheets',
         badge: 'Related Tool',
         readTime: 'Browser Tool',
@@ -59,10 +59,10 @@ function getRelatedGuidesAndArticles(slug: string, category: string): ArticleRec
     ];
   }
 
-  if (slug === '/image/passport-maker' || slug.includes('passport') || slug.includes('pan')) {
+  if (slug === '/image/passport-maker' || slug.includes('passport')) {
     return [
       {
-        title: 'Passport Size Photo Maker Guide (India, US, Schengen)',
+        title: 'Passport Size Photo Maker Guide (US, UK, Schengen & 4x6)',
         desc: 'Dimensions (3.5×4.5 cm, 2×2 in), head height margins, and 4×6" sheet layouts.',
         url: '/blog/passport-size-photo-maker-guide',
         badge: 'Dimensions',
@@ -70,28 +70,28 @@ function getRelatedGuidesAndArticles(slug: string, category: string): ArticleRec
         type: 'blog',
       },
       {
-        title: 'PAN Card Photo & Signature Size Guidelines',
-        desc: 'NSDL and UTIITSL 213×213 px @ 300 DPI and 444×205 px signature limits.',
-        url: '/blog/pan-card-photo-and-signature-size-guidelines-2026',
-        badge: 'PAN Form 49A',
+        title: 'JPG to PDF Online Free: Clean Document & Photo Assembly',
+        desc: 'Turn resized photos and identity scans into compact single- or multi-page A4 PDFs.',
+        url: '/blog/jpg-to-pdf-guide',
+        badge: 'JPG to PDF',
         readTime: '6 min read',
         type: 'blog',
       },
       {
-        title: 'SSC Photo & Signature Formatting Guide',
-        desc: '3.5×4.5 cm portrait bounds (20–50KB) and white-paper signature prep.',
-        url: '/blog/ssc-gd-constable-photo-signature-resizer-guide-2026',
-        badge: 'Exam Guide',
-        readTime: '7 min read',
-        type: 'blog',
+        title: 'Compress Image to 50KB Online',
+        desc: 'Target strict 20–50KB baseline JPEG weight limits cleanly in browser RAM.',
+        url: '/image/compress-to-50kb',
+        badge: 'Related Tool',
+        readTime: 'Browser Tool',
+        type: 'preset',
       },
       {
-        title: 'RRB NTPC Photo & Signature Guidelines',
-        desc: 'Avoiding under-30KB upload rejections on Indian Railways CEN forms.',
-        url: '/blog/rrb-ntpc-photo-signature-guidelines-2026',
-        badge: 'RRB Specs',
-        readTime: '7 min read',
-        type: 'blog',
+        title: 'Online Signature Maker',
+        desc: 'Draw crisp transparent PNG or solid-white signatures without scanning software.',
+        url: '/tools/online-signature-maker',
+        badge: 'Signatures',
+        readTime: 'Browser Tool',
+        type: 'preset',
       },
     ];
   }
@@ -99,55 +99,55 @@ function getRelatedGuidesAndArticles(slug: string, category: string): ArticleRec
   if (category === 'image') {
     return [
       {
+        title: 'JPG to PDF Online Free: A4 Margins, Orientation & Compression',
+        desc: 'Combine JPG, PNG, WebP, and HEIC images into ordered PDFs under 1MB without uploads.',
+        url: '/blog/jpg-to-pdf-guide',
+        badge: 'JPG to PDF',
+        readTime: '6 min read',
+        type: 'blog',
+      },
+      {
         title: 'Passport Photo Dimensions & Print Grid Guide',
-        desc: 'Standard 3.5×4.5 cm and 2×2" photo specs across visa and recruitment forms.',
+        desc: 'Standard 3.5×4.5 cm and 2×2" photo specs across visa and passport forms.',
         url: '/blog/passport-size-photo-maker-guide',
         badge: 'Passport Guide',
         readTime: '6 min read',
         type: 'blog',
       },
       {
-        title: 'IBPS & SBI PO Photo, Signature & Declaration Specs',
-        desc: '200×230 px portrait, 10–20KB signature, thumb impression, and 800×400 declaration rules.',
-        url: '/blog/ibps-sbi-po-photo-signature-guidelines',
-        badge: 'Banking Exam',
-        readTime: '6 min read',
+        title: 'Word to Apple Pages Workflow Guide',
+        desc: 'Bring Windows .docx documents smoothly into Apple Pages using clean RTF.',
+        url: '/blog/word-to-apple-pages-guide',
+        badge: 'Apple Pages',
+        readTime: '5 min read',
         type: 'blog',
       },
       {
-        title: 'JEE Main & CUET Photo and Signature Requirements',
-        desc: 'NTA 80% face coverage rules, white background notes, and signature KB brackets.',
-        url: '/blog/jee-main-cuet-photo-signature-requirements',
-        badge: 'NTA Specs',
-        readTime: '6 min read',
-        type: 'blog',
-      },
-      {
-        title: 'PAN Card 213×213 px & 300 DPI Rules',
-        desc: 'JPEG pixel sizing and binary JFIF 300 DPI header requirements for Form 49A.',
-        url: '/blog/pan-card-photo-and-signature-size-guidelines-2026',
-        badge: 'PAN Specs',
-        readTime: '6 min read',
-        type: 'blog',
+        title: 'EXIF & GPS Metadata Remover',
+        desc: 'Inspect and wipe hidden GPS tags from smartphone photos before sharing.',
+        url: '/utility/metadata-remover',
+        badge: 'Privacy Tool',
+        readTime: 'Browser Tool',
+        type: 'preset',
       },
     ];
   }
 
   return [
     {
-      title: 'Aadhaar Card Print Size Guide (A4 & PVC)',
-      desc: 'Physical CR80 dimensions and actual-size 100% browser printing settings.',
-      url: '/blog/aadhaar-card-print-size-guide',
-      badge: 'Print Guide',
-      readTime: '7 min read',
+      title: 'Word to Apple Pages: Clean .docx to RTF Conversion Guide',
+      desc: 'Open Word documents inside macOS and iPad Pages reliably without broken layouts.',
+      url: '/blog/word-to-apple-pages-guide',
+      badge: 'Apple Pages',
+      readTime: '5 min read',
       type: 'blog',
     },
     {
-      title: 'SSC Photo & Signature Formatting Guide',
-      desc: 'Age cutoff awareness alongside 20–50KB photo and 10–20KB signature bounds.',
-      url: '/blog/ssc-gd-constable-photo-signature-resizer-guide-2026',
-      badge: 'Exam Specs',
-      readTime: '7 min read',
+      title: 'JPG to PDF Online Free: Clean Scan & Photo Merger',
+      desc: 'Merge photos, receipts, and iPhone HEIC files into compact A4 PDFs locally.',
+      url: '/blog/jpg-to-pdf-guide',
+      badge: 'JPG to PDF',
+      readTime: '6 min read',
       type: 'blog',
     },
     {
@@ -284,11 +284,13 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
       : 'file';
 
   const isIWorkOfficeTool = [
+    '/utility/word-to-pages',
     '/utility/numbers-to-excel',
     '/utility/pages-to-word',
   ].includes(slug);
 
   const iWorkOfficeCluster = [
+    { name: 'Word to Apple Pages Converter', slug: '/utility/word-to-pages', desc: 'Convert Microsoft Word .docx into Apple Pages-ready Rich Text (.rtf) or clean DOCX.' },
     { name: 'Numbers to Excel Converter', slug: '/utility/numbers-to-excel', desc: 'Convert Apple Numbers spreadsheets to Microsoft Excel XLSX or CSV.' },
     { name: 'Pages to Word Converter', slug: '/utility/pages-to-word', desc: 'Convert Apple Pages files to editable Microsoft Word DOCX.' },
   ];
@@ -305,7 +307,7 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
     ? [
         { name: 'Compress PDF (Custom Target)', slug: '/pdf/compress', desc: 'Choose custom 300KB, 500KB, or 1MB PDF targets.' },
         { name: 'Compress PDF to 100KB', slug: '/pdf/compress-to-100kb', desc: 'High compression for strict 100KB certificate uploads.' },
-        { name: 'Compress PDF to 200KB', slug: '/pdf/compress-to-200kb', desc: 'Balanced 200KB target for admission and exam portals.' },
+        { name: 'Compress PDF to 200KB', slug: '/pdf/compress-to-200kb', desc: 'Balanced 200KB target for admission and upload limits.' },
         { name: 'Merge PDF Files', slug: '/pdf/merge', desc: 'Combine multiple PDF documents into one.' },
         { name: 'Split PDF Pages', slug: '/pdf/split', desc: 'Extract specific pages into smaller files.' },
         { name: 'PDF to JPG / PNG', slug: '/pdf/to-image', desc: 'Export PDF pages as image files.' },
@@ -325,23 +327,24 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
     ? [
         { name: 'Compress Image to 20KB', slug: '/image/compress-to-20kb', desc: 'Shrink photos & scans strictly below 20KB.' },
         { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', desc: 'Resize passport photos under 50KB.' },
-        { name: 'SSC Photo Resizer', slug: '/tools/ssc-photo-resizer', desc: 'Resize photos for SSC exam portals.' },
-        { name: 'PAN Card Photo Resizer', slug: '/tools/pan-card-photo-resizer', desc: '213×213 px & 444×205 px PAN photo/signature presets.' },
         { name: 'Passport Photo Maker', slug: '/image/passport-maker', desc: 'Crop passport photos cleanly in your browser.' },
+        { name: 'Edit & Sign PDF', slug: '/pdf/edit', desc: 'Place transparent signatures onto PDF pages locally.' },
+        { name: 'Background Remover', slug: '/image/remove-background', desc: 'Isolate portraits onto clean solid white or transparent backgrounds.' },
       ].filter((t) => t.slug !== slug)
     : tool.category === 'image'
     ? [
+        { name: 'JPG to PDF Converter', slug: '/image/pics-to-pdf', desc: 'Convert JPG to PDF free online in custom order.' },
         { name: 'Compress Image to 20KB', slug: '/image/compress-to-20kb', desc: 'Shrink signature & photo scans under 20KB.' },
         { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', desc: 'Shrink photo under 50KB for online forms.' },
         { name: 'Convert PNG to JPG Online', slug: '/image/png-to-jpg', desc: 'Convert PNG images to JPG with custom white fill.' },
-        { name: 'Turn Pics to PDF Document', slug: '/image/pics-to-pdf', desc: 'Combine photos, scans, and receipts into PDF.' },
         { name: 'Passport Photo Maker', slug: '/image/passport-maker', desc: 'Prepare passport photos with standard presets.' },
       ].filter((t) => t.slug !== slug)
     : [
-        { name: 'PDF & EXIF Metadata Remover', slug: '/utility/metadata-remover', desc: 'Scrub GPS coordinates, EXIF data, and PDF author tags.' },
-        { name: 'Invoice & HRA Rent Receipt Maker', slug: '/utility/invoice-generator', desc: 'Generate monthly HRA receipts and invoices as vector PDFs.' },
+        { name: 'Word to Apple Pages Converter', slug: '/utility/word-to-pages', desc: 'Convert .docx into editable Apple Pages-ready Rich Text.' },
         { name: 'Apple Pages to Word (DOCX)', slug: '/utility/pages-to-word', desc: 'Convert .pages documents into Word DOCX on Windows.' },
-        { name: 'Exam Cutoff & Age Calculator', slug: '/utility/age-calculator', desc: 'Verify exact years, months, and days on form cutoff dates.' },
+        { name: 'PDF & EXIF Metadata Remover', slug: '/utility/metadata-remover', desc: 'Scrub GPS coordinates, EXIF data, and PDF author tags.' },
+        { name: 'Invoice & Rent Receipt Maker', slug: '/utility/invoice-generator', desc: 'Generate monthly rent receipts and invoices as vector PDFs.' },
+        { name: 'Exact Age & Date Calculator', slug: '/utility/age-calculator', desc: 'Verify exact years, months, and days between calendar dates.' },
       ].filter((t) => t.slug !== slug);
 
   const recommendedArticles = getRelatedGuidesAndArticles(slug, tool.category);
@@ -353,13 +356,10 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
     tool.category === 'image' ||
     isIWorkOfficeTool ||
     [
-      '/tools/ssc-photo-resizer',
-      '/tools/signature-resizer-10-to-20kb',
-      '/tools/upsc-photo-resizer',
-      '/tools/neet-photo-resizer',
-      '/tools/photo-name-date-generator',
+      '/tools/online-signature-maker',
+      '/tools/html-to-pdf',
       '/image/compress-to-50kb',
-      '/tools/aadhaar-card-print',
+      '/utility/word-to-pages',
       '/utility/pages-to-word',
       '/utility/numbers-to-excel',
       '/utility/metadata-remover',

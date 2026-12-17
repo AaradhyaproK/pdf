@@ -10,7 +10,7 @@ interface BlogFilterableListProps {
   initialPosts: BlogPostSummary[];
 }
 
-type CategoryType = 'all' | 'guides' | 'pdf' | 'calculators';
+type CategoryType = 'all' | 'pdf' | 'iwork' | 'photo';
 
 export function BlogFilterableList({ initialPosts }: BlogFilterableListProps) {
   const [selectedCategory, setSelectedCategory] = useState<CategoryType>('all');
@@ -18,22 +18,22 @@ export function BlogFilterableList({ initialPosts }: BlogFilterableListProps) {
 
   // Categorize counts
   const counts = useMemo(() => {
-    let guides = 0;
     let pdf = 0;
-    let calculators = 0;
+    let iwork = 0;
+    let photo = 0;
 
     initialPosts.forEach((post) => {
-      const lowerTags = post.tags.map((t) => t.toLowerCase());
-      if (lowerTags.includes('guides') || lowerTags.includes('guide')) guides++;
+      const lowerTags = post.tags.map((t) => t.toLowerCase()).join(' ');
       if (lowerTags.includes('pdf')) pdf++;
-      if (lowerTags.includes('calculator') || lowerTags.includes('finance') || lowerTags.includes('emi') || lowerTags.includes('age')) calculators++;
+      if (lowerTags.includes('pages') || lowerTags.includes('iwork')) iwork++;
+      if (lowerTags.includes('passport') || lowerTags.includes('photo')) photo++;
     });
 
     return {
       all: initialPosts.length,
-      guides,
       pdf,
-      calculators,
+      iwork,
+      photo,
     };
   }, [initialPosts]);
 
@@ -42,16 +42,10 @@ export function BlogFilterableList({ initialPosts }: BlogFilterableListProps) {
     if (selectedCategory === 'all') return initialPosts;
 
     return initialPosts.filter((post) => {
-      const lowerTags = post.tags.map((t) => t.toLowerCase());
-      if (selectedCategory === 'guides') {
-        return lowerTags.includes('guides') || lowerTags.includes('guide');
-      }
-      if (selectedCategory === 'pdf') {
-        return lowerTags.includes('pdf');
-      }
-      if (selectedCategory === 'calculators') {
-        return lowerTags.includes('calculator') || lowerTags.includes('finance') || lowerTags.includes('emi') || lowerTags.includes('age');
-      }
+      const lowerTags = post.tags.map((t) => t.toLowerCase()).join(' ');
+      if (selectedCategory === 'pdf') return lowerTags.includes('pdf');
+      if (selectedCategory === 'iwork') return lowerTags.includes('pages') || lowerTags.includes('iwork');
+      if (selectedCategory === 'photo') return lowerTags.includes('passport') || lowerTags.includes('photo');
       return true;
     });
   }, [initialPosts, selectedCategory]);
@@ -73,23 +67,9 @@ export function BlogFilterableList({ initialPosts }: BlogFilterableListProps) {
           className={`fz-pill ${selectedCategory === 'all' ? 'active' : ''}`}
         >
           <Layers className="w-3.5 h-3.5" />
-          <span>All Articles</span>
+          <span>All Guides</span>
           <span className="px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-[#f5f4f1] text-[#5c5955]">
             {counts.all}
-          </span>
-        </button>
-
-        <button
-          onClick={() => {
-            setSelectedCategory('guides');
-            setVisibleCount(11);
-          }}
-          className={`fz-pill ${selectedCategory === 'guides' ? 'active' : ''}`}
-        >
-          <BookOpen className="w-3.5 h-3.5" />
-          <span>Guides &amp; Exam Specs</span>
-          <span className="px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-[#f5f4f1] text-[#5c5955]">
-            {counts.guides}
           </span>
         </button>
 
@@ -101,7 +81,7 @@ export function BlogFilterableList({ initialPosts }: BlogFilterableListProps) {
           className={`fz-pill ${selectedCategory === 'pdf' ? 'active' : ''}`}
         >
           <FileText className="w-3.5 h-3.5" />
-          <span>PDF Tutorials</span>
+          <span>JPG to PDF</span>
           <span className="px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-[#f5f4f1] text-[#5c5955]">
             {counts.pdf}
           </span>
@@ -109,15 +89,29 @@ export function BlogFilterableList({ initialPosts }: BlogFilterableListProps) {
 
         <button
           onClick={() => {
-            setSelectedCategory('calculators');
+            setSelectedCategory('iwork');
             setVisibleCount(11);
           }}
-          className={`fz-pill ${selectedCategory === 'calculators' ? 'active' : ''}`}
+          className={`fz-pill ${selectedCategory === 'iwork' ? 'active' : ''}`}
+        >
+          <BookOpen className="w-3.5 h-3.5" />
+          <span>Apple iWork</span>
+          <span className="px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-[#f5f4f1] text-[#5c5955]">
+            {counts.iwork}
+          </span>
+        </button>
+
+        <button
+          onClick={() => {
+            setSelectedCategory('photo');
+            setVisibleCount(11);
+          }}
+          className={`fz-pill ${selectedCategory === 'photo' ? 'active' : ''}`}
         >
           <Calculator className="w-3.5 h-3.5" />
-          <span>Calculators &amp; Finance</span>
+          <span>Print &amp; Photo</span>
           <span className="px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-[#f5f4f1] text-[#5c5955]">
-            {counts.calculators}
+            {counts.photo}
           </span>
         </button>
       </div>
@@ -128,7 +122,7 @@ export function BlogFilterableList({ initialPosts }: BlogFilterableListProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch">
             <div className="lg:col-span-6 relative min-h-[240px] sm:min-h-[300px] bg-[#f5f4f1]">
               <img
-                src={featuredPost.image || '/blog/exam-guide.webp'}
+                src={featuredPost.image || '/blog/jpg-to-pdf.webp'}
                 alt={featuredPost.title}
                 width={1200}
                 height={675}
@@ -193,7 +187,7 @@ export function BlogFilterableList({ initialPosts }: BlogFilterableListProps) {
           >
             <div className="relative h-44 w-full bg-[#f5f4f1] overflow-hidden border-b border-[#e6e3dd]">
               <img
-                src={post.image || '/blog/exam-guide.webp'}
+                src={post.image || '/blog/jpg-to-pdf.webp'}
                 alt={post.title}
                 width={1200}
                 height={675}

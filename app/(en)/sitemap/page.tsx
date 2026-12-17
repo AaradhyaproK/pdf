@@ -2,33 +2,18 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SEO_REGISTRY, NOINDEX_SLUGS } from '@/lib/seo-config';
 import { CATEGORY_REGISTRY } from '@/lib/categories-data';
-import { PRESET_REGISTRY } from '@/lib/presets-data';
 import { getAllPostSummaries } from '@/lib/blog';
 import { getToolProcessingProfile } from '@/lib/tool-processing-modes';
-import { HINDI_PAGES, MARATHI_PAGES } from '@/lib/regional-pages';
 import { ChevronRight, FolderTree } from 'lucide-react';
-
-const CONSOLIDATED_PRESET_SLUGS = new Set([
-  'aadhaar-card-print',
-  'pan-card-photo-resizer',
-  'online-signature-maker',
-  'railway-rrb-photo-resizer',
-  'ibps-photo-resizer',
-  'sbi-po-photo-resizer',
-  'ssc-cgl-photo-signature-resizer',
-  'upsc-otr-photo-resizer',
-  'jee-photo-resizer',
-  'cuet-photo-resizer',
-]);
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.filezenith.com';
 const CANONICAL = `${SITE_URL}/sitemap`;
-const OG_IMAGE = `${SITE_URL}/api/og?title=${encodeURIComponent('HTML Sitemap & Tool Directory')}&category=${encodeURIComponent('Directory')}&desc=${encodeURIComponent('Browse every PDF, Image, Government Exam, Utility, Trust Page, and Guide on FileZenith.')}&badge=${encodeURIComponent('Full Directory')}`;
+const OG_IMAGE = `${SITE_URL}/api/og?title=${encodeURIComponent('HTML Sitemap & Tool Directory')}&category=${encodeURIComponent('Directory')}&desc=${encodeURIComponent('Browse every PDF, Image, Apple Office, Utility, Trust Page, and Guide on FileZenith.')}&badge=${encodeURIComponent('Directory')}`;
 
 export const metadata: Metadata = {
   title: 'HTML Sitemap & All Browser Tool Directory',
   description:
-    'Complete directory of FileZenith browser-based PDF, image, exam photo, utility tools, category hubs, trust policies, and guides.',
+    'Complete directory of FileZenith browser-based PDF, JPG to PDF, image, Apple Pages/Numbers, utility tools, trust pages, and guides.',
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: 'HTML Sitemap & Tool Directory | FileZenith',
@@ -46,18 +31,6 @@ export const metadata: Metadata = {
   },
 };
 
-const REDIRECTED_TOOL_SLUGS = new Set([
-  '/image/to-pdf',
-  '/image/png-to-pdf',
-  '/tools/railway-rrb-photo-resizer',
-  '/tools/ibps-photo-resizer',
-  '/tools/sbi-po-photo-resizer',
-  '/tools/ssc-cgl-photo-signature-resizer',
-  '/tools/upsc-otr-photo-resizer',
-  '/tools/jee-photo-resizer',
-  '/tools/cuet-photo-resizer',
-]);
-
 const SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -72,27 +45,17 @@ export default function HtmlSitemapPage() {
     label: cfg.h1 || cfg.title,
   }));
 
-  const tools = Object.values(SEO_REGISTRY).filter(
-    (t) => !REDIRECTED_TOOL_SLUGS.has(t.slug) && !NOINDEX_SLUGS.has(t.slug)
-  );
+  const tools = Object.values(SEO_REGISTRY).filter((t) => !NOINDEX_SLUGS.has(t.slug));
   const pdfTools = tools.filter((t) => t.category === 'pdf');
   const imageTools = tools.filter((t) => t.category === 'image' && !t.slug.startsWith('/tools/'));
   const utilityTools = tools.filter((t) => t.category === 'utility');
-  const examTools = Object.keys(PRESET_REGISTRY)
-    .filter((k) => !CONSOLIDATED_PRESET_SLUGS.has(k))
-    .map((k) => ({
-      href: `/tools/${k}`,
-      label: PRESET_REGISTRY[k].title.split('|')[0].trim(),
-    }));
   const dedicatedTools = [
-    { href: '/tools/pan-card-photo-resizer', label: 'PAN Card Photo & Signature Resizer (213×213 px)' },
-    { href: '/tools/aadhaar-card-print', label: 'Aadhaar Card Print Layout Maker (A4 & PVC)' },
-    { href: '/tools/online-signature-maker', label: 'Online Signature Maker (Draw & Type)' },
+    { href: '/tools/online-signature-maker', label: 'Online Signature Maker (Draw & PNG/JPG Export)' },
     { href: '/tools/html-to-pdf', label: 'HTML & URL to PDF Converter' },
   ];
 
   const trustPages = [
-    { href: '/about', label: 'About FileZenith & Editorial Standards' },
+    { href: '/about', label: 'About FileZenith & Standards' },
     { href: '/contact', label: 'Contact & Support' },
     { href: '/privacy', label: 'Privacy & Ad Disclosure' },
     { href: '/security', label: 'Security Architecture' },
@@ -118,7 +81,7 @@ export default function HtmlSitemapPage() {
                 className="text-[#242322] hover:underline font-medium flex items-center justify-between gap-2 py-1"
               >
                 <span className="truncate">{item.label}</span>
-                {item.href.startsWith('/pdf') || item.href.startsWith('/image') || item.href.startsWith('/tools') || item.href.startsWith('/social') ? (
+                {item.href.startsWith('/pdf') || item.href.startsWith('/image') || item.href.startsWith('/tools') || item.href.startsWith('/utility') ? (
                   <span className="text-[10px] font-mono font-semibold text-[#474542] bg-[#f5f4f1] border border-[#e6e3dd] px-1.5 py-0.5 rounded-[6px] shrink-0">
                     {profile.mode === 'local' ? 'Local' : profile.mode === 'local-with-cdn-assets' ? 'Local+CDN' : 'Network'}
                   </span>
@@ -151,25 +114,18 @@ export default function HtmlSitemapPage() {
           FileZenith HTML Sitemap &amp; Tool Directory
         </h1>
         <p className="text-sm text-[#474542] leading-relaxed">
-          Browse every canonical tool, category hub, exam preset, guide, and transparency policy page on FileZenith, or inspect our machine-readable{' '}
+          Browse every canonical PDF, JPG-to-PDF, image, Apple iWork, and utility tool, guide, and transparency policy page on FileZenith, or view our{' '}
           <a href="/sitemap.xml" className="text-[#242322] font-semibold underline underline-offset-4">XML Sitemap</a>.
         </p>
       </header>
 
       {renderGroup('Category Hubs', hubs)}
-      {renderGroup('Dedicated Document, Exam & Studio Tools', dedicatedTools)}
-      {renderGroup('Exam & Portal Photo Resizers', examTools)}
+      {renderGroup('Document & Signature Studio Tools', dedicatedTools)}
       {renderGroup('PDF Tools', pdfTools.map((t) => ({ href: t.slug, label: t.title })))}
-      {renderGroup('Image Tools', imageTools.map((t) => ({ href: t.slug, label: t.title })))}
-      {renderGroup('Document, Office & Student Utilities', utilityTools.map((t) => ({ href: t.slug, label: t.title })))}
-      {renderGroup('Regional Tools: हिंदी (Hindi) & मराठी (Marathi)', [
-        { href: '/hi', label: 'हिंदी सरकारी व PDF टूल्स हब (Hindi Hub)' },
-        ...Object.values(HINDI_PAGES).map((p) => ({ href: p.path, label: p.name })),
-        { href: '/mr', label: 'मराठी MPSC, ७/१२ व शासकीय फॉर्म हब (Marathi Hub)' },
-        ...Object.values(MARATHI_PAGES).map((p) => ({ href: p.path, label: p.name })),
-      ])}
+      {renderGroup('Image & JPG to PDF Tools', imageTools.map((t) => ({ href: t.slug, label: t.title })))}
+      {renderGroup('Office, Apple iWork & Utility Tools', utilityTools.map((t) => ({ href: t.slug, label: t.title })))}
       {renderGroup('Trust, Privacy & Info Pages', trustPages)}
-      {renderGroup('Step-by-Step Guides & Exam Tutorials', posts.map((p) => ({ href: `/blog/${p.slug}`, label: p.title })))}
+      {renderGroup('Practical Guides & Documentation', posts.map((p) => ({ href: `/blog/${p.slug}`, label: p.title })))}
     </main>
   );
 }

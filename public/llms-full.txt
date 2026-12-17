@@ -2,29 +2,27 @@
 
 Origin: https://www.filezenith.com
 Maintainer: Snab Innovations (Nashik, Maharashtra, India)
-Architecture: Next.js App Router deployed to Cloudflare Workers with client-side PDF/Image WebAssembly & Canvas engines.
+Architecture: Next.js App Router deployed to Cloudflare Workers with client-side PDF, Image & Office WebAssembly/Canvas engines.
 Processing Modes & Privacy Disclosures: https://www.filezenith.com/data-processing
 
 ## Processing Classification
-- **Local-only:** Most PDF, image, passport, signature, metadata, Apple conversion, and utility calculators execute wholly within browser RAM without uploading user files.
-- **Local with static CDN model weights:** `/pdf/ocr` (Tesseract language traineddata fetched from jsDelivr CDN) and `/image/remove-background` (ONNX segmentation weights fetched on demand) download model assets once while keeping personal document/image pixels inside browser RAM.
-- **Optional server-assisted fetch:** `/tools/html-to-pdf` offers a stateless `/api/fetch-url` helper solely when retrieving public webpage HTML blocked by browser CORS; raw pasted HTML renders purely locally.
+- **Local-only:** PDF compression/merging/conversion, JPG to PDF compilation, Word to Pages RTF conversion, Pages/Numbers unpacking, image resizing, signature drawing, invoice generation, EXIF/PDF metadata scrubbing, and date math execute wholly inside browser RAM.
+- **Local with static CDN assets:** `/pdf/ocr` (Tesseract language traineddata fetched from jsDelivr CDN), `/image/remove-background` (ONNX segmentation weights fetched on demand), and `/tools/online-signature-maker` Type Mode cursive fonts fetch static assets while keeping personal document/image pixels inside browser RAM.
+- **Optional server-assisted fetch:** `/tools/html-to-pdf` offers a stateless `/api/fetch-url` helper solely when fetching public webpage HTML blocked by browser CORS; raw pasted HTML renders locally. `/contact` submits form fields directly.
 
 ## Surviving Routes Inventory
 
-### Category & Workflow Hubs (5)
-- https://www.filezenith.com/pdf-tools — Directory of 17 PDF tools and guides.
-- https://www.filezenith.com/image-tools — Directory of 11 image conversion, resize, crop, and background tools.
-- https://www.filezenith.com/govt-job-tools — Exam photo, signature, declaration, and age calculation tools.
-- https://www.filezenith.com/csc-cyber-cafe-tools — Quick-access desk tools for Aadhaar CR80 prints, PAN 213x213 px, marksheets, and 10–20KB signatures.
-- https://www.filezenith.com/utility-tools — Metadata scrubber, GST/HRA PDF builder, Apple iWork converters, and cut-off age calculator.
+### Category Hubs (3)
+- https://www.filezenith.com/pdf-tools — Directory of 16 PDF compression, editing, OCR, and conversion tools.
+- https://www.filezenith.com/image-tools — Directory of JPG to PDF, compression (20KB/50KB), HEIC/WebP conversion, cutout, and passport photo tools.
+- https://www.filezenith.com/utility-tools — Directory of Word to Pages, Pages to Word, Numbers to Excel, Online Signature Maker, HTML to PDF, metadata removal, and invoice tools.
 
-### PDF Tools (17)
+### PDF Tools (16)
 1. `/pdf/compress` — Manual KB targeting (100KB, 200KB, 300KB, 500KB, 1MB presets) + raster DPI scaling.
-2. `/pdf/compress-to-100kb` — Strict sub-100KB compression for single certificates.
-3. `/pdf/compress-to-200kb` — Calibrated 200KB portal upload compression.
+2. `/pdf/compress-to-100kb` — Strict sub-100KB compression for single certificates and scans.
+3. `/pdf/compress-to-200kb` — Calibrated 200KB compression for portal and email uploads.
 4. `/pdf/merge` — Ordered multi-PDF joining via `pdf-lib`.
-5. `/pdf/combine-marksheets` — Semester PDF/photo normalization onto uniform A4 sheets.
+5. `/pdf/combine-marksheets` — Transcript/diploma PDF & scan normalization onto uniform A4 sheets under 500KB.
 6. `/pdf/split` — Page extraction by custom number ranges or split all to ZIP.
 7. `/pdf/organize` — Drag reorder, 90/180/270-degree rotation, and page deletion.
 8. `/pdf/edit` — Browser text overlay, signature placement, drawing, and whiteout.
@@ -33,58 +31,37 @@ Processing Modes & Privacy Disclosures: https://www.filezenith.com/data-processi
 11. `/pdf/word-to-pdf` — Modern `.docx` pagination into A4 PDF.
 12. `/pdf/to-image` — Render PDF pages as 72–300 DPI `.jpg` or `.png`.
 13. `/pdf/ocr` — Scanned PDF text recognition via Tesseract WASM + CDN traineddata.
-14. `/pdf/mask-aadhaar` — Irreversible flattened blackout of the first 8 Aadhaar digits (`XXXX-XXXX-1234`).
-15. `/pdf/protect` — Client-side open-password encryption.
-16. `/pdf/remove-password` — Remove open password prompts when the valid password is entered.
-17. `/pdf/pdf-to-azw3` — Reflowable `.azw3` Kindle e-book builder.
+14. `/pdf/protect` — Client-side open-password encryption.
+15. `/pdf/remove-password` — Remove open password prompts when the valid password is entered.
+16. `/pdf/pdf-to-azw3` — Reflowable `.azw3` Kindle e-book builder.
 
-### Image Tools (11)
-18. `/image/compress` — JPG, PNG, WebP size reduction with byte preview.
-19. `/image/compress-to-20kb` — Strict 10–20KB JPG sizing for signatures and small portraits.
-20. `/image/compress-to-50kb` — 20–50KB baseline JPG compression for form photographs.
-21. `/image/passport-maker` — India (35x45mm / 51x51mm), US/OCI (2x2 in), UK, Schengen cropper with 4x6 & A4 cut-sheet PDFs.
-22. `/image/pics-to-pdf` — Multi-image PDF compiler with A4 fitting and scan contrast filter.
-23. `/image/remove-background` — Browser ONNX background segmentation with PNG transparency or white/blue fill.
-24. `/image/convert-heic` — Apple HEIC/HEIF WASM decoding to JPG/PNG.
-25. `/image/webp-to-jpg` — Alpha-safe WebP to `#ffffff`-backed baseline JPG conversion.
-26. `/image/png-to-jpg` — PNG to `#ffffff`-backed JPG size reduction.
-27. `/image/resize` — Pixel width/height and locked-ratio resampling.
-28. `/image/crop` — 1:1, 3.5:4.5, 4:3, 16:9 crop, rotation, and EXIF orientation baking.
+### Image & JPG to PDF Tools (11)
+17. `/image/pics-to-pdf` — JPG to PDF Free Online converter merging JPG, PNG, WebP, and HEIC scans into ordered A4 PDFs with size presets (`<500KB`, `<1MB`).
+18. `/image/compress` — JPG, PNG, WebP size reduction with live byte preview.
+19. `/image/compress-to-20kb` — Strict 10–20KB JPG sizing for signatures and thumbnails.
+20. `/image/compress-to-50kb` — 20–50KB baseline JPG compression for profile & application photos.
+21. `/image/passport-maker` — US (2x2 in), UK/Schengen (35x45mm), Canada, Australia & Japan presets with 4x6 & A4 print cut sheets.
+22. `/image/remove-background` — Browser ONNX background segmentation with transparent PNG or white/blue JPG fill.
+23. `/image/convert-heic` — Apple HEIC/HEIF WASM decoding to JPG/PNG.
+24. `/image/webp-to-jpg` — Alpha-safe WebP to `#ffffff`-backed baseline JPG conversion.
+25. `/image/png-to-jpg` — PNG to `#ffffff`-backed JPG size reduction.
+26. `/image/resize` — Pixel width/height and locked-ratio resampling.
+27. `/image/crop` — 1:1, 3.5:4.5, 4:3, 16:9 crop, rotation, and EXIF orientation baking.
 
-### Government Portal & Form Presets (12)
-29. `/tools/signature-resizer-10-to-20kb` — Clean grey paper shadow removal (`B&W Threshold Cleanup`) + 10–20KB JPG sizing.
-30. `/tools/ssc-photo-resizer` — 3.5x4.5cm portrait & signature specs for `ssc.gov.in`.
-31. `/tools/upsc-photo-resizer` — UPSC OTR square pixel & 20–300KB formatting.
-32. `/tools/ibps-sbi-photo-resizer` — Photo (200x230), signature (140x60), LTI (240x240), and declaration (800x400) presets.
-33. `/tools/rrb-railway-photo-resizer` — White-background 30–70KB RRB NTPC/Group D specs.
-34. `/tools/neet-photo-resizer` — NTA passport, 4x6 postcard, and 10-finger impression formatter.
-35. `/tools/photo-name-date-generator` — Add lower white strip candidate name + photo date caption.
-36. `/tools/jee-cuet-photo-resizer` — NTA 80% face framing & 10–200KB calibration.
-37. `/tools/aadhaar-card-print` — Local e-Aadhaar unlock & exact CR80 (85.60 x 53.98mm) A4 layout.
-38. `/tools/pan-card-photo-resizer` — 213 x 213 px @ 300 DPI JFIF header injection for NSDL Protean & UTIITSL.
-39. `/tools/online-signature-maker` — Freehand signature drawing (transparent PNG or white-paper JPG).
-40. `/tools/html-to-pdf` — Raw HTML local rendering or public URL proxy conversion to PDF.
+### Apple Office, Signature & Utility Tools (8)
+28. `/utility/word-to-pages` — Convert `.docx` into Apple Pages-compatible Rich Text (`.rtf`) preserving headings/lists/bold/italic or normalized clean `.docx` in browser RAM.
+29. `/utility/pages-to-word` — Unpack Apple `.pages` containers to editable `.docx`.
+30. `/utility/numbers-to-excel` — Unpack Apple `.numbers` containers to `.xlsx`.
+31. `/tools/online-signature-maker` — Freehand signature drawing (transparent PNG, SVG, 10–20KB JPG, 300 DPI white JPG).
+32. `/tools/html-to-pdf` — Raw HTML local rendering or public URL proxy conversion to PDF.
+33. `/utility/metadata-remover` — Inspect & scrub EXIF GPS location and PDF Info/XMP metadata.
+34. `/utility/invoice-generator` — GST Tax Invoice, Proforma estimate, and Rent Receipt PDF maker.
+35. `/utility/age-calculator` — Leap-year accurate Y/M/D age and calendar date difference calculator.
 
-### Utility Tools (5)
-41. `/utility/metadata-remover` — Inspect & clear EXIF GPS location and PDF Info/XMP metadata.
-42. `/utility/invoice-generator` — GST Tax Invoice, Proforma estimate, and Section 10(13A) HRA Rent Receipt PDF maker.
-43. `/utility/pages-to-word` — Unpack Apple `.pages` containers to `.docx`.
-44. `/utility/numbers-to-excel` — Unpack Apple `.numbers` containers to `.xlsx`.
-45. `/utility/age-calculator` — Leap-year accurate Y/M/D calculation against custom exam cut-off dates.
-
-### Reference Guides (`/blog`, 8)
-- `/blog/aadhaar-card-print-size-guide`
-- `/blog/how-to-mask-aadhaar-card-online-offline-protect-privacy`
-- `/blog/ibps-sbi-po-photo-signature-guidelines`
-- `/blog/jee-main-cuet-photo-signature-requirements`
-- `/blog/pan-card-photo-and-signature-size-guidelines-2026`
+### Reference Guides (`/blog`, 3)
+- `/blog/jpg-to-pdf-guide`
+- `/blog/word-to-apple-pages-guide`
 - `/blog/passport-size-photo-maker-guide`
-- `/blog/rrb-ntpc-photo-signature-guidelines-2026`
-- `/blog/ssc-gd-constable-photo-signature-resizer-guide-2026`
 
-### Regional Localization (`/hi` & `/mr`, 13)
-- `/hi`, `/hi/pdf-compress-200kb`, `/hi/ssc-photo-signature-resizer`, `/hi/aadhaar-card-print-size`, `/hi/pan-card-photo-resizer`, `/hi/signature-resizer-10-20kb`, `/hi/rrb-railway-photo-resizer`, `/hi/pdf-password-unlock`
-- `/mr`, `/mr/mpsc-police-bharti-photo-resizer`, `/mr/satbara-utara-pdf`, `/mr/aadhaar-card-print-size`, `/mr/signature-resizer-10-20kb`
-
-### Trust & Information Pages
+### Trust & Directory Pages (7)
 - `/about`, `/contact`, `/privacy`, `/security`, `/terms`, `/data-processing`, `/sitemap`

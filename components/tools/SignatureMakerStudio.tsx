@@ -178,8 +178,8 @@ export const PEN_STYLE_CONFIG: Record<
     name: 'Ballpoint',
     icon: Pencil,
     defaultWidth: 2,
-    description: 'Uniform, crisp 0.7mm line — recommended for PAN, SSC, Bank & Legal forms',
-    badge: 'Govt & Legal',
+    description: 'Uniform, crisp 0.7mm line — clean stroke for forms, receipts & legal PDFs',
+    badge: 'Forms & Legal',
   },
   calligraphy: {
     name: 'Calligraphy',
@@ -978,7 +978,7 @@ export function SignatureMakerStudio() {
     }, 'image/png');
   };
 
-  // 2. Download Sarkari / SSC / UPSC 10-20KB JPEG (With Success Popup)
+  // 2. Download Compact 10-20KB JPEG (With Success Popup)
   const handleDownloadGovtFormat = async () => {
     if (activeTab === 'draw' && strokes.length === 0) {
       toast.error('Please draw your signature first.');
@@ -1011,14 +1011,14 @@ export function SignatureMakerStudio() {
     }
 
     if (bestBlob) {
-      const fileName = 'ssc-upsc-signature-10-to-20kb.jpg';
+      const fileName = 'signature-10-to-20kb.jpg';
       const url = URL.createObjectURL(bestBlob);
       triggerBrowserDownload(bestBlob, fileName);
       fireConfetti();
       setSuccessModal({
         isOpen: true,
         fileName,
-        formatTitle: 'Sarkari / SSC Exam Format',
+        formatTitle: 'Compact 10–20KB Form Format',
         formatBadge: '140×60 px • 10–20KB Safe',
         fileSizeKb: parseFloat((bestBlob.size / 1024).toFixed(1)),
         downloadUrl: url,
@@ -1027,7 +1027,7 @@ export function SignatureMakerStudio() {
     }
   };
 
-  // 3. Download PAN Card 444x205 px 300 DPI JPEG (With Success Popup)
+  // 3. Download High-DPI 444x205 px 300 DPI JPEG (With Success Popup)
   const handleDownloadPanFormat = async () => {
     if (activeTab === 'draw' && strokes.length === 0) {
       toast.error('Please draw your signature first.');
@@ -1063,14 +1063,14 @@ export function SignatureMakerStudio() {
       const arrayBuf = await bestBlob.arrayBuffer();
       const with300Dpi = inject300DpiJpeg(new Uint8Array(arrayBuf));
       const finalBlob = new Blob([with300Dpi as any], { type: 'image/jpeg' });
-      const fileName = 'pan-card-signature-444x205-300dpi.jpg';
+      const fileName = 'signature-444x205-300dpi.jpg';
       const url = URL.createObjectURL(finalBlob);
       triggerBrowserDownload(finalBlob, fileName);
       fireConfetti();
       setSuccessModal({
         isOpen: true,
         fileName,
-        formatTitle: 'PAN Card (NSDL / UTIITSL)',
+        formatTitle: '300 DPI Application Format',
         formatBadge: '444×205 px • 300 DPI Header',
         fileSizeKb: parseFloat((finalBlob.size / 1024).toFixed(1)),
         downloadUrl: url,
@@ -1938,15 +1938,15 @@ export function SignatureMakerStudio() {
             </button>
           </div>
 
-          {/* Card 2: Sarkari / SSC / UPSC Format */}
+          {/* Card 2: Compact 10-20KB JPEG Format */}
           <div className="bg-[#faf9f7] hover:bg-white border border-[#e6e3dd] hover:border-[#242322] rounded-[12px] p-4 sm:p-5 transition-all shadow-2xs hover:shadow-sm flex flex-col justify-between space-y-4">
             <div className="space-y-1.5">
               <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#f5f4f1] text-[#b8322c] border border-[#e6e3dd]">
-                Govt 10–20KB Safe
+                10–20KB Safe
               </span>
-              <h4 className="font-bold text-[#242322] text-sm sm:text-base">Sarkari / SSC Format</h4>
+              <h4 className="font-bold text-[#242322] text-sm sm:text-base">Compact Portal JPG</h4>
               <p className="text-xs text-[#474542] leading-relaxed">
-                Exact 140 × 60 px, solid white `#FFFFFF` background, file size locked strictly between 10 KB and 20 KB.
+                Exact 140 × 60 px, solid white `#FFFFFF` background, file size locked cleanly between 10 KB and 20 KB.
               </p>
             </div>
             <button
@@ -1959,15 +1959,15 @@ export function SignatureMakerStudio() {
             </button>
           </div>
 
-          {/* Card 3: PAN Card Format */}
+          {/* Card 3: 300 DPI 444x205 JPG Format */}
           <div className="bg-[#faf9f7] hover:bg-white border border-[#e6e3dd] hover:border-emerald-400 rounded-[12px] p-4 sm:p-5 transition-all shadow-2xs hover:shadow-sm flex flex-col justify-between space-y-4">
             <div className="space-y-1.5">
               <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-emerald-100 text-[#15803d] border border-[#bbf7d0]">
                 300 DPI Embedded
               </span>
-              <h4 className="font-bold text-[#242322] text-sm sm:text-base">PAN Card (NSDL / UTI)</h4>
+              <h4 className="font-bold text-[#242322] text-sm sm:text-base">300 DPI White JPG</h4>
               <p className="text-xs text-[#474542] leading-relaxed">
-                Exact 444 × 205 px, white background, binary JFIF 300 DPI header, under 50 KB for Form 49A/49AA.
+                Exact 444 × 205 px, white background, binary JFIF 300 DPI header, sized under 50 KB for strict forms.
               </p>
             </div>
             <button
@@ -1976,7 +1976,7 @@ export function SignatureMakerStudio() {
               className="w-full py-3 rounded-xl bg-[#242322] hover:bg-[#141413] active:scale-95 text-white font-black text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Download className="w-4 h-4" />
-              <span>Download PAN Sign</span>
+              <span>Download 300 DPI JPG</span>
             </button>
           </div>
 

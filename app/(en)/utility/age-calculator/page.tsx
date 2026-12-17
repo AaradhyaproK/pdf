@@ -108,30 +108,30 @@ export default function AgeCalculatorPage() {
               </div>
             </div>
 
-            {/* Exam Cut-Off Quick Selectors */}
+            {/* Target Date Quick Selectors */}
             <div className="pt-2 border-t border-[#e6e3dd] space-y-2">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[11px] font-black text-rose-600 uppercase flex items-center gap-1">
-                  🎯 Exam Cut-Offs:
+                  Target Date Presets:
                 </span>
                 {[
-                  { label: 'SSC CGL (01-08-2026)', date: '2026-08-01' },
-                  { label: 'UPSC CSE (01-08-2026)', date: '2026-08-01' },
-                  { label: 'IBPS PO (01-07-2026)', date: '2026-07-01' },
-                  { label: 'RRB NTPC (01-01-2026)', date: '2026-01-01' },
-                  { label: 'SBI Clerk (01-04-2026)', date: '2026-04-01' },
-                ].map((exam, idx) => (
+                  { label: 'Today', date: new Date().toISOString().split('T')[0] },
+                  { label: 'Jan 1, 2027', date: '2027-01-01' },
+                  { label: 'Jul 1, 2027', date: '2027-07-01' },
+                  { label: 'Jan 1, 2026', date: '2026-01-01' },
+                  { label: 'Aug 1, 2026', date: '2026-08-01' },
+                ].map((preset, idx) => (
                   <button
                     key={idx}
                     type="button"
-                    onClick={() => setTargetDate(exam.date)}
+                    onClick={() => setTargetDate(preset.date)}
                     className={`px-2.5 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                      targetDate === exam.date
+                      targetDate === preset.date
                         ? 'bg-rose-600 text-white shadow-xs'
                         : 'bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200'
                     }`}
                   >
-                    {exam.label}
+                    {preset.label}
                   </button>
                 ))}
               </div>
@@ -212,36 +212,36 @@ export default function AgeCalculatorPage() {
                 </span>
               </div>
 
-              {/* Govt Exam Eligibility Status Bar */}
+              {/* Age Milestone Verification Bar */}
               <div className="bg-white/10 backdrop-blur-md rounded-[12px] p-4 border border-white/20 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-black uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
-                    🏛️ Competitive Exam Eligibility (as on selected cut-off date)
+                    Age Brackets on Selected Date
                   </span>
                   <span className="text-[11px] font-bold text-white/90">
-                    Age: {ageData.years}Y {ageData.months}M {ageData.days}D
+                    Exact Age: {ageData.years}Y {ageData.months}M {ageData.days}D
                   </span>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold">
                   {[
-                    { exam: 'SSC CGL', range: '18–27/30 Y', eligible: ageData.years >= 18 && (ageData.years < 30 || (ageData.years === 30 && ageData.months === 0 && ageData.days === 0)) },
-                    { exam: 'UPSC CSE', range: '21–32 Y', eligible: ageData.years >= 21 && (ageData.years < 32 || (ageData.years === 32 && ageData.months === 0 && ageData.days === 0)) },
-                    { exam: 'IBPS Bank PO', range: '20–30 Y', eligible: ageData.years >= 20 && (ageData.years < 30 || (ageData.years === 30 && ageData.months === 0 && ageData.days === 0)) },
-                    { exam: 'Railway RRB', range: '18–33 Y', eligible: ageData.years >= 18 && (ageData.years < 33 || (ageData.years === 33 && ageData.months === 0 && ageData.days === 0)) },
+                    { bracket: 'Legal Adult', range: '18+ Years', met: ageData.years >= 18 },
+                    { bracket: 'Undergrad Cutoff', range: '17–25 Y', met: ageData.years >= 17 && ageData.years <= 25 },
+                    { bracket: 'Early Career', range: '21–30 Y', met: ageData.years >= 21 && ageData.years <= 30 },
+                    { bracket: 'Senior Benefit', range: '60+ Years', met: ageData.years >= 60 },
                   ].map((item, idx) => (
                     <div
                       key={idx}
                       className={`p-2.5 rounded-xl border flex flex-col justify-between ${
-                        item.eligible
+                        item.met
                           ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-100'
                           : 'bg-rose-900/30 border-rose-400/30 text-rose-200'
                       }`}
                     >
                       <div className="flex items-center justify-between text-[11px]">
-                        <span className="font-black text-white">{item.exam}</span>
-                        <span>{item.eligible ? '✅ Eligible' : '❌ Exceeded'}</span>
+                        <span className="font-black text-white">{item.bracket}</span>
+                        <span>{item.met ? 'Yes' : 'No'}</span>
                       </div>
-                      <div className="text-[10px] opacity-80 mt-1">General: {item.range}</div>
+                      <div className="text-[10px] opacity-80 mt-1">Range: {item.range}</div>
                     </div>
                   ))}
                 </div>

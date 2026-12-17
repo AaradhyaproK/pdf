@@ -41,50 +41,40 @@ import {
 } from 'lucide-react';
 
 const TOOL_ICON_BY_ID: Record<string, any> = {
-  'pan-card-photo-resizer': UserCheck,
-  'aadhaar-card-print': Printer,
-  'online-signature-maker': PenTool,
-  'html-to-pdf': Globe,
-  'compress-pdf-to-200kb': Minimize2,
-  'compress-pdf-to-100kb': Minimize2,
   'compress-pdf': Minimize2,
-  'pdf-to-excel': FileSpreadsheet,
-  'ssc-photo-resizer': UserCheck,
-  'signature-resizer-10-to-20kb': Stamp,
-  'upsc-photo-resizer': UserCheck,
-  'ibps-sbi-photo-resizer': UserCheck,
-  'rrb-railway-photo-resizer': UserCheck,
-  'neet-photo-resizer': UserCheck,
-  'jee-cuet-photo-resizer': UserCheck,
-  'photo-name-date-generator': Calendar,
+  'compress-pdf-200kb': Minimize2,
+  'compress-pdf-100kb': Minimize2,
   'merge-pdf': Combine,
   'combine-marksheets': GraduationCap,
   'split-pdf': Split,
   'organize-pdf': Grid,
   'edit-pdf': Edit3,
-  'mask-aadhaar': ShieldCheck,
+  'pdf-to-excel': FileSpreadsheet,
   'pdf-to-word': FileText,
   'word-to-pdf': FileCode,
   'pdf-to-image': ImageIcon,
   'pdf-ocr': FileCheck,
   'protect-pdf': Lock,
-  'remove-password-pdf': Unlock,
+  'remove-pdf-password': Unlock,
   'pdf-to-azw3': BookOpen,
   'pics-to-pdf': Camera,
   'compress-image': Minimize2,
-  'compress-image-20kb': Minimize2,
   'compress-image-50kb': Minimize2,
-  'passport-maker': UserCheck,
+  'compress-image-20kb': Minimize2,
+  'passport-photo-maker': UserCheck,
+  'remove-background': Scissors,
   'convert-heic': Smartphone,
   'webp-to-jpg': FileImage,
   'png-to-jpg': FileImage,
-  'remove-background': Scissors,
   'resize-image': Sliders,
   'crop-image': CropIcon,
-  'metadata-remover': EyeOff,
-  'invoice-generator': Receipt,
+  'word-to-pages': BookOpen,
   'pages-to-word': FileText,
   'numbers-to-excel': Table,
+  'online-signature-maker': PenTool,
+  'html-to-pdf': Globe,
+  'metadata-remover': EyeOff,
+  'invoice-generator': Receipt,
   'age-calculator': Calendar,
 };
 
@@ -163,8 +153,7 @@ type CategoryFilter =
   | 'convert-from'
   | 'edit-security'
   | 'image'
-  | 'utility'
-  | 'exam';
+  | 'utility';
 
 export function LandingToolGrid() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -192,7 +181,6 @@ export function LandingToolGrid() {
       'edit-security': ALL_TOOLS.filter((t) => t.tags.includes('edit-security')).length,
       image: ALL_TOOLS.filter((t) => t.tags.includes('image')).length,
       utility: ALL_TOOLS.filter((t) => t.tags.includes('utility')).length,
-      exam: ALL_TOOLS.filter((t) => t.tags.includes('exam')).length,
     };
   }, []);
 
@@ -208,7 +196,7 @@ export function LandingToolGrid() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search tool (e.g. Merge, Compress 200KB, PAN, HEIC to JPG)..."
+            placeholder="Search tool (e.g. JPG to PDF, Word to Pages, Compress 200KB, HEIC)..."
             aria-label="Search tools directory"
             className="w-full h-11 pl-10 pr-10 bg-white border border-[#e6e3dd] rounded-[6px] text-[#242322] placeholder:text-[#5c5955] text-sm font-medium focus:outline-none focus:border-[#242322] transition-colors"
           />
@@ -228,14 +216,13 @@ export function LandingToolGrid() {
           <div className="fz-pill-group inline-flex flex-wrap items-center justify-center gap-1 rounded-[16px] max-w-full">
             {[
               { id: 'all', label: 'All Tools', count: categoryCounts.all },
-              { id: 'exam', label: 'Exam & ID Forms', count: categoryCounts.exam },
-              { id: 'organize', label: 'Merge & Organize', count: categoryCounts.organize },
+              { id: 'image', label: 'JPG & Image Studio', count: categoryCounts.image },
               { id: 'compress', label: 'Compress & Target KB', count: categoryCounts.compress },
               { id: 'convert-to', label: 'Convert to PDF', count: categoryCounts['convert-to'] },
-              { id: 'convert-from', label: 'Convert from PDF', count: categoryCounts['convert-from'] },
-              { id: 'edit-security', label: 'Edit & Privacy', count: categoryCounts['edit-security'] },
-              { id: 'image', label: 'Image Studio', count: categoryCounts.image },
-              { id: 'utility', label: 'Utilities & iWork', count: categoryCounts.utility },
+              { id: 'convert-from', label: 'Word, Pages & PDF Export', count: categoryCounts['convert-from'] },
+              { id: 'organize', label: 'Merge & Organize', count: categoryCounts.organize },
+              { id: 'edit-security', label: 'Edit & Unlock', count: categoryCounts['edit-security'] },
+              { id: 'utility', label: 'iWork & Utilities', count: categoryCounts.utility },
             ].map((pill) => {
               const isActive = activeFilter === pill.id;
               return (
@@ -267,25 +254,11 @@ export function LandingToolGrid() {
             </Link>
             <Link href="/image-tools" prefetch={false} className="fz-hub-pill">
               <ImageIcon className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Image Tools</span>
-            </Link>
-            <Link href="/govt-job-tools" prefetch={false} className="fz-hub-pill">
-              <UserCheck className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Govt Exam &amp; ID Tools</span>
-            </Link>
-            <Link href="/csc-cyber-cafe-tools" prefetch={false} className="fz-hub-pill">
-              <Printer className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>CSC &amp; Cyber Cafe Tools</span>
+              <span>JPG &amp; Image Tools</span>
             </Link>
             <Link href="/utility-tools" prefetch={false} className="fz-hub-pill">
               <Receipt className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Utilities &amp; iWork</span>
-            </Link>
-            <Link href="/hi" prefetch={false} className="fz-hub-pill">
-              <span>हिंदी टूल्स (Hindi)</span>
-            </Link>
-            <Link href="/mr" prefetch={false} className="fz-hub-pill">
-              <span>मराठी टूल्स (Marathi)</span>
+              <span>Apple iWork &amp; Utilities</span>
             </Link>
           </div>
         </div>
@@ -306,12 +279,10 @@ export function LandingToolGrid() {
               : activeFilter === 'convert-from'
               ? 'Convert from PDF & iWork'
               : activeFilter === 'edit-security'
-              ? 'Edit, Mask & Unlock PDFs'
+              ? 'Edit, Sign & Unlock PDFs'
               : activeFilter === 'image'
-              ? 'Image Studio'
-              : activeFilter === 'exam'
-              ? 'Exam & Govt Form Presets'
-              : 'Utilities & iWork'}
+              ? 'JPG to PDF & Image Studio'
+              : 'Apple iWork & Utilities'}
           </h2>
         </div>
         <span className="text-xs font-medium text-[#4b5563] bg-[#f5f5f5] px-3 py-1 rounded-full border border-[#e5e7eb]">
@@ -407,7 +378,7 @@ export function LandingToolGrid() {
           </div>
           <h3 className="text-base font-medium text-[#242322]">No tools found matching &quot;{searchQuery}&quot;</h3>
           <p className="text-sm text-[#474542] max-w-md mx-auto">
-            Try searching for &quot;merge&quot;, &quot;compress 200kb&quot;, &quot;aadhaar&quot;, or reset filters.
+            Try searching for &quot;jpg to pdf&quot;, &quot;word to pages&quot;, &quot;compress 200kb&quot;, or reset filters.
           </p>
           <button
             onClick={() => {

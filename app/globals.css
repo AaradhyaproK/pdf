@@ -742,42 +742,6 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
   .no-print {
     display: none !important;
   }
-
-  /* Strip preview desk background, outer gray wrapper, and inner shadows from the printable canvas */
-  #printable-aadhaar-canvas {
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    width: 100% !important;
-    display: block !important;
-  }
-
-  #printable-aadhaar-canvas > div {
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    max-width: 100% !important;
-    width: 100% !important;
-  }
-
-  #printable-aadhaar-canvas canvas {
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    height: auto !important;
-    max-height: none !important;
-    margin: 0 auto !important;
-    box-shadow: none !important;
-    border: none !important;
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-  }
 }
 
 /* Keyboard Focus Ring, Forced Colors & Reduced Motion Accessibility */

@@ -641,9 +641,9 @@ export default function PicsToPDFPage() {
   return (
     <ToolLayout
       slug="/image/pics-to-pdf"
-      title="Pics & Images to PDF Converter (JPG, PNG, WebP to PDF)"
-      subtitle="Combine JPG, PNG, WebP, HEIC camera photos, pictures & PDF pages into a clean, multi-page PDF document. Includes scan filters, margins, and paper sizes."
-      badgeText="JPG, PNG, WebP & Photos to PDF"
+      title="JPG to PDF Converter Online Free"
+      subtitle="Convert JPG to PDF online free inside your browser. Combine multiple JPG, PNG, WebP, or HEIC images into an A4 PDF with custom margins, scan cleanup filters, and size presets."
+      badgeText="JPG, PNG & WebP to PDF"
     >
       {/* Hidden File & Camera Inputs */}
       <input

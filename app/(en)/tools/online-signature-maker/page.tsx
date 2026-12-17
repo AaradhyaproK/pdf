@@ -49,8 +49,8 @@ export const metadata: Metadata = {
     'type signature cursive generator free',
     'make signature online transparent background',
     'free e signature drawer without login',
-    'signature maker for pan card 444x205',
-    'signature resize 10 to 20 kb ssc upsc',
+    'compact 10 to 20 kb jpg signature',
+    '300 dpi white background jpg signature 444x205',
     'paper signature photo background remover',
     'clean handwritten signature from paper photo free',
     'e sign generator free download transparent png',
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: 'https://www.filezenith.com/api/og?title=Online%20Signature%20Maker&category=Digital%20ID%20Tools&desc=Draw%20or%20type%20authentic%20handwritten%20signatures.%20Export%20transparent%20PNG%2C%20SVG%2C%20or%20govt%2010-20KB%20JPEG.&badge=100%25%20Free%20%26%20Private',
+        url: 'https://www.filezenith.com/api/og?title=Online%20Signature%20Maker&category=Signature%20Tools&desc=Draw%20or%20type%20authentic%20handwritten%20signatures.%20Export%20transparent%20PNG%2C%20SVG%2C%20or%20compact%2010-20KB%20JPEG.&badge=100%25%20Free%20%26%20Private',
         width: 1200,
         height: 630,
         alt: 'Online Signature Maker and Digital Drawer Free',
@@ -89,8 +89,8 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Online Signature Maker — Free Transparent PNG',
     description:
-      'Draw smooth signatures or type cursive signatures online. 100% free, transparent PNG, SVG & Govt JPEG formats.',
-    images: ['https://www.filezenith.com/api/og?title=Online%20Signature%20Maker&category=Digital%20ID%20Tools&desc=Draw%20or%20type%20authentic%20handwritten%20signatures.%20Export%20transparent%20PNG%2C%20SVG%2C%20or%20govt%2010-20KB%20JPEG.&badge=100%25%20Free%20%26%20Private'],
+      'Draw smooth signatures or type cursive signatures online. 100% free, transparent PNG, SVG & compact white-paper JPEG formats.',
+    images: ['https://www.filezenith.com/api/og?title=Online%20Signature%20Maker&category=Signature%20Tools&desc=Draw%20or%20type%20authentic%20handwritten%20signatures.%20Export%20transparent%20PNG%2C%20SVG%2C%20or%20compact%2010-20KB%20JPEG.&badge=100%25%20Free%20%26%20Private'],
   },
 };
 
@@ -108,12 +108,12 @@ const SIGNATURE_FAQS = [
   {
     question: 'Are handwritten image signatures created on FileZenith suitable for forms and PDFs?',
     answer:
-      'Yes, drawn or typed PNG/JPG signatures are widely used on job portals, exam forms, consent letters, invoices, and basic commercial documents. However, FileZenith outputs visual signature image/SVG files rather than cryptographic digital signature certificates (such as India Aadhaar eSign / CCA DSC or third-party e-signature audit-trail envelopes). Check whether your recipient requires a simple visual image signature or a certified cryptographic e-signature.'
+      'Yes, drawn or typed PNG/JPG signatures are widely used on job applications, university forms, consent letters, invoices, and basic commercial documents. However, FileZenith outputs visual signature image/SVG files rather than cryptographic digital signature certificates or third-party e-signature audit-trail envelopes. Check whether your recipient requires a visual image signature or a certified cryptographic e-signature.'
   },
   {
-    question: 'Can I generate a signature for government job portals (SSC, UPSC, IBPS, PAN Card)?',
+    question: 'Can I generate compact 10–20KB and 300 DPI white-paper JPEG signatures?',
     answer:
-      'After drawing or typing a signature, choose "Download 10–20KB JPEG" for standard 140 × 60 px exam portal files between 10 KB and 20 KB on solid white, or select "Download PAN Signature" for a 444 × 205 px, 300 DPI JFIF JPEG suited to NSDL and UTIITSL Form 49A.'
+      'After drawing or typing a signature, choose "Download 10–20KB JPEG" for a compact 140 × 60 px file on solid white between 10 KB and 20 KB, or select "Download 300 DPI JPG" for a 444 × 205 px, 300 DPI JFIF JPEG suited to high-clarity application forms.'
   },
   {
     question: 'How does the "Type Signature" mode work?',
@@ -154,8 +154,8 @@ export default function OnlineSignatureMakerPage() {
       'Type to signature with 8+ authentic cursive handwriting fonts',
       'Clean paper signature shadows with B&W threshold',
       'Download transparent PNG for Word, PDFs, and invoices',
-      'Download Sarkari / SSC / UPSC 10-20KB JPEG preset (140x60 px)',
-      'Download PAN Card NSDL/UTIITSL 444x205 px 300 DPI JPEG',
+      'Download compact 10-20KB JPEG preset (140x60 px)',
+      'Download 300 DPI JFIF white-paper JPEG preset (444x205 px)',
       'Download Scalable Vector SVG format',
       '1-Click Copy to OS Clipboard for instant Ctrl+V pasting',
       '100% private client-side execution with zero server upload',
@@ -176,8 +176,8 @@ export default function OnlineSignatureMakerPage() {
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'Govt Job Tools',
-        item: `${siteUrl}/govt-job-tools`,
+        name: 'Office & Utility Tools',
+        item: `${siteUrl}/utility-tools`,
       },
       {
         '@type': 'ListItem',
@@ -223,7 +223,7 @@ export default function OnlineSignatureMakerPage() {
         '@type': 'HowToStep',
         position: 3,
         name: 'Download in Desired Format',
-        text: 'Click Download Transparent PNG for PDFs/Word, or select Sarkari 10–20KB JPEG or PAN Card 444x205 px for government portals.',
+        text: 'Click Download Transparent PNG for PDFs/Word, or select Compact 10–20KB JPEG or 300 DPI White JPEG (444x205 px) for strict upload portals.',
       },
     ],
   };
@@ -255,8 +255,8 @@ export default function OnlineSignatureMakerPage() {
             Home
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-[#5c5955]" />
-          <Link href="/govt-job-tools" className="hover:text-[#242322] transition-colors">
-            Govt Job Tools
+          <Link href="/utility-tools" className="hover:text-[#242322] transition-colors">
+            Office &amp; Utility Tools
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-[#5c5955]" />
           <span className="text-[#242322] font-semibold truncate">
@@ -273,7 +273,7 @@ export default function OnlineSignatureMakerPage() {
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] text-xs font-semibold bg-white text-[#242322] border border-[#e6e3dd]">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" />
-              Transparent PNG &bull; SVG &bull; Govt JPEG
+              Transparent PNG &bull; SVG &bull; 10–20KB JPEG
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] text-xs font-semibold bg-white text-[#242322] border border-[#e6e3dd]">
               <PenTool className="w-3.5 h-3.5 text-[#242322]" />
@@ -285,13 +285,13 @@ export default function OnlineSignatureMakerPage() {
             </span>
           </div>
 
-          <span className="fz-eyebrow block">Vector &amp; Exam Sign Pad</span>
+          <span className="fz-eyebrow block">Vector &amp; Raster Sign Pad</span>
           <h1 className="fz-display text-2xl sm:text-4xl lg:text-5xl text-[#242322]">
             Online Signature Maker &amp; Digital Drawer
           </h1>
 
           <p className="text-sm sm:text-base text-[#474542] max-w-3xl leading-relaxed">
-            Draw handwritten signatures with mouse, trackpad, stylus, or touchscreen using <strong className="text-[#242322]">4 pen presets (Fountain, Ballpoint, Calligraphy, Marker)</strong>, or generate cursive signatures from typed text. Export as a <strong className="text-[#242322]">transparent PNG</strong>, <strong className="text-[#242322]">vector SVG</strong>, or <strong className="text-[#242322]">10–20KB JPEG</strong> for SSC, UPSC, and PAN forms directly in your browser.
+            Draw handwritten signatures with mouse, trackpad, stylus, or touchscreen using <strong className="text-[#242322]">4 pen presets (Fountain, Ballpoint, Calligraphy, Marker)</strong>, or generate cursive signatures from typed text. Export as a <strong className="text-[#242322]">transparent PNG</strong>, <strong className="text-[#242322]">vector SVG</strong>, or <strong className="text-[#242322]">compact 10–20KB JPEG</strong> directly in your browser.
           </p>
         </div>
 
@@ -364,9 +364,9 @@ export default function OnlineSignatureMakerPage() {
                   <td className="py-3 px-4 text-[#5c5955]">Low resolution</td>
                 </tr>
                 <tr className="hover:bg-[#faf9f7] transition-colors">
-                  <td className="py-3 px-4 font-semibold text-[#242322]">Indian Govt Exam Calibrated</td>
+                  <td className="py-3 px-4 font-semibold text-[#242322]">Strict KB &amp; DPI Presets</td>
                   <td className="py-3 px-4 font-semibold text-[#15803d] bg-[#faf9f7]">
-                    10-20KB SSC &amp; 300 DPI PAN
+                    10–20KB JPG &amp; 300 DPI Mode
                   </td>
                   <td className="py-3 px-4 text-[#5c5955]">Not supported</td>
                   <td className="py-3 px-4 text-[#5c5955]">Not supported</td>
@@ -408,9 +408,9 @@ export default function OnlineSignatureMakerPage() {
             <div className="w-9 h-9 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322] flex items-center justify-center font-bold">
               <Stamp className="w-5 h-5" />
             </div>
-            <h3 className="font-semibold text-[#242322] text-sm">Govt Recruitment Applications</h3>
+            <h3 className="font-semibold text-[#242322] text-sm">Compact Portal Uploads</h3>
             <p className="text-xs text-[#474542] leading-relaxed">
-              Generate crisp white-paper JPEG signatures sized strictly between 10 KB and 20 KB for SSC, UPSC OTR, and IBPS forms.
+              Generate crisp white-paper JPEG signatures calibrated strictly between 10 KB and 20 KB for strict web upload forms.
             </p>
           </div>
 
@@ -418,9 +418,9 @@ export default function OnlineSignatureMakerPage() {
             <div className="w-9 h-9 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#15803d] flex items-center justify-center font-bold">
               <Printer className="w-5 h-5" />
             </div>
-            <h3 className="font-semibold text-[#242322] text-sm">PAN Card Application</h3>
+            <h3 className="font-semibold text-[#242322] text-sm">High-Resolution 300 DPI JPG</h3>
             <p className="text-xs text-[#474542] leading-relaxed">
-              Export exact 444 × 205 px with binary 300 DPI markers for Protean NSDL and UTIITSL Form 49A/49AA submissions.
+              Export 444 × 205 px with binary 300 DPI JFIF headers for forms and applications requiring crisp grayscale or white-card scans.
             </p>
           </div>
 
@@ -498,32 +498,32 @@ export default function OnlineSignatureMakerPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <Link
-              href="/tools/pan-card-photo-resizer"
-              className="group p-4 rounded-[12px] border border-[#e6e3dd] hover:border-[#242322] bg-[#faf9f7] hover:bg-white transition-all"
-            >
-              <div className="flex items-center gap-2 mb-2">
-                <UserCheck className="w-4 h-4 text-[#242322]" />
-                <h3 className="font-semibold text-[#242322] text-sm group-hover:underline">
-                  PAN Photo &amp; Sign Resizer
-                </h3>
-              </div>
-              <p className="text-xs text-[#474542] leading-relaxed">
-                Format photo (213×213) and signature (444×205) at 300 DPI under 50KB for NSDL/UTIITSL.
-              </p>
-            </Link>
-
-            <Link
-              href="/tools/signature-resizer-10-to-20kb"
+              href="/image/compress-to-20kb"
               className="group p-4 rounded-[12px] border border-[#e6e3dd] hover:border-[#242322] bg-[#faf9f7] hover:bg-white transition-all"
             >
               <div className="flex items-center gap-2 mb-2">
                 <Stamp className="w-4 h-4 text-[#242322]" />
                 <h3 className="font-semibold text-[#242322] text-sm group-hover:underline">
-                  Signature Resizer (10–20KB)
+                  Compress Image to 20KB
                 </h3>
               </div>
               <p className="text-xs text-[#474542] leading-relaxed">
-                Format uploaded signature scans for SSC, UPSC, and IBPS online portals.
+                Shrink scanned paper signatures and small images strictly under 10KB–20KB locally.
+              </p>
+            </Link>
+
+            <Link
+              href="/image/compress-to-50kb"
+              className="group p-4 rounded-[12px] border border-[#e6e3dd] hover:border-[#242322] bg-[#faf9f7] hover:bg-white transition-all"
+            >
+              <div className="flex items-center gap-2 mb-2">
+                <UserCheck className="w-4 h-4 text-[#242322]" />
+                <h3 className="font-semibold text-[#242322] text-sm group-hover:underline">
+                  Compress Image to 50KB
+                </h3>
+              </div>
+              <p className="text-xs text-[#474542] leading-relaxed">
+                Prepare crisp 20–50KB portraits and document stamps for strict upload boxes.
               </p>
             </Link>
 
@@ -543,17 +543,17 @@ export default function OnlineSignatureMakerPage() {
             </Link>
 
             <Link
-              href="/csc-cyber-cafe-tools"
+              href="/utility-tools"
               className="group p-4 rounded-[12px] border border-[#c93b35] bg-[#f5f4f1] hover:bg-white transition-all"
             >
               <div className="flex items-center gap-2 mb-2">
                 <Sparkles className="w-4 h-4 text-[#c93b35]" />
                 <h3 className="font-semibold text-[#242322] text-sm group-hover:underline">
-                  CSC &amp; Cyber Cafe Hub &rarr;
+                  Office &amp; Utility Hub &rarr;
                 </h3>
               </div>
               <p className="text-xs text-[#474542] leading-relaxed">
-                Complete fast toolkit for daily cyber cafe printing, ID cropping, and PDF compression.
+                Explore Word to Pages converters, EXIF scrubbers, invoice makers, and PDF tools.
               </p>
             </Link>
           </div>

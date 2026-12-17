@@ -29,11 +29,11 @@ interface MarksheetItem {
 }
 
 const DEFAULT_LABELS = [
-  '10th Class Marksheet / Passing Certificate',
-  '12th Class Marksheet / Intermediate',
-  'Graduation Degree / Semester Transcripts',
-  'Category / EWS / Domicile Certificate',
-  'Aadhaar / Identity Proof',
+  'High School Marksheet / Diploma',
+  'Undergraduate Transcript / Certificate',
+  'Degree / Course Completion Record',
+  'Supplemental Verification Record',
+  'Supporting Academic Document',
 ];
 
 export default function CombineMarksheetsPage() {
@@ -225,9 +225,9 @@ export default function CombineMarksheetsPage() {
   return (
     <ToolLayout
       slug="/pdf/combine-marksheets"
-      title="Combine Marksheets into Single PDF under 500KB (College & Govt Exam Portals)"
-      subtitle="Merge 10th, 12th, Degree marksheets & category certificates into 1 clean PDF under 500KB or 300KB. Tuned for text legibility across DU, IIT, NEET, UPSC & State counselling portals."
-      badgeText="College Admission Ready"
+      title="Combine Marksheets & Transcripts into Single PDF (<500KB)"
+      subtitle="Merge multiple academic transcripts, degree certificates & scanned PDFs into 1 crisp A4 PDF under 500KB or 300KB locally in your browser."
+      badgeText="University & Academic Ready"
     >
       <div className="space-y-6 text-[#242322]">
         {/* Banner */}
@@ -235,10 +235,10 @@ export default function CombineMarksheetsPage() {
           <GraduationCap className="w-5 h-5 text-[#b8322c] shrink-0 mt-0.5" />
           <div className="text-xs text-[#242322] space-y-1">
             <p className="font-bold">
-              Standardized for College Admission &amp; Govt Job Portals
+              Standardized for University Admission &amp; Application Portals
             </p>
             <p className="text-[#242322] leading-relaxed">
-              Admission portals (DU CSAS, JEE JoSAA, NEET MCC, State PSCs) reject applications if separate marksheets are uploaded or if the file exceeds 500KB. This tool merges all certificates in order and auto-compresses them to pass portal upload validation.
+              Academic application portals often require one combined multi-page PDF strictly under 300KB or 500KB instead of separate attachments. This tool merges your scans in order and compresses them locally to meet upload limits cleanly.
             </p>
           </div>
         </div>
@@ -276,9 +276,9 @@ export default function CombineMarksheetsPage() {
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {[
-                    { kb: 300, label: 'Strictly Under 300 KB', desc: 'For strict state portals (UPPSC, MPPSC)' },
-                    { kb: 500, label: 'Strictly Under 500 KB (Recommended)', desc: 'Standard for DU, JoSAA, NEET & UPSC' },
-                    { kb: 1024, label: 'Strictly Under 1 MB', desc: 'For university postgraduate portals' },
+                    { kb: 300, label: 'Strictly Under 300 KB', desc: 'For strict single-file upload limits' },
+                    { kb: 500, label: 'Strictly Under 500 KB (Recommended)', desc: 'Standard balance for readable text scans' },
+                    { kb: 1024, label: 'Strictly Under 1 MB', desc: 'For multi-page graduate transcripts' },
                   ].map((target) => (
                     <button
                       key={target.kb}

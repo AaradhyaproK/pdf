@@ -42,15 +42,15 @@ function getSidebarTools(slug: string, currentPath: string = '') {
 
   let pool: Array<{ name: string; href: string; desc: string; badge?: string }> = [];
 
-  if (norm.startsWith('image') || norm.includes('photo') || norm.includes('resizer') || norm.includes('signature')) {
+  if (norm.startsWith('image') || norm.includes('photo') || norm.includes('signature')) {
     pool = [
-      { name: 'Images to PDF', href: '/image/pics-to-pdf', desc: 'Combine photos & scans into one PDF', badge: 'Popular' },
-      { name: 'Compress Image to 50KB', href: '/image/compress-to-50kb', desc: 'Target KB limit for form photos', badge: '50KB' },
+      { name: 'JPG to PDF Converter', href: '/image/pics-to-pdf', desc: 'Convert JPG to PDF free online in custom page order', badge: 'Popular' },
+      { name: 'Compress Image to 50KB', href: '/image/compress-to-50kb', desc: 'Target KB limit for profile & form photos', badge: '50KB' },
       { name: 'Compress Image to 20KB', href: '/image/compress-to-20kb', desc: 'Strict limit for signatures & thumbnails', badge: '20KB' },
-      { name: 'Signature Resizer (10–20KB)', href: '/tools/signature-resizer-10-to-20kb', desc: 'Crop, clean & hit 10–20KB JPG target', badge: 'Portal' },
+      { name: 'Online Signature Maker', href: '/tools/online-signature-maker', desc: 'Draw clean transparent PNG, SVG & white JPG', badge: 'Sign' },
       { name: 'WebP to JPG Converter', href: '/image/webp-to-jpg', desc: 'Convert WebP photos with white fill', badge: 'JPG' },
       { name: 'PNG to JPG Converter', href: '/image/png-to-jpg', desc: 'Convert transparent PNGs to JPG', badge: 'JPG' },
-      { name: 'Passport Photo Maker', href: '/image/passport-maker', desc: 'India, US, UK & Schengen sheet sizes', badge: 'Print' },
+      { name: 'Passport Photo Maker', href: '/image/passport-maker', desc: 'US, UK, Schengen & international print sheets', badge: 'Print' },
       { name: 'Background Remover', href: '/image/remove-background', desc: 'Cut out subject backgrounds in browser', badge: 'Local' },
       { name: 'HEIC to JPG Converter', href: '/image/convert-heic', desc: 'Convert iPhone HEIC photos to JPG', badge: 'iOS' },
       { name: 'Resize Image Pixels', href: '/image/resize', desc: 'Set exact width, height & aspect ratio', badge: 'Pixels' },
@@ -59,30 +59,30 @@ function getSidebarTools(slug: string, currentPath: string = '') {
   } else if (norm.startsWith('pdf') || norm.includes('pdf')) {
     pool = [
       { name: 'Compress PDF', href: '/pdf/compress', desc: 'Shrink PDF to 100KB, 300KB, 500KB or 1MB', badge: 'Popular' },
-      { name: 'Compress PDF to 200KB', href: '/pdf/compress-to-200kb', desc: 'Target size for exam & portal uploads', badge: '200KB' },
+      { name: 'Compress PDF to 200KB', href: '/pdf/compress-to-200kb', desc: 'Target size for portal & email uploads', badge: '200KB' },
       { name: 'Compress PDF to 100KB', href: '/pdf/compress-to-100kb', desc: 'Tighter target for strict upload gates', badge: '100KB' },
+      { name: 'JPG to PDF Converter', href: '/image/pics-to-pdf', desc: 'Turn JPG, PNG, WebP & HEIC into A4 PDF', badge: 'JPG→PDF' },
       { name: 'Merge PDFs', href: '/pdf/merge', desc: 'Combine multiple PDFs in chosen order', badge: 'Merge' },
-      { name: 'Combine Marksheets', href: '/pdf/combine-marksheets', desc: 'Reorder & align multi-semester PDFs', badge: 'Docs' },
+      { name: 'Combine Transcripts', href: '/pdf/combine-marksheets', desc: 'Reorder & align multi-page academic PDFs', badge: 'Docs' },
       { name: 'Edit PDF', href: '/pdf/edit', desc: 'Sign, type text, whiteout & annotate', badge: 'Edit' },
       { name: 'Split PDF Pages', href: '/pdf/split', desc: 'Extract specific pages or split ranges', badge: 'Split' },
       { name: 'PDF to Word (DOCX)', href: '/pdf/pdf-to-word', desc: 'Export PDF text & flow into DOCX', badge: 'DOCX' },
       { name: 'Word to PDF', href: '/pdf/word-to-pdf', desc: 'Convert DOCX documents to clean PDF', badge: 'PDF' },
       { name: 'PDF to Excel (XLSX)', href: '/pdf/pdf-to-excel', desc: 'Extract tables from PDF statements', badge: 'XLSX' },
       { name: 'PDF OCR', href: '/pdf/ocr', desc: 'Read text from scanned pages via OCR', badge: 'OCR' },
-      { name: 'Mask Aadhaar PDF', href: '/pdf/mask-aadhaar', desc: 'Blur the first 8 digits before sharing', badge: 'Privacy' },
       { name: 'Protect PDF', href: '/pdf/protect', desc: 'Encrypt PDF with an open password', badge: 'Lock' },
       { name: 'Remove PDF Password', href: '/pdf/remove-password', desc: 'Unlock PDFs you already have the password for', badge: 'Unlock' },
     ];
   } else {
     pool = [
-      { name: 'Remove EXIF & Metadata', href: '/utility/metadata-remover', desc: 'Strip GPS coordinates & camera tags', badge: 'EXIF' },
-      { name: 'Invoice Generator', href: '/utility/invoice-generator', desc: 'GST invoices & HRA rent receipts in PDF', badge: 'PDF' },
+      { name: 'Word to Pages (.docx to RTF)', href: '/utility/word-to-pages', desc: 'Convert Word documents for Apple Pages', badge: 'Mac' },
       { name: 'Pages to Word', href: '/utility/pages-to-word', desc: 'Convert Apple .pages files to DOCX', badge: 'Mac' },
       { name: 'Numbers to Excel', href: '/utility/numbers-to-excel', desc: 'Convert Apple .numbers sheets to XLSX', badge: 'Mac' },
-      { name: 'Age Calculator', href: '/utility/age-calculator', desc: 'Check exact exam cut-off age in Y/M/D', badge: 'Exam' },
+      { name: 'Remove EXIF & Metadata', href: '/utility/metadata-remover', desc: 'Strip GPS coordinates & camera tags', badge: 'EXIF' },
+      { name: 'Invoice Generator', href: '/utility/invoice-generator', desc: 'Vector tax invoices & rent receipts in PDF', badge: 'PDF' },
+      { name: 'Exact Age Calculator', href: '/utility/age-calculator', desc: 'Calculate exact age & date spans in Y/M/D', badge: 'Dates' },
       { name: 'Compress PDF to 200KB', href: '/pdf/compress-to-200kb', desc: 'Target size for portal uploads', badge: '200KB' },
-      { name: 'Images to PDF', href: '/image/pics-to-pdf', desc: 'Convert scans into a multi-page PDF', badge: 'PDF' },
-      { name: 'Mask Aadhaar Card', href: '/pdf/mask-aadhaar', desc: 'Redact first 8 Aadhaar digits locally', badge: 'Privacy' },
+      { name: 'JPG to PDF Converter', href: '/image/pics-to-pdf', desc: 'Convert JPG scans into a multi-page PDF', badge: 'PDF' },
     ];
   }
 
@@ -127,13 +127,9 @@ export function ToolLayout({
   const normSlug = slug ? slug.trim().toLowerCase() : '';
   const profile = getToolProcessingProfile(normSlug);
   const hubLink = normSlug.startsWith('/image')
-    ? { href: '/image-tools', label: 'Image Tools' }
-    : normSlug.startsWith('/social')
-    ? { href: '/image-tools', label: 'Image Tools' }
-    : normSlug.startsWith('/tools')
-    ? { href: '/govt-job-tools', label: 'Government Exam Tools' }
-    : normSlug.startsWith('/utility')
-    ? { href: '/utility-tools', label: 'Utility Tools' }
+    ? { href: '/image-tools', label: 'JPG & Image Tools' }
+    : normSlug.startsWith('/utility') || normSlug.startsWith('/tools')
+    ? { href: '/utility-tools', label: 'Office & Utility Tools' }
     : { href: '/pdf-tools', label: 'PDF Tools' };
 
   const isFileTool =
@@ -141,6 +137,7 @@ export function ToolLayout({
     normSlug.startsWith('/image') ||
     normSlug.startsWith('/tools') ||
     [
+      '/utility/word-to-pages',
       '/utility/numbers-to-excel',
       '/utility/pages-to-word',
       '/utility/metadata-remover',
@@ -165,20 +162,20 @@ export function ToolLayout({
 
   const sidebarGuides = normSlug.startsWith('/pdf')
     ? [
-        { title: 'Aadhaar Print Size Guide (A4 & PVC)', href: '/blog/aadhaar-card-print-size-guide' },
-        { title: 'How to Mask First 8 Aadhaar Digits', href: '/blog/how-to-mask-aadhaar-card-online-offline-protect-privacy' },
-        { title: 'PAN Card Photo & Supporting PDF Specs', href: '/blog/pan-card-photo-and-signature-size-guidelines-2026' },
+        { title: 'JPG to PDF Online Free: Clean A4 Photo Guide', href: '/blog/jpg-to-pdf-guide' },
+        { title: 'Word to Apple Pages: Clean .docx to RTF Workflow', href: '/blog/word-to-apple-pages-guide' },
+        { title: 'Passport Photo Maker & 4x6 Print Grid Specs', href: '/blog/passport-size-photo-maker-guide' },
       ]
     : normSlug.startsWith('/image') || normSlug.startsWith('/tools')
     ? [
-        { title: 'Passport Photo Maker Size Guide', href: '/blog/passport-size-photo-maker-guide' },
-        { title: 'SSC Photo & Signature Specifications', href: '/blog/ssc-gd-constable-photo-signature-resizer-guide-2026' },
-        { title: 'RRB NTPC Photo & Sign Specs', href: '/blog/rrb-ntpc-photo-signature-guidelines-2026' },
+        { title: 'JPG to PDF Online Free: Multi-Photo Merger Guide', href: '/blog/jpg-to-pdf-guide' },
+        { title: 'Passport Photo Maker Size & 4x6 Grid Guide', href: '/blog/passport-size-photo-maker-guide' },
+        { title: 'Word to Apple Pages: Clean RTF Workflow', href: '/blog/word-to-apple-pages-guide' },
       ]
     : [
-        { title: 'Aadhaar Card Print Size Guide', href: '/blog/aadhaar-card-print-size-guide' },
-        { title: 'Mask Aadhaar for Offline KYC', href: '/blog/how-to-mask-aadhaar-card-online-offline-protect-privacy' },
-        { title: 'IBPS & SBI Photo & Sign Rules', href: '/blog/ibps-sbi-po-photo-signature-guidelines' },
+        { title: 'Word to Apple Pages: Clean .docx Workflow Guide', href: '/blog/word-to-apple-pages-guide' },
+        { title: 'JPG to PDF Online Free: Clean A4 Scan Guide', href: '/blog/jpg-to-pdf-guide' },
+        { title: 'Passport Photo Maker Size & Print Sheet Guide', href: '/blog/passport-size-photo-maker-guide' },
       ];
 
   return (
@@ -510,7 +507,7 @@ export function ToolLayout({
               </div>
             </div>
 
-            {/* 5. Regional Hub Link Card */}
+            {/* 5. Privacy & Execution Docs Card */}
             <div className="bg-white text-[#242322] p-5 rounded-[14px] space-y-3 border border-[#e6e3dd]">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -518,22 +515,22 @@ export function ToolLayout({
                     <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                   </div>
                   <h2 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#242322]">
-                    Regional &amp; Security Docs
+                    Local Execution Docs
                   </h2>
                 </div>
                 <span className="text-[11px] bg-[#f5f4f1] text-[#242322] px-2 py-0.5 rounded-full font-medium border border-[#e6e3dd]">
-                  hi / mr
+                  v2.0 Spec
                 </span>
               </div>
               <p className="text-xs text-[#474542] leading-relaxed">
-                Exam sizing guides in Hindi and Marathi, plus our tool-by-tool client-side execution policy.
+                Read our transparent tool-by-tool breakdown of browser RAM execution vs optional network fetches.
               </p>
               <div className="flex gap-2">
-                <Link prefetch={false} href="/hi" className="fz-btn-secondary !flex-1 !text-xs !py-2">
-                  <span>हिंदी टूल्स</span>
+                <Link prefetch={false} href="/data-processing" className="fz-btn-secondary !flex-1 !text-xs !py-2">
+                  <span>Data Processing</span>
                 </Link>
-                <Link prefetch={false} href="/mr" className="fz-btn-secondary !flex-1 !text-xs !py-2">
-                  <span>मराठी टूल्स</span>
+                <Link prefetch={false} href="/security" className="fz-btn-secondary !flex-1 !text-xs !py-2">
+                  <span>Security</span>
                 </Link>
               </div>
             </div>

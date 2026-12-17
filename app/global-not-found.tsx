@@ -26,7 +26,7 @@ export default function GlobalNotFound() {
             Page Not Found
           </h1>
           <p className="text-sm sm:text-base text-[#5c5955] max-w-md mx-auto leading-relaxed">
-            The page or tool you requested may have moved or been consolidated into a main hub. Explore our free browser-local PDF, image, and exam tools below.
+            The page or tool you requested may have moved or been consolidated into a main hub. Explore our free browser-local PDF, image, and document tools below.
           </p>
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
@@ -42,10 +42,10 @@ export default function GlobalNotFound() {
               Browse PDF Tools
             </Link>
             <Link
-              href="/govt-job-tools"
+              href="/image-tools"
               className="fz-btn-secondary w-full sm:w-auto"
             >
-              Govt Exam Tools
+              Browse Image Tools
             </Link>
           </div>
         </main>

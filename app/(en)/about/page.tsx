@@ -238,11 +238,11 @@ export default function AboutPage() {
           <span>Quality &amp; Algorithmic Rigor</span>
         </div>
         <h2 className="fz-display text-xl sm:text-2xl text-[#242322]">
-          How We Maintain Presets &amp; Calculation Accuracy
+          How We Maintain Format Compatibility &amp; Calculation Accuracy
         </h2>
         <div className="space-y-3 text-xs sm:text-sm text-[#474542] leading-relaxed">
           <p>
-            Our examination presets (such as RRB Photo Resizer, SSC Photo Resizer, UPSC, and IBPS guidelines) are cross-referenced against official recruitment notifications published by the exam boards. Because boards can revise rules between exam cycles, each preset page links back to the official portal and notes the need to double-check current notice criteria before upload.
+            Our browser-side converters (including JPG to PDF layout presets, Microsoft Word to Apple Pages Rich Text mapping, Apple Pages/Numbers unpackers, and size-calibrated JPEG/PDF compression) are tested directly against Chrome, Edge, Safari, and desktop Office applications. Where a browser tool cannot safely author a proprietary binary format offline—such as binary iWork `.iwa` archives—we export clean standards-based files and document the exact workflow openly.
           </p>
         </div>
       </section>

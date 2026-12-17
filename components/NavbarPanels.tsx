@@ -34,7 +34,7 @@ const ALL_SEARCHABLE_TOOLS = TOOLS_NAV_LIST.map((tool) => ({
     tool.category === 'pdf'
       ? 'PDF Tools'
       : tool.category === 'image'
-      ? 'Image & Exam'
+      ? 'JPG & Image'
       : 'Utility Tools',
   keywords: tool.keywords || [],
 }));
@@ -108,7 +108,7 @@ export function NavbarDropdownPanel({
     activeDropdown === 'image'
       ? {
           href: '/image-tools',
-          label: 'Image & Exam Tools Hub →',
+          label: 'JPG & Image Tools Hub →',
           Icon: ImageIcon,
           badgeText: `${IMAGE_TOOLS.length} Tools • HTML5 Canvas`,
           badgeClass: 'bg-[#f5f4f1] text-[#474542] border-[#e6e3dd]',
@@ -279,51 +279,23 @@ export function NavbarMobileMenuPanel({
 
         <div className="p-4 rounded-[14px] bg-white border border-[#e6e3dd] space-y-2.5">
           <div className="flex items-center justify-between">
-            <Link prefetch={false} href="/govt-job-tools" onClick={closeAllNavbars} className="flex items-center gap-2 group cursor-pointer">
-              <div className="p-2 rounded-[8px] bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd]">
-                <Printer className="w-4 h-4" aria-hidden="true" />
-              </div>
-              <div>
-                <h4 className="text-xs font-semibold text-[#242322]">Government Exam &amp; CSC Hub</h4>
-                <p className="text-[11px] text-[#5c5955]">SSC, UPSC, IBPS, RRB, PAN &amp; Aadhaar Sizing</p>
-              </div>
-            </Link>
-            <Link prefetch={false} href="/govt-job-tools" onClick={closeAllNavbars} className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd] hover:bg-[#242322] hover:text-white transition-colors">
-              Open Hub →
-            </Link>
-          </div>
-          <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-[#e6e3dd]">
-            <Link prefetch={false} href="/tools/aadhaar-card-print" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">Aadhaar A4 &amp; PVC Print</Link>
-            <Link prefetch={false} href="/tools/pan-card-photo-resizer" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">PAN Photo 213x213</Link>
-            <Link prefetch={false} href="/tools/ibps-sbi-photo-resizer" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">IBPS / SBI Resizer</Link>
-            <Link prefetch={false} href="/tools/rrb-railway-photo-resizer" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">Railway RRB Resizer</Link>
-            <Link prefetch={false} href="/pdf/combine-marksheets" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">Marksheets &lt;500KB</Link>
-            <Link prefetch={false} href="/tools/signature-resizer-10-to-20kb" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">Signature 10-20KB</Link>
-            <Link prefetch={false} href="/security" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">Security &amp; Privacy</Link>
-            <Link prefetch={false} href="/csc-cyber-cafe-tools" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">CSC Center Hub</Link>
-          </div>
-        </div>
-
-        <div className="p-4 rounded-[14px] bg-white border border-[#e6e3dd] space-y-2.5">
-          <div className="flex items-center justify-between">
             <Link prefetch={false} href="/blog" onClick={closeAllNavbars} className="flex items-center gap-2 group cursor-pointer">
               <div className="p-2 rounded-[8px] bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd]">
                 <BookOpen className="w-4 h-4" aria-hidden="true" />
               </div>
               <div>
-                <h4 className="text-xs font-semibold text-[#242322]">Guides &amp; Portal Specs</h4>
-                <p className="text-[11px] text-[#5c5955]">Exam photo, PAN, and Aadhaar docs</p>
+                <h4 className="text-xs font-semibold text-[#242322]">Practical Workflow Guides</h4>
+                <p className="text-[11px] text-[#5c5955]">JPG to PDF, Apple Pages &amp; Passport Print</p>
               </div>
             </Link>
             <Link prefetch={false} href="/blog" onClick={closeAllNavbars} className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd] hover:bg-[#242322] hover:text-white transition-colors">
               Read All →
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-[#e6e3dd]">
-            <Link prefetch={false} href="/blog/pan-card-photo-and-signature-size-guidelines-2026" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">PAN Photo &amp; Sign Rules</Link>
-            <Link prefetch={false} href="/blog/aadhaar-card-print-size-guide" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">Aadhaar Print Size</Link>
-            <Link prefetch={false} href="/blog/passport-size-photo-maker-guide" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">Passport Photo Specs</Link>
-            <Link prefetch={false} href="/blog/rrb-ntpc-photo-signature-guidelines-2026" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">RRB NTPC Photo Guide</Link>
+          <div className="grid grid-cols-1 gap-1.5 pt-1 border-t border-[#e6e3dd]">
+            <Link prefetch={false} href="/blog/jpg-to-pdf-guide" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">JPG to PDF Online Free Guide</Link>
+            <Link prefetch={false} href="/blog/word-to-apple-pages-guide" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">Word to Apple Pages Workflow</Link>
+            <Link prefetch={false} href="/blog/passport-size-photo-maker-guide" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">Passport Photo Dimensions &amp; 4x6 Grid</Link>
           </div>
         </div>
       </div>
@@ -403,7 +375,7 @@ export function NavbarSearchPanel({
   const tabs = [
     { id: 'all', label: mode === 'mobile' ? 'All' : 'All Tools', count: UNIQUE_TOOL_COUNT },
     { id: 'pdf', label: 'PDF Studio', count: PDF_TOOLS.length },
-    { id: 'image', label: 'Image & Exam', count: IMAGE_TOOLS.length },
+    { id: 'image', label: 'JPG & Image', count: IMAGE_TOOLS.length },
     { id: 'utility', label: 'Utilities', count: UTILITY_TOOLS.length },
   ];
 

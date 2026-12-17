@@ -97,7 +97,7 @@ export default function DataProcessingPage() {
                   Local Browser Processing
                 </td>
                 <td className="p-3 sm:p-4 align-top">
-                  All PDF compress, merge, split, edit, organize, page-numbers, watermark, redact, mask-aadhaar, protect, unlock, PDF-to-Word/Excel/AZW3/Image tools; Image compress, resize, crop, format conversion, HEIC, passport/visa, greeting/polaroid makers; PAN, Aadhaar print, SSC/UPSC/IBPS/RRB exam resizers; calculators, text/dev utilities (including local browser Speech Synthesis TTS).
+                  All PDF compress, merge, split, edit, organize, protect, unlock, PDF-to-Word/Excel/AZW3/Image tools; Image JPG-to-PDF, compress (20KB/50KB/custom), resize, crop, format conversion, HEIC/WebP/PNG to JPG, passport/visa photo sheets; Word to Pages, Pages to Word, Numbers to Excel, invoice generator, metadata remover, and age calculator.
                 </td>
                 <td className="p-3 sm:p-4 align-top">
                   Processed locally in your browser where supported using JavaScript, Canvas, Web Workers, and bundled libraries (`pdf-lib`, `pdfjs-dist`, `xlsx`, `docx`, `heic2any`). Your files are not uploaded to FileZenith servers.

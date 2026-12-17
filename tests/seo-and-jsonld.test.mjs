@@ -73,10 +73,11 @@ test('lib/tool-processing-modes accurately classifies local, CDN-assisted, and s
   assert.equal(getToolProcessingProfile('/tools/html-to-pdf').mode, 'server-assisted');
 });
 
-test('registries contain zero redirected orphan slugs, valid portals, and no self-links', () => {
+test('registries contain zero redirected orphan slugs, valid hubs, and no self-links', () => {
   const { SEO_REGISTRY } = loadTsModule('lib/seo-config.ts');
   const { TOOL_DEEP_DIVES } = loadTsModule('lib/tool-deep-dives.ts');
-  const { PRESET_REGISTRY } = loadTsModule('lib/presets-data.ts');
+  const { CATEGORY_REGISTRY } = loadTsModule('lib/categories-data.ts');
+  const { TOOLS_NAV_LIST } = loadTsModule('lib/tools-nav-list.ts');
   const redirectSources = extractRedirectSources(ROOT);
 
   for (const slug of Object.keys(SEO_REGISTRY)) {
@@ -86,14 +87,17 @@ test('registries contain zero redirected orphan slugs, valid portals, and no sel
     assert.ok(!redirectSources.has(slug), `Redirected slug found in TOOL_DEEP_DIVES: ${slug}`);
   }
 
-  for (const [slug, preset] of Object.entries(PRESET_REGISTRY)) {
-    const fullSlug = `/tools/${slug}`;
-    if (Array.isArray(preset.relatedTools)) {
-      for (const rel of preset.relatedTools) {
-        assert.notEqual(rel.slug, fullSlug, `Self-link detected in preset ${slug}`);
-      }
-    }
+  assert.ok(SEO_REGISTRY['/utility/word-to-pages'], 'SEO_REGISTRY must include /utility/word-to-pages');
+  assert.ok(SEO_REGISTRY['/image/pics-to-pdf'], 'SEO_REGISTRY must include /image/pics-to-pdf');
+  assert.ok(!SEO_REGISTRY['/pdf/mask-aadhaar'], 'Retired /pdf/mask-aadhaar must not remain in SEO_REGISTRY');
+  assert.equal(Object.keys(CATEGORY_REGISTRY).length, 3, 'Exactly 3 core category hubs expected');
+
+  const navSlugs = new Set(TOOLS_NAV_LIST.map((t) => t.slug));
+  for (const tool of TOOLS_NAV_LIST) {
+    assert.ok(!redirectSources.has(tool.slug), `Redirected slug in TOOLS_NAV_LIST: ${tool.slug}`);
   }
+  assert.ok(navSlugs.has('/utility/word-to-pages'), 'TOOLS_NAV_LIST must include /utility/word-to-pages');
+  assert.ok(navSlugs.has('/image/pics-to-pdf'), 'TOOLS_NAV_LIST must include /image/pics-to-pdf');
 });
 
 test('PWA manifest and sitemap cover canonical hubs and trust routes without broken files', () => {
@@ -108,8 +112,23 @@ test('PWA manifest and sitemap cover canonical hubs and trust routes without bro
   }
 
   const sitemapPaths = extractSitemapPaths(ROOT);
-  for (const required of ['/data-processing', '/pdf-tools', '/image-tools', '/utility-tools', '/sitemap', '/govt-job-tools', '/csc-cyber-cafe-tools', '/privacy', '/security', '/hi', '/mr', '/mr/satbara-utara-pdf', '/hi/pdf-compress-200kb']) {
+  for (const required of [
+    '/data-processing',
+    '/pdf-tools',
+    '/image-tools',
+    '/utility-tools',
+    '/sitemap',
+    '/privacy',
+    '/security',
+    '/utility/word-to-pages',
+    '/image/pics-to-pdf',
+    '/blog/jpg-to-pdf-guide',
+    '/blog/word-to-apple-pages-guide',
+  ]) {
     assert.ok(sitemapPaths.has(required), `Sitemap is missing required route ${required}`);
+  }
+  for (const retired of ['/govt-job-tools', '/csc-cyber-cafe-tools', '/hi', '/mr', '/tools/aadhaar-card-print']) {
+    assert.ok(!sitemapPaths.has(retired), `Sitemap must not include retired route ${retired}`);
   }
   for (const p of sitemapPaths) {
     assert.ok(!p.includes('#'), `Hash fragment must never appear in sitemap: ${p}`);
@@ -119,8 +138,8 @@ test('PWA manifest and sitemap cover canonical hubs and trust routes without bro
 test('built static site passes full SEO, JSON-LD, canonical, internal-link, and compliance validator', () => {
   const { errors, stats } = validateBuiltSite({ root: ROOT });
   assert.ok(
-    stats && stats.indexableRoutes >= 70 && stats.indexableRoutes <= 85,
-    `Expected 70..85 focused indexable HTML routes, got ${stats?.indexableRoutes}`
+    stats && stats.indexableRoutes >= 45 && stats.indexableRoutes <= 58,
+    `Expected 45..58 focused non-govt indexable HTML routes, got ${stats?.indexableRoutes}`
   );
   assert.deepEqual(errors, []);
 });

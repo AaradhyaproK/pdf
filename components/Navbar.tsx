@@ -398,17 +398,17 @@ export function Navbar() {
             {activeDropdown === 'image' && <NavbarDropdownPanel activeDropdown="image" closeAllNavbars={closeAllNavbars} />}
           </div>
 
-          {/* Government Tools */}
+          {/* JPG to PDF */}
           <div className="relative py-4">
             <Link
               prefetch={false}
-              href="/govt-job-tools"
+              href="/image/pics-to-pdf"
               onClick={closeAllNavbars}
-              aria-current={isActive('/govt-job-tools') || isActive('/tools') || isActive('/csc-cyber-cafe-tools') ? 'page' : undefined}
-              className={`fz-nav-item ${isActive('/govt-job-tools') || isActive('/tools') || isActive('/csc-cyber-cafe-tools') ? 'fz-nav-active' : ''}`}
+              aria-current={isActive('/image/pics-to-pdf') ? 'page' : undefined}
+              className={`fz-nav-item ${isActive('/image/pics-to-pdf') ? 'fz-nav-active' : ''}`}
             >
-              <Landmark className="w-3.5 h-3.5 text-[#5c5955] shrink-0 hidden 2xl:inline" aria-hidden="true" />
-              <span>Govt Tools</span>
+              <ImageIcon className="w-3.5 h-3.5 text-[#5c5955] shrink-0 hidden 2xl:inline" aria-hidden="true" />
+              <span>JPG to PDF</span>
             </Link>
           </div>
 

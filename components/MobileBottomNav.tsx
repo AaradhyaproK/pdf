@@ -59,7 +59,7 @@ export function MobileBottomNav() {
     if (activeDrawer === 'pdf' || (pathname?.startsWith('/pdf') && !activeDrawer)) return 'pdf';
     if (activeDrawer === 'image' || (pathname?.startsWith('/image') && !activeDrawer && pathname !== '/image/pics-to-pdf')) return 'image';
     if (activeDrawer === 'utility' || (pathname?.startsWith('/utility') && !activeDrawer)) return 'utility';
-    if (pathname === '/image/pics-to-pdf' || pathname === '/image/to-pdf') return 'create-pdf';
+    if (pathname === '/image/pics-to-pdf') return 'create-pdf';
     if (pathname === '/') return 'home';
     return null;
   };

@@ -1,16 +1,16 @@
 {
   "id": "/",
-  "name": "FileZenith — Browser-Based PDF, Image & Utility Studio",
+  "name": "FileZenith — Browser-Based PDF, JPG & Apple Office Tools",
   "short_name": "FileZenith",
-  "description": "Free browser-based PDF, image, exam form, and utility tools. Local processing where supported with no login and no watermark.",
+  "description": "Free browser-based PDF, JPG to PDF, image, Apple iWork, and document tools. Local processing where supported with no login and no watermark.",
   "start_url": "/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "prefer_related_applications": false,
   "dir": "ltr",
   "lang": "en",
-  "background_color": "#ffffff",
-  "theme_color": "#4f46e5",
+  "background_color": "#faf9f7",
+  "theme_color": "#242322",
   "orientation": "any",
   "categories": ["utilities", "productivity", "graphics"],
   "icons": [
@@ -41,37 +41,37 @@
   ],
   "shortcuts": [
     {
-      "name": "All-in-One Studio",
-      "short_name": "Studio",
-      "description": "Open the FileZenith PDF & Image tool workspace",
-      "url": "/studio",
+      "name": "JPG to PDF Online Free",
+      "short_name": "JPG to PDF",
+      "description": "Convert JPG, PNG, WebP, and HEIC photos into A4 PDFs locally",
+      "url": "/image/pics-to-pdf",
+      "icons": [{ "src": "/icon-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Word to Apple Pages",
+      "short_name": "Word to Pages",
+      "description": "Convert Microsoft Word .docx documents into Pages-ready RTF or clean DOCX",
+      "url": "/utility/word-to-pages",
       "icons": [{ "src": "/icon-192x192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Compress PDF to 200KB",
       "short_name": "Compress 200KB",
-      "description": "Compress PDF under 200KB in your browser",
+      "description": "Compress PDFs under 200KB in your browser",
       "url": "/pdf/compress-to-200kb",
       "icons": [{ "src": "/icon-192x192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "Pics to PDF Converter",
-      "short_name": "Pics to PDF",
-      "description": "Combine photos & scans into one PDF",
-      "url": "/image/pics-to-pdf",
-      "icons": [{ "src": "/icon-192x192.png", "sizes": "192x192", "type": "image/png" }]
-    },
-    {
-      "name": "Government Job Photo Tools",
-      "short_name": "Govt Tools",
-      "description": "SSC, UPSC, IBPS, RRB, PAN & Aadhaar sizing tools",
-      "url": "/govt-job-tools",
+      "name": "PDF Tools Hub",
+      "short_name": "PDF Tools",
+      "description": "Open FileZenith browser PDF compression, merge, and conversion tools",
+      "url": "/pdf-tools",
       "icons": [{ "src": "/icon-192x192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Passport Photo Maker",
-      "short_name": "Passport Maker",
-      "description": "Crop US, UK, Schengen & India passport photos",
+      "short_name": "Passport Photo",
+      "description": "Crop US 2x2 and Schengen 35x45mm photos with 4x6 and A4 sheets",
       "url": "/image/passport-maker",
       "icons": [{ "src": "/icon-192x192.png", "sizes": "192x192", "type": "image/png" }]
     }

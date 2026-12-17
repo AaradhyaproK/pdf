@@ -1,7 +1,31 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
+const GONE_410_PREFIXES = ['/hi', '/mr', '/presets/'];
+
 const GONE_410_PATHS = new Set<string>([
+  '/csc-cyber-cafe-tools',
+  '/govt-job-tools',
+  '/pdf/mask-aadhaar',
+  '/tools/aadhaar-card-print',
+  '/tools/pan-card-photo-resizer',
+  '/tools/ssc-photo-resizer',
+  '/tools/upsc-photo-resizer',
+  '/tools/ibps-sbi-photo-resizer',
+  '/tools/rrb-railway-photo-resizer',
+  '/tools/neet-photo-resizer',
+  '/tools/jee-cuet-photo-resizer',
+  '/tools/photo-name-date-generator',
+  '/tools/railway-rrb-photo-resizer',
+  '/tools/ibps-photo-resizer',
+  '/tools/sbi-po-photo-resizer',
+  '/tools/ssc-cgl-photo-signature-resizer',
+  '/tools/upsc-otr-photo-resizer',
+  '/tools/jee-photo-resizer',
+  '/tools/cuet-photo-resizer',
+  '/tools/ctet-photo-signature-resizer',
+  '/tools/bpsc-photo-resizer',
+  '/tools/mpsc-photo-resizer',
   '/pdf/habit-tracker-planner',
   '/image/color-palette-extractor',
   '/image/polaroid-maker',
@@ -52,7 +76,25 @@ const GONE_410_PATHS = new Set<string>([
   '/utility/typing-speed-test',
   '/utility/url-encoder-decoder',
   '/utility/word-counter',
-  '/utility/word-to-pages',
+  // Retired Aadhaar, exam & financial blogs
+  '/blog/aadhaar-card-print-size-guide',
+  '/blog/how-to-mask-aadhaar-card-online-offline-protect-privacy',
+  '/blog/ibps-sbi-po-photo-signature-guidelines',
+  '/blog/jee-main-cuet-photo-signature-requirements',
+  '/blog/pan-card-photo-and-signature-size-guidelines-2026',
+  '/blog/rrb-ntpc-photo-signature-guidelines-2026',
+  '/blog/ssc-gd-constable-photo-signature-resizer-guide-2026',
+  '/blog/ctet-photo-and-signature-size-guidelines-2026',
+  '/blog/neet-photo-size-requirements',
+  '/blog/rrb-photo-size-requirements',
+  '/blog/ssc-cgl-photo-signature-upload-rules-2026',
+  '/blog/ssc-photo-size-requirements',
+  '/blog/upsc-photo-size-requirements',
+  '/blog/how-to-resize-photo-for-online-application',
+  '/blog/maharashtra-7-12-digital-satbara-utara-guide',
+  '/blog/indian-army-agniveer-result-photo-guidelines-2026',
+  '/blog/rrb-group-d-exam-date-2026-ntpc-apply-result-guide',
+  '/blog/upsc-prelims-2026-exam-date-otr-registration-result-guide',
   '/blog/ctc-to-in-hand-salary-calculator-guide',
   '/blog/old-vs-new-tax-regime-calculator-guide',
   '/blog/income-tax-slabs-fy-2025-26',
@@ -61,6 +103,24 @@ const GONE_410_PATHS = new Set<string>([
   '/blog/how-to-calculate-electricity-bill-from-meter-reading',
   '/blog/uppcl-view-bill-apdcl-bill-online-check-download-guide',
   '/blog/how-to-create-printable-habit-tracker-planner-pdf',
+  '/guides/aadhaar-card-print-size-guide',
+  '/guides/how-to-mask-aadhaar-card-online-offline-protect-privacy',
+  '/guides/ibps-sbi-po-photo-signature-guidelines',
+  '/guides/jee-main-cuet-photo-signature-requirements',
+  '/guides/pan-card-photo-and-signature-size-guidelines-2026',
+  '/guides/rrb-ntpc-photo-signature-guidelines-2026',
+  '/guides/ssc-gd-constable-photo-signature-resizer-guide-2026',
+  '/guides/ctet-photo-and-signature-size-guidelines-2026',
+  '/guides/neet-photo-size-requirements',
+  '/guides/rrb-photo-size-requirements',
+  '/guides/ssc-cgl-photo-signature-upload-rules-2026',
+  '/guides/ssc-photo-size-requirements',
+  '/guides/upsc-photo-size-requirements',
+  '/guides/how-to-resize-photo-for-online-application',
+  '/guides/maharashtra-7-12-digital-satbara-utara-guide',
+  '/guides/indian-army-agniveer-result-photo-guidelines-2026',
+  '/guides/rrb-group-d-exam-date-2026-ntpc-apply-result-guide',
+  '/guides/upsc-prelims-2026-exam-date-otr-registration-result-guide',
   '/guides/ctc-to-in-hand-salary-calculator-guide',
   '/guides/old-vs-new-tax-regime-calculator-guide',
   '/guides/emi-calculator-guide',
@@ -73,7 +133,6 @@ export function proxy(request: NextRequest) {
     .split(':')[0]
     .toLowerCase();
 
-  // Enforce 301 canonical redirect from apex domain and *.workers.dev previews
   const isNonWww = rawHost === 'filezenith.com';
   const isWorkersDev = rawHost.endsWith('.workers.dev');
 
@@ -96,7 +155,11 @@ export function proxy(request: NextRequest) {
       ? request.nextUrl.pathname.replace(/\/+$/, '')
       : request.nextUrl.pathname;
 
-  if (GONE_410_PATHS.has(normalizedPath)) {
+  const isGonePrefix = GONE_410_PREFIXES.some(
+    (prefix) => normalizedPath === prefix || normalizedPath.startsWith(`${prefix}/`) || (prefix.endsWith('/') && normalizedPath.startsWith(prefix))
+  );
+
+  if (GONE_410_PATHS.has(normalizedPath) || isGonePrefix) {
     return new NextResponse(
       '410 Gone — This page has been permanently removed.',
       {

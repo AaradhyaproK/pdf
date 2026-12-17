@@ -104,9 +104,9 @@ export function HomepageTrustSection() {
       {/* Crisp Hairline Trust Metrics Bar */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
         <div className="fz-tmet">
-          <span className="fz-display text-2xl sm:text-3xl text-[#242322] block">45 Tools</span>
+          <span className="fz-display text-2xl sm:text-3xl text-[#242322] block">35 Tools</span>
           <span className="text-xs text-[#474542] font-medium flex items-center justify-center gap-1 mt-1">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" aria-hidden="true" /> PDF, Image &amp; Exam
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" aria-hidden="true" /> PDF, JPG &amp; iWork
           </span>
         </div>
 
@@ -123,8 +123,8 @@ export function HomepageTrustSection() {
         </div>
 
         <div className="fz-tmet">
-          <span className="fz-display text-2xl sm:text-3xl text-[#242322] block">3 Languages</span>
-          <span className="text-xs text-[#474542] font-medium mt-1 block">English, Hindi &amp; Marathi</span>
+          <span className="fz-display text-2xl sm:text-3xl text-[#242322] block">3 Core Hubs</span>
+          <span className="text-xs text-[#474542] font-medium mt-1 block">PDF, Image &amp; Apple iWork</span>
         </div>
       </div>
     </section>

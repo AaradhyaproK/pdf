@@ -555,7 +555,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 </li>
                 <li>
                   <Link prefetch={false} href="/image/pics-to-pdf" className="p-3 rounded-[8px] bg-[#faf9f7] hover:bg-white hover:border-[#242322] flex items-center justify-between border border-[#e6e3dd] transition-colors group">
-                    <span>Pics to PDF Converter</span>
+                    <span>JPG to PDF Converter</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#242322] group-hover:translate-x-0.5 transition-all" aria-hidden="true" />
+                  </Link>
+                </li>
+                <li>
+                  <Link prefetch={false} href="/utility/word-to-pages" className="p-3 rounded-[8px] bg-[#faf9f7] hover:bg-white hover:border-[#242322] flex items-center justify-between border border-[#e6e3dd] transition-colors group">
+                    <span>Word to Apple Pages</span>
                     <ArrowRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#242322] group-hover:translate-x-0.5 transition-all" aria-hidden="true" />
                   </Link>
                 </li>

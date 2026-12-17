@@ -1,74 +1,38 @@
 # FileZenith (https://www.filezenith.com)
 
-> FileZenith provides browser-based PDF, image, exam-photo, and utility tools built to run client-side inside your browser memory without uploading personal files to remote servers. Specific tools that make optional network requests (such as fetching public webpage HTML via `/api/fetch-url` or downloading first-run OCR/segmentation model weights from static CDNs) disclose those requests clearly.
+> FileZenith provides browser-based PDF, JPG to PDF, image, Apple iWork (Word to Pages / Pages to Word / Numbers to Excel), signature, and document tools designed to run inside local browser memory without uploading personal files to remote servers. Specific tools that perform optional network requests (such as fetching public webpage HTML via `/api/fetch-url` or downloading OCR/segmentation assets from static CDNs) disclose that behavior transparently on the page and in `/data-processing`.
 
 ## Technical & Privacy Architecture
-- **Browser-Local Core Processing:** PDF, image, passport, signature, and utility tools process files directly inside browser memory (Canvas, WebAssembly, pdf-lib, PDF.js).
-- **Network Disclosures:** FileZenith documents which routes run purely locally and which fetch optional public web pages or static CDN assets at [Data Processing](https://www.filezenith.com/data-processing) and [Security](https://www.filezenith.com/security). FileZenith does not claim formal third-party GDPR, HIPAA, or SOC 2 certifications.
-- **No Accounts or Watermarks:** Core tools require no signup and leave no watermarks; practical maximum input sizes depend on device RAM and mobile/desktop browser limits.
+- **Browser-Local Core Processing:** Standard PDF compression/merging/conversion, JPG to PDF compilation, Word to Pages RTF conversion, Pages/Numbers unpacking, image resizing, and signature drawing run locally in browser RAM via Canvas, WebAssembly, `pdf-lib`, `pdfjs-dist`, `mammoth`, `docx`, and `xlsx`.
+- **Network Disclosures:** FileZenith documents which routes run purely locally vs. which load static CDN weights (`/pdf/ocr`, `/image/remove-background`) or public URL HTML (`/tools/html-to-pdf`, `/contact`) at [Data Processing](https://www.filezenith.com/data-processing) and [Security](https://www.filezenith.com/security). FileZenith does not claim formal third-party GDPR, HIPAA, or SOC 2 certifications.
+- **No Accounts or Watermarks:** Core tools require no signup and leave no watermarks; practical input limits depend on device memory.
 - **Publisher:** Snab Innovations (Nashik, Maharashtra, India).
 - **Canonical Origin:** https://www.filezenith.com
 
 ---
 
-## Core PDF Tools (`/pdf-tools`)
-- **[Compress PDF](https://www.filezenith.com/pdf/compress):** Reduce PDF weight with manual KB targets (100KB, 200KB, 300KB, 500KB, 1MB) or preset quality levels.
-- **[Compress PDF to 100KB](https://www.filezenith.com/pdf/compress-to-100kb):** Size single certificates and forms under 100KB.
-- **[Compress PDF to 200KB](https://www.filezenith.com/pdf/compress-to-200kb):** Calibrated 200KB target compressor for admission and exam PDFs.
-- **[Merge PDFs](https://www.filezenith.com/pdf/merge):** Reorder and combine multiple PDFs locally using pdf-lib.
-- **[Combine Marksheets](https://www.filezenith.com/pdf/combine-marksheets):** Merge and scale semester marksheets and photos into uniform A4 PDFs.
-- **[Split PDF](https://www.filezenith.com/pdf/split):** Extract specific pages or split multi-page PDFs into separate files.
-- **[Organize PDF](https://www.filezenith.com/pdf/organize):** Reorder, rotate (`90°`/`180°`/`270°`), and delete PDF pages.
-- **[Edit PDF](https://www.filezenith.com/pdf/edit):** Add text, handwritten/image signatures, highlights, and whiteout overlays.
-- **[PDF to Excel (XLSX)](https://www.filezenith.com/pdf/pdf-to-excel):** Extract table coordinates from selectable-text PDFs into `.xlsx`.
-- **[PDF to Word (DOCX)](https://www.filezenith.com/pdf/pdf-to-word):** Convert text-based PDFs into editable `.docx` documents.
-- **[Word to PDF](https://www.filezenith.com/pdf/word-to-pdf):** Render modern `.docx` files into A4 paginated PDFs in browser.
-- **[PDF to Images](https://www.filezenith.com/pdf/to-image):** Export PDF pages as JPG or PNG at 72–300 DPI.
-- **[PDF OCR](https://www.filezenith.com/pdf/ocr):** Extract text from scanned PDFs via local Tesseract WASM (downloads chosen language traineddata from static CDN).
-- **[Mask Aadhaar PDF](https://www.filezenith.com/pdf/mask-aadhaar):** Mask the first 8 Aadhaar digits (`XXXX-XXXX-1234`) onto flattened raster pages.
-- **[Password Protect PDF](https://www.filezenith.com/pdf/protect):** Encrypt PDFs locally with a user-chosen open password.
-- **[Remove PDF Password](https://www.filezenith.com/pdf/remove-password):** Remove open passwords from user-owned PDFs when you supply the valid password.
-- **[PDF to Kindle AZW3](https://www.filezenith.com/pdf/pdf-to-azw3):** Convert reflowable text PDFs into `.azw3` e-books for USB Kindle sideloading.
+## Core Hubs
+- **[PDF Tools Hub](https://www.filezenith.com/pdf-tools):** Compress, merge, split, edit, OCR, protect, unlock, and export PDFs to Excel, Word, or Kindle AZW3.
+- **[JPG to PDF & Image Tools Hub](https://www.filezenith.com/image-tools):** Convert JPG to PDF free online, shrink images to 20KB/50KB, convert iPhone HEIC or WebP to JPG, remove backgrounds, and crop passport print sheets.
+- **[Apple Office & Utility Hub](https://www.filezenith.com/utility-tools):** Word (.docx) to Apple Pages RTF, Apple Pages to Word, Apple Numbers to Excel, online signature maker, HTML to PDF, metadata remover, PDF invoices, and age calculator.
 
 ---
 
-## Image & Photo Tools (`/image-tools`)
-- **[Compress Image](https://www.filezenith.com/image/compress):** Shrink JPG, PNG, and WebP photos with live KB readout.
-- **[Compress Image to 20KB](https://www.filezenith.com/image/compress-to-20kb):** Compact JPG compression for 10–20KB signatures and thumbnails.
-- **[Compress Image to 50KB](https://www.filezenith.com/image/compress-to-50kb):** Resize & compress passport/form portraits safely within 20–50KB.
-- **[Passport Photo Maker](https://www.filezenith.com/image/passport-maker):** Crop 35x45mm (India/UK/Schengen) and 2x2 inch (US/OCI) photos with 4x6 & A4 print sheets.
-- **[Images to PDF](https://www.filezenith.com/image/pics-to-pdf):** Combine JPG, PNG, and WebP scans into a sorted multi-page PDF.
-- **[Background Remover](https://www.filezenith.com/image/remove-background):** Remove backgrounds locally via ONNX browser inference (fetches static model weights on first use) with transparent PNG or white/blue JPG fill.
-- **[HEIC to JPG](https://www.filezenith.com/image/convert-heic):** Decode Apple `.heic`/`.heif` photos into standard JPG/PNG locally.
-- **[WebP to JPG](https://www.filezenith.com/image/webp-to-jpg):** Convert `.webp` assets to baseline `.jpg` with white alpha fill.
-- **[PNG to JPG](https://www.filezenith.com/image/png-to-jpg):** Convert `.png` graphics/screenshots onto solid white baseline `.jpg`.
-- **[Resize Image](https://www.filezenith.com/image/resize):** Set exact pixel dimensions or locked aspect scale.
-- **[Crop Image](https://www.filezenith.com/image/crop):** Crop 1:1, 3.5:4.5, 4:3, or 16:9, rotate, and flip locally.
+## Priority Document & Format Tools
+- **[JPG to PDF Free Online](https://www.filezenith.com/image/pics-to-pdf):** Convert JPG, PNG, WebP, and HEIC images into ordered A4 PDFs with quality targets (`<500KB`, `<1MB`, balanced) and grayscale scan optimization locally in browser RAM.
+- **[Word to Apple Pages](https://www.filezenith.com/utility/word-to-pages):** Convert Microsoft Word `.docx` files into clean Rich Text (`.rtf`) or stripped clean `.docx` files that open cleanly for native editing inside Apple Pages on macOS, iPad, and iPhone.
+- **[Apple Pages to Word](https://www.filezenith.com/utility/pages-to-word):** Open macOS/iOS `.pages` files on Windows or Linux as editable `.docx` documents without iCloud.
+- **[Apple Numbers to Excel](https://www.filezenith.com/utility/numbers-to-excel):** Convert `.numbers` spreadsheets into `.xlsx` workbooks locally.
+- **[Compress PDF to 100KB](https://www.filezenith.com/pdf/compress-to-100kb)** & **[Compress PDF to 200KB](https://www.filezenith.com/pdf/compress-to-200kb)** & **[Custom Compressor](https://www.filezenith.com/pdf/compress):** Target-KB compression from 100KB up to 1MB locally.
+- **[Merge PDF](https://www.filezenith.com/pdf/merge)**, **[Combine Transcripts PDF](https://www.filezenith.com/pdf/combine-marksheets)**, **[Split PDF](https://www.filezenith.com/pdf/split)**, **[Organize PDF](https://www.filezenith.com/pdf/organize)**, **[Edit PDF](https://www.filezenith.com/pdf/edit)**
+- **[PDF to Excel](https://www.filezenith.com/pdf/pdf-to-excel)**, **[PDF to Word](https://www.filezenith.com/pdf/pdf-to-word)**, **[Word to PDF](https://www.filezenith.com/pdf/word-to-pdf)**, **[PDF to JPG/PNG](https://www.filezenith.com/pdf/to-image)**, **[PDF OCR](https://www.filezenith.com/pdf/ocr)**, **[PDF to Kindle AZW3](https://www.filezenith.com/pdf/pdf-to-azw3)**
+- **[Password Protect PDF](https://www.filezenith.com/pdf/protect)**, **[Remove PDF Password](https://www.filezenith.com/pdf/remove-password)**
+- **[Compress Image](https://www.filezenith.com/image/compress)** (`20KB`, `50KB`, custom), **[Passport Photo Maker](https://www.filezenith.com/image/passport-maker)**, **[Remove Background](https://www.filezenith.com/image/remove-background)**, **[HEIC to JPG](https://www.filezenith.com/image/convert-heic)**, **[WebP to JPG](https://www.filezenith.com/image/webp-to-jpg)**, **[PNG to JPG](https://www.filezenith.com/image/png-to-jpg)**, **[Resize](https://www.filezenith.com/image/resize)**, **[Crop](https://www.filezenith.com/image/crop)**
+- **[Online Signature Maker](https://www.filezenith.com/tools/online-signature-maker)**, **[HTML to PDF](https://www.filezenith.com/tools/html-to-pdf)**, **[Metadata Remover](https://www.filezenith.com/utility/metadata-remover)**, **[Invoice & Rent Receipt PDF](https://www.filezenith.com/utility/invoice-generator)**, **[Exact Age Calculator](https://www.filezenith.com/utility/age-calculator)**
 
 ---
 
-## Government Form, CSC & Utility Tools (`/govt-job-tools`, `/csc-cyber-cafe-tools`, `/utility-tools`)
-- **[Aadhaar Card Print Tool](https://www.filezenith.com/tools/aadhaar-card-print):** Unlock e-Aadhaar locally and align CR80 (85.6 x 54mm) front/back panels on A4 at 100% scale.
-- **[PAN Card Photo Resizer](https://www.filezenith.com/tools/pan-card-photo-resizer):** Crop 213 x 213 px photos with injected 300 DPI metadata and signature sizing.
-- **[Online Signature Maker](https://www.filezenith.com/tools/online-signature-maker):** Draw smooth handwritten signatures as transparent PNG or extract white-paper JPGs.
-- **[HTML to PDF](https://www.filezenith.com/tools/html-to-pdf):** Convert pasted HTML code locally or fetch public webpage HTML into A4 PDF.
-- **[Signature Resizer (10–20KB)](https://www.filezenith.com/tools/signature-resizer-10-to-20kb):** Clean gray paper shadows (B&W Threshold Cleanup) and size JPG scans between 10KB and 20KB.
-- **[SSC Photo Resizer](https://www.filezenith.com/tools/ssc-photo-resizer):** 3.5 x 4.5 cm (20–50KB) portrait & signature formatting for SSC portals.
-- **[UPSC Photo Resizer](https://www.filezenith.com/tools/upsc-photo-resizer):** Square 20–300KB formatting for UPSC OTR & exam forms.
-- **[IBPS & SBI Photo Resizer](https://www.filezenith.com/tools/ibps-sbi-photo-resizer):** 200x230 photo, 140x60 signature, 240x240 thumb, and 800x400 declaration presets.
-- **[RRB Railway Photo Resizer](https://www.filezenith.com/tools/rrb-railway-photo-resizer):** 35x45mm white-background (30–70KB) portraits and signatures for `rrbapply.gov.in`.
-- **[NEET Photo Resizer](https://www.filezenith.com/tools/neet-photo-resizer):** NTA passport, 4x6 postcard, and 10-finger impression sizing.
-- **[JEE & CUET Photo Resizer](https://www.filezenith.com/tools/jee-cuet-photo-resizer):** NTA 80%-face framing, DOP caption support, and 10–200KB JPG limits.
-- **[Photo Name & Date Generator](https://www.filezenith.com/tools/photo-name-date-generator):** Add crisp white bottom name + date strip onto exam photos.
-- **[Metadata Remover](https://www.filezenith.com/utility/metadata-remover):** Inspect and scrub EXIF GPS location and PDF Info/XMP author tags.
-- **[GST Invoice & HRA Rent Receipt](https://www.filezenith.com/utility/invoice-generator):** Generate printable A4 GST tax invoices and Section 10(13A) rent receipts.
-- **[Apple Pages to Word](https://www.filezenith.com/utility/pages-to-word):** Convert `.pages` documents to `.docx` on Windows/Android.
-- **[Apple Numbers to Excel](https://www.filezenith.com/utility/numbers-to-excel):** Convert `.numbers` spreadsheets to `.xlsx` locally.
-- **[Age Calculator](https://www.filezenith.com/utility/age-calculator):** Exact Years/Months/Days age check against exam cut-off dates.
-
----
-
-## Hindi & Marathi Regional Guides (`/hi`, `/mr`) + Reference Guides (`/blog`)
-- **Hindi Tools (`/hi`):** `/hi/pdf-compress-200kb`, `/hi/ssc-photo-signature-resizer`, `/hi/aadhaar-card-print-size`, `/hi/pan-card-photo-resizer`, `/hi/signature-resizer-10-20kb`, `/hi/rrb-railway-photo-resizer`, `/hi/pdf-password-unlock`.
-- **Marathi Tools (`/mr`):** `/mr/mpsc-police-bharti-photo-resizer`, `/mr/satbara-utara-pdf`, `/mr/aadhaar-card-print-size`, `/mr/signature-resizer-10-20kb`.
-- **Reference Guides (`/blog`):** 8 specification guides covering Aadhaar print sizes, Masked Aadhaar KYC, PAN 213x213 px DPI, SSC, IBPS/SBI, RRB, JEE/CUET, and Passport dimensions.
+## Practical Workflow Guides (`/blog`)
+- **JPG to PDF Free Online Guide:** `https://www.filezenith.com/blog/jpg-to-pdf-guide`
+- **Word to Apple Pages Workflow:** `https://www.filezenith.com/blog/word-to-apple-pages-guide`
+- **Passport Photo Dimensions & 4x6 Print Grid:** `https://www.filezenith.com/blog/passport-size-photo-maker-guide`

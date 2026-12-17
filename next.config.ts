@@ -4,7 +4,6 @@ const PRUNED_BLOG_REDIRECTS: Array<{ source: string; destination: string }> = [
   { source: 'age-calculator-india', destination: '/utility/age-calculator' },
   { source: 'cgpa-to-percentage-conversion-guide', destination: '/pdf/combine-marksheets' },
   { source: 'compress-pdf-without-losing-quality', destination: '/pdf/compress' },
-  { source: 'ctet-photo-and-signature-size-guidelines-2026', destination: '/govt-job-tools' },
   { source: 'how-to-combine-10th-and-12th-marksheets-into-one-pdf-under-500kb', destination: '/pdf/combine-marksheets' },
   { source: 'how-to-compress-image-to-100kb', destination: '/image/compress' },
   { source: 'how-to-compress-image-to-20kb', destination: '/image/compress-to-20kb' },
@@ -22,17 +21,11 @@ const PRUNED_BLOG_REDIRECTS: Array<{ source: string; destination: string }> = [
   { source: 'how-to-reduce-image-size-without-losing-quality', destination: '/image/compress' },
   { source: 'how-to-remove-background-from-image-free', destination: '/image/remove-background' },
   { source: 'how-to-remove-password-from-pdf', destination: '/pdf/remove-password' },
-  { source: 'how-to-resize-photo-for-online-application', destination: '/govt-job-tools' },
-  { source: 'how-to-resize-signature-online', destination: '/tools/signature-resizer-10-to-20kb' },
+  { source: 'how-to-resize-signature-online', destination: '/tools/online-signature-maker' },
   { source: 'how-to-split-pdf-pages-online-free-privately', destination: '/pdf/split' },
   { source: 'hra-rent-receipt-format-income-tax-exemption-guide', destination: '/utility/invoice-generator' },
   { source: 'jpeg-vs-png-for-online-forms', destination: '/image/png-to-jpg' },
-  { source: 'neet-photo-size-requirements', destination: '/tools/neet-photo-resizer' },
   { source: 'photo-size-and-file-size-explained', destination: '/image/resize' },
-  { source: 'rrb-photo-size-requirements', destination: '/blog/rrb-ntpc-photo-signature-guidelines-2026' },
-  { source: 'ssc-cgl-photo-signature-upload-rules-2026', destination: '/blog/ssc-gd-constable-photo-signature-resizer-guide-2026' },
-  { source: 'ssc-photo-size-requirements', destination: '/blog/ssc-gd-constable-photo-signature-resizer-guide-2026' },
-  { source: 'upsc-photo-size-requirements', destination: '/tools/upsc-photo-resizer' },
 ];
 
 const nextConfig: NextConfig = {
@@ -184,25 +177,17 @@ const nextConfig: NextConfig = {
       { source: '/image/svg-converter', destination: '/image/png-to-jpg', permanent: true },
       { source: '/image/convert', destination: '/image/png-to-jpg', permanent: true },
       { source: '/image/heic-to-jpg', destination: '/image/convert-heic', permanent: true },
+      { source: '/image/jpg-to-pdf', destination: '/image/pics-to-pdf', permanent: true },
       { source: '/image/to-pdf', destination: '/image/pics-to-pdf', permanent: true },
       { source: '/image/png-to-pdf', destination: '/image/pics-to-pdf', permanent: true },
       { source: '/image/passport-photo-maker', destination: '/image/passport-maker', permanent: true },
-      { source: '/image/resize-signature', destination: '/tools/signature-resizer-10-to-20kb', permanent: true },
+      { source: '/image/resize-signature', destination: '/tools/online-signature-maker', permanent: true },
 
-      // 4. Exam & Portal Preset Consolidation (1 hop)
-      { source: '/tools/railway-rrb-photo-resizer', destination: '/tools/rrb-railway-photo-resizer', permanent: true },
-      { source: '/tools/ibps-photo-resizer', destination: '/tools/ibps-sbi-photo-resizer', permanent: true },
-      { source: '/tools/sbi-po-photo-resizer', destination: '/tools/ibps-sbi-photo-resizer', permanent: true },
-      { source: '/tools/ssc-cgl-photo-signature-resizer', destination: '/tools/ssc-photo-resizer', permanent: true },
-      { source: '/tools/upsc-otr-photo-resizer', destination: '/tools/upsc-photo-resizer', permanent: true },
-      { source: '/tools/jee-photo-resizer', destination: '/tools/jee-cuet-photo-resizer', permanent: true },
-      { source: '/tools/cuet-photo-resizer', destination: '/tools/jee-cuet-photo-resizer', permanent: true },
-      { source: '/tools/clean-black-white-signature', destination: '/tools/signature-resizer-10-to-20kb', permanent: true },
-      { source: '/tools/gate-signature-resizer', destination: '/tools/signature-resizer-10-to-20kb', permanent: true },
-      { source: '/tools/photo-signature-joiner', destination: '/tools/ibps-sbi-photo-resizer', permanent: true },
-      { source: '/tools/ctet-photo-signature-resizer', destination: '/govt-job-tools', permanent: true },
-      { source: '/tools/bpsc-photo-resizer', destination: '/govt-job-tools', permanent: true },
-      { source: '/tools/mpsc-photo-resizer', destination: '/govt-job-tools', permanent: true },
+      // 4. Consolidated Tool Aliases (1 hop)
+      { source: '/tools/signature-resizer-10-to-20kb', destination: '/tools/online-signature-maker', permanent: true },
+      { source: '/tools/clean-black-white-signature', destination: '/tools/online-signature-maker', permanent: true },
+      { source: '/tools/gate-signature-resizer', destination: '/tools/online-signature-maker', permanent: true },
+      { source: '/tools/photo-signature-joiner', destination: '/image/passport-maker', permanent: true },
       { source: '/tools/compress-image-to-20kb', destination: '/image/compress-to-20kb', permanent: true },
       { source: '/tools/pdf-to-excel', destination: '/pdf/pdf-to-excel', permanent: true },
       { source: '/tools/compress-image-to-50kb', destination: '/image/compress-to-50kb', permanent: true },
@@ -212,28 +197,15 @@ const nextConfig: NextConfig = {
       { source: '/calculators/age-calculator', destination: '/utility/age-calculator', permanent: true },
       { source: '/calculators/cgpa-to-percentage', destination: '/pdf/combine-marksheets', permanent: true },
 
-      // 5. Legacy Preset & Guide Aliases (explicit rules before wildcards to prevent 2-hop chains)
+      // 5. Legacy Preset Aliases pointing to surviving routes (1 hop)
       { source: '/presets/ssc-pdf-200kb', destination: '/pdf/compress-to-200kb', permanent: true },
       { source: '/presets/upsc-pdf-300kb', destination: '/pdf/compress', permanent: true },
-      { source: '/presets/clean-black-white-signature', destination: '/tools/signature-resizer-10-to-20kb', permanent: true },
-      { source: '/presets/gate-signature-resizer', destination: '/tools/signature-resizer-10-to-20kb', permanent: true },
-      { source: '/presets/photo-signature-joiner', destination: '/tools/ibps-sbi-photo-resizer', permanent: true },
-      { source: '/presets/ctet-photo-signature-resizer', destination: '/govt-job-tools', permanent: true },
-      { source: '/presets/bpsc-photo-resizer', destination: '/govt-job-tools', permanent: true },
-      { source: '/presets/mpsc-photo-resizer', destination: '/govt-job-tools', permanent: true },
-      { source: '/presets/railway-rrb-photo-resizer', destination: '/tools/rrb-railway-photo-resizer', permanent: true },
-      { source: '/presets/ibps-photo-resizer', destination: '/tools/ibps-sbi-photo-resizer', permanent: true },
-      { source: '/presets/sbi-po-photo-resizer', destination: '/tools/ibps-sbi-photo-resizer', permanent: true },
-      { source: '/presets/ssc-cgl-photo-signature-resizer', destination: '/tools/ssc-photo-resizer', permanent: true },
-      { source: '/presets/upsc-otr-photo-resizer', destination: '/tools/upsc-photo-resizer', permanent: true },
-      { source: '/presets/jee-photo-resizer', destination: '/tools/jee-cuet-photo-resizer', permanent: true },
-      { source: '/presets/cuet-photo-resizer', destination: '/tools/jee-cuet-photo-resizer', permanent: true },
-      { source: '/presets/:slug', destination: '/tools/:slug', permanent: true },
+      { source: '/presets/clean-black-white-signature', destination: '/tools/online-signature-maker', permanent: true },
+      { source: '/presets/gate-signature-resizer', destination: '/tools/online-signature-maker', permanent: true },
+      { source: '/presets/photo-signature-joiner', destination: '/image/passport-maker', permanent: true },
 
-      // 6. Legacy Regional Consolidated Marathi Stubs (1 hop)
-      { source: '/mr/pdf-compress-200kb', destination: '/pdf/compress-to-200kb', permanent: true },
-      { source: '/mr/pan-card-photo-resizer', destination: '/tools/pan-card-photo-resizer', permanent: true },
-      { source: '/mr/signature-resizer-10-to-20kb', destination: '/tools/signature-resizer-10-to-20kb', permanent: true },
+      // 6. Legacy Regional Consolidated Stub pointing to surviving EN tool (1 hop)
+      { source: '/mr/signature-resizer-10-to-20kb', destination: '/tools/online-signature-maker', permanent: true },
 
       // 7. Category Hub & Legal Aliases (1 hop)
       { source: '/pdf', destination: '/pdf-tools', permanent: true },
@@ -252,22 +224,13 @@ const nextConfig: NextConfig = {
       { source: '/about-us', destination: '/about', permanent: true },
       { source: '/guides', destination: '/blog', permanent: true },
 
-      // 8. Pruned Duplicate Blogs -> Exact Tool or Guide Winners (both /blog/* and /guides/* before wildcard)
+      // 8. Pruned Duplicate Blogs -> Exact Tool Winners (both /blog/* and /guides/*)
       ...PRUNED_BLOG_REDIRECTS.flatMap(({ source, destination }) => [
         { source: `/blog/${source}`, destination, permanent: true },
         { source: `/guides/${source}`, destination, permanent: true },
       ]),
-      { source: '/blog/maharashtra-7-12-digital-satbara-utara-guide', destination: '/mr/satbara-utara-pdf', permanent: true },
-      { source: '/guides/maharashtra-7-12-digital-satbara-utara-guide', destination: '/mr/satbara-utara-pdf', permanent: true },
-      { source: '/blog/indian-army-agniveer-result-photo-guidelines-2026', destination: '/tools/ssc-photo-resizer', permanent: true },
-      { source: '/guides/indian-army-agniveer-result-photo-guidelines-2026', destination: '/tools/ssc-photo-resizer', permanent: true },
-      { source: '/blog/rrb-group-d-exam-date-2026-ntpc-apply-result-guide', destination: '/tools/rrb-railway-photo-resizer', permanent: true },
-      { source: '/guides/rrb-group-d-exam-date-2026-ntpc-apply-result-guide', destination: '/tools/rrb-railway-photo-resizer', permanent: true },
-      { source: '/blog/upsc-prelims-2026-exam-date-otr-registration-result-guide', destination: '/tools/upsc-photo-resizer', permanent: true },
-      { source: '/guides/upsc-prelims-2026-exam-date-otr-registration-result-guide', destination: '/tools/upsc-photo-resizer', permanent: true },
       { source: '/blog/eway-bill-login-gst-portal-rules-pdf-download-guide', destination: '/pdf/compress-to-200kb', permanent: true },
       { source: '/guides/eway-bill-login-gst-portal-rules-pdf-download-guide', destination: '/pdf/compress-to-200kb', permanent: true },
-      { source: '/guides/:slug', destination: '/blog/:slug', permanent: true },
     ];
   },
 };

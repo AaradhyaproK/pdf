@@ -117,7 +117,7 @@ export function MobileBottomDrawer({
                   {activeDrawer === 'pdf'
                     ? 'PDF Tools Hub'
                     : activeDrawer === 'image'
-                    ? 'Image & Exam Tools'
+                    ? 'JPG & Image Tools'
                     : 'Document Utilities'}
                 </span>
                 <span className="text-[10px] text-[#242322] font-semibold group-hover:translate-x-0.5 transition-transform">→ Hub</span>
