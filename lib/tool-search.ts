@@ -127,6 +127,11 @@ export function isHtmlOrUrlToPdfQuery(query: string): boolean {
   return urlPdfTerms.some((term) => q.includes(term));
 }
 
+// Match file sizes written with or without a space, including mobile keyboard input.
+function normalizeToolQuery(query: string): string {
+  return query.trim().toLowerCase().replace(/(\d)\s+(kb|mb)\b/g, '$1$2');
+}
+
 /**
  * Intelligent tool search matcher that supports:
  * - Substring matching across name, desc, slug, badge
@@ -135,7 +140,7 @@ export function isHtmlOrUrlToPdfQuery(query: string): boolean {
  * - Special alias routing (e.g. jpg to pdf -> Pics to PDF)
  */
 export function matchTool(tool: GenericToolItem, query: string): boolean {
-  const q = query.trim().toLowerCase();
+  const q = normalizeToolQuery(query);
   if (!q) return true;
 
   const isImageToPdf = isPicsToPdfQuery(q);
@@ -191,7 +196,7 @@ export function matchTool(tool: GenericToolItem, query: string): boolean {
  * For example, if searching "jpg to pdf" or "png to pdf", places Pics to PDF at the very top.
  */
 export function rankToolsForSearch<T extends GenericToolItem>(tools: T[], query: string): T[] {
-  const q = query.trim().toLowerCase();
+  const q = normalizeToolQuery(query);
   if (!q) return tools;
 
   const isImageToPdf = isPicsToPdfQuery(q);

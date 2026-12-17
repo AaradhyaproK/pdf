@@ -10,7 +10,6 @@ import {
   ArrowRight,
   EyeOff,
   RefreshCw,
-  HelpCircle,
 } from 'lucide-react';
 
 const title = 'File Security & Browser Processing';
@@ -97,26 +96,16 @@ const COMPARISON_ITEMS = [
   },
 ];
 
-const SECURITY_FAQS = [
-  {
-    q: 'What does browser-local processing mean for my PDF and image files?',
-    a: 'It means core PDF, image, Office, and utility tools process your selected files directly in your web browser memory without uploading them to FileZenith storage servers. Network-assisted URL utilities and CDN model loads are itemized on /data-processing.',
-  },
-  {
-    q: 'Can FileZenith staff view PDFs or photos processed in local tools?',
-    a: 'No. Because files processed in local browser tools are never uploaded to FileZenith servers, our team has no access to those files or their contents.',
-  },
-  {
-    q: 'Is FileZenith suitable for sensitive business, academic, or personal documents?',
-    a: 'FileZenith is designed for privacy-sensitive workflows where avoiding third-party file uploads matters. Please note we do not make formal regulatory compliance attestations such as HIPAA or SOC 2 certifications, and password protection uses standard 128-bit RC4 PDF encryption.',
-  },
-  {
-    q: 'Do I need an account or subscription to access FileZenith tools?',
-    a: 'No login or subscription is required across all core FileZenith tools.',
-  },
-];
-
 const questions = [
+  {
+    question: "Can FileZenith support staff see a PDF that I opened in a local tool?",
+    answer: "Processing a file in a local tool does not send the document to our support team. If you need help, describe what happened using the file type, approximate size and error message. Avoid including private contents.",
+    related: { href: "/data-processing", label: "Check network and processing details" },
+  },
+  {
+    question: "How do I decide whether to use FileZenith for a confidential work document?",
+    answer: "Check your organization’s approved tools and document handling rules first. FileZenith does not claim HIPAA or SOC 2 certification. The PDF password tool uses an older 128-bit RC4 format. Check whether your organization requires another format or a dedicated service.",
+  },
   {
     question: "How can I check a PDF before sending it to someone else?",
     answer: "Open the exported copy, inspect each page and review its properties. Check for visible names, addresses and unintended pages as well as hidden author details.",
@@ -294,34 +283,7 @@ export default function SecurityPage() {
         </div>
       </section>
 
-      {/* Security FAQs */}
-      <section className="space-y-6">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <h2 className="fz-display text-xl sm:text-3xl text-[#242322]">
-            Security &amp; Privacy FAQs
-          </h2>
-          <p className="text-xs sm:text-sm text-[#5c5955]">
-            Common questions about local files and network requests.
-          </p>
-        </div>
-
-        <div className="max-w-3xl mx-auto space-y-3">
-          {SECURITY_FAQS.map((faq, idx) => (
-            <div
-              key={idx}
-              className="p-5 rounded-[14px] bg-white border border-[#e6e3dd] space-y-2"
-            >
-              <h3 className="text-sm sm:text-base font-semibold text-[#242322] flex items-start gap-2">
-                <HelpCircle className="w-5 h-5 text-[#242322] shrink-0 mt-0.5" />
-                <span>{faq.q}</span>
-              </h3>
-              <p className="text-xs sm:text-sm text-[#474542] leading-relaxed pl-7">
-                {faq.a}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <FaqSection items={questions} />
 
       {/* Bottom CTA Box */}
       <div className="p-6 sm:p-8 rounded-[14px] bg-[#f5f4f1] border border-[#e6e3dd] text-center space-y-4">
@@ -339,7 +301,6 @@ export default function SecurityPage() {
           <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
-      <FaqSection items={questions} />
     </main>
   );
 }

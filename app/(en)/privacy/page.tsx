@@ -6,7 +6,6 @@ import {
   Lock,
   Eye,
   Cookie,
-  FileText,
   Mail,
   ServerOff,
   BarChart3,

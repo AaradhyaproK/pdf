@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import { ArrowRight, Plus } from 'lucide-react';
-import { faqSchema, type FaqItem } from '@/lib/faq';
+import { serializeFaqs, type FaqItem } from '@/lib/faq';
 
 export function FaqStructuredData({ items }: { items: readonly FaqItem[] }) {
   if (!items.length) return null;
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(items)).replace(/</g, '\\u003c') }}
+      dangerouslySetInnerHTML={{ __html: serializeFaqs(items) }}
     />
   );
 }

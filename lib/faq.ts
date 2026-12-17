@@ -15,3 +15,8 @@ export function faqSchema(items: readonly FaqItem[]) {
     })),
   };
 }
+
+// Prevent HTML-like text in a guide or answer from closing the script element.
+export function serializeFaqs(items: readonly FaqItem[]): string {
+  return JSON.stringify(faqSchema(items)).replace(/</g, '\\u003c');
+}

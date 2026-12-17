@@ -437,20 +437,18 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> = {
 
   '/image/passport-maker': {
     badge: 'International Photo & Print Sheet',
-    heading: 'Passport & Visa Dimension Standards + 4x6 / A4 Sheet Layouts',
+    heading: 'Match your passport photo to the printed sheet',
     subheading:
-      'Compare US DS-160, UK, Schengen, Canada, and Japan requirements before printing sheets.',
+      'Use the measurements requested by the issuing authority. Digital upload rules can differ from print dimensions.',
     sections: [
       {
-        title: 'Common Country Dimensions Reference',
-        paragraphs: ['Different national visa portals specify fixed millimeter proportions and digital pixel counts:'],
+        title: 'Print size and pixel dimensions',
+        paragraphs: ['Multiply each side in inches by the print resolution. For millimetres, divide by 25.4 first. Measure a test print to check whether the printer scaled the sheet.'],
         table: {
-          headers: ['Country / Purpose', 'Physical Size', 'Common Digital Spec (300 DPI)'],
+          headers: ['Print example', 'Width × height', 'Pixels at 300 per inch'],
           rows: [
-            ['US Passport & Visa (DS-160)', '2 x 2 in (51 x 51 mm)', '600 x 600 px (1:1 square)'],
-            ['Schengen & UK Passport', '35 x 45 mm', '413 x 531 px'],
-            ['Canada Visa / PR', '50 x 70 mm', '591 x 827 px'],
-            ['Japan Visa', '45 x 45 mm', '531 x 531 px'],
+            ['US passport paper application', '2 × 2 inches', '600 × 600'],
+            ['UK passport paper application', '35 × 45 mm', 'About 413 × 531'],
           ],
         },
       },

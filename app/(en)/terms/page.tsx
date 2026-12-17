@@ -1,7 +1,7 @@
 import { FaqSection } from '@/components/FaqSection';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { FileText, ShieldAlert, CheckCircle, Scale } from 'lucide-react';
+import { ShieldAlert, Scale } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Terms of Service & Fair Usage Guidelines',

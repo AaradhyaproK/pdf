@@ -167,6 +167,9 @@ test('search distinguishes conversion direction and matches everyday phrases', (
     ['PDF to Word', 'pdf-to-word'],
     ['Word to PDF', 'word-to-pdf'],
     ['resize photo', 'resize-image'],
+    ['photo under 50 KB', 'compress-image-50kb'],
+    ['20 KB', 'compress-image-20kb'],
+    ['PDF 200 KB', 'compress-pdf-200kb'],
     ['edit and sign', 'edit-pdf'],
     ['compress PDF to 200KB', 'compress-pdf-200kb'],
   ]) {
@@ -206,9 +209,9 @@ test('every tool FAQ is rendered in HTML with the right answer and next-step lin
 });
 
 test('FAQ JSON-LD escapes closing tags while preserving the displayed answer', () => {
-  const { faqSchema } = loadTsModule('lib/faq.ts');
+  const { serializeFaqs } = loadTsModule('lib/faq.ts');
   const answer = 'Use a <table> or paste the literal </script> text.';
-  const json = JSON.stringify(faqSchema([{ question: 'What text is supported?', answer }])).replace(/</g, '\\u003c');
+  const json = serializeFaqs([{ question: 'What text is supported?', answer }]);
   assert.ok(!json.includes('</script>'));
   assert.equal(JSON.parse(json).mainEntity[0].acceptedAnswer.text, answer);
 });

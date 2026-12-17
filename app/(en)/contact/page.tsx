@@ -10,10 +10,8 @@ import {
   MapPin,
   Building2,
   ExternalLink,
-  Sparkles,
   ShieldCheck,
   Clock,
-  User,
   ArrowRight,
 } from 'lucide-react';
 import { toast } from 'sonner';

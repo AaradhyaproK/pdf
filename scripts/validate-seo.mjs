@@ -261,7 +261,8 @@ export function validateBuiltSite({ root = ROOT } = {}) {
       ...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi),
     ];
     const seenSchemaTypes = new Set();
-    const visibleText = stripHtmlTags(html).toLowerCase();
+    const pageText = stripHtmlTags(html);
+    const visibleText = pageText.toLowerCase();
 
     for (const jm of jsonLdMatches) {
       let parsed;
@@ -300,7 +301,7 @@ export function validateBuiltSite({ root = ROOT } = {}) {
           if (!entities.length) errors.push(`${route}: empty FAQPage schema`);
           // Closing inline links can introduce a space before punctuation in stripHtmlTags.
           const normalize = text => text.replace(/\s+/g, ' ').replace(/ +([.,?!])/g, '$1').trim();
-          const pageCopy = normalize(stripHtmlTags(html));
+          const pageCopy = normalize(pageText);
           for (const item of entities) {
             const question = normalize(typeof item?.name === 'string' ? item.name : '');
             const answer = normalize(typeof item?.acceptedAnswer?.text === 'string' ? item.acceptedAnswer.text : '');
@@ -321,8 +322,13 @@ export function validateBuiltSite({ root = ROOT } = {}) {
       }
     }
 
-    if (indexableRoutes.has(route) && !faqPages.has(route)) {
-      errors.push(`${route}: missing FAQ section on an indexable page`);
+    if (indexableRoutes.has(route)) {
+      if (!faqPages.has(route)) errors.push(`${route}: missing FAQ schema on an indexable page`);
+      const faqHeadings = [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)]
+        .filter(match => /\b(?:FAQs?|frequently asked questions)\b/i.test(stripHtmlTags(match[1])));
+      if (faqHeadings.length !== 1) {
+        errors.push(`${route}: expected one visible FAQ heading, found ${faqHeadings.length}`);
+      }
     }
 
     // 4. Compliance claims & legacy hash/redirected internal links

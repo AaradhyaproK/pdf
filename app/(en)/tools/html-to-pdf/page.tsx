@@ -5,28 +5,18 @@ import { HtmlToPdfStudio } from '@/components/tools/HtmlToPdfStudio';
 import { AdSlot } from '@/components/AdSlot';
 import {
   ChevronRight,
-  ShieldCheck,
   Sparkles,
-  Printer,
   FileCheck,
-  FileCode,
   Lock,
-  Table,
   Layers,
   FileText,
-  Info,
-  ArrowRight,
   CheckCircle2,
   BookOpen,
   Code2,
   Globe,
-  Sliders,
   Check,
   X as XIcon,
-  Download,
   Award,
-  Link2,
-  Zap
 } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -205,7 +195,7 @@ export default function HtmlToPdfPage() {
         '@type': 'HowToStep',
         position: 3,
         name: 'Download or Print Your PDF',
-        text: 'Click "Download PDF" to instantly save the document to your device, or click "Vector Print" to export a 100% selectable vector document with active hyperlinks.',
+        text: 'Click "Download PDF" to instantly save the document to your device, or click "Vector Print" to use your browser’s print dialog. Check text selection and links in the saved PDF.',
       },
     ],
   };
@@ -348,7 +338,7 @@ export default function HtmlToPdfPage() {
                   <td className="py-3.5 px-4 font-medium text-[#242322]">Vector Text &amp; Selectable Text</td>
                   <td className="py-3.5 px-4 font-semibold text-[#15803d] bg-[#faf9f7]">
                     <Check className="w-4 h-4 inline-block mr-1 text-[#15803d]" />
-                    100% Crisp Vector (Copyable text &amp; links)
+                    Vector print option for selectable HTML text
                   </td>
                   <td className="py-3.5 px-4 text-[#5c5955]">
                     Often flattened into blurry images

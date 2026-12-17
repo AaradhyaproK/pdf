@@ -91,7 +91,6 @@ const JSON_LD_SCHEMAS = [
       priceCurrency: 'USD',
     },
   },
-
 ];
 
 export default function HomePage() {
