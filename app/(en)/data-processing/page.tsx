@@ -1,3 +1,4 @@
+import { FaqSection } from '@/components/FaqSection';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
@@ -47,6 +48,26 @@ const SCHEMA = {
     { '@type': 'ListItem', position: 2, name: 'Data Processing', item: CANONICAL },
   ],
 };
+
+const questions = [
+  {
+    question: "What does processing a file in my browser mean?",
+    answer: "The tool reads the file you select and performs the supported operation on your device. Save the result before closing the tab. Processing a file locally is separate from downloading the website and its resources.",
+  },
+  {
+    question: "Why are there network requests when I run OCR or remove a background?",
+    answer: "These features may need recognition software, language files or a model. The browser downloads those resources so it can process the selected document or image on your device.",
+  },
+  {
+    question: "When does FileZenith send a webpage address to its server?",
+    answer: "Choosing the URL option in HTML to PDF sends the address to a server to retrieve the public page. Avoid addresses containing private tokens or links intended for a single recipient.",
+    related: { href: "/tools/html-to-pdf", label: "Review HTML conversion options" },
+  },
+  {
+    question: "Does closing the tab delete files I have already downloaded?",
+    answer: "No. Downloads remain wherever your browser saved them. On a shared device, check the download folder and remove any copies you no longer need.",
+  },
+];
 
 export default function DataProcessingPage() {
   return (
@@ -189,6 +210,7 @@ export default function DataProcessingPage() {
           <Link href="/image-tools" className="font-semibold text-[#242322] underline underline-offset-4">Image Tools</Link>.
         </p>
       </section>
+      <FaqSection items={questions} />
     </main>
   );
 }

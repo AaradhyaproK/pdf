@@ -1,26 +1,29 @@
+import { FaqSection } from '@/components/FaqSection';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   ShieldCheck,
   ServerOff,
-  Lock,
   CheckCircle2,
   Sparkles,
   Zap,
-  FileText,
   ArrowRight,
   EyeOff,
   RefreshCw,
   HelpCircle,
 } from 'lucide-react';
 
+const title = 'File Security & Browser Processing';
+const description = 'Learn which PDF and image tools run on your device, when a network request is needed and how FileZenith handles your files.';
+const url = 'https://www.filezenith.com/security';
+const images = ['https://www.filezenith.com/filezenith-og.png'];
+
 export const metadata: Metadata = {
-  title: '100% Secure Serverless Document Processing',
-  description:
-    'Learn how FileZenith processes your PDFs and images 100% serverless directly in your browser. Zero cloud uploads, absolute data privacy, and instant speed.',
-  alternates: {
-    canonical: 'https://www.filezenith.com/security',
-  },
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: { title, description, url, images, type: 'website', siteName: 'FileZenith' },
+  twitter: { title, description, images, card: 'summary_large_image' },
 };
 
 const SECURITY_PILLARS = [
@@ -32,7 +35,7 @@ const SECURITY_PILLARS = [
     iconBg: 'bg-[#f0fdf4] text-emerald-600 border-[#bbf7d0]',
     accentBorder: 'border-[#bbf7d0]',
     description:
-      'Core PDF, image, exam-photo, and utility tools run locally inside your browser where supported. Files stay on your device without being uploaded to FileZenith storage buckets.',
+      'Core PDF, image, Office, and utility tools run locally inside your browser where supported. Files stay on your device without being uploaded to FileZenith storage buckets.',
   },
   {
     icon: EyeOff,
@@ -62,7 +65,7 @@ const SECURITY_PILLARS = [
     iconBg: 'bg-amber-50 text-amber-600 border-amber-100',
     accentBorder: 'border-amber-200/80',
     description:
-      'Features requiring public URL retrieval or CDN model weights (HTML URL fetch, YouTube lookups, OCR/BG removal models) are clearly labeled and disclosed on our Data Processing page.',
+      'Features requiring public URL retrieval or CDN model weights (HTML URL fetch, OCR/BG removal models) are clearly labeled and disclosed on our Data Processing page.',
   },
 ];
 
@@ -79,7 +82,7 @@ const COMPARISON_ITEMS = [
   },
   {
     feature: 'Network Exceptions',
-    filezenith: 'Documented clearly for URL/YouTube lookups & CDN AI/OCR packs',
+    filezenith: 'Documented clearly for live URL lookups & CDN AI/OCR packs',
     traditional: 'All files pass through central server APIs',
   },
   {
@@ -97,7 +100,7 @@ const COMPARISON_ITEMS = [
 const SECURITY_FAQS = [
   {
     q: 'What does browser-local processing mean for my PDF and image files?',
-    a: 'It means core PDF, image, exam-photo, and utility tools process your selected files directly in your web browser memory without uploading them to FileZenith storage servers. Network-assisted URL utilities and CDN model loads are itemized on /data-processing.',
+    a: 'It means core PDF, image, Office, and utility tools process your selected files directly in your web browser memory without uploading them to FileZenith storage servers. Network-assisted URL utilities and CDN model loads are itemized on /data-processing.',
   },
   {
     q: 'Can FileZenith staff view PDFs or photos processed in local tools?',
@@ -110,6 +113,27 @@ const SECURITY_FAQS = [
   {
     q: 'Do I need an account or subscription to access FileZenith tools?',
     a: 'No login or subscription is required across all core FileZenith tools.',
+  },
+];
+
+const questions = [
+  {
+    question: "How can I check a PDF before sending it to someone else?",
+    answer: "Open the exported copy, inspect each page and review its properties. Check for visible names, addresses and unintended pages as well as hidden author details.",
+    related: { href: "/utility/metadata-remover", label: "Check document properties" },
+  },
+  {
+    question: "Is a white box over private PDF text enough to hide it?",
+    answer: "A white box can leave the underlying content in the file. Use a dedicated redaction tool for sensitive information and verify the final copy separately.",
+  },
+  {
+    question: "What should I check after using FileZenith on a shared computer?",
+    answer: "Close the document tabs, check the browser’s downloads and remove any copies you no longer need from the computer. Remember that the shared computer may also keep recent-file entries.",
+  },
+  {
+    question: "How do I report a possible security issue?",
+    answer: "Use the contact page to identify the affected feature and describe what you observed. Leave passwords, access tokens and other people’s data out of the report.",
+    related: { href: "/contact", label: "Contact the FileZenith team" },
   },
 ];
 
@@ -277,7 +301,7 @@ export default function SecurityPage() {
             Security &amp; Privacy FAQs
           </h2>
           <p className="text-xs sm:text-sm text-[#5c5955]">
-            Common questions about our 100% serverless browser processing.
+            Common questions about local files and network requests.
           </p>
         </div>
 
@@ -302,7 +326,7 @@ export default function SecurityPage() {
       {/* Bottom CTA Box */}
       <div className="p-6 sm:p-8 rounded-[14px] bg-[#f5f4f1] border border-[#e6e3dd] text-center space-y-4">
         <h3 className="fz-display text-lg sm:text-2xl text-[#242322]">
-          Ready to experience 100% private document processing?
+          Ready to work on a file in your browser?
         </h3>
         <p className="text-xs sm:text-sm text-[#474542] max-w-md mx-auto">
           Your PDF is processed directly in your browser, helping keep your document processing private. Try all tools now.
@@ -315,6 +339,7 @@ export default function SecurityPage() {
           <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
+      <FaqSection items={questions} />
     </main>
   );
 }

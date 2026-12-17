@@ -1,13 +1,8 @@
+import { faqSchema, type FaqItem } from './faq';
 import type { Metadata } from 'next';
 import { TOOL_DEEP_DIVES } from './tool-deep-dives';
 import { metadataTitle, normalizeTitle, stripBrandSuffix } from './seo-title';
 import { NOINDEX_SLUGS } from './noindex-slugs';
-
-export interface ComparisonRow {
-  feature: string;
-  filezenith: string;
-  standardCloud: string;
-}
 
 export interface ToolSEO {
   slug: string;
@@ -17,8 +12,7 @@ export interface ToolSEO {
   keywords: string[];
   category: 'pdf' | 'image' | 'utility';
   howToSteps: { title: string; text: string }[];
-  faqs: { question: string; answer: string }[];
-  comparisonTable?: ComparisonRow[];
+  faqs: FaqItem[];
 }
 
 export const SEO_REGISTRY: Record<string, ToolSEO> = {
@@ -38,62 +32,71 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     category: 'pdf',
     howToSteps: [
       { title: 'Select PDF file', text: 'Drop or pick any local PDF document up to your browser memory limit.' },
-      { title: 'Pick compression target', text: 'Choose Standard, Strong, or type an exact KB ceiling such as 200KB or 500KB.' },
-      { title: 'Preview & download', text: 'Check legible text sharpness and estimated output size before saving.' },
+      { title: 'Pick compression target', text: 'Start with Recommended, or choose a size target and enter a value in KB or MB.' },
+      { title: 'Preview & download', text: 'Review the output size and open the saved copy to check small text.' },
     ],
     faqs: [
       {
-        question: 'Can I compress a PDF under 300KB, 500KB, or 1MB here?',
-        answer:
-          'You can either click a quick preset (100KB, 200KB, 300KB, 500KB, or 1MB) or drag the quality and DPI sliders manually to fit a specific portal or email cap.',
+        question: "How do I compress a PDF to a specific size in KB or MB?",
+        answer: "Choose the target size option, enter the limit and select KB or MB. For a 500 KB limit, try 480 KB first. Check the downloaded size and read the smallest text before submitting it.",
       },
       {
-        question: 'Why do scanned PDFs shrink more than digital text PDFs?',
-        answer:
-          'Digital text PDFs store compact font glyphs, whereas scanner PDFs embed full-resolution bitmap pages. Lowering render DPI (for example 150 DPI to 110 DPI) dramatically reduces scanned file bytes.',
+        question: "Which PDF compression setting should I use for email?",
+        answer: "Start with Recommended and open a page with fine print. Use lighter compression if numbers look soft. For an attachment limit shared by several files, leave room for the other attachments.",
       },
       {
-        question: 'Does heavy compression remove selectable text?',
-        answer:
-          'Rasterizing pages to hit a strict KB target flattens text into JPEG images. For text-heavy contracts where copy-paste must remain active, keep vector streams enabled and use standard stream cleanup.',
+        question: "Will compressed PDF text still be searchable?",
+        answer: "This compressor renders pages as images. A smaller copy can lose text selection, search and interactive fields. Keep the original if you need to edit it or copy text later.",
       },
-    ],
-    comparisonTable: [
-      { feature: 'Processing Location', filezenith: 'Local browser engine', standardCloud: 'Uploaded to remote server' },
-      { feature: 'Target KB Slider', filezenith: 'Exact KB & DPI presets', standardCloud: 'Fixed Low / Medium / High' },
-      { feature: 'Login & Watermark', filezenith: 'None required', standardCloud: 'Daily limits or account wall' },
+      {
+        question: "Why is my PDF still too large after compression?",
+        answer: "A long scan can have too many image-heavy pages for the limit. Remove unwanted pages first. If all pages are required, split the document only when the recipient accepts multiple files.",
+        related: { href: "/pdf/organize", label: "Remove unnecessary pages" },
+      },
+      {
+        question: "How do I shrink a PDF for a form that allows only 200 KB?",
+        answer: "Use the 200 KB preset, then check the size of the saved copy. If the form still rejects it, try a slightly lower target and check that the portal also accepts PDF files.",
+        related: { href: "/pdf/compress-to-200kb", label: "Try the 200 KB preset" },
+      },
     ],
   },
 
   '/pdf/compress-to-100kb': {
     slug: '/pdf/compress-to-100kb',
     title: 'Compress PDF to 100KB or Less',
-    metaTitle: 'Compress PDF to 100KB Online Cleanly',
+    metaTitle: 'Compress PDF to 100KB Online Free',
     description:
       'Shrink 1-to-2 page PDF certificates, forms, and receipts under 100KB directly in your browser without sending files to cloud servers.',
     keywords: ['compress pdf to 100kb', 'pdf reducer under 100kb', '100kb pdf compressor'],
     category: 'pdf',
     howToSteps: [
       { title: 'Load your PDF', text: 'Select your scanned form, receipt, or single-page certificate PDF.' },
-      { title: 'Auto-fit under 100KB', text: 'Balances page resolution and JPEG quality toward 90-100KB.' },
+      { title: 'Aim for 100 KB', text: 'Start at 100 KB. Try a slightly smaller target if the form enforces a strict maximum.' },
       { title: 'Inspect & save', text: 'Zoom in on signatures and numbers before saving the final PDF.' },
     ],
     faqs: [
       {
-        question: 'Why does a 10-page PDF look blurry under 100KB?',
-        answer:
-          'Fitting 10 image pages inside 100KB leaves less than 10KB per page. For multi-page bundles over 4 sheets, split unneeded pages first using Split PDF or choose a 200KB-500KB target.',
+        question: "How can I compress a scanned certificate to under 100 KB?",
+        answer: "Use a tight scan with all four edges visible. Start at 100 KB, then try 95 KB if the upload form rejects it. Zoom in on the certificate number, stamp and date before sending.",
       },
       {
-        question: 'What DPI works best for 100KB single-page scans?',
-        answer:
-          'Most single-page A4 black-and-white or lightly colored documents remain clearly readable at 96-120 DPI in grayscale.',
+        question: "Why does my form reject a PDF that shows 100 KB?",
+        answer: "A file manager can round the displayed size, and sites can count KB differently. Look at the exact byte count in file properties and try a copy below 100,000 bytes.",
       },
-    ],
-    comparisonTable: [
-      { feature: 'Target Calibration', filezenith: 'Iterative loop under 100KB', standardCloud: 'Single rough pass' },
-      { feature: 'Server Upload', filezenith: 'Stays on your device', standardCloud: 'Uploaded to external servers' },
-      { feature: 'Readability Check', filezenith: 'Preview output bytes first', standardCloud: 'Download blind' },
+      {
+        question: "Can a ten-page PDF stay readable at 100 KB?",
+        answer: "That leaves roughly 10 KB per page before PDF overhead. Detailed scans can become difficult to read. If the form asks for one certificate, extract just that page from the larger file first.",
+        related: { href: "/pdf/split", label: "Extract the required page" },
+      },
+      {
+        question: "How do I keep a QR code clear in a small PDF?",
+        answer: "Start with the original digital certificate if available. Avoid compressing an already compressed copy. Test the code on the final file and use a larger permitted limit if it fails.",
+      },
+      {
+        question: "Can I use this preset for a photo or a signature field?",
+        answer: "Check the required file type. If the field expects JPG, a PDF of the correct size can still be rejected. Compress the original photo as an image instead.",
+        related: { href: "/image/compress", label: "Compress a photo to a KB target" },
+      },
     ],
   },
 
@@ -107,64 +110,196 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     category: 'pdf',
     howToSteps: [
       { title: 'Choose PDF document', text: 'Open your 1-4 page certificate or application PDF in the drop zone.' },
-      { title: 'Run 200KB target pass', text: 'Adjusts raster DPI and chroma sampling cleanly without uploading files.' },
+      { title: 'Run 200KB target pass', text: 'Choose KB and set a target of 200. Inspect the size reported after compression.' },
       { title: 'Download final file', text: 'Verify the exact kilobyte count stays below 200KB before upload.' },
     ],
     faqs: [
       {
-        question: 'Is 200KB safe for 2-to-3 page scanned documents?',
-        answer:
-          'Two or three A4 scanned pages usually look crisp between 150KB and 195KB at 120-150 DPI. Larger 6+ page PDFs may require grayscale mode.',
+        question: "How do I reduce a two-page PDF to less than 200 KB?",
+        answer: "Set the target to 200 KB and check both pages after compression. If the first page is mostly text and the second contains a photo, inspect the second page closely. Try 190 KB for a little extra room.",
       },
       {
-        question: 'Why does Windows show 201 KB while the browser shows 196 KB?',
-        answer:
-          'Operating systems differ between binary KiB (1024 bytes) and decimal KB (1000 bytes). Upload validators may check either, so aiming for 185-190 KB prevents edge-case rejections.',
+        question: "Should I merge my documents before compressing them to 200 KB?",
+        answer: "If the limit applies to one combined upload, merge the originals in the required order and compress that file once. Two separate 200 KB files will usually exceed a combined 200 KB limit.",
+        related: { href: "/pdf/merge", label: "Merge the original PDFs" },
+      },
+      {
+        question: "Why is a PDF rejected even when it is below 200 KB?",
+        answer: "Check the allowed file type, page count, minimum size and whether the form accepts password-protected files. Open the downloaded copy to make sure it loads completely.",
+      },
+      {
+        question: "Can I choose 150 KB or 180 KB instead of 200 KB?",
+        answer: "Yes. Keep KB selected and replace 200 with the required number. The setting is a target. Check the size on disk before uploading.",
+      },
+      {
+        question: "Should I use the 100 KB preset for a 200 KB limit?",
+        answer: "Use the larger allowance when small text matters. A second round of compression can blur a scan. If another form needs 100 KB, make that version separately from the original.",
+        related: { href: "/pdf/compress-to-100kb", label: "Make a separate 100 KB copy" },
       },
     ],
-    comparisonTable: [
-      { feature: 'Byte Target', filezenith: 'Strict sub-200KB output', standardCloud: 'Variable percentage drop' },
-      { feature: 'File Handling', filezenith: 'Processed locally in RAM', standardCloud: 'Server-side queue' },
-      { feature: 'Cost', filezenith: 'Free without page caps', standardCloud: 'Two-file hourly limit' },
+  },
+
+  '/pdf/page-size-checker': {
+    slug: '/pdf/page-size-checker',
+    title: 'PDF Page Size Checker',
+    metaTitle: 'PDF Page Size Checker in mm, Inches & Points',
+    description: 'Check the dimensions of every PDF page in mm, inches or points. Find mixed A4, A3, Letter and Legal sheets and export a CSV without uploading your file.',
+    keywords: ['PDF page size checker', 'PDF dimensions in mm', 'is my PDF A4 or Letter', 'list mixed PDF page sizes'],
+    category: 'pdf',
+    howToSteps: [
+      { title: 'Choose a PDF', text: 'Open a local file or try the sample to see four paper sizes in one document.' },
+      { title: 'Check the page list', text: 'Read the page ranges for each paper size. Switch between millimetres, inches and points in the dimensions table.' },
+      { title: 'Save the report', text: 'Download the CSV for all pages, including rotation, crop status and the position of each sheet within its paper group.' },
+    ],
+    faqs: [
+      {
+        question: "How can I tell whether a PDF is A4 or US Letter?",
+        answer: "Choose the PDF and look at the paper column. A4 is 210 × 297 mm. US Letter is 8.5 × 11 inches, about 216 × 279 mm. Landscape pages have the same dimensions in reverse.",
+      },
+      {
+        question: "How do I find one oversized page in a long PDF?",
+        answer: "Scan the size groups for a paper type that appears only once, then check its page number. Download the CSV and sort by width or height to find unusual custom sizes.",
+      },
+      {
+        question: "Why does a PDF report different dimensions from my scanner settings?",
+        answer: "The checker measures the visible page box after clipping and rotation. A scan may sit inside a larger page, or a crop may hide part of the original sheet. White borders inside the visible page still count.",
+      },
+      {
+        question: "Can I check a drawing in inches instead of millimetres?",
+        answer: "Yes. Change the measurement unit to inches to compare it with your paper stock. The measurement is the size of the PDF sheet. For drawing scale, also check a known dimension on a test print.",
+      },
+      {
+        question: "How can I print just the A3 pages after checking the sizes?",
+        answer: "Use the paper-size split option and download the A3 group. Keep the order report if you need to put the large sheets back into the printed set.",
+        related: { href: "/pdf/split-by-paper-size", label: "Separate the A3 sheets" },
+      },
+    ],
+  },
+
+  '/pdf/split-by-paper-size': {
+    slug: '/pdf/split-by-paper-size',
+    title: 'Split PDF by Paper Size',
+    metaTitle: 'Split PDF by Paper Size – A3, A4, Letter & Legal',
+    description: 'Separate Letter and Legal sheets or extract A3 drawings from an A4 PDF. Download one PDF per paper size plus a CSV with the original print order.',
+    keywords: ['split PDF by paper size', 'separate Letter and Legal pages', 'extract A3 pages from PDF', 'split PDF by orientation'],
+    category: 'pdf',
+    howToSteps: [
+      { title: 'Open a mixed PDF', text: 'Check the number of pages in each paper group and the original page ranges.' },
+      { title: 'Choose the grouping', text: 'Keep portrait and landscape together for one print run per paper stock, or separate them for different printer settings.' },
+      { title: 'Save the print runs', text: 'Download one group as a PDF, or get all groups and the print-order CSV together in a ZIP file.' },
+    ],
+    faqs: [
+      {
+        question: "How do I extract every A3 drawing from a mixed PDF?",
+        answer: "Group by paper size and download the A3 file. The group includes matching pages even when they are scattered through the document, so you can send those sheets to a large-format printer.",
+      },
+      {
+        question: "Can I separate portrait and landscape pages of the same size?",
+        answer: "Choose the option that groups by size and orientation. A landscape A4 table then goes into a different file from the portrait A4 pages.",
+      },
+      {
+        question: "How do I put pages back in order after printing separate PDFs?",
+        answer: "Download the ZIP and open print-order.csv. Follow the original page numbers in order, taking the indicated sheet from each group. Print single-sided if you plan to interleave loose sheets.",
+        related: { href: "/blog/print-mixed-page-sizes-pdf", label: "See a worked printing example" },
+      },
+      {
+        question: "Why is a scanned page in a custom group instead of Letter?",
+        answer: "A scanner can create a page slightly wider or taller than a standard sheet. Check the measured dimensions before choosing paper. If you need exact Letter dimensions, resize a copy.",
+        related: { href: "/pdf/page-size-checker", label: "Inspect the page measurements" },
+      },
+      {
+        question: "Will splitting by size shrink my Legal pages to fit Letter?",
+        answer: "No. Splitting keeps the pages at their existing sizes. To make a reading copy for a Letter-only printer, resize the pages and review the scale before printing.",
+        related: { href: "/pdf/resize-pages", label: "Fit pages to Letter paper" },
+      },
+    ],
+  },
+
+  '/pdf/resize-pages': {
+    slug: '/pdf/resize-pages',
+    title: 'Resize PDF Pages to A4, Letter or Legal',
+    metaTitle: 'Resize PDF Pages to A4 or Letter Without Cropping',
+    description: 'Make mixed PDF pages the same size for printing. Fit text and scans to A4, A3, A5, Letter, Legal or Tabloid with margins and a page-by-page scale preview.',
+    keywords: ['resize PDF pages to A4', 'make PDF pages same size', 'Letter to A4 PDF without cropping', 'resize Legal to Letter PDF'],
+    category: 'pdf',
+    howToSteps: [
+      { title: 'Select the destination paper', text: 'Choose the sheet in your printer. Match each page orientation or force all pages to portrait or landscape.' },
+      { title: 'Review the scale', text: 'Set the minimum margin. Check the percentage for each page and enable enlargement only if smaller pages should fill the sheet.' },
+      { title: 'Save a print copy', text: 'Download the resized PDF and review it before printing. Keep the original for forms, annotations and digital signatures.' },
+    ],
+    faqs: [
+      {
+        question: "How do I make all pages the same size after merging PDFs?",
+        answer: "Choose the target paper, then select All portrait for identical width and height on every page. Match each page keeps wide tables in landscape on the same paper stock.",
+      },
+      {
+        question: "Will converting a Legal PDF to Letter cut off the bottom?",
+        answer: "The full visible page is scaled to fit. A portrait Legal page on portrait Letter paper at zero margin uses about 78.6% scale. Expect extra space at the sides and smaller text.",
+      },
+      {
+        question: "How do I resize a PDF to A4 without stretching it?",
+        answer: "Choose A4 and review the scale preview. The proportions stay the same. If the original is wider than A4, white space above and below the content is normal.",
+      },
+      {
+        question: "Why is a small page still small on the new sheet?",
+        answer: "By default, a page that already fits can keep its original size. Enable enlargement if you want it to fill more of the available area. Enlarging a low-resolution scan can reveal blur.",
+      },
+      {
+        question: "What happens to comments, links and form fields when resizing?",
+        answer: "The copy contains the base page content. Interactive fields, links and annotations can be lost. Save a flattened copy of important filled forms first and retain the signed original.",
+      },
+      {
+        question: "Does resizing PDF pages reduce the file size in KB?",
+        answer: "Changing the paper dimensions can leave the file just as large or make it larger. If an upload portal sets a KB limit, check the resized file and compress a separate copy if needed.",
+        related: { href: "/pdf/compress", label: "Reduce the PDF file size" },
+      },
     ],
   },
 
   '/pdf/merge': {
     slug: '/pdf/merge',
     title: 'Merge Multiple PDF Files in Order',
-    metaTitle: 'Merge PDF Files Online in Browser Order',
+    metaTitle: 'Merge PDF Files Online – Combine PDFs in Order',
     description:
-      'Combine two or more PDFs into one ordered document inside your browser. Reorder sheets before exporting without remote file uploads.',
+      'Combine PDFs and photos into one document. Rearrange files before merging and download the finished PDF in your browser without uploading it.',
     keywords: ['merge pdf online', 'combine pdf files', 'join pdf pages local'],
     category: 'pdf',
     howToSteps: [
       { title: 'Add PDF files', text: 'Pick multiple PDFs from your computer or phone storage in any order.' },
-      { title: 'Sort file order', text: 'Drag cards up or down to set the exact sequence of chapters or documents.' },
-      { title: 'Merge & download', text: 'Join all page trees locally using pdf-lib and save the combined PDF.' },
+      { title: 'Sort file order', text: 'Use the up and down controls to put the files in reading order.' },
+      { title: 'Merge & download', text: 'Save the combined PDF, then check the page order and total.' },
     ],
     faqs: [
       {
-        question: 'Is there a hard file count limit when merging?',
-        answer:
-          'There is no server limit because merging happens in browser RAM. On 4GB mobile phones, keep total combined inputs under 80-100MB to avoid tab crashes.',
+        question: "How do I merge PDF files in the order I want?",
+        answer: "Add your files and use the order controls beside each filename. Put the cover sheet first, then merge. Check the last page of each document and the first page of the next one in the result.",
       },
       {
-        question: 'Can password-protected PDFs be merged?',
-        answer:
-          'Encrypted PDFs must be unlocked first with Remove PDF Password (using your known open password) so pdf-lib can read the page dictionary.',
+        question: "Can I combine photos and PDF documents in one file?",
+        answer: "Yes. Add the photos and PDFs in reading order. If you want each photo to have the same margins and paper size, turn the photos into one PDF first.",
+        related: { href: "/image/pics-to-pdf", label: "Prepare photos as PDF pages" },
       },
-    ],
-    comparisonTable: [
-      { feature: 'Upload Privacy', filezenith: 'Merged in local memory', standardCloud: 'Documents uploaded to cloud' },
-      { feature: 'Page Ordering', filezenith: 'Drag-and-drop sequence', standardCloud: 'Fixed upload order or paid' },
-      { feature: 'Vector Quality', filezenith: 'Preserves original streams', standardCloud: 'May re-compress text' },
+      {
+        question: "Why are some pages bigger than others in my merged PDF?",
+        answer: "Merging keeps the source PDF page sizes. A phone scan and a Letter document may have very different dimensions. Resize a separate print copy if all pages must fit A4.",
+        related: { href: "/pdf/resize-pages", label: "Make the merged pages uniform" },
+      },
+      {
+        question: "Can I insert a page in the middle of another PDF?",
+        answer: "Merge both files, then move the added page to the right position in the page organizer. Check the page before and after it before saving.",
+        related: { href: "/pdf/organize", label: "Move individual pages" },
+      },
+      {
+        question: "How many PDFs can I combine at once?",
+        answer: "The practical limit depends on the number of pages, images and available browser memory. If your tab reloads, merge smaller batches, keep their order clear in the filenames and combine the batches.",
+      },
     ],
   },
 
   '/pdf/combine-marksheets': {
     slug: '/pdf/combine-marksheets',
     title: 'Merge Academic Transcripts into One A4 PDF',
-    metaTitle: 'Merge Transcripts & Marksheets to A4 PDF',
+    metaTitle: 'Combine Marksheets & Transcripts in One PDF',
     description:
       'Combine semester transcripts, diplomas, and camera scans into one uniform A4 PDF sized under 500KB for university admission portals.',
     keywords: ['combine transcripts into one pdf', 'merge semester marksheets pdf', 'university pdf merger'],
@@ -176,20 +311,26 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ],
     faqs: [
       {
-        question: 'Why do phone scans and official PDFs look uneven when merged normally?',
-        answer:
-          'Camera scans are often 3000px wide while downloaded PDFs are 595pt A4. Normalizing every page width prevents sudden zoom jumps inside portal viewers.',
+        question: "How do I combine semester marksheets into one PDF in order?",
+        answer: "Add your PDFs or photos and arrange the items in the order requested by the application. For chronological order, start with semester one and check the final page count against your list.",
       },
       {
-        question: 'What target size do university portals normally require?',
-        answer:
-          'Most academic application portals cap combined transcript packets between 300KB and 2MB; check your university upload instructions before submitting.',
+        question: "Why do phone photos and scanned marksheets have different sizes?",
+        answer: "Phone photos record pixel dimensions, while PDF pages specify a physical sheet size. This tool fits the pages onto A4 sheets. Trim large areas of desk or wall from photos first.",
+        related: { href: "/image/crop", label: "Crop extra space from a scan" },
       },
-    ],
-    comparisonTable: [
-      { feature: 'Mixed PDF + JPG', filezenith: 'Unified in one pass', standardCloud: 'Requires separate converter' },
-      { feature: 'Page Scaling', filezenith: 'Uniform A4 normalization', standardCloud: 'Mismatched page widths' },
-      { feature: 'Document Privacy', filezenith: 'Browser-local processing', standardCloud: 'Academic files stored remotely' },
+      {
+        question: "How do I merge marksheets under 500 KB without losing small grades?",
+        answer: "Choose the 500 KB target and inspect the smallest grade columns and registration numbers. Clean, straight scans need fewer pixels to show the same text. If any grade is unreadable, rescan that page.",
+      },
+      {
+        question: "Can I include both sides of a marksheet?",
+        answer: "Yes. Add the front and back as separate images in sequence, or use a two-page PDF. Check whether the application asks for the reverse side, especially when it contains a grading key.",
+      },
+      {
+        question: "Will the combined file preserve a digital signature on my transcript?",
+        answer: "This tool creates new page images for the combined copy. Keep the original digitally signed PDF for verification and submit it separately if the recipient requires the signed file.",
+      },
     ],
   },
 
@@ -198,30 +339,36 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     title: 'Split PDF Pages or Extract Ranges',
     metaTitle: 'Split PDF & Extract Specific Pages',
     description:
-      'Extract exact page numbers, split a large PDF into individual files, or save specific ranges locally in your browser without watermarks.',
+      'Extract selected pages or page ranges from a PDF. Preview thumbnails, pick odd or even pages and download a new PDF in your browser.',
     keywords: ['split pdf online', 'extract pdf pages', 'separate pdf pages free'],
     category: 'pdf',
     howToSteps: [
       { title: 'Open PDF file', text: 'Load any multi-page PDF to inspect total page count.' },
-      { title: 'Choose range or mode', text: 'Type exact pages (for example 1-3, 5, 8-10) or split every page into separate PDFs.' },
-      { title: 'Download result', text: 'Save a single extracted PDF or a ZIP bundle of separated sheets.' },
+      { title: 'Select pages', text: 'Enter a range such as 1-3,5,8-10 or choose thumbnails in the page grid.' },
+      { title: 'Download result', text: 'Download one PDF containing the selected pages. Repeat for another file.' },
     ],
     faqs: [
       {
-        question: 'How do I extract non-consecutive pages like 1, 4, and 7-9?',
-        answer:
-          'Use comma-separated page numbers and hyphenated ranges (1, 4, 7-9) to produce a clean new PDF containing only those sheets.',
+        question: "How do I extract pages 1, 4 and 7 to 9 from a PDF?",
+        answer: "Enter 1,4,7-9 in the range field or select those thumbnails. Check that five pages are selected, then download the extracted PDF.",
       },
       {
-        question: 'Does splitting re-compress text or embedded images?',
-        answer:
-          'Page extraction copies the underlying PDF page objects verbatim without re-encoding images or downgrading text sharpness.',
+        question: "Can I save just one page of a PDF on my phone?",
+        answer: "Choose the document, tap the page thumbnail you need and save the extracted PDF. Open the downloaded file and check that it has just one page.",
       },
-    ],
-    comparisonTable: [
-      { feature: 'Output Quality', filezenith: 'Lossless page copying', standardCloud: 'Often re-renders pages' },
-      { feature: 'Range Selection', filezenith: 'Custom ranges or all pages', standardCloud: 'Fixed splits on free tier' },
-      { feature: 'Confidentiality', filezenith: 'Zero server upload', standardCloud: 'File parsed remotely' },
+      {
+        question: "Why is the extracted page different from the number printed on the page?",
+        answer: "The selector counts from the first sheet in the PDF. A cover and two contents pages can put printed page 1 at PDF position 4. Use the thumbnail to confirm the page.",
+      },
+      {
+        question: "How do I split a PDF into two separate files?",
+        answer: "For a 12-page document, extract 1-6 and save it with a clear name. Return to the original, select 7-12 and save a second file. Each extraction produces one PDF.",
+      },
+      {
+        question: "Can I split a PDF by paper size instead of page numbers?",
+        answer: "Yes. Use size-based splitting when A3 drawings or Legal sheets appear throughout a report. It finds matching sheet sizes without a manual list of page ranges.",
+        related: { href: "/pdf/split-by-paper-size", label: "Group pages by paper size" },
+      },
     ],
   },
 
@@ -235,25 +382,32 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     category: 'pdf',
     howToSteps: [
       { title: 'Load pages grid', text: 'Render thumbnails of all pages locally in your browser.' },
-      { title: 'Drag, rotate, or delete', text: 'Reorder cards, fix upside-down scans in 90-degree steps, or drop extra sheets.' },
+      { title: 'Move, rotate or delete', text: 'Reorder cards, fix upside-down scans in 90-degree steps, or drop extra sheets.' },
       { title: 'Export clean PDF', text: 'Rebuild the PDF catalog in your updated order and save immediately.' },
     ],
     faqs: [
       {
-        question: 'Are rotated pages saved permanently?',
-        answer:
-          'Yes. Page rotation flags are written directly into each page dictionary in the exported PDF so Adobe Acrobat, Chrome, and Preview open pages upright.',
+        question: "How do I reorder individual pages in a PDF?",
+        answer: "Use the move controls on the page thumbnails until they appear in reading order. Export the reorganized PDF and check the first and last pages.",
       },
       {
-        question: 'Can I preview scanned thumbnails before deleting a page?',
-        answer:
-          'Yes, page thumbnails render cleanly in a grid first so you do not remove an important annexure by mistake.',
+        question: "Can I rotate only the sideways pages in a scanned PDF?",
+        answer: "Yes. Use the rotate control on each sideways thumbnail. Two quarter turns correct an upside-down page. Save the new PDF so the rotation travels with the file.",
       },
-    ],
-    comparisonTable: [
-      { feature: 'Thumbnails', filezenith: 'Rendered via local PDF.js', standardCloud: 'Generated on remote server' },
-      { feature: 'Page Rotation', filezenith: 'Per-page 90-degree steps', standardCloud: 'Often document-wide only' },
-      { feature: 'File Caps', filezenith: 'Bounded only by device RAM', standardCloud: 'Restricted free page counts' },
+      {
+        question: "How do I delete blank pages from a PDF scan?",
+        answer: "Review the thumbnails and remove each blank sheet before exporting. Check for faint stamps or notes on the reverse of a scan before deleting it.",
+      },
+      {
+        question: "Can I add a missing page from another PDF?",
+        answer: "Merge the two documents first. Open the combined file here and move the extra page to the correct position. Keep a copy of the source documents.",
+        related: { href: "/pdf/merge", label: "Combine the documents first" },
+      },
+      {
+        question: "How can I save a few pages without deleting everything else?",
+        answer: "Use Split PDF and select the pages you want to keep. For example, entering 3-5 saves those three pages together in a new document.",
+        related: { href: "/pdf/split", label: "Extract selected pages" },
+      },
     ],
   },
 
@@ -272,20 +426,27 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ],
     faqs: [
       {
-        question: 'Does whiteout delete underlying PDF text completely?',
-        answer:
-          'Standard whiteout patches draw opaque rectangles over content; for irreversible removal of sensitive numbers on text PDFs, flatten the pages via PDF to Image and back to PDF.',
+        question: "Can I type on a PDF form that has no fillable fields?",
+        answer: "Yes. Place a text annotation over the blank line and adjust its size to fit the space. Check the downloaded copy at normal zoom so letters do not overlap the next line.",
       },
       {
-        question: 'Can I add a transparent signature to a PDF?',
-        answer:
-          'Draw with mouse or touch directly on the sheet or insert a clean transparent PNG generated with our Online Signature Maker.',
+        question: "Can I change the original words in a PDF paragraph?",
+        answer: "The editor adds content over the page. To rewrite a paragraph and reflow the lines, edit the source document or convert a text-based PDF to Word.",
+        related: { href: "/pdf/pdf-to-word", label: "Convert PDF text to Word" },
       },
-    ],
-    comparisonTable: [
-      { feature: 'Form Privacy', filezenith: 'Signed locally in browser', standardCloud: 'Document cached on cloud' },
-      { feature: 'Watermarks', filezenith: 'Clean unbranded export', standardCloud: 'Paywall removes watermark' },
-      { feature: 'Account Requirement', filezenith: 'Immediate browser editor', standardCloud: 'Forced sign-up at save' },
+      {
+        question: "Does PDF whiteout permanently remove sensitive text?",
+        answer: "No. Whiteout can leave the original text or image under an opaque shape. For confidential information, use a dedicated redaction tool and verify the exported file before sharing.",
+      },
+      {
+        question: "How do I add a handwritten signature to a PDF?",
+        answer: "Use the signature control to place your mark on the correct page. Resize it to fit the signature line and check the exported copy. A visible signature image does not provide a digital certificate.",
+        related: { href: "/tools/online-signature-maker", label: "Prepare a signature image" },
+      },
+      {
+        question: "Why does a signature or text box look misplaced after editing?",
+        answer: "Check the page orientation and zoom before positioning annotations. Save a test copy and reopen it in a second viewer, especially if the original scan was rotated.",
+      },
     ],
   },
 
@@ -304,20 +465,26 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ],
     faqs: [
       {
-        question: 'Why did a scanned photo PDF produce empty Excel rows?',
-        answer:
-          'Scanned PDFs contain flat images with zero embedded text coordinates. Run image scans through PDF OCR first to extract raw text.',
+        question: "How do I convert a PDF table into an Excel spreadsheet?",
+        answer: "Choose a PDF with selectable text. Start with the smart table option, export XLSX and compare the first and last rows against the source. Check totals before using the data.",
       },
       {
-        question: 'Are multi-page bank statements kept confidential?',
-        answer:
-          'Parsing uses PDF.js coordinate extraction and SheetJS inside browser memory; account numbers and balances are never sent over the network.',
+        question: "Why is my Excel file empty after converting a scanned PDF?",
+        answer: "A scan can be a picture of a table with no text to extract. Try selecting a cell in the PDF. If you cannot select it, use OCR to recover text and review the columns manually.",
+        related: { href: "/pdf/ocr", label: "Read text from scanned pages" },
       },
-    ],
-    comparisonTable: [
-      { feature: 'Financial Data Privacy', filezenith: 'Parsed inside browser RAM', standardCloud: 'Statements sent to servers' },
-      { feature: 'Output Format', filezenith: 'Native .xlsx workbook', standardCloud: 'Often CSV-only on free tier' },
-      { feature: 'Page Quotas', filezenith: 'No daily quota walls', standardCloud: '2 conversions per day limit' },
+      {
+        question: "How can I stop two columns from merging into one?",
+        answer: "Try the option that preserves text positions. It can help when a description column is close to a number column. Check wrapped rows for missing or shifted values.",
+      },
+      {
+        question: "Can I put each PDF page on a different Excel sheet?",
+        answer: "Yes. Choose the per-page sheet layout and export as XLSX. A single sheet is useful for one table that continues onto several pages.",
+      },
+      {
+        question: "How can I preserve leading zeros in account or product numbers?",
+        answer: "Turn off number parsing for identifiers. Check that codes such as 00125 stayed intact. If you use CSV, import those columns into your spreadsheet as text.",
+      },
     ],
   },
 
@@ -336,20 +503,28 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ],
     faqs: [
       {
-        question: 'Can scanned PDF images convert cleanly to editable Word text?',
-        answer:
-          'Pure scanned image PDFs have no embedded text layer. Extract the text using PDF OCR first, or expect slight layout differences on dense multi-column forms.',
+        question: "How do I convert a PDF to an editable Word document?",
+        answer: "Choose the PDF, convert it and download the DOCX file. Open it in Word and try editing a sentence. Check the paragraph order before making extensive changes.",
       },
       {
-        question: 'Do fonts match 100% after conversion?',
-        answer:
-          'Paragraph structure and text content transfer accurately; custom embedded print fonts fall back cleanly to editable system fonts inside Word.',
+        question: "Why is there no editable text in my converted Word file?",
+        answer: "Try highlighting a sentence in the PDF. If the entire page behaves like an image, run OCR and copy the recognized text into Word. Proofread names, dates and numbers.",
+        related: { href: "/pdf/ocr", label: "Extract text from a scan" },
       },
-    ],
-    comparisonTable: [
-      { feature: 'Draft Privacy', filezenith: 'Local text extraction', standardCloud: 'Uploaded to third-party API' },
-      { feature: 'Result Format', filezenith: 'Standard .docx XML file', standardCloud: 'Restricted free downloads' },
-      { feature: 'Account Wall', filezenith: 'Zero login needed', standardCloud: 'Sign-in after processing' },
+      {
+        question: "Will the DOCX look exactly like the original PDF?",
+        answer: "PDF pages fix words at specific positions. Word adjusts lines as you edit. Columns, floating images and unusual fonts can shift, so compare a complex page with the original.",
+      },
+      {
+        question: "How do I convert a PDF table without losing the columns?",
+        answer: "For a table you want to sort or calculate with, convert it to Excel first. Check the row boundaries, then paste just the verified cells into Word.",
+        related: { href: "/pdf/pdf-to-excel", label: "Extract a table to Excel" },
+      },
+      {
+        question: "Can I convert just a few PDF pages to Word?",
+        answer: "Extract the pages into a smaller PDF first. This is useful for a single chapter or appendix and reduces the amount of text to check.",
+        related: { href: "/pdf/split", label: "Choose the pages to convert" },
+      },
     ],
   },
 
@@ -368,20 +543,27 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ],
     faqs: [
       {
-        question: 'Does this support older .doc binary files from Office 2003?',
-        answer:
-          'Browser unpacking requires modern OOXML .docx containers. Re-save legacy .doc files as .docx in Word or LibreOffice first.',
+        question: "How do I convert a DOCX file to PDF without installing Word?",
+        answer: "Choose the DOCX file in your browser and run the conversion. Download the PDF and check the page count, headings and final paragraph before sending it.",
       },
       {
-        question: 'Could custom Word fonts look slightly different?',
-        answer:
-          'Yes. Browsers substitute proprietary desktop fonts not installed locally with standard sans/serif faces, which can shift tight single-page resumes by a few pixels.',
+        question: "Can I use an older .doc file in the Word to PDF converter?",
+        answer: "The converter accepts DOCX. Open a legacy .doc in a compatible word processor and use Save As to create a DOCX. Renaming the extension leaves the old file format unchanged.",
       },
-    ],
-    comparisonTable: [
-      { feature: 'Document Security', filezenith: 'Unpacked locally in browser', standardCloud: 'Uploaded to cloud Word engine' },
-      { feature: 'Watermarks', filezenith: 'None added', standardCloud: 'Clean tier often paid' },
-      { feature: 'Mobile Compatibility', filezenith: 'Works in mobile Chrome/Safari', standardCloud: 'Same upload workflow' },
+      {
+        question: "Why did a one-page resume become two pages in the PDF?",
+        answer: "Font substitution and line spacing can move a final line onto another page. Check long headings and extra blank paragraphs in the DOCX, or use the original editor to export when exact layout matters.",
+      },
+      {
+        question: "Can I turn an Apple Pages document into a PDF on Windows?",
+        answer: "If you have a .pages file, convert a copy to DOCX, check the text, then use Word to PDF. Ask the sender for a PDF export if you need the original layout.",
+        related: { href: "/utility/pages-to-word", label: "Convert a Pages document to DOCX" },
+      },
+      {
+        question: "How do I make the finished PDF fit US Letter paper?",
+        answer: "Resize the PDF to Letter and inspect the scale. Print a test page at actual size so the printer does not shrink it a second time.",
+        related: { href: "/pdf/resize-pages", label: "Resize a PDF for printing" },
+      },
     ],
   },
 
@@ -390,37 +572,44 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     title: 'Convert PDF Pages to JPG or PNG Images',
     metaTitle: 'PDF to JPG & PNG Image Converter',
     description:
-      'Export PDF pages as crisp JPG or PNG images with selectable 72 to 300 DPI resolution in your browser and download individually or as ZIP.',
+      'Convert PDF pages to JPG or PNG in your browser. Preview the pages, save a single image or download numbered files in a ZIP archive.',
     keywords: ['pdf to jpg converter', 'pdf to png', 'extract pdf pages as images'],
     category: 'pdf',
     howToSteps: [
       { title: 'Load PDF document', text: 'Drop any multi-page or single-page PDF into the viewer.' },
-      { title: 'Set DPI & format', text: 'Choose JPG for lighter uploads or lossless PNG for diagrams, from 72 to 300 DPI.' },
+      { title: 'Choose a format', text: 'Choose JPG for a photo or PNG for a chart with fine lines, then convert the pages.' },
       { title: 'Save images or ZIP', text: 'Download individual pages directly or bundle all pages in a single ZIP archive.' },
     ],
     faqs: [
       {
-        question: 'Which DPI setting should I use for email vs print?',
-        answer:
-          '150 DPI is crisp for screen reading and moderate KB sizes; 200-300 DPI suits print shops or high-detail diagram exports.',
+        question: "Should I convert PDF pages to JPG or PNG?",
+        answer: "Choose JPG for photo-heavy pages or smaller email attachments. PNG works well for diagrams, screenshots and fine text. Compare a sample at normal zoom before exporting a long report.",
       },
       {
-        question: 'Why does high-DPI PNG create big files on long PDFs?',
-        answer:
-          'A 300 DPI full A4 PNG can exceed 3-6MB per page. Pick JPG at 85% quality or 150 DPI if uploading to web forms.',
+        question: "How can I download one PDF page as an image?",
+        answer: "Convert the document, then use the download link for the page you want. For a very long PDF, extract just that page before conversion to save memory.",
+        related: { href: "/pdf/split", label: "Extract one PDF page" },
       },
-    ],
-    comparisonTable: [
-      { feature: 'Resolution Control', filezenith: '72 to 300 DPI selector', standardCloud: 'Fixed default resolution' },
-      { feature: 'Bulk Export', filezenith: 'One-click ZIP archive', standardCloud: 'Single page or paid ZIP' },
-      { feature: 'File Confidentiality', filezenith: 'Rendered via local Canvas', standardCloud: 'Uploaded to server' },
+      {
+        question: "How do I convert a multi-page PDF into separate image files?",
+        answer: "Choose the output format and run the conversion. Download the ZIP, then extract it. Each image has a page number in its filename so you can match it to the PDF.",
+      },
+      {
+        question: "Will a PNG make a blurry PDF scan sharper?",
+        answer: "PNG avoids additional JPEG compression during export. It cannot recover detail missing from a low-resolution scan. Use a higher-quality source or rescan the original sheet.",
+      },
+      {
+        question: "Can I copy the text from a PDF page after saving it as a picture?",
+        answer: "JPG and PNG capture the appearance of the page. For editable words, copy text from the source PDF or run OCR on the original scan.",
+        related: { href: "/pdf/ocr", label: "Read the scanned text" },
+      },
     ],
   },
 
   '/pdf/ocr': {
     slug: '/pdf/ocr',
     title: 'Extract Text from Scanned PDFs (OCR)',
-    metaTitle: 'PDF OCR Text Extractor in Browser',
+    metaTitle: 'PDF OCR – Extract Text from Scanned PDFs',
     description:
       'Read editable text from scanned PDFs and receipts locally using Tesseract WebAssembly OCR without uploading sensitive documents.',
     keywords: ['pdf ocr online', 'extract text from scanned pdf', 'browser ocr'],
@@ -432,20 +621,26 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ],
     faqs: [
       {
-        question: 'Does PDF OCR make network requests during setup?',
-        answer:
-          'The Tesseract language model file (~4-15MB depending on script) is fetched once from a public static CDN and cached, while your PDF bytes stay inside browser memory.',
+        question: "How do I extract text from a scanned PDF?",
+        answer: "Choose a PDF, select the language printed on the page and run OCR. Copy the result or download the text file. Compare a few lines with the scan before relying on it.",
       },
       {
-        question: 'What affects OCR accuracy on phone scans?',
-        answer:
-          'Blurred lighting, skewed camera angles, and handwritten cursive reduce accuracy. Keep pages flat under bright lighting for clean optical character recognition.',
+        question: "Can I use PDF OCR for Hindi or Marathi documents?",
+        answer: "Yes. Choose the language that matches the document. For pages that mix scripts, check the output carefully, especially names, vowel marks and numbers.",
       },
-    ],
-    comparisonTable: [
-      { feature: 'Document Transfer', filezenith: 'PDF stays in browser RAM', standardCloud: 'Full scan sent to cloud OCR' },
-      { feature: 'CDN Assets', filezenith: 'Traineddata fetched on demand', standardCloud: 'Server hosts engine & file' },
-      { feature: 'Page Caps', filezenith: 'Limited only by CPU/RAM', standardCloud: 'Strict 3-page free quota' },
+      {
+        question: "Why does OCR confuse the number 0 with the letter O?",
+        answer: "Small print, shadows and page skew can make similar characters hard to distinguish. Start with a straight, clear scan. Review reference numbers and dates against the original.",
+      },
+      {
+        question: "Can I download a searchable PDF with the original layout?",
+        answer: "This tool produces plain text you can copy or save as a TXT file. It does not add a hidden text layer to the PDF or reproduce the original table layout.",
+      },
+      {
+        question: "Why does PDF OCR need an internet connection at first?",
+        answer: "The browser may download recognition software and language files. It runs recognition on your device. If setup stalls, check the connection and try a smaller selection of pages.",
+        related: { href: "/data-processing", label: "See which tools need network access" },
+      },
     ],
   },
 
@@ -464,27 +659,33 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ],
     faqs: [
       {
-        question: 'Can you recover my PDF if I forget the password I set?',
-        answer:
-          'No. Encryption keys are never transmitted or logged anywhere, so keep a copy of both the password and original unlocked PDF.',
+        question: "How do I add an opening password to a PDF?",
+        answer: "Select the original PDF, enter the same password twice and save the protected copy. Close it and reopen the downloaded copy in a PDF reader to check that it prompts for the password.",
       },
       {
-        question: 'Will standard PDF readers on iOS, Android, and Windows ask for the password?',
-        answer:
-          'Yes, standard Adobe Acrobat, Apple Preview, Chrome, and mobile PDF viewers enforce the open-password prompt.',
+        question: "Why can I still open a PDF after setting a password?",
+        answer: "Check the filename. The original remains available and the tool creates a separate download. Some viewers also remember an open document during a session. Test the new copy in a fresh viewer.",
       },
-    ],
-    comparisonTable: [
-      { feature: 'Key Exposure', filezenith: 'Password stays in browser', standardCloud: 'Plaintext PDF + key sent online' },
-      { feature: 'Encryption Speed', filezenith: 'Local encryption in browser', standardCloud: 'Server upload & download cycle' },
-      { feature: 'File Caps', filezenith: 'Free without registration', standardCloud: 'Monthly limit after 1-2 locks' },
+      {
+        question: "Can I stop a recipient from taking screenshots of a PDF?",
+        answer: "An opening password controls who can open the document. Someone who can view the pages can still capture or share the contents. Remove unnecessary information before sharing.",
+      },
+      {
+        question: "Should I merge or compress my documents before adding a password?",
+        answer: "Finish page editing, merging and compression first. Check the final document, then protect the copy you intend to send. Some PDF tools cannot open an encrypted input.",
+        related: { href: "/pdf/merge", label: "Merge files before protection" },
+      },
+      {
+        question: "What happens if I forget the password I used?",
+        answer: "FileZenith has no password recovery service. Keep the original in a safe place and retain the password in a password manager so you can reopen the protected copy.",
+      },
     ],
   },
 
   '/pdf/remove-password': {
     slug: '/pdf/remove-password',
     title: 'Unlock Password-Protected PDFs You Own',
-    metaTitle: 'Remove PDF Password (With Open Password)',
+    metaTitle: 'Remove a Known PDF Password Online',
     description:
       'Remove open-password prompts from bank statements, invoices, and utility bills you already hold the password for—locally in your browser.',
     keywords: ['remove pdf password', 'unlock pdf statement', 'decrypt pdf locally'],
@@ -496,20 +697,26 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ],
     faqs: [
       {
-        question: 'Can this tool crack or bypass an unknown PDF password?',
-        answer:
-          'No. You must enter the valid open password to decrypt the file streams; brute-force password cracking is neither possible nor supported.',
+        question: "Can I remove a PDF password if I know it?",
+        answer: "For a file you are authorized to modify, select the PDF and enter its opening password. Download the new copy and confirm that it opens correctly before using it.",
       },
       {
-        question: 'Why unlock a bank statement before merging PDFs?',
-        answer:
-          'PDF mergers and online upload portals reject encrypted PDF streams automatically. Saving a clean unlocked copy prevents merge failures.',
+        question: "Can FileZenith recover an unknown PDF password?",
+        answer: "No. Ask the document owner for the password or a new copy. A file that already opens in a reader may be using a password saved by that reader.",
       },
-    ],
-    comparisonTable: [
-      { feature: 'Statement Security', filezenith: 'Decrypted inside local RAM', standardCloud: 'Sensitive PDF + password sent online' },
-      { feature: 'Merge Readiness', filezenith: 'Clears upload locks safely', standardCloud: 'Upload risk for banking docs' },
-      { feature: 'Usage Requirement', filezenith: 'Valid owner password required', standardCloud: 'Valid owner password required' },
+      {
+        question: "Why does a correct PDF password fail in the browser?",
+        answer: "Check for a trailing space or a different keyboard layout. Verify the password in the original reader. Some encryption methods or damaged PDFs may be unsupported by the browser tool.",
+      },
+      {
+        question: "How can I change an existing PDF password?",
+        answer: "Open the document with the current password and save an unlocked copy. Apply a new password to that copy, then test the protected download before sharing it.",
+        related: { href: "/pdf/protect", label: "Set a new opening password" },
+      },
+      {
+        question: "Will removing the password also remove my name or address?",
+        answer: "No. Anyone who opens the unlocked copy can read what is on the page. Check the visible content and document properties separately before sharing it.",
+      },
     ],
   },
 
@@ -528,27 +735,34 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ],
     faqs: [
       {
-        question: 'Does AZW3 conversion work on image-scanned textbook PDFs?',
-        answer:
-          'Best results happen with selectable text PDFs so chapters reflow neatly on 6-inch screens. Image-only scans cannot reflow text sizes dynamically.',
+        question: "How do I turn a PDF into a reflowable Kindle book?",
+        answer: "Choose a text-based PDF, set the title and author, then convert it to AZW3. Open the book on a compatible reader and change the font size to check how the paragraphs flow.",
       },
       {
-        question: 'Can Amazon DRM-locked files be converted?',
-        answer:
-          'Only DRM-free user PDFs are supported cleanly in the browser parser.',
+        question: "Why does a scanned textbook produce very little ebook text?",
+        answer: "A scanned page can contain only an image. Test whether you can select a sentence in the PDF. If you cannot, use OCR to recover the text and proofread it before preparing an ebook.",
+        related: { href: "/pdf/ocr", label: "Check the scan with OCR" },
       },
-    ],
-    comparisonTable: [
-      { feature: 'E-Book Privacy', filezenith: 'Compiled locally to AZW3', standardCloud: 'Entire book uploaded to servers' },
-      { feature: 'Output Format', filezenith: 'Reflowable KF8 / AZW3', standardCloud: 'Requires email delivery setup' },
-      { feature: 'File Size Caps', filezenith: 'Supports large study manuals', standardCloud: '50MB Send-to-Kindle cap' },
+      {
+        question: "Will an AZW3 keep the exact layout of a PDF textbook?",
+        answer: "Reflowing text changes page breaks and spacing. Keep the PDF for equations, complex diagrams and references to printed page numbers. Try AZW3 for continuous prose.",
+      },
+      {
+        question: "Can I change the book title and author before downloading?",
+        answer: "Yes. Fill in the title and author fields before exporting. Choose a distinct title when converting separate volumes so they are easier to identify on your reader.",
+      },
+      {
+        question: "How can I convert one chapter at a time?",
+        answer: "Extract the page range for that chapter, then convert the smaller PDF. Check the opening and closing paragraphs for text that came from the previous or next chapter.",
+        related: { href: "/pdf/split", label: "Split out a chapter" },
+      },
     ],
   },
 
   '/image/compress': {
     slug: '/image/compress',
     title: 'Compress Images to Exact KB Targets',
-    metaTitle: 'Compress JPG, PNG & WebP Under Exact KB',
+    metaTitle: 'Compress Images to a Target Size in KB',
     description:
       'Reduce JPG, PNG, and WebP file weight in your browser with target KB feedback for passport photos, websites, and web form uploads.',
     keywords: ['compress image online', 'reduce image size in kb', 'photo size reducer'],
@@ -560,20 +774,27 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ],
     faqs: [
       {
-        question: 'Does compressing PNG screenshots to JPG shrink size more?',
-        answer:
-          'Yes. Converting an uncompressed PNG photograph to JPG with white background fill frequently drops file weight by 60-85% while looking identical on web forms.',
+        question: "Should I choose a target file size or an image quality percentage?",
+        answer: "Choose a KB target when a form sets a maximum file size. Use the quality setting when appearance matters more and you can compare several versions. A quality percentage does not predict a fixed file size.",
       },
       {
-        question: 'Does image compression strip phone GPS data automatically?',
-        answer:
-          'Yes, re-encoding onto an HTML5 Canvas omits EXIF location tags unless explicitly kept, protecting privacy when sharing photos.',
+        question: "How do I compress a photo without making it look grainy?",
+        answer: "Start from the original, crop unused background and choose the largest size the destination allows. Check hair, edges and small lettering at normal viewing size before reducing quality further.",
+        related: { href: "/image/crop", label: "Trim the photo first" },
       },
-    ],
-    comparisonTable: [
-      { feature: 'Privacy', filezenith: 'Re-encoded on local Canvas', standardCloud: 'Uploaded to image CDN servers' },
-      { feature: 'Live KB Check', filezenith: 'Real byte count preview', standardCloud: 'Unknown output size until saved' },
-      { feature: 'EXIF Scrubbing', filezenith: 'Drops hidden GPS location tags', standardCloud: 'May keep metadata' },
+      {
+        question: "Can I reduce a photo to 50 KB and keep exact pixel dimensions?",
+        answer: "Set the required pixel dimensions first, then compress a copy. A tight size target can reduce dimensions further. Inspect the exported width, height and byte count together.",
+        related: { href: "/image/resize", label: "Choose the image dimensions" },
+      },
+      {
+        question: "Why are two photos with the same width and height different sizes?",
+        answer: "Detailed textures, shadows and camera noise take more data to encode than a plain background. Two photos with identical pixel counts can need different quality settings to fit one limit.",
+      },
+      {
+        question: "Is a compressed JPG suitable for my transparent logo?",
+        answer: "JPG cannot keep a transparent background. Use PNG when the logo must blend into different backgrounds. To reduce a PNG for a website, try smaller dimensions first.",
+      },
     ],
   },
 
@@ -582,30 +803,38 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     title: 'Compress Image to 20KB Online (10–20KB)',
     metaTitle: 'Compress Image to 20KB Online in Browser',
     description:
-      'Shrink signatures, avatars, and application thumbnails safely under 20KB in JPG format directly inside your browser without blurry distortion.',
+      'Compress a signature or small photo toward 20 KB in your browser. Download a JPG and check its size and clarity before submitting a form.',
     keywords: ['compress image to 20kb', 'resize photo under 20kb', 'jpg size 10kb to 20kb'],
     category: 'image',
     howToSteps: [
       { title: 'Select photo or signature', text: 'Open your scanned signature, profile photo, or thumbnail image.' },
-      { title: 'Auto-fit 10-20KB ceiling', text: 'Balances pixel dimensions and JPEG quality to land safely between 12KB and 19.5KB.' },
+      { title: 'Compress toward 20 KB', text: 'The tool adjusts image dimensions and JPEG quality to target 20 KB.' },
       { title: 'Inspect & save JPG', text: 'Confirm sharp lines and sub-20KB file weight before upload.' },
     ],
     faqs: [
       {
-        question: 'Why does a 12MP phone photo need dimension scaling to reach 20KB?',
-        answer:
-          'A 4000x3000px image holds 12 million pixels; even extreme JPEG compression breaks apart before reaching 20KB. Scaling down cleanly (e.g. 200-500px wide) keeps lines sharp inside 20KB.',
+        question: "How do I compress a signature image to below 20 KB?",
+        answer: "Crop the empty paper around the signature, leaving space around the first and last strokes. Compress the cropped image and inspect the saved JPG at full size for broken lines.",
+        related: { href: "/image/crop", label: "Crop the signature area" },
       },
       {
-        question: 'What if a form says minimum 10KB and my image compressed to 7KB?',
-        answer:
-          'Simple white-background ink lines compress tiny. Raise quality slightly or increase canvas dimensions (such as 400x200px) to stay comfortably inside 12-18KB.',
+        question: "Can I make a signature between 10 KB and 20 KB?",
+        answer: "The preset targets 20 KB and the result can be smaller than 10 KB. Check the exact size. If the form requires a minimum, start with a larger original or use the signature maker with a white background.",
+        related: { href: "/tools/online-signature-maker", label: "Prepare a signature JPG" },
       },
-    ],
-    comparisonTable: [
-      { feature: 'Range Control', filezenith: 'Hits 10-20KB safely', standardCloud: 'Drops under 10KB min limit' },
-      { feature: 'Aspect Lock', filezenith: 'Adaptive proportional scale', standardCloud: 'Manual pixel trial and error' },
-      { feature: 'Privacy', filezenith: 'Client-side browser Canvas', standardCloud: 'Personal scans stored online' },
+      {
+        question: "Why do thin strokes disappear after compression?",
+        answer: "A full sheet of paper can leave only a few pixels for each pen stroke. Photograph the signature in even light and crop closer before compressing. Avoid saving the same JPG repeatedly.",
+      },
+      {
+        question: "Why is a 20 KB signature still rejected by the upload form?",
+        answer: "Check the width, height, aspect ratio, background and file type in the form instructions. A file displayed as 20 KB may also be just above the limit in bytes.",
+      },
+      {
+        question: "How can I aim for 18 KB instead of 20 KB?",
+        answer: "Open the general image compressor and choose a custom target of 18 KB. Use the original photo and check the downloaded size before submitting the form.",
+        related: { href: "/image/compress", label: "Set a custom image size" },
+      },
     ],
   },
 
@@ -619,25 +848,34 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     category: 'image',
     howToSteps: [
       { title: 'Upload portrait photo', text: 'Pick any JPG, PNG, or HEIC portrait photo.' },
-      { title: 'Target 20-50KB', text: 'Adjust slider or auto-compress to 35-48KB while preserving facial clarity.' },
+      { title: 'Target 20-50KB', text: 'Run the 50 KB preset. Check the result against both the minimum and maximum size.' },
       { title: 'Download portal JPG', text: 'Save the JPEG copy and verify dimensions before upload.' },
     ],
     faqs: [
       {
-        question: 'What KB range is safest when a portal says 20KB to 50KB?',
-        answer:
-          'Aim for 35KB to 46KB so minor filesystem KB vs KiB rounding differences never trigger "exceeds 50KB" errors.',
+        question: "How can I reduce a photo to between 20 KB and 50 KB?",
+        answer: "Start with a well-lit photo and run the 50 KB preset. Inspect the downloaded size. If it falls below 20 KB, retry from a higher-resolution original with a higher quality setting.",
+        related: { href: "/image/compress", label: "Adjust JPEG quality" },
       },
       {
-        question: 'Does it output baseline JPG for stricter web validators?',
-        answer:
-          'Yes, standard HTML5 Canvas export creates widely compatible baseline JPEG streams accepted by older portal upload scripts.',
+        question: "Should I crop a passport photo before reducing it to 50 KB?",
+        answer: "Yes. Check the required shape and framing first. Cropping after compression changes the file size and can remove pixels the application requires.",
+        related: { href: "/image/passport-maker", label: "Prepare the photo dimensions" },
       },
-    ],
-    comparisonTable: [
-      { feature: 'Sweet Spot', filezenith: 'Targets 35-48KB ceiling', standardCloud: 'Unpredictable quality drop' },
-      { feature: 'Server Upload', filezenith: 'Zero image transfer', standardCloud: 'Portrait uploaded remotely' },
-      { feature: 'Format Fix', filezenith: 'Outputs clean baseline JPG', standardCloud: 'May keep WebP/PNG extension' },
+      {
+        question: "How do I make a 200 × 230 pixel photo under 50 KB?",
+        answer: "Crop to a 20:23 ratio, resize to 200 pixels wide by 230 pixels high, then compress if needed. Verify both dimensions after saving. Use these numbers only if they match your form.",
+        related: { href: "/image/resize", label: "Set exact pixels" },
+      },
+      {
+        question: "Why is my 50 KB photo sharper on my phone than in the upload preview?",
+        answer: "A small screen can hide compression artifacts. Open the saved file at its actual pixel size. If it looks clear there, the portal may be enlarging its preview.",
+      },
+      {
+        question: "Does this preset save the photo as a PDF?",
+        answer: "The output is a JPG image. If the form asks for a single PDF, combine the original photos in JPG to PDF and check the size of the final document separately.",
+        related: { href: "/image/pics-to-pdf", label: "Turn photos into a PDF" },
+      },
     ],
   },
 
@@ -650,26 +888,32 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     keywords: ['passport photo maker online', 'us visa photo 2x2', '35x45mm schengen photo', '4x6 print sheet'],
     category: 'image',
     howToSteps: [
-      { title: 'Pick country spec', text: 'Select US 2x2 inch, UK/Schengen 35x45mm, Canada, Australia, or Japan visa size.' },
+      { title: 'Check dimensions', text: 'Check the issuing authority’s instructions and match the requested width and height.' },
       { title: 'Frame head & shoulders', text: 'Drag crop overlay cleanly inside official chin-to-crown guides.' },
-      { title: 'Save single or sheet PDF', text: 'Download one digital JPG or an A4 / 4x6-inch studio print layout with cut lines.' },
+      { title: 'Save a JPG or print sheet', text: 'Download one digital JPG or an A4 / 4x6-inch studio print layout with cut lines.' },
     ],
     faqs: [
       {
-        question: 'Can I make a 4x6 or A4 print sheet for local photo printing?',
-        answer:
-          'Yes. Generate multi-up A4 (up to 30 photos) or 4x6-inch (6-8 photos) printable sheets with thin cut guides to print cheaply at any shop or pharmacy kiosk.',
+        question: "How do I make a 35 × 45 mm passport photo?",
+        answer: "Select the matching preset or enter 35 mm for width and 45 mm for height. Position the face using the application’s framing instructions. Check the finished print with a ruler before cutting it.",
       },
       {
-        question: 'Why does the US DS-160 visa require 2x2 inch instead of 35x45mm?',
-        answer:
-          'The US State Department specifies square 2x2 inch (51x51mm, commonly 600x600px at 300 DPI), whereas UK and Schengen visa portals use rectangular 35x45mm proportions.',
+        question: "What pixel size is a 2 × 2 inch photo at 300 pixels per inch?",
+        answer: "Two inches multiplied by 300 pixels per inch gives 600 pixels on each side. For online applications, follow the upload instructions separately because the digital requirements may differ.",
       },
-    ],
-    comparisonTable: [
-      { feature: 'Global Specs', filezenith: 'US, UK, Schengen, Canada, Japan', standardCloud: 'Single square preset only' },
-      { feature: 'Studio Sheet', filezenith: '4x6 & A4 PDF cut sheets', standardCloud: 'Single digital file or paid' },
-      { feature: 'Biometric Privacy', filezenith: 'Local Canvas cropping', standardCloud: 'Portrait stored on server' },
+      {
+        question: "Should I download the single photo or the printable sheet?",
+        answer: "Use the single JPG when a website asks for a portrait image. Choose a sheet for printing several copies. Pick a layout that matches the paper in the printer.",
+        related: { href: "/blog/passport-size-photo-maker-guide", label: "Check the print layout" },
+      },
+      {
+        question: "Can I use an edited background for an official passport application?",
+        answer: "Some authorities require an original, unedited photo. Check the current instructions for your application. If editing is prohibited, retake the photo against the required background.",
+      },
+      {
+        question: "Why are my passport photos printing too small on 4 × 6 paper?",
+        answer: "Check the paper size and turn off automatic fitting. Some photo services crop or enlarge the entire sheet to fill the paper. Print one proof at actual size and measure a portrait before ordering more.",
+      },
     ],
   },
 
@@ -688,27 +932,35 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ],
     faqs: [
       {
-        question: 'Can I convert multiple JPG files into one PDF free online?',
-        answer:
-          'Yes. Drop any batch of JPG, PNG, or WebP images, reorder frames up or down, apply rotation or page margins, and download one combined PDF cleanly without page quotas.',
+        question: "How do I combine multiple JPG images into a single PDF?",
+        answer: "Select the photos together, check their order and set the page size and margins. Create one PDF, then open the download to confirm every photo appears in the right position.",
       },
       {
-        question: 'How do I keep a JPG-to-PDF export under 500KB or 1MB?',
-        answer:
-          'Pick the Compact (<1MB) or Ultra Small (<500KB) preset and enable B&W Scan contrast if photographing black-text sheets so grey shadows do not bloat file size.',
+        question: "Can I mix iPhone HEIC photos with JPG and PNG scans?",
+        answer: "Yes. Review each preview before creating the PDF. If a particular HEIC image cannot be decoded, convert it to JPG first and add that copy instead.",
+        related: { href: "/image/convert-heic", label: "Convert an iPhone photo to JPG" },
       },
-    ],
-    comparisonTable: [
-      { feature: 'Server Upload', filezenith: 'Processed locally in browser', standardCloud: 'Photos uploaded to cloud queue' },
-      { feature: 'Scan Cleanup', filezenith: 'B&W contrast, Crop & Color Boost', standardCloud: 'Raw unedited camera JPGs' },
-      { feature: 'Limits & Watermark', filezenith: 'Free without watermarks', standardCloud: 'Batch caps or daily paywall' },
+      {
+        question: "How do I fit a wide photo on A4 without cutting off the sides?",
+        answer: "Use landscape orientation for a wide image and allow a small margin. If a photo includes extra background, crop the source first so the subject takes up more of the page.",
+      },
+      {
+        question: "How can I make a PDF of photos smaller than 500 KB?",
+        answer: "Remove duplicate shots and trim blank space before conversion. Try a smaller quality preset and inspect the PDF. If it is still over 500 KB, compress the finished document once.",
+        related: { href: "/pdf/compress", label: "Set a PDF size target" },
+      },
+      {
+        question: "Will the words in my photographed notes be searchable?",
+        answer: "Each photo becomes an image on a PDF page. To copy the words, run OCR on the finished PDF and check any handwritten or faint lines manually.",
+        related: { href: "/pdf/ocr", label: "Read text from the PDF" },
+      },
     ],
   },
 
   '/image/remove-background': {
     slug: '/image/remove-background',
     title: 'Remove Image Background in Browser',
-    metaTitle: 'Remove Image Background Locally in Chrome',
+    metaTitle: 'Remove Image Background – Transparent PNG',
     description:
       'Separate portrait subjects from cluttered backgrounds inside your browser using local ONNX segmentation, then export transparent PNG or solid backdrop JPG.',
     keywords: ['remove background from image', 'white background portrait photo', 'transparent png maker'],
@@ -720,20 +972,26 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ],
     faqs: [
       {
-        question: 'Does the background remover send my photo to an API?',
-        answer:
-          'No. Your photo never leaves your device; the browser fetches static ONNX model weights from a public CDN on first use and computes the segmentation mask locally.',
+        question: "How do I remove a photo background and keep it transparent?",
+        answer: "Choose the transparent background option, review the edges and download the PNG. Insert it over a colored shape to check for leftover patches or a white border.",
       },
       {
-        question: 'Why does the first run take 5-15 seconds before showing the cutout?',
-        answer:
-          'Your browser caches the segmentation model weights (~20-40MB) on the initial run; subsequent photos run noticeably faster using cached weights.',
+        question: "Why does my transparent PNG look black or white when I open it?",
+        answer: "Some viewers display transparent pixels against a solid color. Place the saved PNG on two different backgrounds. If the color shows through both times, the transparency is intact.",
       },
-    ],
-    comparisonTable: [
-      { feature: 'Photo Confidentiality', filezenith: 'Local WebGPU/WASM inference', standardCloud: 'Original photo sent to API' },
-      { feature: 'Full Resolution', filezenith: 'Unthrottled local download', standardCloud: 'Low-res preview unless paid' },
-      { feature: 'Backdrop Fill', filezenith: 'Built-in solid white/blue fill', standardCloud: 'Transparent export only' },
+      {
+        question: "Can I make a plain white background for a product photo?",
+        answer: "Yes. Choose white as the background and inspect the subject edges before saving. Check white products against a contrasting preview first so missing edges are easier to spot.",
+      },
+      {
+        question: "How do I restore hair or parts of the subject removed by mistake?",
+        answer: "Zoom in and use the restore brush with a small size. Switch to erase to clean up stray background pixels. Inspect the result against both a light and a dark background.",
+      },
+      {
+        question: "Why does background removal take longer the first time?",
+        answer: "The browser may need to download a segmentation model before it can work on your photo. If the tab runs out of memory, resize a copy and try again.",
+        related: { href: "/image/resize", label: "Make a smaller working copy" },
+      },
     ],
   },
 
@@ -742,30 +1000,37 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     title: 'Convert iPhone HEIC Photos to JPG',
     metaTitle: 'HEIC to JPG Converter Online in Browser',
     description:
-      'Convert Apple iPhone .heic and .heif photos to universally compatible JPG or PNG directly in your browser without sending photos to cloud servers.',
+      'Convert iPhone HEIC and HEIF photos to JPG in your browser. Choose several images and download individual JPEGs or a ZIP archive.',
     keywords: ['heic to jpg converter', 'convert iphone heic photo', 'heif to jpeg online'],
     category: 'image',
     howToSteps: [
       { title: 'Select HEIC files', text: 'Pick one or multiple .heic / .heif images copied from your iPhone or iPad.' },
-      { title: 'Choose JPG or PNG', text: 'Pick standard JPG (lightest compatibility) or PNG for lossless graphics.' },
-      { title: 'Decode & download', text: 'WASM HEIF decoding runs locally and exports ready-to-share JPG files.' },
+      { title: 'Convert the batch', text: 'Convert the selected photos to JPG and review their orientation.' },
+      { title: 'Download your photos', text: 'Save individual photos or download the ZIP and extract the JPG files.' },
     ],
     faqs: [
       {
-        question: 'Why do Windows apps and web portals reject HEIC images?',
-        answer:
-          'Older Windows apps and web uploaders only inspect JPEG/PNG file headers and reject Apple HEIF containers even when renamed manually to .jpg.',
+        question: "How do I convert iPhone HEIC photos to JPG on Windows?",
+        answer: "Choose your HEIC or HEIF files and run the conversion. Save the JPG downloads, then open one in the application that previously rejected the iPhone photo.",
       },
       {
-        question: 'Does batch conversion preserve photo rotation?',
-        answer:
-          'Yes, EXIF orientation flags are decoded cleanly onto upright output JPEGs so portrait photos stay vertical.',
+        question: "Can I convert several HEIC files at once?",
+        answer: "Yes. Add multiple photos and download them individually or in a ZIP. If the browser slows down, use smaller batches and extract each archive into its own folder.",
       },
-    ],
-    comparisonTable: [
-      { feature: 'Personal Photo Privacy', filezenith: 'Decoded via browser WASM', standardCloud: 'Uploaded to server converters' },
-      { feature: 'Batch Queue', filezenith: 'Convert & ZIP multiple HEICs', standardCloud: 'Paywall after 5 files' },
-      { feature: 'Windows Compatibility', filezenith: 'No HEVC codec purchase needed', standardCloud: 'Works after upload' },
+      {
+        question: "Will changing .heic to .jpg convert the photo?",
+        answer: "Renaming only changes the filename. A converter decodes the original image and writes JPEG data that other applications can read.",
+      },
+      {
+        question: "Why is my converted JPG bigger than the HEIC file?",
+        answer: "HEIC can store detailed photos efficiently. A JPEG copy of the same photo may need more bytes to retain similar detail. Compress the JPG if the upload site sets a limit.",
+        related: { href: "/image/compress", label: "Shrink the converted JPG" },
+      },
+      {
+        question: "Can I turn a set of HEIC photos into one PDF?",
+        answer: "Yes. For a document made from several iPhone scans, arrange the photos in JPG to PDF and check the page orientation. Use converted JPG copies if a particular original fails to load.",
+        related: { href: "/image/pics-to-pdf", label: "Combine photos into one PDF" },
+      },
     ],
   },
 
@@ -780,24 +1045,29 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     howToSteps: [
       { title: 'Open WebP images', text: 'Drop one or several .webp files downloaded from Chrome or messaging apps.' },
       { title: 'Pick JPG quality', text: 'Sets clean white fill behind transparent pixels so black boxes never appear.' },
-      { title: 'Save standard JPGs', text: 'Download individual JPGs or a combined ZIP file locally.' },
+      { title: 'Save standard JPGs', text: 'Save each JPG, then check the converted file before uploading it.' },
     ],
     faqs: [
       {
-        question: 'Why did renaming .webp to .jpg in File Explorer fail?',
-        answer:
-          'Changing a filename extension does not alter the internal RIFF/WebP bytes. Older applications and upload forms require genuine JPEG image encoding.',
+        question: "How do I convert a WebP file to a JPG for an upload form?",
+        answer: "Choose the WebP image, select the JPEG quality and choose a background fill if needed. Save the JPG and upload the new file instead of the original WebP.",
       },
       {
-        question: 'How does WebP transparency look when converted to JPG?',
-        answer:
-          'Because JPG does not support alpha transparency, the converter paints transparent regions onto solid white (#ffffff) first.',
+        question: "Why does renaming a WebP file to JPG fail?",
+        answer: "The image data still uses WebP encoding. A site that checks the file contents can reject it even when the name ends in .jpg. Convert the file before renaming it.",
       },
-    ],
-    comparisonTable: [
-      { feature: 'Transparency Handling', filezenith: 'Clean #ffffff white fill', standardCloud: 'May turn black if mishandled' },
-      { feature: 'File Transfer', filezenith: 'Zero server upload', standardCloud: 'Uploaded to remote server' },
-      { feature: 'Batch Mode', filezenith: 'Multi-file ZIP output', standardCloud: 'Hourly conversion limits' },
+      {
+        question: "How can I prevent a black background when converting transparent WebP images?",
+        answer: "Choose a solid background fill such as white before converting. JPG has no transparent pixels. Inspect the edges of logos and product images after export.",
+      },
+      {
+        question: "Will my animated WebP keep moving after conversion?",
+        answer: "No. A JPG is a single still image. Keep the WebP original when motion matters, and use a separate JPG for the thumbnail or preview.",
+      },
+      {
+        question: "Can I convert a folder of WebP product photos in batches?",
+        answer: "Select multiple files together. Check one product against the chosen background and quality before processing the rest. For large catalogs, use smaller groups to limit browser memory use.",
+      },
     ],
   },
 
@@ -811,25 +1081,31 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     category: 'image',
     howToSteps: [
       { title: 'Select PNG image', text: 'Drop screenshots, scanned signatures, or transparent logo PNGs.' },
-      { title: 'Flatten background', text: 'Transparent areas automatically sit on solid white before JPEG encoding.' },
+      { title: 'Flatten background', text: 'Choose the background color that should replace transparent pixels in the JPG.' },
       { title: 'Save lighter JPG', text: 'Download the reduced JPG copy without server transfers.' },
     ],
     faqs: [
       {
-        question: 'How much smaller is a converted JPG compared to PNG for photos?',
-        answer:
-          'Phone scans saved as PNG often drop from 2MB down to 180-350KB in 85% JPG with virtually zero visible softness.',
+        question: "How do I turn a PNG screenshot into a JPG?",
+        answer: "Select the PNG, choose the background and set JPEG quality. Convert the image and inspect small labels at full size. Keep the original PNG if the lettering looks fuzzy.",
       },
       {
-        question: 'What happens to alpha transparency in a PNG signature?',
-        answer:
-          'Transparent ink scans flatten onto crisp white (#ffffff) backgrounds cleanly before saving.',
+        question: "What happens to transparent areas when I convert PNG to JPG?",
+        answer: "Transparent pixels take the solid background color you choose. For a logo on a white page, use white. Keep the PNG for designs that need to show whatever is underneath.",
       },
-    ],
-    comparisonTable: [
-      { feature: 'Alpha Background', filezenith: 'Explicit solid white fill', standardCloud: 'Unpredictable dark fill bugs' },
-      { feature: 'Processing Security', filezenith: 'Browser Canvas encoding', standardCloud: 'Uploaded to cloud API' },
-      { feature: 'Registration', filezenith: 'None needed', standardCloud: 'Batch locks require sign-up' },
+      {
+        question: "Why is my new JPG larger than the original PNG?",
+        answer: "A small icon or a chart with flat colors may compress very efficiently as PNG. JPEG is often more useful for photographs. Compare the actual sizes before replacing the original.",
+      },
+      {
+        question: "How do I convert a PNG photo to a JPG under 100 KB?",
+        answer: "Convert the photo, check the saved size and use a KB target if needed. Start from the original PNG again if detail becomes too soft.",
+        related: { href: "/image/compress", label: "Set a 100 KB image target" },
+      },
+      {
+        question: "Can I convert several PNG files with the same background color?",
+        answer: "Yes. Add the files together and set the fill before conversion. Review light and dark logos separately because a fill that works for one can hide parts of another.",
+      },
     ],
   },
 
@@ -848,20 +1124,27 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ],
     faqs: [
       {
-        question: 'How do I hit exact pixel dimensions without stretching faces?',
-        answer:
-          'Crop to the closest matching aspect ratio first using Image Cropper, then resize to exact target pixels cleanly without distortion.',
+        question: "How do I resize an image to an exact width and height without stretching it?",
+        answer: "Crop to the destination proportions first, then enter the required dimensions. For a 600 × 600 pixel result, start with a square crop. This keeps faces and circles in proportion.",
+        related: { href: "/image/crop", label: "Crop to the right shape" },
       },
       {
-        question: 'Does enlarging a tiny 80x80 image improve sharpness?',
-        answer:
-          'Upscaling increases pixel count but cannot recreate lost camera detail. Start from the clearest source photo available.',
+        question: "Why does the height change when I enter a new width?",
+        answer: "With proportions locked, the height follows the original aspect ratio. For example, resizing an 800 × 600 image to 400 pixels wide gives a height of 300 pixels.",
       },
-    ],
-    comparisonTable: [
-      { feature: 'Dimension Precision', filezenith: 'Exact pixel & aspect controls', standardCloud: 'Fixed preset percentages' },
-      { feature: 'Privacy', filezenith: 'Local Canvas resampling', standardCloud: 'Photos sent to remote server' },
-      { feature: 'Output Format', filezenith: 'JPG, PNG, or WebP selectable', standardCloud: 'Locked to input format' },
+      {
+        question: "Does resizing an image also reduce its file size in KB?",
+        answer: "Fewer pixels often reduce the file size, but compression and image content also matter. If the form sets a KB limit as well, check the resized download before compressing it.",
+        related: { href: "/image/compress", label: "Reduce the file size" },
+      },
+      {
+        question: "Can I enlarge a small photo without losing quality?",
+        answer: "Enlarging adds pixels but cannot restore detail absent from the original. For a sharp print, start with the largest original available and avoid screenshots of a photo.",
+      },
+      {
+        question: "Which export format should I choose for a resized image?",
+        answer: "JPG is useful for photographs. PNG keeps transparent areas and crisp lines. WebP is useful for web images when the destination supports it. Check the allowed formats before uploading.",
+      },
     ],
   },
 
@@ -880,27 +1163,34 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ],
     faqs: [
       {
-        question: 'Which ratio matches standard passport and avatar crops?',
-        answer:
-          'Choose 1:1 square for social profiles and US 2x2 visas, or 3.5:4.5 vertical portrait for European/UK passport photos.',
+        question: "What is the difference between cropping and resizing a picture?",
+        answer: "Cropping changes which part of the photo remains. Resizing changes the pixel dimensions of the selected image. Crop the composition first, then resize if you need an exact pixel count.",
+        related: { href: "/image/resize", label: "Resize the cropped image" },
       },
       {
-        question: 'Does cropping re-save stripped EXIF orientation tags cleanly?',
-        answer:
-          'Yes, Canvas export writes the visually cropped upright pixels directly so rotated photos never flip sideways after upload.',
+        question: "How do I crop a 35 × 45 mm portrait without stretching the face?",
+        answer: "Set a custom ratio of 35 to 45, or 7 to 9, and move the crop around the face. A ratio sets the shape only. Set physical dimensions separately when preparing a print.",
+        related: { href: "/image/passport-maker", label: "Set the printed photo size" },
       },
-    ],
-    comparisonTable: [
-      { feature: 'Aspect Presets', filezenith: 'Passport, 1:1, 4:3, 16:9, Free', standardCloud: 'Basic square crop only' },
-      { feature: 'Data Privacy', filezenith: 'Stays on your device', standardCloud: 'Photo transmitted to cloud' },
-      { feature: 'Watermark', filezenith: 'Clean pixel export', standardCloud: 'Branded or paid high-res' },
+      {
+        question: "How do I straighten a slightly tilted document photo?",
+        answer: "Use the fine angle control until a printed line is level. Move the crop edges inside the blank corners left by rotation and check that all four edges of the document remain visible.",
+      },
+      {
+        question: "Can I crop a wide image into a square profile photo?",
+        answer: "Choose a 1:1 ratio and center the subject. Leave a little room around the face because some profile services mask the corners with a circular frame.",
+      },
+      {
+        question: "How do I fix a mirrored photo of text?",
+        answer: "Flip it horizontally and check a word you recognize. If the words also run sideways, rotate the picture by a quarter turn and check the final crop before saving.",
+      },
     ],
   },
 
   '/utility/word-to-pages': {
     slug: '/utility/word-to-pages',
     title: 'Word to Pages Converter (DOCX to Apple Pages)',
-    metaTitle: 'Word to Pages Converter Online (.docx)',
+    metaTitle: 'Open Word in Apple Pages – DOCX to RTF',
     description:
       'Convert Microsoft Word (.docx) files to Apple Pages-compatible Rich Text (.rtf) or stripped clean DOCX in your browser without iCloud or uploads.',
     keywords: ['word to pages', 'docx to pages', 'convert word to apple pages', 'open docx in pages'],
@@ -912,27 +1202,34 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ],
     faqs: [
       {
-        question: 'How does Rich Text (.rtf) work inside Apple Pages?',
-        answer:
-          'Apple Pages natively opens and edits .rtf files while keeping headings, bold/italic styles, lists, and Unicode text intact—avoiding broken proprietary binary archive hacks.',
+        question: "How do I open a Word document in Apple Pages?",
+        answer: "Try opening the original DOCX in Pages first. If the document has broken formatting, use this converter to prepare a simpler RTF or DOCX copy, then review the new file in Pages.",
       },
       {
-        question: 'Can I convert an Apple .pages file back into Word .docx too?',
-        answer:
-          'Yes. Switch directly to the Apple Pages to Word (/utility/pages-to-word) tool using the tab at the top of the workspace.',
+        question: "Does the converter create a native .pages file?",
+        answer: "It creates an RTF or DOCX that Pages can open. For a native .pages document, open the converted file in Apple Pages and save it there.",
       },
-    ],
-    comparisonTable: [
-      { feature: 'Mac / iCloud Required', filezenith: 'Runs anywhere in browser', standardCloud: 'Often needs iCloud sign-in' },
-      { feature: 'Pages Compatibility', filezenith: 'Clean .rtf / stripped .docx', standardCloud: 'Proprietary conversion risks' },
-      { feature: 'Document Privacy', filezenith: 'Parsed inside local RAM', standardCloud: 'Drafts uploaded to remote host' },
+      {
+        question: "Should I choose RTF or DOCX for Apple Pages?",
+        answer: "Try RTF for text, headings and basic emphasis. Start with DOCX if you plan to send the file back to a Word user. Check tables and images after importing either version.",
+      },
+      {
+        question: "What can I do if a custom font changes in Pages?",
+        answer: "Use a font available on both devices and compare the line breaks. A substitute font can push text onto a new page. Keep a PDF reference copy if the recipient needs to see the original layout.",
+        related: { href: "/pdf/word-to-pdf", label: "Make a PDF reference copy" },
+      },
+      {
+        question: "Can I use this tool for a .pages attachment I received?",
+        answer: "That is the opposite conversion. Choose Pages to Word to turn the .pages attachment into an editable DOCX file.",
+        related: { href: "/utility/pages-to-word", label: "Open a Pages file in Word" },
+      },
     ],
   },
 
   '/utility/pages-to-word': {
     slug: '/utility/pages-to-word',
     title: 'Convert Apple Pages (.pages) to Word',
-    metaTitle: 'Apple Pages to Word Converter (.pages)',
+    metaTitle: 'Convert Apple Pages to Word (.docx) on Windows',
     description:
       'Convert Mac and iPhone .pages files into Microsoft Word (.docx) documents directly inside Windows Chrome or Edge without iCloud.',
     keywords: ['pages to word converter', 'open .pages file on windows', 'convert apple pages to docx'],
@@ -944,27 +1241,33 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ],
     faqs: [
       {
-        question: 'Why does Windows refuse to open Apple .pages attachments directly?',
-        answer:
-          'Apple Pages uses proprietary IWA protocol-buffer/ZIP bundles rather than Word OOXML, so Windows Word displays an unreadable file error.',
+        question: "How can I open a .pages file on Windows without iCloud?",
+        answer: "Select the original .pages attachment, convert it and download the DOCX. Open the result in a compatible word processor. The conversion requires no Apple account.",
       },
       {
-        question: 'What if the sender saved the .pages file on an older macOS version?',
-        answer:
-          'Note that zipped package folders on macOS must first be compressed as a single .pages archive or shared directly as a standard file.',
+        question: "Why does renaming a .pages file to .docx fail?",
+        answer: "Pages and Word store document content differently. Renaming changes the file extension without translating the text and layout. Start with the original attachment and convert it.",
       },
-    ],
-    comparisonTable: [
-      { feature: 'Apple Hardware', filezenith: 'Not required (browser WASM)', standardCloud: 'Uploaded to server' },
-      { feature: 'Document Confidentiality', filezenith: 'Unpacked in local RAM', standardCloud: 'Uploaded to conversion farm' },
-      { feature: 'Output Format', filezenith: 'Standard editable .docx', standardCloud: 'Restricted free downloads' },
+      {
+        question: "What should I do if a Pages document will not convert?",
+        answer: "Download the complete file instead of a cloud shortcut. Check that it opens on the original device. If it is password protected, ask the sender for an accessible Word or PDF export.",
+      },
+      {
+        question: "Will my Pages tables, photos and text boxes look the same in Word?",
+        answer: "Complex layouts can change. Compare the first and last pages, captions and any text in floating boxes. Ask for an original PDF as a visual reference for a designed document.",
+      },
+      {
+        question: "Can I edit the converted DOCX and send it back to a Mac user?",
+        answer: "Yes. Save the edited DOCX and keep the original file as a backup. If Pages has trouble with the edited copy, prepare a simplified version for import.",
+        related: { href: "/utility/word-to-pages", label: "Prepare a document for Pages" },
+      },
     ],
   },
 
   '/utility/numbers-to-excel': {
     slug: '/utility/numbers-to-excel',
     title: 'Convert Apple Numbers (.numbers) to Excel',
-    metaTitle: 'Apple Numbers to Excel (.xlsx) Converter',
+    metaTitle: 'Convert Apple Numbers to Excel (.xlsx) on Windows',
     description:
       'Open Apple Mac/iPad .numbers spreadsheets on Windows or Android by converting sheets cleanly to .xlsx workbooks in your browser.',
     keywords: ['numbers to excel converter', 'open .numbers file windows', 'apple numbers to xlsx'],
@@ -976,20 +1279,26 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ],
     faqs: [
       {
-        question: 'Can Apple Numbers files be opened directly without signing into iCloud?',
-        answer:
-          'Yes. The browser unpacker extracts table rows directly from the .numbers container into an .xlsx workbook.',
+        question: "How do I convert an Apple Numbers file to Excel on Windows?",
+        answer: "Select the .numbers workbook, convert it and save the XLSX download. Open the result in Excel and compare its sheet count and a few sample cells with the original.",
       },
       {
-        question: 'Are cell values and headers kept across sheets?',
-        answer:
-          'Raw numbers, strings, dates, and multiple tables extract cleanly into worksheet tabs; complex Apple-specific visual charts may simplify to raw table data.',
+        question: "Will formulas and charts from Numbers still work in Excel?",
+        answer: "Features specific to Numbers may change or appear only as values. Select a calculated cell and inspect its formula, then check totals and charts before relying on the workbook.",
       },
-    ],
-    comparisonTable: [
-      { feature: 'Account Requirement', filezenith: 'No iCloud ID required', standardCloud: 'Requires upload or Apple ID' },
-      { feature: 'Data Privacy', filezenith: 'Parsed locally in browser', standardCloud: 'Spreadsheets sent to servers' },
-      { feature: 'Output Format', filezenith: 'Native multi-sheet .xlsx', standardCloud: 'Flattened CSV on free tier' },
+      {
+        question: "Can I convert a Numbers spreadsheet to CSV?",
+        answer: "First convert it to XLSX. Open the workbook in a spreadsheet application, choose the sheet you need and save a CSV copy. Repeat for other sheets because CSV holds one table at a time.",
+      },
+      {
+        question: "Why did dates or long ID numbers change in the workbook?",
+        answer: "A spreadsheet can interpret a date according to the local format or treat an ID as a number. Check day and month order, leading zeros and long identifiers against the original.",
+      },
+      {
+        question: "Can I use this converter for a PDF of a spreadsheet?",
+        answer: "Use Numbers to Excel for the original .numbers file. If the sender provided only a PDF with selectable text, use the PDF table extractor instead.",
+        related: { href: "/pdf/pdf-to-excel", label: "Extract a table from PDF" },
+      },
     ],
   },
 
@@ -1008,20 +1317,26 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ],
     faqs: [
       {
-        question: 'What sensitive details hide inside unedited smartphone photos?',
-        answer:
-          'Raw camera JPEGs routinely store exact GPS latitude/longitude coordinates, capture timestamp, phone model, and lens metadata.',
+        question: "How can I check whether a photo contains GPS coordinates?",
+        answer: "Choose the original image and inspect the GPS section. A photo shared through another app may have lost its location tags already. Check the exact copy you plan to share.",
       },
       {
-        question: 'What metadata can leak inside PDF documents?',
-        answer:
-          'Word and scanner exports frequently embed PC username, software version, original author name, creation dates, and hidden XMP XML streams.',
+        question: "How do I remove EXIF details before posting a photo?",
+        answer: "Inspect the file, create a cleaned copy and download it. Reopen that copy in the inspector to verify that the camera and location fields you wanted to remove are absent.",
       },
-    ],
-    comparisonTable: [
-      { feature: 'Before/After Audit', filezenith: 'Lists detected tags visibly', standardCloud: 'Blind scrub without preview' },
-      { feature: 'Supported Formats', filezenith: 'JPG, PNG, WebP & PDF', standardCloud: 'Image EXIF or PDF only' },
-      { feature: 'Location Confidentiality', filezenith: 'Inspected purely locally', standardCloud: 'Private geotagged file uploaded' },
+      {
+        question: "Does removing PDF metadata erase visible names or signatures?",
+        answer: "No. Document properties such as the author are separate from the text and images on the page. Review every visible page separately before sharing it.",
+      },
+      {
+        question: "Will removing metadata change the quality of a picture?",
+        answer: "The photo is redrawn to create a new file. Re-encoding can change fine detail, colors or file size. Compare the saved copy at full resolution and keep the original.",
+      },
+      {
+        question: "Can a photo still reveal my location after GPS removal?",
+        answer: "Yes. Street signs, reflections, addresses and landmarks can identify a place even with no GPS tags. Inspect the image itself and crop out unnecessary background details.",
+        related: { href: "/image/crop", label: "Review and crop the visible photo" },
+      },
     ],
   },
 
@@ -1040,20 +1355,25 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ],
     faqs: [
       {
-        question: 'Are client names or invoice amounts saved to any database?',
-        answer:
-          'No. The PDF vector layout builds strictly inside browser memory and disappears when you reset or close the tab.',
+        question: "How do I make an invoice PDF without a spreadsheet?",
+        answer: "Choose the invoice format, replace the example names and enter the invoice number and date. Add each item with its quantity and rate. Review the preview and total before downloading.",
       },
       {
-        question: 'Does the exported PDF add FileZenith watermarks?',
-        answer:
-          'No. Every generated invoice, quotation, and rent receipt exports clean without watermarks.',
+        question: "Can I create a proforma invoice instead of a standard invoice?",
+        answer: "Yes. Select the proforma option before entering the details. Check that the exported heading, customer information, prices and currency match the document you intended to send.",
       },
-    ],
-    comparisonTable: [
-      { feature: 'Invoice Modes', filezenith: 'Tax, Proforma & Rent Receipt', standardCloud: 'Basic invoice behind paywall' },
-      { feature: 'Client Privacy', filezenith: 'Generated locally in PDF', standardCloud: 'Stored in cloud SaaS database' },
-      { feature: 'Sign-Up', filezenith: 'No login or watermark', standardCloud: 'Requires account & monthly fee' },
+      {
+        question: "How do I create a rent receipt with this tool?",
+        answer: "Choose the rent receipt format, replace the sample details and enter the relevant period and payment information. Check the names, amount and date on the finished PDF.",
+      },
+      {
+        question: "What should I check if the invoice total looks wrong?",
+        answer: "Review the quantity and unit price of every row, including any sample line items. Check the selected currency and any adjustments. Compare one line calculation with the displayed amount.",
+      },
+      {
+        question: "Can I retrieve a previous invoice from FileZenith?",
+        answer: "Keep your own copies of the completed PDFs and source details. The generator has no account-based invoice archive. Save the document before closing or reloading the tab.",
+      },
     ],
   },
 
@@ -1072,20 +1392,25 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ],
     faqs: [
       {
-        question: 'Why check exact age against a custom target date?',
-        answer:
-          'Application forms, insurance policies, school enrollment rules, and retirement plans often compute age against a fixed date rather than today.',
+        question: "How do I calculate my age on a specific date?",
+        answer: "Enter your birth date and set the target date to the day you want to check. Read the years, months and days for that date. Reset the target to today for your current age.",
       },
       {
-        question: 'Does the calculation account correctly for leap years like 2024 and 2028?',
-        answer:
-          'Yes. Calendar arithmetic uses actual month lengths (28, 29, 30, and 31 days) between exact dates rather than dividing total days by 365.',
+        question: "Why is my age one year less than the difference between the years?",
+        answer: "A year counts as completed only after the birthday. For example, someone born on 20 June 2000 is 25 on 19 June 2026 and turns 26 the next day.",
       },
-    ],
-    comparisonTable: [
-      { feature: 'Custom Reference Date', filezenith: 'Any custom date picker', standardCloud: 'Today date only' },
-      { feature: 'Calendar Accuracy', filezenith: 'Exact month-length math', standardCloud: '365-day approximation bugs' },
-      { feature: 'Privacy', filezenith: 'Calculated locally, zero log', standardCloud: 'Ad-tracked form input' },
+      {
+        question: "Can I calculate the number of days between two dates?",
+        answer: "Use the earlier date as the starting date and the later one as the target. Read the total days result. Check whether your own use case counts both the start and end dates.",
+      },
+      {
+        question: "Why do calendar months and total days give different-looking results?",
+        answer: "Calendar months can have 28, 29, 30 or 31 days. The calendar breakdown uses actual dates. Multiplying the month count by 30 can give a different answer.",
+      },
+      {
+        question: "Which date should I use for an application age cutoff?",
+        answer: "Enter the reference date printed in the application instructions. Check the day, month and year carefully, especially if the cutoff is close to your birthday. Use the issuer’s rules to decide eligibility.",
+      },
     ],
   },
 };
@@ -1120,7 +1445,7 @@ export function generateToolMetadata(slug: string): Metadata {
     alternates: { canonical: url },
     robots: isNoindex
       ? { index: false, follow: true }
-      : { index: true, follow: true },
+      : { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } },
     openGraph: {
       title: ogTitle,
       description: tool.description,
@@ -1146,9 +1471,9 @@ export function generateToolMetadata(slug: string): Metadata {
   };
 }
 
-export function getCompleteToolFaqs(tool: ToolSEO): Array<{ question: string; answer: string }> {
+export function getCompleteToolFaqs(tool: ToolSEO): FaqItem[] {
   const deepDiveFaqs = TOOL_DEEP_DIVES[tool.slug]?.faqs ?? [];
-  const merged: Array<{ question: string; answer: string }> = [];
+  const merged: FaqItem[] = [];
   const seen = new Set<string>();
 
   for (const item of [...tool.faqs, ...deepDiveFaqs]) {
@@ -1161,7 +1486,7 @@ export function getCompleteToolFaqs(tool: ToolSEO): Array<{ question: string; an
   return merged;
 }
 
-export function generateToolSchemas(slug: string): Record<string, unknown>[] {
+export function generateToolSchemas(slug: string, { includeFaq = true } = {}): Record<string, unknown>[] {
   const tool = SEO_REGISTRY[slug];
   if (!tool) return [];
 
@@ -1220,20 +1545,9 @@ export function generateToolSchemas(slug: string): Record<string, unknown>[] {
     });
   }
 
-  const allFaqs = getCompleteToolFaqs(tool);
-  if (allFaqs.length > 0) {
-    schemas.push({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: allFaqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer,
-        },
-      })),
-    });
+  if (includeFaq) {
+    const faqs = getCompleteToolFaqs(tool);
+    if (faqs.length) schemas.push(faqSchema(faqs));
   }
 
   return schemas;

@@ -13,11 +13,11 @@ Processing Modes & Privacy Disclosures: https://www.filezenith.com/data-processi
 ## Surviving Routes Inventory
 
 ### Category Hubs (3)
-- https://www.filezenith.com/pdf-tools — Directory of 16 PDF compression, editing, OCR, and conversion tools.
+- https://www.filezenith.com/pdf-tools — Directory of PDF printing, compression, editing, OCR, and conversion tools.
 - https://www.filezenith.com/image-tools — Directory of JPG to PDF, compression (20KB/50KB), HEIC/WebP conversion, cutout, and passport photo tools.
 - https://www.filezenith.com/utility-tools — Directory of Word to Pages, Pages to Word, Numbers to Excel, Online Signature Maker, HTML to PDF, metadata removal, and invoice tools.
 
-### PDF Tools (16)
+### PDF Tools
 1. `/pdf/compress` — Manual KB targeting (100KB, 200KB, 300KB, 500KB, 1MB presets) + raster DPI scaling.
 2. `/pdf/compress-to-100kb` — Strict sub-100KB compression for single certificates and scans.
 3. `/pdf/compress-to-200kb` — Calibrated 200KB compression for portal and email uploads.
@@ -34,6 +34,10 @@ Processing Modes & Privacy Disclosures: https://www.filezenith.com/data-processi
 14. `/pdf/protect` — Client-side open-password encryption.
 15. `/pdf/remove-password` — Remove open password prompts when the valid password is entered.
 16. `/pdf/pdf-to-azw3` — Reflowable `.azw3` Kindle e-book builder.
+
+- `/pdf/page-size-checker` — Page dimensions and orientation report in CSV.
+- `/pdf/split-by-paper-size` — Separate mixed paper sizes into PDF groups and export print order.
+- `/pdf/resize-pages` — Fit pages to a uniform sheet size with optional margins.
 
 ### Image & JPG to PDF Tools (11)
 17. `/image/pics-to-pdf` — JPG to PDF Free Online converter merging JPG, PNG, WebP, and HEIC scans into ordered A4 PDFs with size presets (`<500KB`, `<1MB`).
@@ -58,7 +62,8 @@ Processing Modes & Privacy Disclosures: https://www.filezenith.com/data-processi
 34. `/utility/invoice-generator` — GST Tax Invoice, Proforma estimate, and Rent Receipt PDF maker.
 35. `/utility/age-calculator` — Leap-year accurate Y/M/D age and calendar date difference calculator.
 
-### Reference Guides (`/blog`, 3)
+### Reference Guides (`/blog`)
+- `/blog/print-mixed-page-sizes-pdf`
 - `/blog/jpg-to-pdf-guide`
 - `/blog/word-to-apple-pages-guide`
 - `/blog/passport-size-photo-maker-guide`

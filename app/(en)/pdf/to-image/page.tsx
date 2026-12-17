@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import { FileUploader, FileItem } from '@/components/FileUploader';
 import { renderPDFPagesToImages } from '@/lib/pdf-engine';
@@ -16,20 +16,25 @@ export default function PDFToImagePage() {
   const [renderedImages, setRenderedImages] = useState<{ pageNumber: number; dataUrl: string }[]>([]);
   const [zipUrl, setZipUrl] = useState<string | null>(null);
 
+  const task = useRef(0);
+  const extension = format === 'png' ? 'png' : 'jpg';
+  useEffect(() => () => { if (zipUrl) URL.revokeObjectURL(zipUrl); }, [zipUrl]);
+
   const handleFileSelect = async (selected: FileItem[]) => {
+    const current = ++task.current;
     setFiles(selected);
     setRenderedImages([]);
     setZipUrl(null);
 
+    setIsProcessing(selected.length > 0);
     if (selected.length > 0) {
-      setIsProcessing(true);
       try {
-        const images = await renderPDFPagesToImages(selected[0].file, 1.5);
-        setRenderedImages(images);
-      } catch (err: any) {
-        toast.error('Failed to render PDF page thumbnails.');
+        const images = await renderPDFPagesToImages(selected[0].file, 1.5, format === 'png' ? 'image/png' : 'image/jpeg');
+        if (current === task.current) setRenderedImages(images);
+      } catch {
+        if (current === task.current) toast.error('Failed to render PDF page thumbnails.');
       } finally {
-        setIsProcessing(false);
+        if (current === task.current) setIsProcessing(false);
       }
     }
   };
@@ -40,14 +45,19 @@ export default function PDFToImagePage() {
       return;
     }
 
+    const current = ++task.current;
     setIsProcessing(true);
     setZipUrl(null);
 
     try {
-      const images = renderedImages.length > 0
+      const mimeType = format === 'png' ? 'image/png' : 'image/jpeg';
+      const images = renderedImages[0]?.dataUrl.startsWith('data:' + mimeType + ';')
         ? renderedImages
-        : await renderPDFPagesToImages(files[0].file, 2.0);
-
+        : await renderPDFPagesToImages(files[0].file, 1.5, mimeType);
+      if (current !== task.current) return;
+      if (!images.length || images.some(img => !img.dataUrl.startsWith('data:' + mimeType + ';'))) {
+        throw new Error('The browser could not export the selected format. Try a smaller PDF.');
+      }
       setRenderedImages(images);
 
       // Create ZIP archive
@@ -56,17 +66,18 @@ export default function PDFToImagePage() {
 
       images.forEach((img) => {
         const base64Data = img.dataUrl.replace(/^data:image\/(png|jpeg);base64,/, '');
-        folder?.file(`page-${img.pageNumber}.${format === 'png' ? 'png' : 'jpg'}`, base64Data, { base64: true });
+        folder?.file(`page-${img.pageNumber}.${extension}`, base64Data, { base64: true });
       });
 
       const zipContent = await zip.generateAsync({ type: 'blob' });
+      if (current !== task.current) return;
       setZipUrl(URL.createObjectURL(zipContent));
 
       toast.success(`Converted ${images.length} PDF pages to images!`);
-    } catch (err: any) {
-      toast.error(err?.message || 'Failed to convert PDF pages.');
+    } catch (err) {
+      if (current === task.current) toast.error(err instanceof Error ? err.message : 'Failed to convert PDF pages.');
     } finally {
-      setIsProcessing(false);
+      if (current === task.current) setIsProcessing(false);
     }
   };
 
@@ -82,11 +93,7 @@ export default function PDFToImagePage() {
           multiple={false}
           files={files}
           onFilesSelected={handleFileSelect}
-          onRemoveFile={() => {
-            setFiles([]);
-            setRenderedImages([]);
-            setZipUrl(null);
-          }}
+          onRemoveFile={() => void handleFileSelect([])}
           title="Upload PDF document to convert to images"
         />
 
@@ -107,7 +114,9 @@ export default function PDFToImagePage() {
                 <div className="grid grid-cols-2 gap-3">
                   <button
                     type="button"
-                    onClick={() => setFormat('png')}
+                    disabled={isProcessing}
+                    aria-pressed={format === 'png'}
+                    onClick={() => { setFormat('png'); setZipUrl(null); }}
                     className={`p-3 rounded-[10px] border font-medium text-sm transition-colors cursor-pointer ${
                       format === 'png'
                         ? 'border-[#242322] bg-[#f5f4f1] text-[#242322]'
@@ -118,7 +127,9 @@ export default function PDFToImagePage() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setFormat('jpeg')}
+                    disabled={isProcessing}
+                    aria-pressed={format === 'jpeg'}
+                    onClick={() => { setFormat('jpeg'); setZipUrl(null); }}
                     className={`p-3 rounded-[10px] border font-medium text-sm transition-colors cursor-pointer ${
                       format === 'jpeg'
                         ? 'border-[#242322] bg-[#f5f4f1] text-[#242322]'
@@ -143,7 +154,7 @@ export default function PDFToImagePage() {
 
         {zipUrl && renderedImages.length > 0 && (
           <div className="space-y-6 pt-4 border-t border-[#e6e3dd] animate-in fade-in duration-200">
-            <div className="p-6 rounded-[14px] bg-[#f0fdf4] border border-[#bbf7d0] text-[#15803d] flex items-center justify-between gap-4">
+            <div className="p-5 rounded-[14px] bg-[#f0fdf4] border border-[#bbf7d0] text-[#15803d] flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h4 className="font-bold">Rendered {renderedImages.length} Pages!</h4>
                 <p className="text-xs text-[#15803d]">Download single page images or complete ZIP archive.</p>
@@ -156,6 +167,14 @@ export default function PDFToImagePage() {
                 <Download className="w-4 h-4" />
                 <span>Download ZIP Archive</span>
               </a>
+            </div>
+            <div className="flex flex-wrap gap-2" aria-label="Download individual pages" role="group">
+              {renderedImages.map(image => (
+                <a key={image.pageNumber} href={image.dataUrl} download={'page-' + image.pageNumber + '.' + extension}
+                  className="fz-btn-secondary">
+                  <Download size={15} aria-hidden="true" /> Page {image.pageNumber}.{extension}
+                </a>
+              ))}
             </div>
           </div>
         )}

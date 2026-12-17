@@ -1,78 +1,34 @@
-# Google Search Console & Post-Deployment SEO Checklist (`SEARCH-CONSOLE-CHECKLIST.md`)
+# FileZenith search launch checklist
 
-**Target Property:** `https://www.filezenith.com/` (canonical origin; non-www `filezenith.com/*` and `*.workers.dev/*` return `301` via [`proxy.ts`](file:///Volumes/PortableSSD/Macfiles/pdf/proxy.ts)).
+Use the verified property covering [www.filezenith.com](https://www.filezenith.com/). Capture the deployment date and the previous 28 complete days of clicks, impressions, click-through rate and position before evaluating changes. The new pages start without a baseline.
 
----
+## What to test first
 
-## 1. Property Verification, Canonicals & Redirects (Day 0 — Immediately After Deploy)
+The priorities below come from reviewing search results on 17 December 2026. Search volume, difficulty scores and ranking dates are unknown. Start with the A3 and A4 use case. Several dedicated sorters already serve US Letter and Legal users.
 
-1. Verify both the **Domain property** (`filezenith.com`) and canonical **HTTPS `www` URL-prefix property** (`https://www.filezenith.com/`) in Google Search Console.
-2. Confirm DNS/CDN and Worker deployment serve `https://www.filezenith.com/` with `200 OK`, and that `https://filezenith.com/` (excluding `/ads.txt` and `/app-ads.txt`) returns a single `301` redirect to `https://www.filezenith.com/`.
-3. Confirm `*.workers.dev/*` preview hostnames return `301` to `https://www.filezenith.com/` so preview deployments cannot enter Google's index.
-4. Spot-check representative legacy and consolidated `308` redirects in production (`curl -ILs -o /dev/null -w '%{http_code} %{redirect_url}\n'`):
-   - `/pdf/compress-to-50kb` → `/pdf/compress` (1 hop)
-   - `/image/to-pdf` and `/image/png-to-pdf` → `/image/pics-to-pdf` (1 hop)
-   - `/tools/ssc-cgl-photo-signature-resizer` → `/tools/ssc-photo-resizer` (1 hop)
-   - `/tools/upsc-otr-photo-resizer` → `/tools/upsc-photo-resizer` (1 hop)
-   - `/pdf` → `/pdf-tools`, `/image` → `/image-tools`, `/utility` → `/utility-tools`, `/social` → `/social-tools` (1 hop)
-   - `/social/youtube-downloader` → `/social-tools` (1 hop)
-5. Verify `/does-not-exist-check` returns HTTP `404` with `<meta name="robots" content="noindex, follow">` (never soft-404 `200`).
-6. Verify `/ads.txt` and `/app-ads.txt` return `200 OK` on both `https://filezenith.com/ads.txt` and `https://www.filezenith.com/ads.txt`.
+| Priority | Canonical path | Searches to monitor | Useful result for the visitor |
+| --- | --- | --- | --- |
+| 1 | /pdf/split-by-paper-size | extract A3 pages from PDF, separate A4 and A3, split letter and legal pages | Individual files for each paper size, with original page order in a CSV |
+| 2 | /pdf/page-size-checker | PDF page size checker in mm, find different page sizes in a PDF | A list of dimensions and page ranges across the whole file |
+| 3 | /blog/print-mixed-page-sizes-pdf | print mixed size PDF single tray, print letter and legal in order | Worked example for one tray, two trays or a print shop |
+| 4 | /pdf/resize-pages | make merged PDF pages same size, resize legal to letter without cropping | A print copy with a scale preview and optional margins |
 
----
+The workflows are grounded in [a request to sort a mixed PDF by dimensions](https://community.adobe.com/questions-9/javascript-page-size-query-1269254), [Adobe’s mixed-size printing instructions](https://helpx.adobe.com/acrobat/desktop/print-documents/set-up-and-print-pdfs/mixed-sizes.html) and existing tools such as [Notary Rotary](https://www.notaryrotary.com/mc/pdfsorter.asp) and [PageCaliper](https://pagecaliper.pages.dev/). The existence of alternatives supports the use case but cannot establish traffic potential.
 
-## 2. Submit Sitemaps & Verify Crawl Directives (Day 0)
+## Before and after publishing
 
-1. Verify `https://www.filezenith.com/robots.txt` (`200 OK`, `text/plain`) declares `User-agent: Googlebot`, `User-agent: Bingbot`, allows `/api/og`, disallows `/api/`, and references `Sitemap: https://www.filezenith.com/sitemap.xml`.
-2. Verify `https://www.filezenith.com/sitemap.xml` returns `200 OK`, lists all **182** canonical URLs (including `/govt-job-tools`, `/private-file-tools`, `/data-processing`, `/sitemap`, `/utility/text-repeater`, 52 blog articles, and 18 `/tools/*` routes), and contains zero `#` fragments or `308` redirect sources.
-3. In Google Search Console → **Indexing → Sitemaps**:
-   - Remove any stale non-`www` sitemap submissions if present.
-   - Submit `https://www.filezenith.com/sitemap.xml` and verify `Success` status with ~182 discovered URLs.
-4. Submit `https://www.filezenith.com/sitemap.xml` in **Bing Webmaster Tools**.
+1. Run `npm run build`, `npm test` and `npm run validate:seo`. Compare the number of indexable pages to the sitemap count. The print tools release has 54 of each. Use the current build as the reference for later releases.
+2. After deployment, check that the homepage, PDF hub, guide and three new tools return HTTP 200 on the HTTPS www host. Confirm a request to the bare domain lands on the corresponding www page. Check that a made-up path returns 404. Retired exam and calculator URLs that intentionally return 410 should stay out of the sitemap.
+3. Check [robots.txt](https://www.filezenith.com/robots.txt) and [sitemap.xml](https://www.filezenith.com/sitemap.xml). Confirm the new paths are present in the live XML. Check the sitemap submission in [Google Search Console](https://search.google.com/search-console) and submit it if missing. Check [Bing Webmaster Tools](https://www.bing.com/webmasters/) if configured.
+4. Use [URL Inspection](https://support.google.com/webmasters/answer/9012289?hl=en) to test the four pages above. Check crawl access, the declared canonical, the rendered heading and working links. Request indexing for new pages once live. Review the Google-selected canonical in the indexed report when available. Repeated requests do not accelerate crawling.
+5. On a phone and a desktop, open the sample and save all groups as a ZIP. Expect three A4, two A3, two Letter pages and one Legal page. Check that the CSV maps original page 8 to A3 sheet 2. Download a resized A4 copy and verify eight pages. Check the diagram, mobile layout and social image for the guide.
+6. Check the HTTPS and indexing reports, manual actions, security issues and Cloudflare errors. Investigate a redirect, noindex or error affecting an active page before changing its copy.
 
----
+## First 28 days
 
-## 3. URL Inspection & Request Indexing (Only After Validation Passes)
+- **First week** — Track whether each page has been crawled, indexed and shown for a relevant query. Check the links from the homepage, PDF hub and related tools if discovery is slow.
+- **Weekly** — In [Search results performance](https://support.google.com/webmasters/answer/7576553?hl=en), filter by the individual URLs above. Compare queries, impressions, clicks, CTR and position by device and country. Look separately at existing pages for PDF merging, 100KB compression, Pages to Word and Numbers to Excel. Prioritize pages already receiving impressions near the first page of results.
+- **At four weeks** — For queries with impressions and low CTR, check whether the title and description clearly promise the available output. If two URLs compete for one query, give the guide the printing instructions and the tool the conversion task. If there are clicks but little use, test the file picker, errors and download flow on that device before adding more pages.
+- **Product signal** — Where analytics consent is granted and GA4 is loaded, check `download_clicked` with `toolSlug` and `presetName`. The print tools send action labels `paper_csv`, `paper_group`, `paper_zip` or `resize_pdf`. Sample exports are excluded. The event counts download attempts. A visitor can still cancel the save. Avoid sending file names or document contents.
 
-> **Important:** Do **not** click *Request Indexing* until **URL Inspection → Test Live URL** confirms HTTP `200`, the expected `https://www.filezenith.com/...` Google-selected/user-declared canonical, indexable status, rendered `<title>` / `<h1>`, and valid Rich Results on the deployed production origin.
-
-Run **Test Live URL → Verify → Request Indexing** on priority groups first:
-
-1. **Homepage & Directory:** `/` and `/sitemap`
-2. **All Category Hubs:** `/govt-job-tools`, `/pdf-tools`, `/image-tools`, `/utility-tools`, `/social-tools`, `/private-file-tools`, `/csc-cyber-cafe-tools`, `/calculators`, `/developer-tools`, `/text-tools`, `/productivity-tools`, `/ai-tools`
-3. **Trust & Architecture Pages:** `/data-processing`, `/privacy`, `/security`, `/about`, `/editorial-policy`
-4. **Top Tool Routes:**
-   - `/pdf/compress`, `/pdf/compress-to-100kb`, `/pdf/compress-to-200kb`, `/pdf/compress-to-300kb`, `/pdf/compress-to-500kb`, `/pdf/compress-to-1mb`, `/pdf/merge`, `/pdf/split`, `/pdf/pdf-to-excel`, `/pdf/pdf-to-word`, `/pdf/ocr`, `/pdf/mask-aadhaar`
-   - `/image/compress`, `/image/compress-to-20kb`, `/image/compress-to-50kb`, `/image/compress-to-100kb`, `/image/passport-maker`, `/image/pics-to-pdf`, `/image/convert-heic`, `/image/webp-to-jpg`
-   - `/tools/ssc-photo-resizer`, `/tools/upsc-photo-resizer`, `/tools/ibps-sbi-photo-resizer`, `/tools/rrb-railway-photo-resizer`, `/tools/pan-card-photo-resizer`, `/tools/signature-resizer-10-to-20kb`, `/tools/online-signature-maker`, `/tools/aadhaar-card-print`
-   - `/utility/text-repeater` (previously orphaned; now linked from footer, `/text-tools`, and `/sitemap`)
-5. **Blog & Top Guide Template Sample:** `/blog`, `/blog/aadhaar-card-print-size-guide`, `/blog/ssc-cgl-photo-signature-upload-rules-2026`
-
----
-
-## 4. Review Search Console Indexing, HTTPS, Manual Actions & Security Reports
-
-1. **Review Page Indexing Report (`Indexing → Pages`):**
-   - Inspect and click **Validate Fix** on legacy issue buckets:
-     - *Page with redirect* (`27 URLs`) — confirm legacy `#hash` internal links are gone and remaining sources are clean 1-hop `308` redirects
-     - *Excluded by ‘noindex’* (`11 URLs`) — confirm `/utility/coin-flip`, `/utility/spin-the-wheel`, `/utility/random-number-picker`, `/utility/glassmorphism-generator`, and all public tools index properly while only 404/error routes remain `noindex`
-     - *Not found (404)* (`6 URLs`) & *Crawled - currently not indexed* (`6 URLs`) & *Discovered - currently not indexed* (`8 URLs`)
-2. **Review HTTPS Report (`Experience → HTTPS`):**
-   - Confirm `0` Non-HTTPS URLs, valid SSL/TLS certificate chain on Cloudflare edge, active HSTS (`max-age=63072000; includeSubDomains; preload`), and no mixed-content asset warnings.
-3. **Review Manual Actions (`Security & Manual Actions → Manual actions`):**
-   - Confirm **"No issues detected"** (critical given past programmatic SEO overlap and unverified guarantee/rating risk now remediated).
-4. **Review Security Issues (`Security & Manual Actions → Security issues`):**
-   - Confirm **"No issues detected"** (no deceptive downloads, malicious redirects, or social-engineering warnings).
-5. **Rich Results Validation (`Enhancements`):**
-   - Test `/` (`WebSite`, `Organization`, `SoftwareApplication`, `FAQPage`), `/govt-job-tools` (`CollectionPage`, `BreadcrumbList`, `WebApplication`, `FAQPage`), `/pdf/compress-to-100kb` (`BreadcrumbList`, `WebApplication`, `HowTo`, `FAQPage`), and `/blog/aadhaar-card-print-size-guide` (`Article`/`BlogPosting`, `BreadcrumbList`, `FAQPage`) via Rich Results Test to confirm `0` errors.
-
----
-
-## 5. Core Web Vitals & Search Performance Monitoring (Weeks 1–4)
-
-1. Run **PageSpeed Insights** (Mobile & Desktop) on live production `/` and `/blog/aadhaar-card-print-size-guide` to confirm edge TTFB and simulated Mobile LCP (`< 2.5 s`, local baseline `1.8–2.1 s`), `CLS < 0.1`, and `TBT < 200 ms`.
-2. In GSC → **Experience → Core Web Vitals (Mobile)**, open the >2.5 s LCP issue group (`128 URLs`) and click **Validate Fix** once production PSI passes.
-3. In **Performance → Search results**, monitor weekly trend lines (with India vs. Global country filters):
-   - Total impressions, clicks, average CTR (recovery from `0.6%`), and average position (recovery from `16`)
-   - Top query clusters (`compress pdf 100kb`, `compress pdf 200kb`, `signature resizer 10-20kb`, `ssc photo resizer`, `pan card photo resizer`, `aadhaar card print size`)
-4. Review Cloudflare Analytics / Worker error rates to verify `0` elevated 5xx responses on `/api/og`, `/api/fetch-url`, `/api/download-image`, and `/api/contact`.
+Google documents [how sitemaps work](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) and [how to request a recrawl](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl). Indexing and rankings are not guaranteed.

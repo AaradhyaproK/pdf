@@ -1,3 +1,4 @@
+import type { FaqItem } from './faq';
 import type { Metadata } from 'next';
 import { metadataTitle, normalizeTitle, stripBrandSuffix } from './seo-title';
 
@@ -24,12 +25,8 @@ export interface CategoryConfig {
   h1: string;
   intro: string;
   subgroups: CategorySubgroup[];
-  popularTools: CategoryToolItem[];
   relatedCategories: { name: string; slug: string; desc: string }[];
-  faqs: {
-    question: string;
-    answer: string;
-  }[];
+  faqs: FaqItem[];
   keywords: string[];
 }
 
@@ -39,10 +36,10 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
     title: 'PDF Tools Hub — Compress, Merge, Edit & Convert',
     metaTitle: 'PDF Tools Online — Compress, Merge & Edit',
     metaDescription:
-      'Compress PDFs to 100KB or 200KB, merge, split, edit, OCR, unlock, and convert PDFs to Excel, Word, or Kindle AZW3 locally in browser.',
-    h1: 'Browser PDF Tools — Compress, Merge & Convert',
+      'Merge, split and compress PDFs, check page dimensions or resize pages to A4 and Letter. Extract text and tables or convert files to Word and Excel.',
+    h1: 'Free PDF tools to merge, compress and convert',
     intro:
-      'Sixteen PDF tools running directly inside your browser via pdf-lib, PDF.js, and Tesseract WASM. Shrink scans, organize pages, extract spreadsheet tables, and convert Office documents without sending drafts to external servers.',
+      'Merge and split PDFs, reduce file size, or prepare a document for printing. Check for mixed paper sizes, separate drawings from reports, and fit scans to A4 or Letter in your browser.',
     subgroups: [
       {
         title: 'Compress, Assemble & Clean PDFs',
@@ -60,6 +57,15 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
         ],
       },
       {
+        title: 'Paper Size & Printing',
+        description: 'Measure the pages in a merged PDF, sort sheets for different print trays or fit them all to the same paper.',
+        tools: [
+          { name: 'PDF Page Size Checker', slug: '/pdf/page-size-checker', description: 'See dimensions in mm, inches and points for every page. Save a CSV for the print shop.', iconName: 'Table' },
+          { name: 'Split PDF by Paper Size', slug: '/pdf/split-by-paper-size', description: 'Separate A3 and A4 drawings or Letter and Legal sheets. Download the groups and print order.', iconName: 'Split' },
+          { name: 'Resize PDF Pages', slug: '/pdf/resize-pages', description: 'Fit mixed sheets to one paper size without cropping. Choose orientation and margins.', iconName: 'Grid' },
+        ],
+      },
+      {
         title: 'Convert, OCR & Password Tools',
         description:
           'Extract text and tables from PDFs, convert DOCX/JPG files cleanly, and encrypt or unlock user PDFs.',
@@ -68,7 +74,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
           { name: 'PDF to Excel (XLSX)', slug: '/pdf/pdf-to-excel', description: 'Extract structured table columns from digital statements into .xlsx spreadsheets.', isPopular: true, badge: 'XLSX', iconName: 'Table' },
           { name: 'PDF to Word (DOCX)', slug: '/pdf/pdf-to-word', description: 'Reconstruct selectable text PDFs into editable Word documents.', badge: 'DOCX', iconName: 'FileText' },
           { name: 'Word to PDF (DOCX)', slug: '/pdf/word-to-pdf', description: 'Paginate Microsoft Word .docx documents into clean A4 PDFs.', iconName: 'FileCode' },
-          { name: 'PDF to JPG / PNG', slug: '/pdf/to-image', description: 'Export pages as 72–300 DPI images or ZIP bundles.', iconName: 'FileImage' },
+          { name: 'PDF to JPG / PNG', slug: '/pdf/to-image', description: 'Save individual JPG or PNG pages or download a ZIP.', iconName: 'FileImage' },
           { name: 'PDF OCR Text Extractor', slug: '/pdf/ocr', description: 'Recognize text from scans via local Tesseract WASM (fetches script traineddata from CDN).', badge: 'OCR', iconName: 'FileCheck' },
           { name: 'PDF to Kindle AZW3', slug: '/pdf/pdf-to-azw3', description: 'Compile text PDFs into reflowable .azw3 e-books for USB Kindle sideloading.', badge: 'Kindle', iconName: 'FileCode' },
           { name: 'Password Protect PDF', slug: '/pdf/protect', description: 'Encrypt private PDFs locally with an open password.', iconName: 'Lock' },
@@ -76,26 +82,34 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
         ],
       },
     ],
-    popularTools: [
-      { name: 'JPG to PDF Free Online', slug: '/image/pics-to-pdf', description: 'Combine multiple JPG photos into a single A4 PDF without uploads.', badge: 'JPG to PDF', iconName: 'Camera' },
-      { name: 'Compress PDF (200KB Preset)', slug: '/pdf/compress-to-200kb', description: 'Shrink large PDFs cleanly under common 200KB limits.', badge: '200KB', iconName: 'Minimize2' },
-      { name: 'PDF to Excel (XLSX)', slug: '/pdf/pdf-to-excel', description: 'Pull tables out of digital bank or billing PDFs locally.', badge: 'XLSX', iconName: 'Table' },
-      { name: 'Remove PDF Password', slug: '/pdf/remove-password', description: 'Unlock statements you own before merging or printing.', badge: 'Unlock', iconName: 'Unlock' },
-    ],
     relatedCategories: [
       { name: 'Image & JPG Tools', slug: '/image-tools', desc: 'JPG to PDF converter, HEIC to JPG, 20KB/50KB compression, and passport sheets.' },
       { name: 'Office & Apple Tools', slug: '/utility-tools', desc: 'Word to Pages, Pages to Word, Numbers to Excel, and online signatures.' },
     ],
     faqs: [
       {
-        question: 'Are PDF files uploaded to remote servers?',
-        answer:
-          'Standard PDF compression, merging, splitting, and conversion run locally inside your browser RAM without uploading files. Tools with optional external requests (like OCR language weights from CDN) disclose that transparently on the page.',
+        question: "Which PDF tool should I use to combine files and remove pages?",
+        answer: "Use Merge PDF to combine the files in the correct order. Then open Organize PDF to move, rotate or delete individual sheets. Review the new page count before sending it.",
+        related: { href: "/pdf/merge", label: "Combine PDF documents" },
       },
       {
-        question: 'How large a PDF can a phone or laptop browser handle?',
-        answer:
-          'Desktop Chrome/Edge comfortably handles multi-hundred-MB files; on 4GB mobile phones, keeping combined batch sizes under 80–100MB avoids tab out-of-memory errors.',
+        question: "How can I tell if my PDF needs OCR or a Word converter?",
+        answer: "Try to select one sentence. If you can, PDF to Word can work with that text. If you can select only a full-page image, start with OCR to read the scan.",
+        related: { href: "/pdf/ocr", label: "Recognize scanned text" },
+      },
+      {
+        question: "Which tool can fix mixed A4, A3 and Letter pages?",
+        answer: "Check the page dimensions first. For printing at original size, split the pages by paper size. For a reading copy on one paper stock, resize a copy instead.",
+        related: { href: "/pdf/page-size-checker", label: "Check the paper sizes" },
+      },
+      {
+        question: "How can I prepare a PDF for an upload limit?",
+        answer: "Keep only the required pages, combine them if the form expects one file, then set the KB target on the final PDF. Confirm that the smallest printed numbers remain readable.",
+        related: { href: "/pdf/compress", label: "Choose a PDF compression target" },
+      },
+      {
+        question: "Why does my phone reload when I open a large PDF?",
+        answer: "Page previews and scanned images can need much more memory than the saved PDF occupies. Close other tabs, work in smaller batches or try a computer for long scans.",
       },
     ],
     keywords: ['compress pdf online', 'jpg to pdf', 'merge pdf', 'pdf to excel', 'pdf to word', 'edit pdf'],
@@ -107,9 +121,9 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
     metaTitle: 'JPG to PDF & Browser Image Tools Online',
     metaDescription:
       'Convert JPG to PDF online free, compress photos to 20KB or 50KB, decode HEIC or WebP to JPG, remove backgrounds, and crop passport photos.',
-    h1: 'JPG to PDF, Resize & Image Converter Tools',
+    h1: 'Convert, resize and compress images',
     intro:
-      'Eleven browser-based image utilities built on HTML5 Canvas and client-side WebAssembly. Convert JPGs to A4 PDFs, hit exact KB ceilings, turn iPhone HEIC or WebP files into JPG, and prepare printable visa photo sheets privately.',
+      'Turn iPhone photos into JPGs, combine scans into one PDF or shrink a photo for an online form. You can also prepare passport photos for printing.',
     subgroups: [
       {
         title: 'JPG to PDF, Format Conversion & Compression',
@@ -120,7 +134,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
           { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', description: 'Shrink portraits cleanly between 20KB and 50KB in baseline JPEG.', isPopular: true, badge: '50KB', iconName: 'Minimize2' },
           { name: 'Compress Image to 20KB', slug: '/image/compress-to-20kb', description: 'Target strict 10–20KB JPEG weights for signatures and small thumbnails.', badge: '20KB', iconName: 'Minimize2' },
           { name: 'Compress Image (Custom KB)', slug: '/image/compress', description: 'Compress JPG, PNG, or WebP with live KB feedback and GPS removal.', iconName: 'Sliders' },
-          { name: 'HEIC to JPG Converter', slug: '/image/convert-heic', description: 'Decode Apple iPhone .heic/.heif images cleanly into standard JPG or PNG.', isPopular: true, badge: 'iOS HEIC', iconName: 'Smartphone' },
+          { name: 'HEIC to JPG Converter', slug: '/image/convert-heic', description: 'Convert iPhone HEIC and HEIF files to JPG.', isPopular: true, badge: 'iOS HEIC', iconName: 'Smartphone' },
           { name: 'WebP to JPG Converter', slug: '/image/webp-to-jpg', description: 'Convert .webp images onto solid white #ffffff baseline JPG files.', iconName: 'FileImage' },
           { name: 'PNG to JPG Converter', slug: '/image/png-to-jpg', description: 'Flatten transparent PNG scans onto white JPGs to cut file weight.', iconName: 'FileImage' },
         ],
@@ -137,26 +151,35 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
         ],
       },
     ],
-    popularTools: [
-      { name: 'JPG to PDF Online Free', slug: '/image/pics-to-pdf', description: 'Arrange JPG scans into an A4 PDF with B&W scan filter options.', badge: 'JPG to PDF', iconName: 'Camera' },
-      { name: 'HEIC to JPG Converter', slug: '/image/convert-heic', description: 'Convert iPhone photos without paid Windows codecs.', badge: 'iPhone', iconName: 'Smartphone' },
-      { name: 'Passport Photo Maker', slug: '/image/passport-maker', description: 'Build printable 4x6 and A4 photo sheets at 300 DPI.', badge: 'Print Sheet', iconName: 'UserCheck' },
-      { name: 'Background Remover', slug: '/image/remove-background', description: 'Replace busy room backgrounds with solid white locally.', badge: 'Local Cutout', iconName: 'Scissors' },
-    ],
     relatedCategories: [
       { name: 'PDF Tools', slug: '/pdf-tools', desc: 'Compress PDFs to 100KB/200KB, merge, split, edit, OCR, and unlock files.' },
       { name: 'Office & Apple Tools', slug: '/utility-tools', desc: 'Word to Pages, Pages to Word, Numbers to Excel, and online signatures.' },
     ],
     faqs: [
       {
-        question: 'Does Background Remover send my photos to an API?',
-        answer:
-          'No. Your photo pixels remain strictly in local browser memory; only the ONNX segmentation model weights download from static CDN once on first run.',
+        question: "Should I crop, resize or compress a photo first?",
+        answer: "Crop to the required shape first. Resize to the required pixels, then compress only if the file is still too large. Check the final width, height and file size together.",
+        related: { href: "/image/crop", label: "Choose the crop ratio" },
       },
       {
-        question: 'Can JPG to PDF combine multiple photos into a compact file under 1MB?',
-        answer:
-          'Yes. Inside /image/pics-to-pdf you can sort photos into order and select Compact (<1MB) or Ultra Small (<500KB) image quality presets.',
+        question: "Which tool can make a photo fit an online application?",
+        answer: "For a KB limit, use image compression. For a width and height in pixels, use Resize Image. If you need a printed portrait of a specific physical size, use Passport Photo Maker.",
+        related: { href: "/image/resize", label: "Set the pixel dimensions" },
+      },
+      {
+        question: "How do I make an iPhone photo work on a site that only accepts JPG?",
+        answer: "If the filename ends in .heic or .heif, convert it to JPG and try the new copy. Check for a separate file-size limit before uploading.",
+        related: { href: "/image/convert-heic", label: "Convert HEIC to JPG" },
+      },
+      {
+        question: "Which image format should I use to keep a transparent background?",
+        answer: "Use PNG for a transparent cutout. JPG fills the transparent area with a solid color. Check the saved PNG on a contrasting background before placing it in a document.",
+        related: { href: "/image/remove-background", label: "Create a transparent cutout" },
+      },
+      {
+        question: "Can I combine several phone scans into one document?",
+        answer: "Yes. Arrange the photos in reading order, rotate any sideways scans and choose a paper size. Check the corners of each page in the final PDF.",
+        related: { href: "/image/pics-to-pdf", label: "Combine scans as a PDF" },
       },
     ],
     keywords: ['jpg to pdf free online', 'heic to jpg', 'webp to jpg', 'compress image 50kb', 'passport photo maker'],
@@ -164,13 +187,13 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
 
   'utility-tools': {
     slug: 'utility-tools',
-    title: 'Apple Office Converters, Signatures & Utilities',
+    title: 'Apple Office converters and document tools',
     metaTitle: 'Word to Pages, Pages to Word & Tools',
     metaDescription:
       'Convert Word (.docx) to Apple Pages RTF, Apple Pages or Numbers to Word/Excel, draw signatures, scrub EXIF metadata, and print clean PDFs.',
-    h1: 'Apple Office Converters, Signatures & Utilities',
+    h1: 'Apple Office converters and document tools',
     intro:
-      'Cross-platform converters bridging Microsoft Office, Apple iWork (Pages & Numbers), HTML, and local privacy utilities without cloud accounts or macOS/Windows lock-in.',
+      'Open Apple Pages in Word, move a Numbers spreadsheet to Excel or make a signature for a form. You can also save a webpage as a PDF and remove file metadata.',
     subgroups: [
       {
         title: 'Apple iWork ↔ Microsoft Office Converters',
@@ -195,26 +218,35 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
         ],
       },
     ],
-    popularTools: [
-      { name: 'Word to Apple Pages Converter', slug: '/utility/word-to-pages', description: 'Convert .docx into editable Apple Pages-ready .rtf files.', badge: 'Word → Pages', iconName: 'FileText' },
-      { name: 'Apple Pages to Word (DOCX)', slug: '/utility/pages-to-word', description: 'Open Mac .pages containers as standard Word documents on Windows.', badge: 'Pages → Word', iconName: 'FileText' },
-      { name: 'Apple Numbers to Excel', slug: '/utility/numbers-to-excel', description: 'Export .numbers tables into .xlsx without iCloud.', badge: 'Numbers → XLSX', iconName: 'Table' },
-      { name: 'Online Signature Maker', slug: '/tools/online-signature-maker', description: 'Draw smooth transparent signatures for PDFs and contracts.', badge: 'Signatures', iconName: 'Edit3' },
-    ],
     relatedCategories: [
       { name: 'PDF Tools', slug: '/pdf-tools', desc: 'Compress PDFs to 100KB/200KB, merge, split, edit, OCR, and unlock files.' },
       { name: 'Image & JPG Tools', slug: '/image-tools', desc: 'JPG to PDF converter, HEIC to JPG, 20KB/50KB compression, and passport sheets.' },
     ],
     faqs: [
       {
-        question: 'Why does Word to Pages export clean .rtf instead of binary .pages?',
-        answer:
-          'Modern .pages bundles store proprietary binary protobuf (.iwa) structures that browsers cannot author reliably offline. Standard Rich Text (.rtf) opens natively inside Apple Pages with headings, bold/italic styles, and lists ready to edit and save as .pages.',
+        question: "Which converter do I need for an Apple file on a Windows computer?",
+        answer: "Use Pages to Word for a .pages document and Numbers to Excel for a .numbers spreadsheet. Check the extension on the original attachment before choosing a tool.",
+        related: { href: "/utility/pages-to-word", label: "Convert a Pages attachment" },
       },
       {
-        question: 'Can Windows users open .pages and .numbers files directly here?',
-        answer:
-          'Yes. Both Pages to Word (/utility/pages-to-word) and Numbers to Excel (/utility/numbers-to-excel) unpack the Apple archive locally in Chrome or Edge on Windows without iCloud.',
+        question: "Can I open an Apple spreadsheet without installing Numbers?",
+        answer: "Choose the original .numbers workbook and export it to XLSX. Open the file in a spreadsheet editor and compare totals, dates and sheet names.",
+        related: { href: "/utility/numbers-to-excel", label: "Convert Numbers to Excel" },
+      },
+      {
+        question: "How do I put a signature on an invoice?",
+        answer: "Download a transparent PNG from Signature Maker, then add it to a copy of the invoice using a PDF editor. Check that the mark does not cover a line item or the total.",
+        related: { href: "/tools/online-signature-maker", label: "Create a signature image" },
+      },
+      {
+        question: "How can I check a document for hidden personal information?",
+        answer: "Inspect the metadata for author names and other document properties. After saving a cleaned copy, also review the visible content and filename before sharing it.",
+        related: { href: "/utility/metadata-remover", label: "Inspect file metadata" },
+      },
+      {
+        question: "Which tool turns a webpage into a printable document?",
+        answer: "Use HTML to PDF for a public URL, HTML file or pasted code. If the page requires a login, print it from the browser where you are already signed in.",
+        related: { href: "/tools/html-to-pdf", label: "Prepare a webpage for printing" },
       },
     ],
     keywords: ['word to pages', 'docx to pages', 'pages to word', 'numbers to excel', 'online signature maker'],

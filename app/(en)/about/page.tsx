@@ -1,3 +1,4 @@
+import { FaqSection } from '@/components/FaqSection';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
@@ -6,25 +7,44 @@ import {
   Zap,
   Sparkles,
   ArrowRight,
-  CheckCircle2,
   Mail,
   MapPin,
   Code2,
   Award,
   ExternalLink,
   BookOpen,
-  Lock,
   Globe,
 } from 'lucide-react';
 
+const title = 'About FileZenith — Mission, Architecture & Team';
+const description = 'Meet Aaradhya Pathak and Snab Innovations behind FileZenith in Nashik, India. Learn how browser-local processing helps protect document privacy.';
+const url = 'https://www.filezenith.com/about';
+const images = ['https://www.filezenith.com/filezenith-og.png'];
+
 export const metadata: Metadata = {
-  title: 'About FileZenith — Mission, Architecture & Team',
-  description:
-    'Meet Aaradhya Pathak and Snab Innovations behind FileZenith in Nashik, India. Learn how browser-local processing helps protect document privacy.',
-  alternates: {
-    canonical: 'https://www.filezenith.com/about',
-  },
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: { title, description, url, images, type: 'website', siteName: 'FileZenith' },
+  twitter: { title, description, images, card: 'summary_large_image' },
 };
+
+const questions = [
+  {
+    question: "Who operates FileZenith?",
+    answer: "Snab Innovations operates FileZenith. The team builds browser tools for working with PDFs, images, Office documents and everyday file conversions.",
+  },
+  {
+    question: "How does FileZenith fund its free tools?",
+    answer: "Advertising helps support the site. You can review optional advertising and analytics preferences through Cookie Settings in the footer.",
+    related: { href: "/privacy", label: "Read about cookies and advertising" },
+  },
+  {
+    question: "Can I suggest a missing tool or a new file format?",
+    answer: "Yes. Tell us the format you have, the output you need and an example of the problem. A short description is enough. Leave private documents and personal details out of the example.",
+    related: { href: "/contact", label: "Send a tool suggestion" },
+  },
+];
 
 export default function AboutPage() {
   const jsonLd = {
@@ -313,6 +333,7 @@ export default function AboutPage() {
           </Link>
         </div>
       </div>
+      <FaqSection items={questions} />
     </main>
   );
 }

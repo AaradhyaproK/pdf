@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="title desc">
+  <title id="title">Paper sizes compared at the same scale</title>
+  <desc id="desc">Portrait US Letter, A4, US Legal and A3 sheets share a baseline. A3 is the largest sheet. Letter is slightly wider and shorter than A4.</desc>
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#d9d5cb"/></pattern>
+  </defs>
+  <rect width="1200" height="675" fill="#f6f4ee"/>
+  <rect width="1200" height="675" fill="url(#dots)"/>
+  <g font-family="Arial, sans-serif" fill="#242322">
+    <text x="62" y="75" font-size="43" font-weight="bold" letter-spacing="-1.5">Paper sizes at the same scale</text>
+    <text x="1137" y="70" text-anchor="end" font-size="26" font-weight="bold">FileZenith</text>
+    <!-- One SVG unit per millimetre. Each rectangle ends at y=558. -->
+    <g stroke-width="2">
+      <rect x="62" y="278.6" width="215.9" height="279.4" fill="#f7ceac" stroke="#9a4f30"/>
+      <rect x="322" y="261" width="210" height="297" fill="#c9dfd5" stroke="#316251"/>
+      <rect x="577" y="202.4" width="215.9" height="355.6" fill="#f7ceac" stroke="#9a4f30"/>
+      <rect x="840" y="138" width="297" height="420" fill="#c9dfd5" stroke="#316251"/>
+    </g>
+    <g font-size="44" font-weight="bold" text-anchor="middle">
+      <text x="170" y="433">Letter</text>
+      <text x="427" y="425">A4</text>
+      <text x="685" y="396">Legal</text>
+      <text x="988" y="364">A3</text>
+    </g>
+    <path d="M43 559H1157" stroke="#242322" stroke-width="3"/>
+    <g font-size="26" text-anchor="middle">
+      <text x="170" y="610">8.5 × 11 in</text>
+      <text x="427" y="610">210 × 297 mm</text>
+      <text x="685" y="610">8.5 × 14 in</text>
+      <text x="988" y="610">297 × 420 mm</text>
+    </g>
+  </g>
+</svg>

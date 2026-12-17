@@ -1,3 +1,4 @@
+import { FaqStructuredData } from '@/components/FaqSection';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -14,7 +15,6 @@ import { renderWithSystemRupee } from '@/lib/inr-font';
 
 const AdSlot = LazyAdSlot;
 import {
-  ArrowLeft,
   Clock,
   Calendar,
   Tag,
@@ -22,10 +22,7 @@ import {
   ShieldCheck,
   ChevronRight,
   BookOpen,
-  Share2,
-  FileText,
   ListOrdered,
-  CheckCircle2,
 } from 'lucide-react';
 
 export const dynamic = 'force-static';
@@ -168,13 +165,17 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const imageUrl = `${siteUrl}${post.image || '/blog/pdf-compression.webp'}`;
 
   const pageTitle = post.metaTitle || post.title;
+  const authorName = post.editorial ? 'FileZenith' : 'Aaradhya Pathak';
+  const socialImage = post.image?.endsWith('.svg')
+    ? siteUrl + '/api/og?title=' + encodeURIComponent(pageTitle) + '&category=PDF%20Printing&badge=Guide&desc=' + encodeURIComponent(post.description)
+    : imageUrl;
 
   return {
     title: metadataTitle(pageTitle),
     description: post.description,
     keywords: post.tags.join(', '),
-    authors: [{ name: 'Aaradhya Pathak', url: `${siteUrl}/about` }],
-    creator: 'Aaradhya Pathak',
+    authors: [{ name: authorName, url: `${siteUrl}/about` }],
+    creator: authorName,
     publisher: 'Snab Innovations',
     alternates: {
       canonical: postUrl,
@@ -197,13 +198,13 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       url: postUrl,
       siteName: 'FileZenith',
       publishedTime: post.date,
-      modifiedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
       authors: ['https://www.filezenith.com/about'],
       section: post.tags[0] || 'Guides',
       tags: post.tags,
       images: [
         {
-          url: imageUrl,
+          url: socialImage,
           width: 1200,
           height: 630,
           alt: post.title,
@@ -214,7 +215,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       card: 'summary_large_image',
       title: post.title,
       description: post.description,
-      images: [imageUrl],
+      images: [socialImage],
     },
   };
 }
@@ -239,7 +240,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     description: post.description,
     image: [imageUrl],
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated ?? post.date,
     inLanguage: 'en-US',
     mainEntityOfPage: {
       '@type': 'WebPage',
@@ -250,7 +251,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       '@id': `${siteUrl}/blog`,
       name: 'FileZenith Guides & Knowledge Hub',
     },
-    author: {
+    author: post.editorial ? {
+      '@type': 'Organization',
+      name: 'FileZenith',
+      url: siteUrl,
+    } : {
       '@type': 'Person',
       name: 'Aaradhya Pathak',
       jobTitle: 'Full-Stack Developer & Digital Tools Creator',
@@ -258,12 +263,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         '@type': 'Organization',
         name: 'Snab Innovations',
       },
-      url: `${siteUrl}/about`,
-    },
-    reviewedBy: {
-      '@type': 'Person',
-      name: 'Aaradhya Pathak',
-      jobTitle: 'Full-Stack Developer & Digital Tools Creator',
       url: `${siteUrl}/about`,
     },
     publisher: {
@@ -306,20 +305,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     ],
   };
 
-  // FAQPage JSON-LD Schema for Google Search Rich Snippets
-  const faqJsonLd = post.faqs && post.faqs.length > 0 ? {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: post.faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.q,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.a,
-      },
-    })),
-  } : null;
-
   const headings = extractHeadings(post.content);
 
   return (
@@ -333,12 +318,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      {faqJsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-        />
-      )}
+      {post.faqs && <FaqStructuredData items={post.faqs.map(({ q, a }) => ({ question: q, answer: a }))} />}
 
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Breadcrumb Navigation */}
@@ -376,7 +356,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
             {/* Optimized Hero Banner Cover Image (First Element After H1 for Instant LCP) */}
             {post.image && (
-              <div className="relative w-full h-56 sm:h-96 rounded-[14px] overflow-hidden border border-[#e6e3dd] bg-[#f5f4f1]">
+              <div className="relative w-full aspect-video rounded-[14px] overflow-hidden border border-[#e6e3dd] bg-[#f5f4f1]">
                 <img
                   src={post.image}
                   srcSet={post.mobileImage ? `${post.mobileImage} 800w, ${post.image} 1200w` : undefined}
@@ -399,10 +379,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </p>
 
               <AuthorBio post={post} />
-
-              <p className="text-xs text-[#5c5955] leading-relaxed">
-                File requirements can change between exam cycles. Always confirm the latest dimensions and kilobyte bounds inside your active notification PDF. Linked FileZenith tools process images and PDFs locally in browser memory.
-              </p>
 
               {post.tags.length > 0 && (
                 <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[#e6e3dd]">
@@ -440,7 +416,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   </div>
                   <h2 className="fz-display text-xl sm:text-2xl text-[#242322]">Format Files Directly in Your Browser</h2>
                   <p className="text-xs sm:text-sm text-[#4b5563]">
-                    Pre-configured dimensions and byte targets with no account required.
+                    Try the tool used in this guide. No account required.
                   </p>
                 </div>
 

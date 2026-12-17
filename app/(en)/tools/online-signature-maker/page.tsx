@@ -1,3 +1,4 @@
+import { FaqSection } from '@/components/FaqSection';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { SignatureMakerStudio } from '@/components/tools/SignatureMakerStudio';
@@ -7,7 +8,6 @@ import {
   ShieldCheck,
   Sparkles,
   FileCheck,
-  HelpCircle,
   AlertTriangle,
   Lightbulb,
   ArrowRight,
@@ -96,40 +96,34 @@ export const metadata: Metadata = {
 
 const SIGNATURE_FAQS = [
   {
-    question: 'How do I draw a signature online on my smartphone or touchscreen?',
-    answer:
-      'Simply open FileZenith on your smartphone, tablet, or touchscreen laptop. Under the "Draw Signature" tab, use your fingertip or a stylus pen to sign naturally within the canvas. Our engine features quadratic Bezier curve interpolation and touch-action optimization, producing smooth, lifelike ink strokes that mirror authentic pen on paper.'
+    question: "How do I draw a signature on my phone?",
+    answer: "Use the drawing area and sign with a finger or stylus. Leave a small margin around the first and last strokes. Check the preview before downloading the image.",
   },
   {
-    question: 'Why is a transparent PNG signature best for Word documents and PDF contracts?',
-    answer:
-      'A transparent PNG has an alpha channel (zero background color). When you paste or insert a transparent signature over an agreement in Microsoft Word, Google Docs, or Adobe Acrobat PDF, the signature overlays cleanly across signature lines, watermarks, or colored document backgrounds without creating an ugly opaque white box.'
+    question: "Can I type my name instead of drawing a signature?",
+    answer: "Yes. Use the typing mode, enter the name and choose a style that stays legible at the final size. Check spelling and spacing in the preview.",
   },
   {
-    question: 'Are handwritten image signatures created on FileZenith suitable for forms and PDFs?',
-    answer:
-      'Yes, drawn or typed PNG/JPG signatures are widely used on job applications, university forms, consent letters, invoices, and basic commercial documents. However, FileZenith outputs visual signature image/SVG files rather than cryptographic digital signature certificates or third-party e-signature audit-trail envelopes. Check whether your recipient requires a visual image signature or a certified cryptographic e-signature.'
+    question: "Should I download my signature as a transparent PNG or a JPG?",
+    answer: "Choose a transparent PNG when you want the document underneath to show through. Use a white-background JPG when the receiving form specifically asks for a JPEG image.",
   },
   {
-    question: 'Can I generate compact 10–20KB and 300 DPI white-paper JPEG signatures?',
-    answer:
-      'After drawing or typing a signature, choose "Download 10–20KB JPEG" for a compact 140 × 60 px file on solid white between 10 KB and 20 KB, or select "Download 300 DPI JPG" for a 444 × 205 px, 300 DPI JFIF JPEG suited to high-clarity application forms.'
+    question: "How do I make a signature between 10 KB and 20 KB?",
+    answer: "Choose the small JPG export and check the downloaded size in file properties. Inspect thin strokes at full size and compare the width and height with the form instructions.",
   },
   {
-    question: 'How does the "Type Signature" mode work?',
-    answer:
-      'If you prefer a clean, stylized autograph, select the "Type Signature" tab and enter your name or initials. You can choose from 8 distinct cursive calligraphy styles (ranging from Royal Elegance and Contemporary Script to Doctor Scribble and Bold Marker), adjust ink color, font size, and letter slant, and export in 1 click.'
+    question: "How do I place my saved signature on a PDF?",
+    answer: "Open a copy of the PDF in the editor and use the signature control to position your mark. Review the downloaded page to make sure it stays inside the signature line.",
+    related: { href: "/pdf/edit", label: "Open the PDF editor" },
   },
   {
-    question: 'Are my signatures or personal name uploaded or saved on any server?',
-    answer:
-      'Signatures stay in local browser RAM. Canvas stroke capture, curve smoothing, and PNG/SVG/JPEG exports execute on your device without transmitting drawn artwork or names to FileZenith servers.'
+    question: "Why does copying a signature to the clipboard fail?",
+    answer: "Some browsers or destination apps restrict pasting images. Download the PNG and use the receiving app’s insert image command. Check that the background remains transparent.",
   },
   {
-    question: 'How do I copy my signature directly into an email or Google Doc?',
-    answer:
-      'Click the "Copy to Clipboard" button above the download section. The browser copies the transparent PNG image directly into your operating system clipboard. You can then press Ctrl+V (or Cmd+V on Mac) directly inside your email composer, Google Doc, or invoice generator.'
-  }
+    question: "Is a signature image the same as a certificate-based digital signature?",
+    answer: "A PNG or JPG is a visual mark. It does not include a certificate that verifies who signed the document or whether the contents changed. Check which signing method the recipient requires.",
+  },
 ];
 
 export default function OnlineSignatureMakerPage() {
@@ -188,19 +182,6 @@ export default function OnlineSignatureMakerPage() {
     ],
   };
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: SIGNATURE_FAQS.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer,
-      },
-    })),
-  };
-
   const howToSchema = {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
@@ -238,10 +219,6 @@ export default function OnlineSignatureMakerPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <script
         type="application/ld+json"
@@ -559,34 +536,7 @@ export default function OnlineSignatureMakerPage() {
           </div>
         </section>
 
-        {/* Deep Dive FAQ Accordion */}
-        <section className="bg-white rounded-[14px] border border-[#e6e3dd] p-6 sm:p-8 space-y-6">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <HelpCircle className="w-5 h-5 text-[#242322]" />
-              <h2 className="fz-display text-xl sm:text-2xl text-[#242322]">
-                Frequently Asked Questions (Online Signature Creation)
-              </h2>
-            </div>
-            <p className="text-sm text-[#474542]">
-              Everything you need to know about digital signature validity, transparent exports, and privacy:
-            </p>
-          </div>
-
-          <div className="divide-y divide-[#e6e3dd]">
-            {SIGNATURE_FAQS.map((faq, idx) => (
-              <details key={idx} className="group py-4 cursor-pointer">
-                <summary className="flex items-center justify-between font-semibold text-[#242322] text-base hover:underline list-none">
-                  <span>{faq.question}</span>
-                  <ChevronRight className="w-4 h-4 text-[#5c5955] group-open:rotate-90 transition-transform shrink-0 ml-4" />
-                </summary>
-                <p className="mt-3 text-sm text-[#474542] leading-relaxed pr-6">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <FaqSection items={SIGNATURE_FAQS} />
       </div>
     </main>
   );

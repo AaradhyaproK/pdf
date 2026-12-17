@@ -634,7 +634,8 @@ export async function organizePDFPages(
  */
 export async function renderPDFPagesToImages(
   file: File,
-  scale: number = 1.5
+  scale: number = 1.5,
+  mimeType: 'image/jpeg' | 'image/png' = 'image/jpeg'
 ): Promise<{ pageNumber: number; dataUrl: string; width: number; height: number }[]> {
   const isImage = file.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|bmp|heic|tiff?)$/i.test(file.name);
   if (isImage) {
@@ -656,7 +657,7 @@ export async function renderPDFPagesToImages(
           resolve([
             {
               pageNumber: 1,
-              dataUrl: canvas.toDataURL('image/jpeg', 0.92),
+              dataUrl: canvas.toDataURL(mimeType, 0.92),
               width: canvas.width,
               height: canvas.height,
             },
@@ -704,7 +705,7 @@ export async function renderPDFPagesToImages(
       } as any).promise;
       pageImages.push({
         pageNumber: i,
-        dataUrl: canvas.toDataURL('image/jpeg', 0.92),
+        dataUrl: canvas.toDataURL(mimeType, 0.92),
         width: viewport.width,
         height: viewport.height,
       });

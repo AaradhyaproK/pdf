@@ -1,20 +1,16 @@
 'use client';
 
-import React, { useState, useMemo, useCallback, useEffect } from 'react';
+import { FaqSection } from '@/components/FaqSection';
+import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { CategoryConfig, CategoryToolItem } from '@/lib/categories-data';
+import { CategoryConfig, CategorySubgroup } from '@/lib/categories-data';
 import type { ToolDeepDive } from '@/lib/tool-deep-dives';
 import { AdSlot } from '@/components/AdSlot';
 import {
   ChevronRight,
   Sparkles,
-  Layers,
-  Star,
-  HelpCircle,
   ArrowRight,
   ShieldCheck,
-  CheckCircle2,
   Lock,
   Unlock,
   Grid,
@@ -53,15 +49,11 @@ import {
   Volume2,
   Hexagon,
   Table,
-  Check,
-  XCircle,
-  Cpu,
-  DownloadCloud,
 } from 'lucide-react';
 
 // Icon resolver helper for visual consistency
 function ToolIconComponent({ name, className }: { name?: string; className?: string }) {
-  const cls = className || 'w-5 h-5 text-[#242322]';
+  const cls = className || 'w-5 h-5 text-[#142440]';
   switch (name) {
     case 'Minimize2':
       return <Minimize2 className={cls} />;
@@ -141,110 +133,6 @@ function ToolIconComponent({ name, className }: { name?: string; className?: str
 }
 
 // Collapsible FAQ Section with instant-open on hover and click toggle
-function FaqAccordion({
-  faqs,
-  keywords,
-}: {
-  faqs: Array<{ question: string; answer: string }>;
-  keywords?: string[];
-}) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  // FAQPage Schema
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((f) => ({
-      '@type': 'Question',
-      name: f.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: f.answer,
-      },
-    })),
-  };
-
-  return (
-    <section className="bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] space-y-6">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <div className="space-y-1 border-b border-[#e6e3dd] pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322]">
-            <HelpCircle className="w-5 h-5" />
-          </div>
-          <div>
-            <h2 className="fz-display text-base sm:text-lg text-[#242322]">
-              Frequently Asked Questions & Answers
-            </h2>
-            <p className="text-xs text-[#5c5955] font-medium">
-              Hover or click any question for instant answers
-            </p>
-          </div>
-        </div>
-        <span className="fz-eyebrow bg-[#f5f4f1] px-3 py-1 rounded-full border border-[#e6e3dd] w-fit">
-          Instant Answers
-        </span>
-      </div>
-
-      <div className="space-y-3">
-        {faqs.map((item, idx) => {
-          const isOpen = openIndex === idx;
-          return (
-            <div
-              key={idx}
-              onMouseEnter={() => setOpenIndex(idx)}
-              className={`rounded-[12px] border transition-all duration-100 cursor-pointer ${
-                isOpen
-                  ? 'border-[#d6d3ce] bg-[#f5f4f1]'
-                  : 'border-[#e6e3dd] bg-white hover:border-[#242322]'
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => setOpenIndex(isOpen ? null : idx)}
-                className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 font-semibold text-sm text-[#242322] select-none cursor-pointer"
-                aria-expanded={isOpen}
-              >
-                <span className="flex items-center gap-3">
-                  <span
-                    className={`w-6 h-6 rounded-[6px] text-xs font-semibold flex items-center justify-center shrink-0 transition-colors ${
-                      isOpen
-                        ? 'bg-[#242322] text-white'
-                        : 'bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322]'
-                    }`}
-                  >
-                    Q{idx + 1}
-                  </span>
-                  <span className="text-[#242322] font-semibold">
-                    {item.question}
-                  </span>
-                </span>
-                <span
-                  className={`text-[#242322] transform transition-transform duration-150 shrink-0 ${
-                    isOpen ? 'rotate-180' : ''
-                  }`}
-                >
-                  <ChevronRight className="w-4 h-4 rotate-90" />
-                </span>
-              </button>
-              {isOpen && (
-                <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-0">
-                  <div className="pt-3 border-t border-[#e6e3dd] text-xs sm:text-sm text-[#474542] leading-relaxed">
-                    {item.answer}
-                  </div>
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
 // In-Depth Authoritative Guide & Technical Manual
 function CategoryDeepDiveGuide({
   category,
@@ -255,16 +143,16 @@ function CategoryDeepDiveGuide({
 }) {
   if (deepDive) {
     return (
-      <section className="bg-white border border-[#e6e3dd] rounded-[14px] p-6 sm:p-10 space-y-8 text-[#474542]">
-        <div className="border-b border-[#e6e3dd] pb-5 space-y-1.5">
+      <section className="bg-white border border-[#dfe6f1] rounded-[14px] p-6 sm:p-10 space-y-8 text-[#40526e]">
+        <div className="border-b border-[#dfe6f1] pb-5 space-y-1.5">
           <div className="flex items-center gap-2 fz-eyebrow">
             <BookOpen className="w-4 h-4 shrink-0" />
             <span>{deepDive.badge}</span>
           </div>
-          <h2 className="fz-display text-2xl sm:text-3xl text-[#242322] leading-snug">
+          <h2 className="fz-display text-2xl sm:text-3xl text-[#142440] leading-snug">
             {deepDive.heading}
           </h2>
-          <p className="text-sm text-[#5c5955] leading-relaxed">
+          <p className="text-sm text-[#566780] leading-relaxed">
             {deepDive.subheading}
           </p>
         </div>
@@ -272,19 +160,19 @@ function CategoryDeepDiveGuide({
         <div className="space-y-8 text-sm leading-relaxed">
           {deepDive.sections.map((sec, sIdx) => (
             <div key={sIdx} className="space-y-3">
-              <h3 className="text-base sm:text-lg font-semibold text-[#242322] flex items-center gap-2.5">
-                <span className="w-7 h-7 rounded-[8px] bg-[#242322] text-white font-semibold text-xs flex items-center justify-center shrink-0">
+              <h3 className="text-base sm:text-lg font-semibold text-[#142440] flex items-center gap-2.5">
+                <span className="w-7 h-7 rounded-[8px] bg-[#205ded] text-white font-semibold text-xs flex items-center justify-center shrink-0">
                   {sIdx + 1}
                 </span>
                 <span>{sec.title}</span>
               </h3>
               {sec.paragraphs.map((p, pIdx) => (
-                <p key={pIdx} className="text-[#474542] leading-relaxed">
+                <p key={pIdx} className="text-[#40526e] leading-relaxed">
                   {p}
                 </p>
               ))}
               {sec.bullets && sec.bullets.length > 0 && (
-                <ul className="list-disc pl-5 space-y-2 text-[#474542]">
+                <ul className="list-disc pl-5 space-y-2 text-[#40526e]">
                   {sec.bullets.map((b, bIdx) => (
                     <li key={bIdx} className="leading-relaxed">
                       {b}
@@ -302,13 +190,13 @@ function CategoryDeepDiveGuide({
   const hubTitle = category.title.split(':')[0].trim();
 
   return (
-    <section className="bg-white border border-[#e6e3dd] rounded-[14px] p-6 sm:p-10 space-y-6 text-[#474542]">
-      <div className="border-b border-[#e6e3dd] pb-4 space-y-1.5">
+    <section className="bg-white border border-[#dfe6f1] rounded-[14px] p-6 sm:p-10 space-y-6 text-[#40526e]">
+      <div className="border-b border-[#dfe6f1] pb-4 space-y-1.5">
         <div className="flex items-center gap-2 fz-eyebrow">
           <BookOpen className="w-4 h-4" />
           <span>{hubTitle} Workflow Overview</span>
         </div>
-        <h2 className="fz-display text-xl sm:text-2xl text-[#242322]">
+        <h2 className="fz-display text-xl sm:text-2xl text-[#142440]">
           Choosing the Right {hubTitle} Workflow
         </h2>
         <p className="text-sm text-[#374151] leading-relaxed">
@@ -318,10 +206,10 @@ function CategoryDeepDiveGuide({
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
         {category.subgroups.map((sub, idx) => (
-          <div key={idx} className="p-4 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] space-y-1.5">
-            <h3 className="font-semibold text-[#242322] text-sm">{sub.title}</h3>
+          <div key={idx} className="p-4 rounded-[12px] bg-[#eff4fb] border border-[#dfe6f1] space-y-1.5">
+            <h3 className="font-semibold text-[#142440] text-sm">{sub.title}</h3>
             <p className="text-xs text-[#4b5563] leading-relaxed">{sub.description}</p>
-            <p className="text-xs font-medium text-[#242322]">
+            <p className="text-xs font-medium text-[#142440]">
               Includes: {sub.tools.slice(0, 4).map((t) => t.name).join(', ')}{sub.tools.length > 4 ? ` (+${sub.tools.length - 4} more)` : ''}.
             </p>
           </div>
@@ -338,7 +226,6 @@ export function CategoryHubPage({
   category: CategoryConfig;
   deepDive?: ToolDeepDive | null;
 }) {
-  const router = useRouter();
   const siteUrl = 'https://www.filezenith.com';
   const url = `${siteUrl}/${category.slug}`;
 
@@ -387,7 +274,7 @@ export function CategoryHubPage({
     ],
   };
 
-  // 3. SoftwareApplication Schema (FAQPage is emitted once inside CategoryFaqSection for exact activeFaqs parity)
+  // 3. SoftwareApplication Schema
   const softwareAppSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
@@ -415,11 +302,11 @@ export function CategoryHubPage({
           readTime: '6 min read',
         },
         {
-          title: 'Word to Apple Pages: Clean .docx to RTF Workflow',
-          desc: 'Convert Microsoft Word .docx documents into clean Rich Text (.rtf) ready to open and edit in Pages.',
-          url: '/blog/word-to-apple-pages-guide',
-          tag: 'Apple Office',
-          readTime: '5 min read',
+          title: 'How to print a PDF with mixed page sizes',
+          desc: 'Print Letter and Legal or A4 and A3 sheets in order using a single tray or multiple trays.',
+          url: '/blog/print-mixed-page-sizes-pdf',
+          tag: 'PDF printing',
+          readTime: '4 min read',
         },
         {
           title: 'Passport Size Photo Dimensions & 4x6 Print Guide',
@@ -513,7 +400,7 @@ export function CategoryHubPage({
           tools: matchingTools,
         };
       })
-      .filter((s): s is typeof category.subgroups[0] => s !== null);
+      .filter((s): s is CategorySubgroup => s !== null);
   }, [category.subgroups, searchQuery, selectedSubgroupIndex]);
 
   // Total visible tools count
@@ -525,17 +412,9 @@ export function CategoryHubPage({
     return category.subgroups.reduce((acc, sub) => acc + sub.tools.length, 0);
   }, [category.subgroups]);
 
-  const hubBgImage = useMemo(() => {
-    const s = category.slug.toLowerCase();
-    if (s.includes('pdf')) return '/bg-pdf.webp';
-    if (s.includes('image')) return '/bg-image.webp';
-    if (s.includes('utility') || s.includes('calc') || s.includes('tool')) return '/bg-utility.webp';
-    return '/bging.webp';
-  }, [category.slug]);
-
   return (
-    <main className="min-h-screen bg-[#faf9f7] text-[#242322]">
-      {/* Inject Structured Data Schemas (single FAQPage emitted inside CategoryFaqSection) */}
+    <main className="min-h-screen bg-[#f7f9fd] text-[#142440]">
+      {/* Inject Structured Data Schemas */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
@@ -549,80 +428,41 @@ export function CategoryHubPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppSchema) }}
       />
 
-      {/* Tailscale Editorial Warm Stone Category Hub Header */}
-      <section className="bg-[#faf9f7] pt-10 sm:pt-16 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-8 border-b border-[#e6e3dd]">
-        <div className="max-w-7xl mx-auto space-y-5 text-center">
-          {/* Trust Badges Bar */}
-          <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-[#242322]">
-            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#e6e3dd]">
-              <Grid className="w-3.5 h-3.5 text-[#242322]" aria-hidden="true" />
-              {category.title.split(':')[0]} Hub
-            </span>
-            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f5f4f1] border border-[#e6e3dd]">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" aria-hidden="true" />
-              No Account or Watermark
-            </span>
-            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#e6e3dd]">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#242322]" aria-hidden="true" />
-              Browser-Local Processing
-            </span>
-          </div>
-
-          <span className="fz-eyebrow block">Directory &amp; Local Workflows</span>
-          <h1 className="fz-display text-3xl sm:text-5xl lg:text-6xl text-[#242322] leading-[1.08] max-w-4xl mx-auto">
+      <section className="fz-hub-hero">
+        <div className="fz-wrap py-7 sm:py-10 space-y-3">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-medium text-[#566780]">
+            <Link href="/" className="hover:text-blue-700">Home</Link>
+            <ChevronRight size={14} aria-hidden="true" />
+            <span className="truncate">{category.title.split(':')[0]}</span>
+          </nav>
+          <h1 className="fz-display text-[30px] sm:text-4xl lg:text-[44px] leading-[1.12]">
             {category.h1}
           </h1>
-
-          <p className="text-sm sm:text-base lg:text-lg text-[#474542] max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-[#40526e] max-w-3xl leading-relaxed">
             {category.intro}
           </p>
-
-          <div className="pt-1 flex flex-wrap items-center justify-center gap-3 text-xs font-medium text-[#5c5955]">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#e6e3dd]">
-              <Lock className="w-3.5 h-3.5 text-[#242322]" aria-hidden="true" />
-              On-Device Memory
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#e6e3dd]">
-              <Cpu className="w-3.5 h-3.5 text-[#242322]" aria-hidden="true" />
-              HTML5 Canvas &amp; WASM
-            </span>
-          </div>
         </div>
       </section>
-
-      {/* Main Content Body */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-medium text-[#5c5955]">
-          <Link href="/" className="hover:text-[#242322] transition-colors">
-            Home
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-[#5c5955]" aria-hidden="true" />
-          <span className="text-[#242322] font-semibold truncate">{category.h1}</span>
-        </nav>
-
-        {/* Top Header Leaderboard Ad Slot */}
-        <AdSlot slotType="header-leaderboard" />
-
+      <div className="fz-wrap py-6 space-y-7">
         {/* Interactive In-Page Search & Filter Controls */}
         <section aria-label="Tool Search and Filters" className="space-y-4">
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-[#f5f4f1] p-4 rounded-[14px] border border-[#e6e3dd]">
+          <div className="flex items-center justify-between gap-4">
             {/* Search Input Bar */}
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-[#5c5955] absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+              <Search className="w-4 h-4 text-[#566780] absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={`Search across ${allToolsCount} ${category.title.split(':')[0]}...`}
+                placeholder={`Search ${allToolsCount} tools`}
                 aria-label="Filter hub tools"
-                className="w-full h-10 pl-10 pr-9 rounded-[8px] bg-white border border-[#e6e3dd] text-sm font-medium text-[#242322] placeholder:text-[#5c5955] focus:outline-none focus:border-[#242322] transition-colors"
+                className="w-full h-12 pl-10 pr-9 rounded-[12px] bg-white border border-[#dfe6f1] text-sm font-medium text-[#142440] placeholder:text-[#566780] focus:outline-none focus:border-[#142440] transition-colors"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
                   aria-label="Clear search"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5c5955] hover:text-[#242322] p-0.5 cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#566780] hover:text-[#142440] p-0.5 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -630,9 +470,8 @@ export function CategoryHubPage({
             </div>
 
             {/* Quick Count Badge */}
-            <div className="flex items-center justify-between sm:justify-end gap-2 text-xs font-medium text-[#5c5955] px-1">
-              <span>Showing:</span>
-              <span className="px-3 py-1 rounded-full bg-white text-[#242322] font-semibold border border-[#e6e3dd]">
+            <div className="hidden sm:flex items-center justify-between sm:justify-end gap-2 text-xs font-medium text-[#566780] px-1">
+              <span className="px-3 py-1 rounded-full bg-white text-[#142440] font-semibold border border-[#dfe6f1]">
                 {totalVisibleTools} of {allToolsCount} Tools
               </span>
             </div>
@@ -642,6 +481,7 @@ export function CategoryHubPage({
           <div className="fz-pill-group flex items-center gap-1 overflow-x-auto max-w-full no-scrollbar">
             <button
               onClick={() => setSelectedSubgroupIndex('all')}
+              aria-pressed={selectedSubgroupIndex === 'all'}
               className={`fz-pill ${selectedSubgroupIndex === 'all' ? 'active' : ''}`}
             >
               All Tools ({allToolsCount})
@@ -650,6 +490,7 @@ export function CategoryHubPage({
               <button
                 key={idx}
                 onClick={() => setSelectedSubgroupIndex(idx)}
+                aria-pressed={selectedSubgroupIndex === idx}
                 className={`fz-pill ${selectedSubgroupIndex === idx ? 'active' : ''}`}
               >
                 {sub.title.split(' ')[0]} {sub.title.split(' ')[1] || ''} ({sub.tools.length})
@@ -658,67 +499,13 @@ export function CategoryHubPage({
           </div>
         </section>
 
-        {/* Popular Tools Showcase Section */}
-        {category.popularTools && category.popularTools.length > 0 && selectedSubgroupIndex === 'all' && !searchQuery && (
-          <section className="space-y-4">
-            <div className="flex items-center justify-between border-b border-[#e6e3dd] pb-3">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] flex items-center justify-center">
-                  <Star className="w-4 h-4 text-[#242322]" aria-hidden="true" />
-                </div>
-                <div>
-                  <h2 className="fz-display text-xl sm:text-2xl text-[#242322]">
-                    Most Popular Workflow Tools
-                  </h2>
-                  <p className="text-xs text-[#5c5955]">Frequently used tools for common file and document tasks</p>
-                </div>
-              </div>
-              <span className="text-xs font-medium text-[#242322] bg-[#f5f4f1] px-3 py-1 rounded-full border border-[#e6e3dd]">
-                Popular Tasks
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
-              {category.popularTools.map((pop, idx) => (
-                <Link
-                  key={idx}
-                  href={pop.slug}
-                  prefetch={false}
-                  className="group bg-white border border-[#e6e3dd] rounded-[14px] p-5 hover:border-[#242322] hover:shadow-[0_6px_18px_rgba(36,35,34,0.06)] transition-all flex flex-col justify-between space-y-4 h-full"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="w-10 h-10 rounded-[8px] border border-[#e6e3dd] bg-[#f5f4f1] text-[#242322] flex items-center justify-center transition-colors shrink-0 group-hover:bg-[#242322] group-hover:text-white group-hover:border-[#242322]">
-                        <ToolIconComponent name={pop.iconName} className="w-5 h-5" />
-                      </div>
-                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium border shrink-0 bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]">
-                        {pop.badge || 'Popular'}
-                      </span>
-                    </div>
-
-                    <div>
-                      <h3 className="text-sm sm:text-base font-semibold text-[#242322] flex items-center justify-between gap-1 leading-snug">
-                        <span className="truncate">{pop.name}</span>
-                        <ArrowRight className="w-4 h-4 text-[#5c5955] group-hover:text-[#242322] group-hover:translate-x-1 transition-all shrink-0" />
-                      </h3>
-                      <p className="text-xs text-[#474542] leading-relaxed mt-1.5 line-clamp-2">
-                        {pop.description}
-                      </p>
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-
         {/* Subgrouped Full Tool Grid System */}
         <div className="space-y-10">
           {filteredSubgroups.length === 0 ? (
-            <div className="bg-[#f5f4f1] p-10 rounded-[14px] border border-[#e6e3dd] text-center space-y-3">
-              <Search className="w-7 h-7 text-[#5c5955] mx-auto" />
-              <h3 className="text-base font-semibold text-[#242322]">No tools matched &ldquo;{searchQuery}&rdquo;</h3>
-              <p className="text-xs sm:text-sm text-[#474542]">Try searching with a different keyword or reset filters.</p>
+            <div className="bg-[#eff4fb] p-10 rounded-[14px] border border-[#dfe6f1] text-center space-y-3">
+              <Search className="w-7 h-7 text-[#566780] mx-auto" />
+              <h3 className="text-base font-semibold text-[#142440]">No tools matched &ldquo;{searchQuery}&rdquo;</h3>
+              <p className="text-xs sm:text-sm text-[#40526e]">Try searching with a different keyword or reset filters.</p>
               <button
                 onClick={() => {
                   setSearchQuery('');
@@ -732,14 +519,14 @@ export function CategoryHubPage({
           ) : (
             filteredSubgroups.map((sub, sIdx) => (
               <section key={sIdx} className="space-y-4">
-                <div className="flex items-center justify-between border-b border-[#e6e3dd] pb-3">
+                <div className="flex items-center justify-between border-b border-[#dfe6f1] pb-3">
                   <div className="space-y-0.5">
-                    <h2 className="fz-display text-lg sm:text-2xl text-[#242322] flex items-center gap-2">
+                    <h2 className="fz-display text-lg sm:text-2xl text-[#142440] flex items-center gap-2">
                       <span>{sub.title}</span>
                     </h2>
-                    <p className="text-xs sm:text-sm text-[#5c5955]">{sub.description}</p>
+                    <p className="text-xs sm:text-sm text-[#566780]">{sub.description}</p>
                   </div>
-                  <span className="text-xs font-medium text-[#5c5955] bg-[#f5f4f1] px-3 py-1 rounded-full border border-[#e6e3dd] shrink-0">
+                  <span className="text-xs font-medium text-[#566780] bg-[#eff4fb] px-3 py-1 rounded-full border border-[#dfe6f1] shrink-0">
                     {sub.tools.length} {sub.tools.length === 1 ? 'Tool' : 'Tools'}
                   </span>
                 </div>
@@ -750,30 +537,30 @@ export function CategoryHubPage({
                       key={tIdx}
                       href={t.slug}
                       prefetch={false}
-                      className="group bg-white border border-[#e6e3dd] rounded-[14px] p-5 hover:border-[#242322] hover:shadow-[0_6px_18px_rgba(36,35,34,0.06)] transition-all flex flex-col justify-between space-y-4 h-full"
+                      className="group bg-white border border-[#dfe6f1] rounded-[14px] p-5 hover:border-blue-300 hover:shadow-[0_6px_18px_rgba(36,70,135,0.08)] transition-all flex flex-col justify-between space-y-4 h-full"
                     >
                       <div className="space-y-3">
                         <div className="flex items-center justify-between gap-2">
-                          <div className="w-10 h-10 rounded-[8px] border border-[#e6e3dd] bg-[#f5f4f1] text-[#242322] flex items-center justify-center transition-colors shrink-0 group-hover:bg-[#242322] group-hover:text-white group-hover:border-[#242322]">
+                          <div className="w-11 h-11 rounded-[12px] bg-blue-50 text-blue-600 flex items-center justify-center transition-colors shrink-0 group-hover:bg-blue-600 group-hover:text-white">
                             <ToolIconComponent name={t.iconName} className="w-5 h-5" />
                           </div>
                           {t.badge ? (
-                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium border shrink-0 bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]">
+                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium border shrink-0 bg-[#eff4fb] text-[#142440] border-[#dfe6f1]">
                               {t.badge}
                             </span>
                           ) : (
-                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium border shrink-0 bg-[#faf9f7] text-[#5c5955] border-[#e6e3dd]">
+                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium border shrink-0 bg-[#f7f9fd] text-[#566780] border-[#dfe6f1]">
                               Browser Tool
                             </span>
                           )}
                         </div>
 
                         <div>
-                          <h3 className="text-sm sm:text-base font-semibold text-[#242322] flex items-center justify-between gap-1 leading-snug">
-                            <span className="truncate">{t.name}</span>
-                            <ArrowRight className="w-4 h-4 text-[#5c5955] group-hover:text-[#242322] group-hover:translate-x-1 transition-all shrink-0" />
+                          <h3 className="text-sm sm:text-base font-semibold text-[#142440] flex items-center justify-between gap-1 leading-snug">
+                            <span>{t.name}</span>
+                            <ArrowRight className="w-4 h-4 text-[#566780] group-hover:text-[#142440] group-hover:translate-x-1 transition-all shrink-0" />
                           </h3>
-                          <p className="text-xs text-[#474542] leading-relaxed mt-1.5 line-clamp-2">
+                          <p className="text-sm text-[#566780] leading-relaxed mt-1.5">
                             {t.description}
                           </p>
                         </div>
@@ -794,29 +581,24 @@ export function CategoryHubPage({
         {/* Comprehensive In-Depth Editorial Guide */}
         <CategoryDeepDiveGuide category={category} deepDive={deepDive} />
 
-        {/* Collapsible FAQ Section */}
-        {(() => {
-          const activeFaqs = deepDive?.faqs || category.faqs;
-          if (activeFaqs && activeFaqs.length > 0) {
-            return <FaqAccordion faqs={activeFaqs} keywords={category.keywords} />;
-          }
-          return null;
-        })()}
+        <FaqSection items={category.faqs} />
+
+        <AdSlot slotType="header-leaderboard" />
 
         {/* Step-by-Step Guides & Articles */}
         {categoryArticles.length > 0 && (
-          <section className="space-y-4 pt-6 border-t border-[#e6e3dd]">
+          <section className="space-y-4 pt-6 border-t border-[#dfe6f1]">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-[#242322]" />
-                <h2 className="fz-display text-lg sm:text-xl text-[#242322]">
+                <BookOpen className="w-4 h-4 text-[#142440]" />
+                <h2 className="fz-display text-lg sm:text-xl text-[#142440]">
                   Step-by-Step Guides &amp; Tutorials
                 </h2>
               </div>
               <Link
                 href="/blog"
                 prefetch={false}
-                className="text-xs font-semibold text-[#242322] hover:underline flex items-center gap-1"
+                className="text-xs font-semibold text-[#142440] hover:underline flex items-center gap-1"
               >
                 <span>All Guides</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -828,26 +610,26 @@ export function CategoryHubPage({
                 <Link
                   key={idx}
                   href={art.url}
-                  className="p-5 rounded-[14px] bg-white border border-[#e6e3dd] hover:border-[#242322] hover:shadow-[0_6px_18px_rgba(36,35,34,0.06)] transition-all group flex flex-col justify-between space-y-3"
+                  className="p-5 rounded-[14px] bg-white border border-[#dfe6f1] hover:border-blue-300 hover:shadow-[0_6px_18px_rgba(36,70,135,0.08)] transition-all group flex flex-col justify-between space-y-3"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-1">
-                      <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322]">
+                      <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#eff4fb] border border-[#dfe6f1] text-[#142440]">
                         {art.tag}
                       </span>
-                      <span className="text-xs font-medium text-[#5c5955] flex items-center gap-1">
+                      <span className="text-xs font-medium text-[#566780] flex items-center gap-1">
                         <Clock className="w-3 h-3" aria-hidden="true" />
                         {art.readTime}
                       </span>
                     </div>
-                    <h3 className="font-semibold text-sm text-[#242322] group-hover:underline line-clamp-2 leading-snug">
+                    <h3 className="font-semibold text-sm text-[#142440] group-hover:underline line-clamp-2 leading-snug">
                       {art.title}
                     </h3>
-                    <p className="text-xs text-[#474542] line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-[#40526e] line-clamp-2 leading-relaxed">
                       {art.desc}
                     </p>
                   </div>
-                  <div className="pt-2 flex items-center text-xs font-semibold text-[#242322] group-hover:underline">
+                  <div className="pt-2 flex items-center text-xs font-semibold text-[#142440] group-hover:underline">
                     <span>Read Full Guide &rarr;</span>
                   </div>
                 </Link>
@@ -858,8 +640,8 @@ export function CategoryHubPage({
 
         {/* Related Category Hubs Cross-Links */}
         {category.relatedCategories && category.relatedCategories.length > 0 && (
-          <section className="space-y-4 pt-6 border-t border-[#e6e3dd]">
-            <h2 className="fz-display text-lg sm:text-xl text-[#242322]">
+          <section className="space-y-4 pt-6 border-t border-[#dfe6f1]">
+            <h2 className="fz-display text-lg sm:text-xl text-[#142440]">
               Explore Related Tool Hubs
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -867,18 +649,18 @@ export function CategoryHubPage({
                 <Link
                   key={idx}
                   href={rel.slug}
-                  className="p-5 rounded-[14px] bg-[#f5f4f1] border border-[#e6e3dd] hover:bg-white hover:border-[#242322] transition-all group space-y-2 flex flex-col justify-between"
+                  className="p-5 rounded-[14px] bg-[#eff4fb] border border-[#dfe6f1] hover:bg-white hover:border-blue-300 transition-all group space-y-2 flex flex-col justify-between"
                 >
                   <div className="space-y-1">
-                    <h3 className="font-semibold text-sm text-[#242322] flex items-center justify-between">
+                    <h3 className="font-semibold text-sm text-[#142440] flex items-center justify-between">
                       <span>{rel.name}</span>
-                      <ArrowRight className="w-4 h-4 text-[#5c5955] group-hover:text-[#242322] group-hover:translate-x-1 transition-all" />
+                      <ArrowRight className="w-4 h-4 text-[#566780] group-hover:text-[#142440] group-hover:translate-x-1 transition-all" />
                     </h3>
-                    <p className="text-xs text-[#474542] leading-snug">
+                    <p className="text-xs text-[#40526e] leading-snug">
                       {rel.desc}
                     </p>
                   </div>
-                  <span className="text-xs font-semibold text-[#242322] group-hover:underline">
+                  <span className="text-xs font-semibold text-[#142440] group-hover:underline">
                     View Category Hub →
                   </span>
                 </Link>

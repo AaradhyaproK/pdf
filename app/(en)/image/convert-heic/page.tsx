@@ -54,8 +54,8 @@ export default function ConvertHEICPage() {
   return (
     <ToolLayout
       slug="/image/convert-heic"
-      title="Apple HEIC to JPG/PNG Converter (Batch)"
-      subtitle="Convert Apple iPhone HEIC and HEIF photos to universal JPG or PNG format. 100% client-side decoding."
+      title="HEIC to JPG Converter"
+      subtitle="Convert iPhone HEIC and HEIF photos to JPG in your browser. Download one photo or a ZIP of the whole batch."
     >
       <div className="space-y-6">
         <FileUploader

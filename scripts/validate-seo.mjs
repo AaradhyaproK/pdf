@@ -26,8 +26,6 @@ const FORBIDDEN_CLAIMS = [
   { label: 'Deprecated AI hype/template token', re: /\b(?:Magic B&W|High RPM|AI Wasm|Free Forever|Goldmine)\b/i },
 ];
 
-const NOINDEX_FILE_PATH = path.join(ROOT, 'lib', 'noindex-slugs.ts');
-
 export function extractNoindexSlugs(root = ROOT) {
   const txt = fs.readFileSync(path.join(root, 'lib', 'noindex-slugs.ts'), 'utf8');
   const slugs = new Set();
@@ -108,10 +106,6 @@ export function extractSitemapPaths(root = ROOT) {
     }
     return paths;
   }
-  const txt = fs.readFileSync(path.join(root, 'app', 'sitemap.ts'), 'utf8');
-  for (const m of txt.matchAll(/route:\s*'([^']*)'/g)) {
-    paths.add(m[1] === '' ? '/' : m[1]);
-  }
   return paths;
 }
 
@@ -129,6 +123,8 @@ export function validateBuiltSite({ root = ROOT } = {}) {
   const redirectSources = extractRedirectSources(root);
   const noindexSlugs = extractNoindexSlugs(root);
 
+  const faqPages = new Set();
+  const questionOwners = new Map();
   const publicRoutes = new Set();
   const indexableRoutes = new Set();
   const inboundLinks = new Map();
@@ -236,6 +232,10 @@ export function validateBuiltSite({ root = ROOT } = {}) {
         errors.push(`${route}: canonical "${canonical}" !== expected "${expectedCanonical}"`);
       }
 
+      const ogUrl = html.match(/<meta\s+property="og:url"\s+content="([^"]+)"/i)?.[1];
+      if (ogUrl !== expectedCanonical) {
+        errors.push(`${route}: og:url must match canonical "${expectedCanonical}"`);
+      }
       if (!/property="og:image"/i.test(html)) {
         errors.push(`${route}: missing og:image`);
       }
@@ -295,21 +295,34 @@ export function validateBuiltSite({ root = ROOT } = {}) {
           }
         }
         if (types.includes('FAQPage')) {
+          faqPages.add(route);
           const entities = Array.isArray(doc.mainEntity) ? doc.mainEntity : [];
-          if (entities.length === 0) {
-            errors.push(`${route}: empty FAQPage schema`);
-          }
-          for (const qItem of entities) {
-            const qText = String(qItem?.name || '')
-              .replace(/\s+/g, ' ')
-              .trim()
-              .toLowerCase();
-            if (qText && !visibleText.includes(qText)) {
-              errors.push(`${route}: FAQPage question missing from visible DOM: "${qItem.name}"`);
+          if (!entities.length) errors.push(`${route}: empty FAQPage schema`);
+          // Closing inline links can introduce a space before punctuation in stripHtmlTags.
+          const normalize = text => text.replace(/\s+/g, ' ').replace(/ +([.,?!])/g, '$1').trim();
+          const pageCopy = normalize(stripHtmlTags(html));
+          for (const item of entities) {
+            const question = normalize(typeof item?.name === 'string' ? item.name : '');
+            const answer = normalize(typeof item?.acceptedAnswer?.text === 'string' ? item.acceptedAnswer.text : '');
+            if (item?.['@type'] !== 'Question' || !question || item?.acceptedAnswer?.['@type'] !== 'Answer' || !answer) {
+              errors.push(`${route}: invalid FAQ question or answer`);
+              continue;
+            }
+            const key = question.toLowerCase();
+            if (questionOwners.has(key)) {
+              errors.push(`${route}: duplicate FAQ question also on ${questionOwners.get(key)}: "${question}"`);
+            }
+            questionOwners.set(key, route);
+            if (!pageCopy.includes(question + ' ' + answer)) {
+              errors.push(`${route}: FAQ question and answer do not match the rendered text: "${question}"`);
             }
           }
         }
       }
+    }
+
+    if (indexableRoutes.has(route) && !faqPages.has(route)) {
+      errors.push(`${route}: missing FAQ section on an indexable page`);
     }
 
     // 4. Compliance claims & legacy hash/redirected internal links
@@ -399,6 +412,13 @@ export function validateBuiltSite({ root = ROOT } = {}) {
   const builtSitemapPath = path.join(root, '.next', 'server', 'app', 'sitemap.xml.body');
   if (fs.existsSync(builtSitemapPath)) {
     const rawXml = fs.readFileSync(builtSitemapPath, 'utf8');
+    const locations = [...rawXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+    if (new Set(locations).size !== locations.length) errors.push('sitemap.xml contains duplicate URLs');
+    for (const url of locations) {
+      if (!/^https:\/\/www\.filezenith\.com(?:\/[^?#]*)?$/.test(url)) {
+        errors.push(`sitemap.xml contains a noncanonical URL "${url}"`);
+      }
+    }
     const lines = rawXml.split(/\r?\n/);
     for (let idx = 0; idx < lines.length; idx++) {
       const m = lines[idx].match(/&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)/);
@@ -412,7 +432,11 @@ export function validateBuiltSite({ root = ROOT } = {}) {
     }
   }
   const sitemapPaths = extractSitemapPaths(root);
+  for (const route of indexableRoutes) {
+    if (!sitemapPaths.has(route)) errors.push(`sitemap.xml is missing indexable route "${route}"`);
+  }
   for (const p of sitemapPaths) {
+    if (!publicRoutes.has(p)) errors.push(`sitemap.xml contains unknown route "${p}"`);
     if (p.includes('#')) {
       errors.push(`sitemap.xml contains hash fragment route "${p}"`);
     }
@@ -458,6 +482,8 @@ export function validateBuiltSite({ root = ROOT } = {}) {
       totalHtmlRoutes: publicRoutes.size,
       indexableRoutes: indexableRoutes.size,
       sitemapRoutes: sitemapPaths.size,
+      faqPages: faqPages.size,
+      uniqueQuestions: questionOwners.size,
       indexHtmlBytes: indexBytes,
       orphansCount: orphans.length,
     },

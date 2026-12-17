@@ -8,6 +8,21 @@ function getCategoryIcon(category: NavToolItem['category']) {
   return Wrench;
 }
 
+const nextSteps: Record<string, string[]> = {
+  '/pdf/merge': ['/pdf/page-size-checker', '/pdf/resize-pages', '/pdf/organize'],
+  '/pdf/split': ['/pdf/split-by-paper-size', '/pdf/organize', '/pdf/merge'],
+  '/pdf/organize': ['/pdf/split-by-paper-size', '/pdf/resize-pages', '/pdf/merge'],
+  '/pdf/combine-marksheets': ['/pdf/page-size-checker', '/pdf/resize-pages', '/pdf/compress'],
+  '/image/pics-to-pdf': ['/pdf/page-size-checker', '/pdf/resize-pages', '/pdf/compress'],
+  '/pdf/page-size-checker': ['/pdf/split-by-paper-size', '/pdf/resize-pages', '/pdf/organize'],
+  '/pdf/split-by-paper-size': ['/pdf/page-size-checker', '/pdf/resize-pages', '/pdf/split'],
+  '/pdf/resize-pages': ['/pdf/page-size-checker', '/pdf/split-by-paper-size', '/pdf/compress'],
+  '/pdf/compress': ['/pdf/compress-to-100kb', '/pdf/compress-to-200kb', '/pdf/resize-pages'],
+  '/pdf/word-to-pdf': ['/pdf/resize-pages', '/pdf/merge', '/pdf/protect'],
+  '/utility/word-to-pages': ['/utility/pages-to-word', '/utility/numbers-to-excel', '/pdf/word-to-pdf'],
+  '/utility/pages-to-word': ['/pdf/word-to-pdf', '/utility/word-to-pages', '/utility/numbers-to-excel'],
+};
+
 interface RelatedToolsSectionProps {
   currentSlug: string;
 }
@@ -21,16 +36,18 @@ export function RelatedToolsSection({ currentSlug }: RelatedToolsSectionProps) {
   const categoryTools = TOOLS_NAV_LIST.filter((t) => t.slug !== currentSlug && t.category === category);
   const otherTools = TOOLS_NAV_LIST.filter((t) => t.slug !== currentSlug && t.category !== category);
 
-  // Exactly 3 recommended tools
-  const relatedTools: NavToolItem[] = [...categoryTools, ...otherTools].slice(0, 3);
+  const preferred = (nextSteps[currentSlug] ?? [])
+    .map(slug => TOOLS_NAV_LIST.find(t => t.slug === slug))
+    .filter((tool): tool is NavToolItem => !!tool);
+  const relatedTools = [...new Set([...preferred, ...categoryTools, ...otherTools])].slice(0, 3);
 
   return (
     <div className="w-full my-6 space-y-4">
       {/* Header Container */}
-      <div className="flex items-center justify-between gap-3 border-b border-[#e6e3dd] pb-3">
+      <div className="flex items-center justify-between gap-3 border-b border-[#dfe6f1] pb-3">
         <div>
-          <span className="fz-eyebrow block mb-1">Next Step Workflows</span>
-          <h3 className="fz-display text-lg sm:text-xl text-[#242322]">
+          <span className="fz-eyebrow block mb-1">Continue working</span>
+          <h3 className="fz-display text-lg sm:text-xl text-[#142440]">
             Related Tools
           </h3>
         </div>
@@ -51,31 +68,31 @@ export function RelatedToolsSection({ currentSlug }: RelatedToolsSectionProps) {
           return (
             <Link prefetch={false} key={tool.id}
               href={tool.slug}
-              className="w-[82%] sm:w-auto shrink-0 sm:shrink snap-start p-4 rounded-[12px] bg-white border border-[#e6e3dd] hover:border-[#242322] hover:shadow-[0_6px_18px_rgba(36,35,34,0.06)] transition-all flex flex-col justify-between group"
+              className="w-[82%] sm:w-auto shrink-0 sm:shrink snap-start p-4 rounded-[12px] bg-white border border-[#dfe6f1] hover:border-[#142440] hover:shadow-[0_6px_18px_rgba(36,35,34,0.06)] transition-all flex flex-col justify-between group"
             >
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="p-2 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322] group-hover:bg-[#242322] group-hover:text-white group-hover:border-[#242322] transition-colors shrink-0">
+                  <div className="p-2 rounded-[8px] bg-[#eff4fb] border border-[#dfe6f1] text-[#142440] group-hover:bg-[#142440] group-hover:text-white group-hover:border-[#142440] transition-colors shrink-0">
                     <Icon className="w-4 h-4" />
                   </div>
                   {tool.badge && (
-                    <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd]">
+                    <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#eff4fb] text-[#142440] border border-[#dfe6f1]">
                       {tool.badge}
                     </span>
                   )}
                 </div>
 
                 <div>
-                  <h4 className="text-sm font-semibold text-[#242322] group-hover:underline truncate">
+                  <h4 className="text-sm font-semibold text-[#142440] group-hover:underline">
                     {tool.name}
                   </h4>
-                  <p className="text-xs text-[#474542] line-clamp-2 mt-1 leading-relaxed">
+                  <p className="text-xs text-[#40526e] line-clamp-2 mt-1 leading-relaxed">
                     {tool.desc}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-3 pt-2.5 border-t border-[#e6e3dd] flex items-center justify-between text-xs font-medium text-[#5c5955] group-hover:text-[#242322] transition-colors">
+              <div className="mt-3 pt-2.5 border-t border-[#dfe6f1] flex items-center justify-between text-xs font-medium text-[#566780] group-hover:text-[#142440] transition-colors">
                 <span>Launch Tool</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </div>

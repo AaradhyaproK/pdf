@@ -1,3 +1,4 @@
+import { FaqSection } from '@/components/FaqSection';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllPostSummaries } from '@/lib/blog';
@@ -9,8 +10,8 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.filezenith.com'
 const blogOgImage = `${siteUrl}/api/og?title=${encodeURIComponent('PDF, JPG & Office Format Guides')}&category=${encodeURIComponent('Documentation')}&desc=${encodeURIComponent('Practical browser guides for JPG to PDF, Word to Apple Pages, and print sheets')}&badge=${encodeURIComponent('Practical Guides')}`;
 
 export const metadata: Metadata = {
-  title: 'JPG to PDF, Apple Pages & Print Guides',
-  description: 'Practical guides on converting JPG to PDF free online, opening Word .docx in Apple Pages, and preparing standard passport print sheets.',
+  title: 'PDF Printing, JPG to PDF & Apple Pages Guides',
+  description: 'Learn how to print mixed PDF page sizes, combine photos into a PDF, open Word documents in Apple Pages and print passport photos at home.',
   keywords: [
     'jpg to pdf free online guide',
     'word to apple pages converter',
@@ -21,8 +22,8 @@ export const metadata: Metadata = {
     canonical: `${siteUrl}/blog`,
   },
   openGraph: {
-    title: 'JPG to PDF, Apple Pages & Print Guides',
-    description: 'Practical guides on converting JPG to PDF free online, opening Word .docx in Apple Pages, and preparing standard passport print sheets.',
+    title: 'PDF Printing, JPG to PDF & Apple Pages Guides',
+    description: 'Learn how to print mixed PDF page sizes, combine photos into a PDF, open Word documents in Apple Pages and print passport photos at home.',
     url: `${siteUrl}/blog`,
     siteName: 'FileZenith',
     type: 'website',
@@ -37,13 +38,36 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'JPG to PDF, Apple Pages & Print Guides',
-    description: 'Practical guides on converting JPG to PDF free online, opening Word .docx in Apple Pages, and preparing standard passport print sheets.',
+    title: 'PDF Printing, JPG to PDF & Apple Pages Guides',
+    description: 'Learn how to print mixed PDF page sizes, combine photos into a PDF, open Word documents in Apple Pages and print passport photos at home.',
     images: [blogOgImage],
   },
 };
 
 export const dynamic = 'force-static';
+
+const questions = [
+  {
+    question: "Which guide explains how to print a PDF with different paper sizes?",
+    answer: "The mixed-size printing guide covers printers with one tray or two. It also shows how to put separately printed A3 and A4 sheets back in their original order.",
+    related: { href: "/blog/print-mixed-page-sizes-pdf", label: "Read the mixed-size PDF guide" },
+  },
+  {
+    question: "Where can I learn how to turn phone photos into a readable PDF?",
+    answer: "The JPG to PDF guide covers photo order, margins, scan filters and file size. Use it when your pages look blurry or the finished PDF is too large.",
+    related: { href: "/blog/jpg-to-pdf-guide", label: "Read the photo-to-PDF guide" },
+  },
+  {
+    question: "Which guide should I use for an Apple Pages attachment?",
+    answer: "The Word and Pages guide explains both directions. Start with the section for the file you received and check the exported document before sharing it.",
+    related: { href: "/blog/word-to-apple-pages-guide", label: "Read the Apple Pages guide" },
+  },
+  {
+    question: "How do I check photo measurements before printing an ID sheet?",
+    answer: "Use the photo sizing guide to distinguish pixels from physical measurements, then check a proof print with a ruler. Follow the issuing authority’s current instructions for your application.",
+    related: { href: "/blog/passport-size-photo-maker-guide", label: "Read the photo print guide" },
+  },
+];
 
 export default function BlogIndexPage() {
   const posts = getAllPostSummaries();
@@ -68,11 +92,9 @@ export default function BlogIndexPage() {
       url: `${siteUrl}/blog/${post.slug}`,
       datePublished: post.date,
       dateModified: post.date,
-      author: {
-        '@type': 'Organization',
-        name: 'FileZenith Editorial Team',
-        url: siteUrl,
-      },
+      author: post.editorial
+        ? { '@type': 'Organization', name: 'FileZenith', url: siteUrl }
+        : { '@type': 'Person', name: 'Aaradhya Pathak', url: siteUrl + '/about' },
     })),
   };
 
@@ -128,11 +150,11 @@ export default function BlogIndexPage() {
 
           <span className="fz-eyebrow block">Practical Guides</span>
           <h1 className="fz-display text-3xl sm:text-5xl lg:text-6xl text-[#242322] leading-[1.08]">
-            JPG to PDF, Apple Pages &amp; File Size Guides
+            PDF Printing, JPG to PDF &amp; Apple Pages Guides
           </h1>
 
           <p className="text-sm sm:text-base lg:text-lg text-[#374151] max-w-2xl mx-auto leading-relaxed">
-            Clear technical workflows covering JPG to PDF size optimization, opening Word documents in Apple Pages, and passport photo print geometry.
+            Step-by-step guides to printing mixed paper sizes, converting photos to PDF, opening Word files in Apple Pages and printing passport photos.
           </p>
 
           <div className="pt-1 flex flex-wrap items-center justify-center gap-2.5 text-xs font-medium text-[#4b5563]">
@@ -239,6 +261,7 @@ export default function BlogIndexPage() {
           </div>
         </div>
       </div>
+      <FaqSection items={questions} className="fz-wrap mt-10" />
     </main>
   );
 }

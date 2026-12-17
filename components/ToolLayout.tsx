@@ -163,7 +163,7 @@ export function ToolLayout({
   const sidebarGuides = normSlug.startsWith('/pdf')
     ? [
         { title: 'JPG to PDF Online Free: Clean A4 Photo Guide', href: '/blog/jpg-to-pdf-guide' },
-        { title: 'Word to Apple Pages: Clean .docx to RTF Workflow', href: '/blog/word-to-apple-pages-guide' },
+        { title: 'Print mixed PDF sizes with one tray or two', href: '/blog/print-mixed-page-sizes-pdf' },
         { title: 'Passport Photo Maker & 4x6 Print Grid Specs', href: '/blog/passport-size-photo-maker-guide' },
       ]
     : normSlug.startsWith('/image') || normSlug.startsWith('/tools')
@@ -179,28 +179,25 @@ export function ToolLayout({
       ];
 
   return (
-    <main className="min-h-screen w-full bg-[#faf9f7] pt-5 sm:pt-8 pb-32 sm:pb-20 px-3 sm:px-6 lg:px-8 text-[#242322]">
-      <div className="max-w-7xl mx-auto space-y-5 sm:space-y-6">
-        {/* Header Leaderboard Ad Slot (CLS = 0) - suppressed on noindex tools */}
-        {!isNoindexTool && <LazyAdSlot slotType="header-leaderboard" />}
-
+    <main className="min-h-screen w-full bg-[#f7f9fd] pt-5 sm:pt-8 pb-32 sm:pb-20 px-3 sm:px-6 lg:px-8 text-[#142440]">
+      <div className="max-w-[1200px] mx-auto space-y-5 sm:space-y-6">
         {/* Main Grid: Workspace & Sticky Sidebar */}
         <div className={`grid grid-cols-1 ${hideSidebar ? 'w-full' : 'lg:grid-cols-12'} gap-6 items-start`}>
           {/* Main Content Workspace */}
           <div className={`${hideSidebar ? 'w-full' : 'lg:col-span-8'} space-y-5 sm:space-y-6 min-w-0`}>
             {/* Visible Breadcrumb Navigation */}
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#6b7280]">
-              <Link prefetch={false} href="/" className="hover:text-[#242322] transition-colors">
+              <Link prefetch={false} href="/" className="hover:text-[#142440] transition-colors">
                 Home
               </Link>
               <ChevronRight className="w-3.5 h-3.5 text-[#6b7280]" aria-hidden="true" />
-              <Link prefetch={false} href={hubLink.href} className="hover:text-[#242322] transition-colors">
+              <Link prefetch={false} href={hubLink.href} className="hover:text-[#142440] transition-colors">
                 {hubLink.label}
               </Link>
               {title && (
                 <>
                   <ChevronRight className="w-3.5 h-3.5 text-[#6b7280]" aria-hidden="true" />
-                  <span className="text-[#242322] font-semibold truncate max-w-[260px] sm:max-w-md">{title}</span>
+                  <span className="text-[#142440] font-semibold truncate max-w-[260px] sm:max-w-md">{title}</span>
                 </>
               )}
             </nav>
@@ -208,7 +205,7 @@ export function ToolLayout({
             {/* Tool Header Title & Subtitle Container */}
             {title && !hideTitle && (
               <div className="space-y-2">
-                <h1 className="fz-display text-2xl sm:text-4xl lg:text-5xl text-[#242322] leading-[1.1]">
+                <h1 className="fz-display text-[28px] sm:text-4xl lg:text-[42px] text-[#142440] leading-[1.1]">
                   {title}
                 </h1>
 
@@ -221,13 +218,13 @@ export function ToolLayout({
             )}
 
             {/* Honest Processing Mode & Trust Reassurance Near Tool Controls */}
-            <div className="px-4 py-3 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] text-xs text-[#474542] space-y-2">
+            <div className="px-4 py-3 rounded-[12px] bg-blue-50/80 border border-blue-100 text-xs text-[#40526e] space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
                   <ShieldCheck className="w-4 h-4 text-[#10b981] shrink-0" aria-hidden="true" />
-                  <span className="font-semibold text-[#242322]">{profile.shortNotice}</span>
+                  <span className="font-semibold text-[#142440]">{profile.shortNotice}</span>
                 </div>
-                <div className="flex items-center gap-3 text-xs font-medium text-[#242322] shrink-0">
+                <div className="flex items-center gap-3 text-xs font-medium text-[#142440] shrink-0">
                   <Link prefetch={false} href="/privacy" className="hover:underline">Privacy</Link>
                   <Link prefetch={false} href="/security" className="hover:underline">Security</Link>
                   <Link prefetch={false} href="/data-processing" className="hover:underline">Data Processing</Link>
@@ -238,7 +235,7 @@ export function ToolLayout({
                 normSlug === '/image/passport-maker' ||
                 normSlug === '/image/visa-photo-maker' ||
                 normSlug.startsWith('/tools/')) && (
-                <p className="text-xs font-medium text-[#242322] bg-white border border-[#e6e3dd] rounded-[8px] px-3 py-2">
+                <p className="text-xs font-medium text-[#142440] bg-white border border-[#dfe6f1] rounded-[8px] px-3 py-2">
                   File requirements can change. Confirm the latest dimensions, format and size limits on the official application portal before uploading.
                 </p>
               )}
@@ -248,50 +245,50 @@ export function ToolLayout({
             {noCardWrapper ? (
               children
             ) : (
-              <div className="bg-white p-4 sm:p-8 rounded-[14px] border border-[#e6e3dd] shadow-[0_1px_2px_rgba(36,35,34,0.04)]">
+              <div className="bg-white p-3 sm:p-6 rounded-[20px] border border-[#dfe6f1] shadow-[0_5px_20px_rgba(25,57,114,0.04)]">
                 {children}
               </div>
             )}
 
             {/* Post-Download In-Feed Ad Slot */}
             {!isNoindexTool && (
-              <div className="pt-12 border-t border-[#e6e3dd]">
+              <div className="pt-12 border-t border-[#dfe6f1]">
                 <LazyAdSlot slotType="post-download" />
               </div>
             )}
 
             {/* When hideSidebar is true, render the sidebar guides, privacy & PWA cards below */}
             {hideSidebar && (
-              <div className="pt-6 border-t border-[#e6e3dd] space-y-5">
+              <div className="pt-6 border-t border-[#dfe6f1] space-y-5">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-xs sm:text-sm font-mono font-semibold uppercase tracking-wider text-[#242322] flex items-center gap-2">
-                    <BookOpen className="w-4 h-4 text-[#242322]" aria-hidden="true" />
+                  <h2 className="text-xs sm:text-sm font-semibold tracking-tight text-[#142440] flex items-center gap-2">
+                    <BookOpen className="w-4 h-4 text-[#142440]" aria-hidden="true" />
                     Helpful Guides, Privacy &amp; Quick Links
                   </h2>
-                  <span className="text-xs text-[#5c5955] font-medium">Related Resources</span>
+                  <span className="text-xs text-[#566780] font-medium">Related Resources</span>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
                   {/* 1. Privacy Card */}
-                  <div className="bg-[#f5f4f1] p-6 rounded-[14px] border border-[#e6e3dd] space-y-3 flex flex-col justify-between">
+                  <div className="bg-[#eff4fb] p-6 rounded-[14px] border border-[#dfe6f1] space-y-3 flex flex-col justify-between">
                     <div className="space-y-3">
                       <div className="flex items-center gap-2.5">
-                        <div className="p-2 rounded-[8px] bg-white text-[#242322] border border-[#e6e3dd]">
+                        <div className="p-2 rounded-[8px] bg-white text-[#142440] border border-[#dfe6f1]">
                           <ShieldCheck className="w-4 h-4 text-[#15803d]" aria-hidden="true" />
                         </div>
                         <div>
-                          <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#242322]">
+                          <h3 className="text-xs font-semibold tracking-tight text-[#142440]">
                             {privacyCard.title}
                           </h3>
-                          <p className="text-[11px] text-[#5c5955] font-medium">{privacyCard.subtitle}</p>
+                          <p className="text-[11px] text-[#566780] font-medium">{privacyCard.subtitle}</p>
                         </div>
                       </div>
-                      <p className="text-xs text-[#474542] leading-relaxed">
+                      <p className="text-xs text-[#40526e] leading-relaxed">
                         {privacyCard.desc}
                       </p>
                     </div>
-                    <div className="pt-2 flex flex-wrap gap-1.5 text-[11px] font-medium text-[#242322]">
+                    <div className="pt-2 flex flex-wrap gap-1.5 text-[11px] font-medium text-[#142440]">
                       {privacyCard.badges.map((b, bIdx) => (
-                        <span key={bIdx} className="px-2.5 py-0.5 rounded-full bg-white border border-[#e6e3dd]">
+                        <span key={bIdx} className="px-2.5 py-0.5 rounded-full bg-white border border-[#dfe6f1]">
                           {b}
                         </span>
                       ))}
@@ -299,16 +296,16 @@ export function ToolLayout({
                   </div>
 
                   {/* 2. Helpful Step-by-Step Guides Card */}
-                  <div className="bg-white p-6 rounded-[14px] border border-[#e6e3dd] space-y-3 flex flex-col justify-between">
+                  <div className="bg-white p-6 rounded-[14px] border border-[#dfe6f1] space-y-3 flex flex-col justify-between">
                     <div className="space-y-3">
-                      <div className="flex items-center justify-between border-b border-[#e6e3dd] pb-2.5">
+                      <div className="flex items-center justify-between border-b border-[#dfe6f1] pb-2.5">
                         <div className="flex items-center gap-2">
-                          <BookOpen className="w-4 h-4 text-[#242322]" aria-hidden="true" />
-                          <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#242322]">
+                          <BookOpen className="w-4 h-4 text-[#142440]" aria-hidden="true" />
+                          <h3 className="text-xs font-semibold tracking-tight text-[#142440]">
                             Helpful Guides
                           </h3>
                         </div>
-                        <Link prefetch={false} href="/blog" className="text-xs font-semibold text-[#242322] hover:underline">
+                        <Link prefetch={false} href="/blog" className="text-xs font-semibold text-[#142440] hover:underline">
                           View All →
                         </Link>
                       </div>
@@ -316,10 +313,10 @@ export function ToolLayout({
                         {sidebarGuides.map((guide, gIdx) => (
                           <li key={gIdx}>
                             <Link prefetch={false} href={guide.href}
-                              className="p-2.5 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] flex items-center justify-between border border-[#e6e3dd] hover:border-[#242322] transition-colors group"
+                              className="p-2.5 rounded-[8px] bg-[#f7f9fd] hover:bg-[#eff4fb] flex items-center justify-between border border-[#dfe6f1] hover:border-[#142440] transition-colors group"
                             >
-                              <span className="font-medium text-[#242322] truncate mr-2">{guide.title}</span>
-                              <ArrowRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#242322] shrink-0" aria-hidden="true" />
+                              <span className="font-medium text-[#142440] truncate mr-2">{guide.title}</span>
+                              <ArrowRight className="w-3.5 h-3.5 text-[#566780] group-hover:text-[#142440] shrink-0" aria-hidden="true" />
                             </Link>
                           </li>
                         ))}
@@ -328,22 +325,22 @@ export function ToolLayout({
                   </div>
 
                   {/* 3. Data Handling & Architecture Card */}
-                  <div className="bg-[#f5f4f1] text-[#242322] p-6 rounded-[14px] space-y-3 border border-[#e6e3dd] flex flex-col justify-between">
+                  <div className="bg-[#eff4fb] text-[#142440] p-6 rounded-[14px] space-y-3 border border-[#dfe6f1] flex flex-col justify-between">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <div className="p-1.5 rounded-[8px] bg-white border border-[#e6e3dd] text-[#242322]">
+                          <div className="p-1.5 rounded-[8px] bg-white border border-[#dfe6f1] text-[#142440]">
                             <ShieldCheck className="w-4 h-4" aria-hidden="true" />
                           </div>
-                          <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#242322]">
+                          <h3 className="text-xs font-semibold tracking-tight text-[#142440]">
                             Security &amp; Local Policy
                           </h3>
                         </div>
-                        <span className="text-[11px] bg-white text-[#242322] px-2.5 py-0.5 rounded-full font-medium border border-[#e6e3dd]">
+                        <span className="text-[11px] bg-white text-[#142440] px-2.5 py-0.5 rounded-full font-medium border border-[#dfe6f1]">
                           Browser Policy
                         </span>
                       </div>
-                      <p className="text-xs text-[#474542] leading-relaxed">
+                      <p className="text-xs text-[#40526e] leading-relaxed">
                         Review browser-memory file scope, external CDN model weights, and telemetry rules.
                       </p>
                     </div>
@@ -366,13 +363,13 @@ export function ToolLayout({
           {!hideSidebar && (
             <div className="lg:col-span-4 space-y-5 lg:sticky lg:top-20">
             {/* 1. Client-Side Privacy Guarantee Card */}
-            <div className="bg-[#f5f4f1] p-5 rounded-[14px] border border-[#e6e3dd] space-y-3">
+            <div className="bg-[#eff4fb] p-5 rounded-[14px] border border-[#dfe6f1] space-y-3">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-[8px] bg-white text-[#15803d] border border-[#e6e3dd]">
+                <div className="p-2 rounded-[8px] bg-white text-[#15803d] border border-[#dfe6f1]">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#242322]">
+                  <h2 className="text-xs font-semibold tracking-tight text-[#142440]">
                     {privacyCard.title}
                   </h2>
                   <p className="text-[11px] text-[#4b5563] font-medium">{privacyCard.subtitle}</p>
@@ -381,9 +378,9 @@ export function ToolLayout({
               <p className="text-xs text-[#374151] leading-relaxed">
                 {privacyCard.desc}
               </p>
-              <div className="pt-1 flex flex-wrap gap-1.5 text-[11px] font-medium text-[#242322]">
+              <div className="pt-1 flex flex-wrap gap-1.5 text-[11px] font-medium text-[#142440]">
                 {privacyCard.badges.map((b, bIdx) => (
-                  <span key={bIdx} className="px-2.5 py-0.5 rounded-full bg-white border border-[#e6e3dd]">
+                  <span key={bIdx} className="px-2.5 py-0.5 rounded-full bg-white border border-[#dfe6f1]">
                     {b}
                   </span>
                 ))}
@@ -391,15 +388,15 @@ export function ToolLayout({
             </div>
 
             {/* 2. Helpful Step-by-Step Guides Card */}
-            <div className="bg-white p-5 rounded-[14px] border border-[#e6e3dd] space-y-3">
-              <div className="flex items-center justify-between border-b border-[#e6e3dd] pb-2.5">
+            <div className="bg-white p-5 rounded-[14px] border border-[#dfe6f1] space-y-3">
+              <div className="flex items-center justify-between border-b border-[#dfe6f1] pb-2.5">
                 <div className="flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-[#242322]" aria-hidden="true" />
-                  <h2 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#242322]">
+                  <BookOpen className="w-4 h-4 text-[#142440]" aria-hidden="true" />
+                  <h2 className="text-xs font-semibold tracking-tight text-[#142440]">
                     Helpful Guides
                   </h2>
                 </div>
-                <Link prefetch={false} href="/blog" className="text-xs font-semibold text-[#242322] hover:underline">
+                <Link prefetch={false} href="/blog" className="text-xs font-semibold text-[#142440] hover:underline">
                   View All →
                 </Link>
               </div>
@@ -407,10 +404,10 @@ export function ToolLayout({
                 {sidebarGuides.map((guide, gIdx) => (
                   <li key={gIdx}>
                     <Link prefetch={false} href={guide.href}
-                      className="p-2.5 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] flex items-center justify-between border border-[#e6e3dd] hover:border-[#242322] transition-colors group"
+                      className="p-2.5 rounded-[8px] bg-[#f7f9fd] hover:bg-[#eff4fb] flex items-center justify-between border border-[#dfe6f1] hover:border-[#142440] transition-colors group"
                     >
-                      <span className="font-medium text-[#242322]">{guide.title}</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#242322] shrink-0" aria-hidden="true" />
+                      <span className="font-medium text-[#142440]">{guide.title}</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#566780] group-hover:text-[#142440] shrink-0" aria-hidden="true" />
                     </Link>
                   </li>
                 ))}
@@ -418,15 +415,15 @@ export function ToolLayout({
             </div>
 
             {/* 3. Popular Studio Tools Card (Context-Aware) */}
-            <div className="bg-white p-5 rounded-[14px] border border-[#e6e3dd] space-y-3">
-              <div className="flex items-center justify-between border-b border-[#e6e3dd] pb-2.5">
+            <div className="bg-white p-5 rounded-[14px] border border-[#dfe6f1] space-y-3">
+              <div className="flex items-center justify-between border-b border-[#dfe6f1] pb-2.5">
                 <div className="flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-[#242322]" aria-hidden="true" />
-                  <h2 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#242322]">
+                  <Layers className="w-4 h-4 text-[#142440]" aria-hidden="true" />
+                  <h2 className="text-xs font-semibold tracking-tight text-[#142440]">
                     Popular Workflow Tools
                   </h2>
                 </div>
-                <Link prefetch={false} href={hubLink.href} className="text-xs font-semibold text-[#242322] hover:underline">
+                <Link prefetch={false} href={hubLink.href} className="text-xs font-semibold text-[#142440] hover:underline">
                   Explore Hub →
                 </Link>
               </div>
@@ -434,20 +431,20 @@ export function ToolLayout({
                 {sidebarTools.map((tool) => (
                   <li key={tool.href}>
                     <Link prefetch={false} href={tool.href}
-                      className="p-2.5 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] flex items-center justify-between border border-[#e6e3dd] hover:border-[#242322] transition-colors group"
+                      className="p-2.5 rounded-[8px] bg-[#f7f9fd] hover:bg-[#eff4fb] flex items-center justify-between border border-[#dfe6f1] hover:border-[#142440] transition-colors group"
                     >
                       <div className="min-w-0 pr-2">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-semibold text-[#242322] truncate">{tool.name}</span>
+                          <span className="font-semibold text-[#142440] truncate">{tool.name}</span>
                           {tool.badge && (
-                            <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white text-[#242322] border border-[#e6e3dd] shrink-0">
+                            <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white text-[#142440] border border-[#dfe6f1] shrink-0">
                               {tool.badge}
                             </span>
                           )}
                         </div>
-                        <p className="text-[11px] text-[#5c5955] truncate mt-0.5">{tool.desc}</p>
+                        <p className="text-[11px] text-[#566780] truncate mt-0.5">{tool.desc}</p>
                       </div>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#242322] shrink-0" aria-hidden="true" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#566780] group-hover:text-[#142440] shrink-0" aria-hidden="true" />
                     </Link>
                   </li>
                 ))}
@@ -455,49 +452,49 @@ export function ToolLayout({
             </div>
 
             {/* 4. How Processing Works Card */}
-            <div className="bg-[#f5f4f1] p-5 rounded-[14px] border border-[#e6e3dd] space-y-3.5">
-              <div className="flex items-center gap-2 border-b border-[#e6e3dd] pb-2.5">
-                <Cpu className="w-4 h-4 text-[#242322]" aria-hidden="true" />
-                <h2 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#242322]">
+            <div className="bg-[#eff4fb] p-5 rounded-[14px] border border-[#dfe6f1] space-y-3.5">
+              <div className="flex items-center gap-2 border-b border-[#dfe6f1] pb-2.5">
+                <Cpu className="w-4 h-4 text-[#142440]" aria-hidden="true" />
+                <h2 className="text-xs font-semibold tracking-tight text-[#142440]">
                   How Processing Works
                 </h2>
               </div>
               <div className="space-y-2.5 text-xs">
                 <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-[#242322] text-white font-semibold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[#205ded] text-white font-semibold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                     1
                   </span>
                   <div>
-                    <p className="font-semibold text-[#242322] text-xs">Browser Memory Input</p>
-                    <p className="text-[11px] text-[#474542] leading-relaxed">
+                    <p className="font-semibold text-[#142440] text-xs">Browser Memory Input</p>
+                    <p className="text-[11px] text-[#40526e] leading-relaxed">
                       Files load into your browser memory locally where supported without uploading documents to FileZenith storage servers.
                     </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-[#242322] text-white font-semibold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[#205ded] text-white font-semibold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                     2
                   </span>
                   <div>
-                    <p className="font-semibold text-[#242322] text-xs">Client-Side Conversion</p>
-                    <p className="text-[11px] text-[#474542] leading-relaxed">
+                    <p className="font-semibold text-[#142440] text-xs">Client-Side Conversion</p>
+                    <p className="text-[11px] text-[#40526e] leading-relaxed">
                       PDF, image, and utility routines run using JavaScript, Canvas, or WASM engines in your tab.
                     </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-[#242322] text-white font-semibold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[#205ded] text-white font-semibold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                     3
                   </span>
                   <div>
-                    <p className="font-semibold text-[#242322] text-xs">Direct Download</p>
-                    <p className="text-[11px] text-[#474542] leading-relaxed">
+                    <p className="font-semibold text-[#142440] text-xs">Direct Download</p>
+                    <p className="text-[11px] text-[#40526e] leading-relaxed">
                       Export files straight to your device; active memory clears when you reset or close the tab.
                     </p>
                   </div>
                 </div>
               </div>
-              <div className="pt-2 border-t border-[#e6e3dd] flex items-center justify-between text-xs font-medium text-[#242322]">
+              <div className="pt-2 border-t border-[#dfe6f1] flex items-center justify-between text-xs font-medium text-[#142440]">
                 <span className="flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" aria-hidden="true" /> No File Storage
                 </span>
@@ -508,21 +505,21 @@ export function ToolLayout({
             </div>
 
             {/* 5. Privacy & Execution Docs Card */}
-            <div className="bg-white text-[#242322] p-5 rounded-[14px] space-y-3 border border-[#e6e3dd]">
+            <div className="bg-white text-[#142440] p-5 rounded-[14px] space-y-3 border border-[#dfe6f1]">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="p-1.5 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322]">
+                  <div className="p-1.5 rounded-[8px] bg-[#eff4fb] border border-[#dfe6f1] text-[#142440]">
                     <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                   </div>
-                  <h2 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#242322]">
+                  <h2 className="text-xs font-semibold tracking-tight text-[#142440]">
                     Local Execution Docs
                   </h2>
                 </div>
-                <span className="text-[11px] bg-[#f5f4f1] text-[#242322] px-2 py-0.5 rounded-full font-medium border border-[#e6e3dd]">
+                <span className="text-[11px] bg-[#eff4fb] text-[#142440] px-2 py-0.5 rounded-full font-medium border border-[#dfe6f1]">
                   v2.0 Spec
                 </span>
               </div>
-              <p className="text-xs text-[#474542] leading-relaxed">
+              <p className="text-xs text-[#40526e] leading-relaxed">
                 Read our transparent tool-by-tool breakdown of browser RAM execution vs optional network fetches.
               </p>
               <div className="flex gap-2">
@@ -540,6 +537,7 @@ export function ToolLayout({
           </div>
           )}
         </div>
+        {!isNoindexTool && <LazyAdSlot slotType="header-leaderboard" />}
       </div>
     </main>
   );

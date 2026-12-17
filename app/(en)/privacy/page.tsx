@@ -1,3 +1,4 @@
+import { FaqSection } from '@/components/FaqSection';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
@@ -45,6 +46,25 @@ export const metadata: Metadata = {
     ],
   },
 };
+
+const questions = [
+  {
+    question: "Where can I change my advertising and analytics preferences?",
+    answer: "Open Cookie Settings in the footer. Review the available categories, make your choices and save them. Repeat this in each browser or browser profile you use.",
+  },
+  {
+    question: "What does FileZenith save when I bookmark a tool?",
+    answer: "The Saved list stores tool identifiers in this browser. It does not include your documents or results. Clearing site data can remove the list. When storage is blocked, the list may last only for the current visit.",
+  },
+  {
+    question: "Does clearing FileZenith site data remove my downloaded documents?",
+    answer: "No. Site data and downloaded files are managed separately by your browser and operating system. Use your file manager to find or delete saved copies.",
+  },
+  {
+    question: "How do I ask a question about information sent through the contact form?",
+    answer: "Email privacy@filezenith.com with enough detail to identify the message, such as its approximate date and the address you used. Avoid including sensitive attachments.",
+  },
+];
 
 export default function PrivacyPolicyPage() {
   return (
@@ -177,7 +197,7 @@ export default function PrivacyPolicyPage() {
           <li>
             <strong className="text-[#242322]">Local Storage (Your Device Only):</strong> We use your browser&apos;s{' '}
             <code className="text-[11px] bg-[#f5f4f1] border border-[#e6e3dd] px-1.5 py-0.5 rounded-[4px] text-[#242322]">localStorage</code> to store
-            purely functional preferences on your own device. This includes your consent choice, a
+            purely functional preferences on your own device. This includes your saved tool identifiers, your consent choice, a
             locally generated anonymous visitor identifier, a local counter of pageviews and ad
             impressions, and a local log of which tools you have used. This data never leaves your
             browser, is not linked to any account, and is erased when you clear your browser
@@ -459,6 +479,7 @@ export default function PrivacyPolicyPage() {
         </p>
       </section>
       </section>
+      <FaqSection items={questions} />
     </main>
   );
 }

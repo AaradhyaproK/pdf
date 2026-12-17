@@ -98,8 +98,10 @@ const posts = mdxFiles
     return {
       slug,
       title: data.title || 'Untitled Post',
+      ...(data.editorial === true ? { editorial: true } : {}),
       ...(data.metaTitle ? { metaTitle: String(data.metaTitle) } : {}),
       description: data.description || '',
+      ...(data.updated ? { updated: new Date(data.updated).toISOString().split('T')[0] } : {}),
       date: data.date ? new Date(data.date).toISOString().split('T')[0] : '2026-12-08',
       tags: Array.isArray(data.tags) ? data.tags : [],
       readingTime: stats.text,

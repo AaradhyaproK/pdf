@@ -1,0 +1,80 @@
+---
+title: "How to Print a PDF with Mixed Page Sizes on One Tray or Two"
+metaTitle: "Print Mixed PDF Sizes – A3/A4 or Letter/Legal"
+description: "Print A3 and A4 or Letter and Legal pages in order. Choose paper automatically in Acrobat, separate sheets for one tray or fit a copy to one size."
+date: "2026-12-17"
+editorial: true
+tags: ["PDF printing", "Paper size", "A4", "Letter and Legal"]
+tool: "/pdf/split-by-paper-size"
+image: "/blog/mixed-paper-sizes.svg"
+---
+
+A report has eight pages. Page 3 is a wide drawing and page 8 is a tall one. Both need A3 paper. Printing the whole file on A4 would shrink the drawings, and sorting by orientation alone would miss the second one.
+
+**Check the paper sizes first.** Open the [PDF page size checker](/pdf/page-size-checker) and choose **Try an 8-page sample PDF** to follow along. The sample includes A4, A3, Letter and Legal sheets. You can switch between checking, splitting and resizing without reopening the file.
+
+## Decide what has to stay the same
+
+| What matters | What to do |
+| --- | --- |
+| Keep the scale and page order, with the right stock in separate trays | Let Acrobat select the tray for each page. |
+| Keep the scale, with one tray or a separate large-format printer | Print each paper group separately and use the page list to reassemble the stack. |
+| Make a reading copy on one paper size | Fit all pages to the available sheet and review the smallest text. |
+
+A viewer often zooms each page to the same window width. Look at the measured dimensions to tell a wide A4 page from an A3 drawing. A rotated A4 page still measures 210 by 297 mm when you compare the shorter and longer sides.
+
+## Print mixed sizes from two trays in Acrobat
+
+For a Letter and Legal document, load the first tray with Letter and the second with Legal. Check that the printer settings identify the correct stock in each tray. A printer with A4 and A3 support works on the same principle.
+
+1. Open the PDF in desktop Acrobat and open the print dialog.
+2. Select **Size** under page sizing. Enable **Choose paper source by PDF page size**.
+3. Choose **Actual size** if a measured line must keep its length. Check the preview for clipped edges.
+4. Print one page of each size first. Confirm that the printer picked the correct trays before sending the whole document.
+
+[Adobe’s instructions for mixed-size printing](https://helpx.adobe.com/acrobat/desktop/print-documents/set-up-and-print-pdfs/mixed-sizes.html) show the setting on Windows and macOS. If the printer keeps pulling from the same tray, check for a fixed paper source in the printer driver or use separate print runs.
+
+## Print one paper size at a time
+
+Open [Split PDF by Paper Size](/pdf/split-by-paper-size). Leave the orientation checkbox clear. Choose **Download all as ZIP** and extract the files. You can also select the page ranges in the original document and print them directly.
+
+| Load this paper | Pages in the sample | Sheets, single-sided |
+| --- | --- | --- |
+| A4 | 1, 2, 4 | 3 |
+| A3 | 3, 8 | 2 |
+| Letter | 5, 7 | 2 |
+| Legal | 6 | 1 |
+
+Print each group single-sided. The ZIP contains a file called **print-order.csv**. Read its rows from top to bottom. For original page 4, take the third sheet from the A4 stack. For page 6, insert the only Legal sheet between the two Letter sheets. Check the numbers on the sample before using the same method with an unnumbered document. Each sample sheet has a 100 mm line near the bottom. Measure between the two end marks to check whether your printer changed the scale.
+
+If your printer only takes A4, send just the A3 file to a print shop. Keep the CSV to see where the returned sheets belong.
+
+## Fit everything on A4 or Letter
+
+For a reading copy, [resize the PDF pages](/pdf/resize-pages). Choose the paper in the printer. Match the orientation of each page so wide tables have room. To make every page the same width and height for binding, select **All portrait** instead.
+
+A portrait Legal sheet is 14 inches tall. Fitting it onto 11-inch Letter paper at zero margin scales it to about 78.6%. A 10-point label becomes roughly 7.9 points. Print a test page before committing to a large run.
+
+If the printer leaves an unprintable strip at the edge, try a 5 mm margin and check the preview again. Print the resized copy at actual size to avoid shrinking it twice. Keep the original for signed documents, interactive fields and any drawing that must stay to scale.
+
+## Frequently Asked Questions
+
+### What should I check before sending a mixed-size PDF to a print shop?
+
+Use the [page size checker](/pdf/page-size-checker) and send the sheet counts with your instructions. Identify pages that must print at actual size. Include a known measurement if a drawing needs to be checked against a ruler.
+
+### How do I keep a drawing at its original scale when my printer only takes A4?
+
+Separate the larger drawing with [Split PDF by Paper Size](/pdf/split-by-paper-size) and print that group on matching paper at actual size elsewhere. Fitting an A3 drawing to A4 changes its scale.
+
+### Can I use the print-order CSV for double-sided printing?
+
+The report tracks individual PDF pages. A duplex sheet has two sides, and splitting groups can change which pages share a sheet. For manual reassembly, print single-sided or plan the front and back of every sheet first.
+
+### Why does an A4 page still lose text near the edge?
+
+Many printers leave an area near the paper edge unprinted. Try a small margin on a [resized copy](/pdf/resize-pages) and print a test sheet. For scale-sensitive work, use a larger sheet or a printer that can cover the required area.
+
+### What if my printer keeps pulling Letter paper for Legal pages?
+
+Check which size is registered for each tray in the printer settings. Print one page of each size as a test. If the wrong tray still feeds, print the two size groups as separate jobs and choose the tray for each one.

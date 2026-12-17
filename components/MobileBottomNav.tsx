@@ -89,28 +89,28 @@ export function MobileBottomNav() {
             prefetch={false}
             href="/"
             className={`relative flex flex-col items-center justify-center py-2 px-1 rounded-full transition-all duration-200 active:scale-90 ${
-              activeTab === 'home' ? 'text-[#242322] font-semibold' : 'text-[#5c5955] hover:text-[#242322]'
+              activeTab === 'home' ? 'text-blue-700 font-semibold' : 'text-[#566780] hover:text-blue-700'
             }`}
           >
             {activeTab === 'home' && (
-              <div className="absolute inset-0 rounded-full bg-[#f5f4f1] border border-[#e6e3dd]" />
+              <div className="absolute inset-0 rounded-full bg-blue-50 border border-blue-100" />
             )}
             <Home className="w-4.5 h-4.5 z-10" />
-            <span className="text-[9px] mt-0.5 z-10 tracking-tight font-medium">Home</span>
+            <span className="text-[10px] mt-0.5 z-10 tracking-tight font-medium">Home</span>
           </Link>
 
           {/* 2. PDF Studio Sheet Trigger */}
           <button
             onClick={() => toggleDrawer('pdf')}
             className={`relative flex flex-col items-center justify-center py-2 px-1 rounded-full transition-all duration-200 active:scale-90 ${
-              activeTab === 'pdf' ? 'text-[#242322] font-semibold' : 'text-[#5c5955] hover:text-[#242322]'
+              activeTab === 'pdf' ? 'text-blue-700 font-semibold' : 'text-[#566780] hover:text-blue-700'
             }`}
           >
             {activeTab === 'pdf' && (
-              <div className="absolute inset-0 rounded-full bg-[#f5f4f1] border border-[#e6e3dd]" />
+              <div className="absolute inset-0 rounded-full bg-blue-50 border border-blue-100" />
             )}
             <FileText className="w-4.5 h-4.5 z-10" />
-            <span className="text-[9px] mt-0.5 z-10 tracking-tight font-medium">PDF</span>
+            <span className="text-[10px] mt-0.5 z-10 tracking-tight font-medium">PDF</span>
           </button>
 
           {/* 3. Create PDF (Monochrome Center CTA) */}
@@ -119,38 +119,38 @@ export function MobileBottomNav() {
             href="/image/pics-to-pdf"
             className="relative flex flex-col items-center justify-center -mt-4 active:scale-95 transition-transform duration-150 group"
           >
-            <div className="w-11 h-11 rounded-full bg-[#242322] text-white flex items-center justify-center shadow-[0_4px_12px_rgba(36,35,34,0.2)]">
+            <div className="w-11 h-11 rounded-full bg-[#205ded] text-white flex items-center justify-center shadow-[0_4px_12px_rgba(36,35,34,0.2)]">
               <FilePlus className="w-5 h-5 text-white" />
             </div>
-            <span className="text-[10px] font-medium text-[#242322] mt-1 tracking-tight">Create PDF</span>
+            <span className="text-[10px] font-medium text-blue-700 mt-1 tracking-tight">JPG to PDF</span>
           </Link>
 
           {/* 4. Image Studio Sheet Trigger */}
           <button
             onClick={() => toggleDrawer('image')}
             className={`relative flex flex-col items-center justify-center py-2 px-1 rounded-full transition-all duration-200 active:scale-90 ${
-              activeTab === 'image' ? 'text-[#242322] font-semibold' : 'text-[#5c5955] hover:text-[#242322]'
+              activeTab === 'image' ? 'text-blue-700 font-semibold' : 'text-[#566780] hover:text-blue-700'
             }`}
           >
             {activeTab === 'image' && (
-              <div className="absolute inset-0 rounded-full bg-[#f5f4f1] border border-[#e6e3dd]" />
+              <div className="absolute inset-0 rounded-full bg-blue-50 border border-blue-100" />
             )}
             <ImageIcon className="w-4.5 h-4.5 z-10" />
-            <span className="text-[9px] mt-0.5 z-10 tracking-tight font-medium">Image</span>
+            <span className="text-[10px] mt-0.5 z-10 tracking-tight font-medium">Image</span>
           </button>
 
           {/* 5. Quick Utility Sheet Trigger */}
           <button
             onClick={() => toggleDrawer('utility')}
             className={`relative flex flex-col items-center justify-center py-2 px-1 rounded-full transition-all duration-200 active:scale-90 ${
-              activeTab === 'utility' ? 'text-[#242322] font-semibold' : 'text-[#5c5955] hover:text-[#242322]'
+              activeTab === 'utility' ? 'text-blue-700 font-semibold' : 'text-[#566780] hover:text-blue-700'
             }`}
           >
             {activeTab === 'utility' && (
-              <div className="absolute inset-0 rounded-full bg-[#f5f4f1] border border-[#e6e3dd]" />
+              <div className="absolute inset-0 rounded-full bg-blue-50 border border-blue-100" />
             )}
             <Wrench className="w-4.5 h-4.5 z-10" />
-            <span className="text-[9px] mt-0.5 z-10 tracking-tight font-medium">Utility</span>
+            <span className="text-[10px] mt-0.5 z-10 tracking-tight font-medium">Utility</span>
           </button>
         </div>
       </nav>

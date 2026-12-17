@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Clock, Calendar, CheckCircle2, UserCheck } from 'lucide-react';
+import { Clock, Calendar, UserCheck } from 'lucide-react';
 import type { BlogPost } from '@/lib/blog';
 
 interface AuthorBioProps {
@@ -41,7 +41,7 @@ export function AuthorBio({ post }: AuthorBioProps) {
         <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] flex items-center justify-center p-1.5 shrink-0">
           <img
             src="/filezenith-logo.png"
-            alt="Aaradhya Pathak - FileZenith"
+            alt=""
             width={28}
             height={28}
             loading="lazy"
@@ -56,11 +56,11 @@ export function AuthorBio({ post }: AuthorBioProps) {
             prefetch={false}
             className="text-sm font-semibold text-[#242322] hover:underline underline-offset-4 transition-colors"
           >
-            Aaradhya Pathak
+            {post.editorial ? 'FileZenith' : 'Aaradhya Pathak'}
           </Link>
           <span className="inline-flex items-center gap-1 rounded-[8px] bg-[#f5f4f1] px-2.5 py-0.5 text-[11px] font-semibold text-[#474542] border border-[#e6e3dd]">
             <UserCheck className="h-3 w-3 text-[#242322]" aria-hidden="true" />
-            Full-Stack Developer &amp; Digital Tools Creator
+            {post.editorial ? 'Printing guide' : 'Full-Stack Developer & Digital Tools Creator'}
           </span>
         </div>
       </div>

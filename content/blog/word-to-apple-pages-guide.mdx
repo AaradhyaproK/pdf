@@ -3,6 +3,7 @@ title: "How to Convert Word (.docx) to Apple Pages and .pages Back to Word"
 metaTitle: "Word to Apple Pages & .pages to DOCX Guide"
 description: "How to open Microsoft Word (.docx) drafts inside Apple Pages cleanly via RTF/cleaned DOCX—and unpack Mac .pages files on Windows PCs without iCloud."
 date: "2026-11-04"
+updated: "2026-12-17"
 tags: ["Word to Pages", "DOCX to Pages", "Pages to Word", "Apple iWork"]
 tool: "/utility/word-to-pages"
 image: "/blog/pdf-to-word.webp"
@@ -38,11 +39,22 @@ Similarly, `.numbers` spreadsheets from macOS or iPad convert locally into multi
 
 ## Frequently Asked Questions
 
-### Why does Word to Pages export clean .rtf instead of binary .pages archives?
-Modern Apple Pages uses proprietary binary protobuf streams (`Index/Document.iwa`) inside single-file packages. Because browsers cannot reliably synthesize Apple's closed `.iwa` format offline, standard **RTF (`.rtf`)** provides reliable cross-platform editing natively supported by Apple Pages on macOS, iPadOS, and iOS.
+### Which file should I send to someone who uses both Word and Pages?
 
-### Do I need an Apple ID or macOS to convert .pages back to Word .docx?
-No. [Pages to Word](/utility/pages-to-word) extracts the document container directly inside Chrome or Edge on Windows and Android without iCloud sign-in.
+Send a DOCX for editing and a PDF for comparison if the page layout matters. Give both files the same base name so the recipient can identify which version belongs with the PDF.
 
-### What happens to custom commercial fonts when moving between Word and Pages?
-Core structure, headings, lists, and paragraphs transfer cleanly; proprietary fonts not installed on the destination device automatically substitute with the operating system's standard sans/serif family.
+### How do I get a native Pages document from a Word draft?
+
+Open your DOCX in Pages and save the imported document there. If the original draft is difficult to edit, try a simpler copy from [Word to Pages](/utility/word-to-pages) and review the headings before saving.
+
+### How do I read a Pages attachment on a PC without signing in to iCloud?
+
+Save the actual attachment and convert it with [Pages to Word](/utility/pages-to-word). If you received a sharing link, ask the sender for a downloaded document or a PDF copy you can read directly.
+
+### Why do the page breaks shift when someone else opens my document?
+
+A substituted font can make a line longer, pushing text onto the next page. Compare font names, page size and margins on both devices. Check tables and the end of the document after each change.
+
+### What should I do if the document includes tracked changes?
+
+Keep the original with its revision history. Agree on a final copy in the source editor first. Before sharing a converted version, check whether review comments or changes are missing or still visible.

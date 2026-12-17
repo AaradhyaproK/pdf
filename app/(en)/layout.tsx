@@ -11,7 +11,7 @@ import { CONSENT_DEFAULT_SNIPPET } from '@/lib/consent';
 const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
 
 export const viewport: Viewport = {
-  themeColor: '#faf9f7',
+  themeColor: '#ffffff',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     default: 'FileZenith — Free PDF, Image & Online Utility Tools',
     template: '%s | FileZenith',
   },
-  description: 'FileZenith provides browser-based PDF, JPG to PDF, image, Apple Pages/Numbers, and office file tools that process directly inside your browser without server uploads.',
+  description: 'Convert JPG to PDF, compress and edit documents, check paper sizes and work with Apple Pages and Numbers files in your browser.',
   keywords: 'filezenith, jpg to pdf free online, word to pages, docx to pages, pages to word, numbers to excel, compress pdf, merge pdf, edit pdf online, heic to jpg, client-side tools',
   authors: [{ name: 'Aaradhya Pathak', url: 'https://www.filezenith.com/about' }],
   creator: 'Aaradhya Pathak',
@@ -67,8 +67,8 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: 'FileZenith — 100% Free Online PDF, Image & Utility Studio',
-    description: 'All-in-one private online file studio with 100+ tools. Compress PDF, convert images, resize exam photos, and calculate EMI/SIP/GST — 100% free, zero server upload.',
+    title: 'Free PDF, Image & Office Tools | FileZenith',
+    description: 'Merge and compress PDFs, resize pages for print, convert photos and work with Apple Pages and Numbers files in your browser.',
     url: 'https://www.filezenith.com',
     siteName: 'FileZenith',
     images: [
@@ -84,8 +84,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'FileZenith — 100% Free Online PDF, Image & Utility Studio',
-    description: 'All-in-one private online file studio. 100+ tools. Zero server upload.',
+    title: 'Free PDF, Image & Office Tools | FileZenith',
+    description: 'Convert documents, prepare PDFs for print and resize images in your browser.',
     images: ['https://www.filezenith.com/filezenith-og.png'],
   },
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
@@ -117,7 +117,7 @@ export default function RootLayout({
     url: siteUrl,
     potentialAction: {
       '@type': 'SearchAction',
-      target: `${siteUrl}/studio?q={search_term_string}`,
+      target: `${siteUrl}/?q={search_term_string}#tools`,
       'query-input': 'required name=search_term_string',
     },
   };
@@ -151,17 +151,14 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SNIPPET }}
         />
 
-        {/* 2. Critical font origin hint only (ad/analytics preconnects removed to protect LCP). */}
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-
-        {/* 3. Site-wide structured data. */}
+        {/* Site-wide structured data. */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
         />
       </head>
 
-      <body className={`${inter.className} ${inter.variable} min-h-full flex flex-col bg-[#faf9f7] text-[#242322] antialiased`}>
+      <body className={`${inter.className} ${inter.variable} min-h-full flex flex-col bg-[#f7f9fd] text-[#142440] antialiased`}>
         <NavigationProgressBar />
         <Navbar />
         <div className="flex-1 pb-24 md:pb-0">{children}</div>

@@ -2,47 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import ts from 'typescript';
-import { createRequire } from 'node:module';
+import { loadTsModule } from './load-ts-module.mjs';
 import {
   extractRedirectSources,
   extractSitemapPaths,
+  stripHtmlTags,
   validateBuiltSite,
 } from '../scripts/validate-seo.mjs';
 
-const require = createRequire(import.meta.url);
 const ROOT = process.cwd();
-
-function loadTsModule(relPath) {
-  const absPath = path.join(ROOT, relPath);
-  const src = fs.readFileSync(absPath, 'utf8');
-  const transpiled = ts.transpileModule(src, {
-    compilerOptions: {
-      module: ts.ModuleKind.CommonJS,
-      target: ts.ScriptTarget.ES2020,
-      esModuleInterop: true,
-    },
-    fileName: absPath,
-  }).outputText;
-
-  const mod = { exports: {} };
-  const fn = new Function('require', 'module', 'exports', '__filename', '__dirname', (transpiled));
-  const localRequire = (spec) => {
-    if (spec.startsWith('@/')) {
-      const target = path.join(ROOT, spec.slice(2));
-      if (fs.existsSync(target + '.ts')) return loadTsModule(spec.slice(2) + '.ts');
-    }
-    if (spec.startsWith('./') || spec.startsWith('../')) {
-      const resolved = path.resolve(path.dirname(absPath), spec);
-      if (fs.existsSync(resolved + '.ts')) {
-        return loadTsModule(path.relative(ROOT, resolved + '.ts'));
-      }
-    }
-    return require(spec);
-  };
-  fn(localRequire, mod, mod.exports, absPath, path.dirname(absPath));
-  return mod.exports;
-}
 
 test('lib/seo-title normalizes titles within 65 chars without dropping keyword stems', () => {
   const { stripBrandSuffix, normalizeTitle, metadataTitle } = loadTsModule('lib/seo-title.ts');
@@ -142,4 +110,105 @@ test('built static site passes full SEO, JSON-LD, canonical, internal-link, and 
     `Expected 45..58 focused non-govt indexable HTML routes, got ${stats?.indexableRoutes}`
   );
   assert.deepEqual(errors, []);
+});
+
+test('paper tools and the printing guide are linked from server-rendered pages', () => {
+  const tools = ['/pdf/page-size-checker', '/pdf/split-by-paper-size', '/pdf/resize-pages'];
+  const guide = '/blog/print-mixed-page-sizes-pdf';
+  const sitemap = extractSitemapPaths(ROOT);
+  const { TOOLS_NAV_LIST } = loadTsModule('lib/tools-nav-list.ts');
+  const read = name => fs.readFileSync(path.join(ROOT, '.next/server/app', name + '.html'), 'utf8')
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+  for (const slug of tools) {
+    assert.ok(TOOLS_NAV_LIST.some(t => t.slug === slug));
+    assert.ok(read(slug).includes('href="' + guide + '"'));
+    for (const page of ['index', 'pdf-tools', 'sitemap', guide]) {
+      assert.ok(read(page).includes('href="' + slug + '"'), page + ' must link to ' + slug);
+    }
+  }
+  for (const slug of [...tools, guide]) assert.ok(sitemap.has(slug), 'Missing ' + slug);
+});
+
+test('directory search finds the right paper tool for specific tasks', () => {
+  const { TOOLS_NAV_LIST } = loadTsModule('lib/tools-nav-list.ts');
+  const { matchTool, rankToolsForSearch } = loadTsModule('lib/tool-search.ts');
+  for (const [query, slug] of [
+    ['separate A3 pages', '/pdf/split-by-paper-size'],
+    ['extract A3 pages', '/pdf/split-by-paper-size'],
+    ['letter legal', '/pdf/split-by-paper-size'],
+    ['split PDF by orientation', '/pdf/split-by-paper-size'],
+    ['resize PDF to A4', '/pdf/resize-pages'],
+    ['PDF page size checker', '/pdf/page-size-checker'],
+  ]) {
+    const matches = TOOLS_NAV_LIST.filter(t => matchTool(t, query));
+    assert.equal(rankToolsForSearch(matches, query)[0]?.slug, slug, query);
+  }
+});
+
+test('all tools are reachable directly from the homepage without JavaScript', () => {
+  const { TOOLS_NAV_LIST } = loadTsModule('lib/tools-nav-list.ts');
+  const html = fs.readFileSync(path.join(ROOT, '.next/server/app/index.html'), 'utf8')
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+  const directory = html.match(/<div[^>]+id="directory-results"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(directory, 'Server HTML should include the tool directory');
+  const links = [...directory.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(links.sort(), TOOLS_NAV_LIST.map(tool => tool.slug).sort());
+  assert.doesNotMatch(directory, /<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?<button\b/);
+});
+
+test('search distinguishes conversion direction and matches everyday phrases', () => {
+  const { TOOLS_NAV_LIST } = loadTsModule('lib/tools-nav-list.ts');
+  const { matchTool, rankToolsForSearch } = loadTsModule('lib/tool-search.ts');
+  for (const [query, id] of [
+    ['Apple Pages to Word', 'pages-to-word'],
+    ['Word to Pages', 'word-to-pages'],
+    ['PNG to PDF', 'pics-to-pdf'],
+    ['PDF to JPG', 'pdf-to-image'],
+    ['PDF to Word', 'pdf-to-word'],
+    ['Word to PDF', 'word-to-pdf'],
+    ['resize photo', 'resize-image'],
+    ['edit and sign', 'edit-pdf'],
+    ['compress PDF to 200KB', 'compress-pdf-200kb'],
+  ]) {
+    const results = TOOLS_NAV_LIST.filter(t => matchTool(t, query));
+    assert.equal(rankToolsForSearch(results, query)[0]?.id, id, query);
+  }
+});
+
+test('every tool FAQ is rendered in HTML with the right answer and next-step link', () => {
+  const { SEO_REGISTRY, getCompleteToolFaqs, generateToolSchemas } = loadTsModule('lib/seo-config.ts');
+  const { getToolSeoPayload } = loadTsModule('lib/seo-tool-payload.ts');
+  for (const [route, tool] of Object.entries(SEO_REGISTRY)) {
+    const items = getCompleteToolFaqs(tool);
+    const schemas = generateToolSchemas(route).filter(doc => doc['@type'] === 'FAQPage');
+    assert.equal(schemas.length, 1, route);
+    assert.equal(schemas[0].mainEntity.length, items.length);
+    const payload = getToolSeoPayload(route);
+    assert.deepEqual(payload.tool.faqs, items);
+    assert.ok(!payload.schemas.some(schema => schema['@type'] === 'FAQPage'), 'Avoid shipping duplicate FAQs ' + route);
+
+    const html = fs.readFileSync(path.join(ROOT, '.next/server/app', route + '.html'), 'utf8')
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+    const block = html.match(/<section\b[^>]*id="faq"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(block, 'No server-rendered FAQ section for ' + route);
+    const details = [...block.matchAll(/<details\b[^>]*>([\s\S]*?)<\/details>/g)];
+    assert.equal(details.length, items.length, route);
+    for (const [idx, item] of items.entries()) {
+      const body = details[idx][1];
+      assert.equal(stripHtmlTags(body.match(/<summary>([\s\S]*?)<\/summary>/)?.[1] ?? ''), item.question);
+      assert.equal(stripHtmlTags(body.match(/<p>([\s\S]*?)<\/p>/)?.[1] ?? ''), item.answer);
+      if (item.related) {
+        assert.notEqual(item.related.href, route);
+        assert.ok(body.includes('href="' + item.related.href + '"'), 'Missing related link for ' + route);
+      }
+    }
+  }
+});
+
+test('FAQ JSON-LD escapes closing tags while preserving the displayed answer', () => {
+  const { faqSchema } = loadTsModule('lib/faq.ts');
+  const answer = 'Use a <table> or paste the literal </script> text.';
+  const json = JSON.stringify(faqSchema([{ question: 'What text is supported?', answer }])).replace(/</g, '\\u003c');
+  assert.ok(!json.includes('</script>'));
+  assert.equal(JSON.parse(json).mainEntity[0].acceptedAnswer.text, answer);
 });

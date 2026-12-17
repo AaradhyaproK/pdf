@@ -1,5 +1,6 @@
 'use client';
 
+import { FaqSection } from '@/components/FaqSection';
 import { useState } from 'react';
 import Link from 'next/link';
 import {
@@ -16,6 +17,21 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { toast } from 'sonner';
+
+const questions = [
+  {
+    question: "What details help the team troubleshoot a file conversion?",
+    answer: "Include the tool name, device, browser, original file type, approximate size and the error message. Describe what you expected and what happened. Remove names, account numbers and private links.",
+  },
+  {
+    question: "Should I send my PDF, passport photo or password to support?",
+    answer: "No. Describe the problem without sending the document or password. If a particular layout matters, explain it using an example with invented names and numbers.",
+  },
+  {
+    question: "How can I contact FileZenith if the form fails?",
+    answer: "Email contact@filezenith.com with a short subject naming the tool. Include the time of the failed attempt and any error message. Leave sensitive file contents out of the email.",
+  },
+];
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -326,6 +342,7 @@ export default function ContactPage() {
           )}
         </div>
       </div>
+      <FaqSection items={questions} />
     </main>
   );
 }

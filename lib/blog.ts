@@ -13,8 +13,10 @@ export interface BlogPostSummary {
   slug: string;
   title: string;
   metaTitle?: string;
+  editorial?: boolean;
   description: string;
   date: string;
+  updated?: string;
   tags: string[];
   readingTime: string;
   tool: string | null;
@@ -72,7 +74,7 @@ function stripDuplicateHeroImage(content: string, heroImage: string): string {
   });
 }
 
-// Helper function to extract FAQs for Google FAQPage Schema
+// Extract question and answer text from the visible guide section.
 export function extractFaqsFromContent(content: string): BlogFaq[] {
   const faqs: BlogFaq[] = [];
   const parts = content.split(/## [^a-zA-Z\n]*(?:Frequently Asked Questions|FAQ)/i);
@@ -87,7 +89,7 @@ export function extractFaqsFromContent(content: string): BlogFaq[] {
     const q = lines[0].replace(/[*#]/g, '').trim();
     let a = lines.slice(1).join(' ').trim();
 
-    // Clean markdown formatting for Google Rich Results Schema
+    // Match the rendered text without Markdown formatting.
     a = a
       .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // Convert [link text](url) -> link text
       .replace(/[*_#`]/g, '') // Strip markdown formatting symbols
@@ -168,8 +170,10 @@ export function getPostBySlug(slug: string): BlogPost | null {
     return {
       slug,
       title: data.title || 'Untitled Post',
+      ...(data.editorial === true ? { editorial: true } : {}),
       ...(data.metaTitle ? { metaTitle: String(data.metaTitle) } : {}),
       description: data.description || '',
+      ...(data.updated ? { updated: new Date(data.updated).toISOString().split('T')[0] } : {}),
       date: data.date ? new Date(data.date).toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
       tags: Array.isArray(data.tags) ? data.tags : [],
       readingTime: stats.text,

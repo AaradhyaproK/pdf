@@ -1,3 +1,4 @@
+import { FaqSection } from '@/components/FaqSection';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SEO_REGISTRY, NOINDEX_SLUGS } from '@/lib/seo-config';
@@ -38,6 +39,24 @@ const SCHEMA = {
   url: CANONICAL,
   description: 'Crawlable directory of all FileZenith tools, category hubs, trust policies, and guides.',
 };
+
+const questions = [
+  {
+    question: "How do I find a tool when I only know the file extension?",
+    answer: "Use the homepage search with a term such as HEIC, DOCX or WebP. If you know the output format, include it in the search, for example “HEIC to JPG”.",
+    related: { href: "/", label: "Search all tools" },
+  },
+  {
+    question: "Where can I find tools for printing or separating PDF pages?",
+    answer: "The PDF directory groups page size checks, paper-size splitting and page resizing with the other document tools. Use the checker first if you do not know the sheet sizes.",
+    related: { href: "/pdf-tools", label: "Open the PDF directory" },
+  },
+  {
+    question: "Where are the step-by-step instructions for the tools?",
+    answer: "Each tool page includes instructions for that task. The guides cover longer workflows, such as preparing photos for a PDF or printing a mixed-size document.",
+    related: { href: "/blog", label: "Browse the guides" },
+  },
+];
 
 export default function HtmlSitemapPage() {
   const hubs = Object.entries(CATEGORY_REGISTRY).map(([slug, cfg]) => ({
@@ -126,6 +145,7 @@ export default function HtmlSitemapPage() {
       {renderGroup('Office, Apple iWork & Utility Tools', utilityTools.map((t) => ({ href: t.slug, label: t.title })))}
       {renderGroup('Trust, Privacy & Info Pages', trustPages)}
       {renderGroup('Practical Guides & Documentation', posts.map((p) => ({ href: `/blog/${p.slug}`, label: p.title })))}
+      <FaqSection items={questions} />
     </main>
   );
 }

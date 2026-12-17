@@ -39,7 +39,7 @@ export interface PassportPreset {
   label: string;
 }
 
-export const PASSPORT_PRESETS: PassportPreset[] = [
+const PASSPORT_PRESETS: PassportPreset[] = [
   { id: 'us', name: 'US Passport & Visa', country: 'United States', widthMm: 51, heightMm: 51, pxWidth: 600, pxHeight: 600, label: '2 x 2 inches (51 x 51 mm)' },
   { id: 'schengen', name: 'Schengen Visa', country: 'Europe / France / Germany', widthMm: 35, heightMm: 45, pxWidth: 413, pxHeight: 531, label: '35 x 45 mm' },
   { id: 'uk', name: 'UK Passport', country: 'United Kingdom', widthMm: 35, heightMm: 45, pxWidth: 413, pxHeight: 531, label: '35 x 45 mm' },
@@ -52,7 +52,7 @@ export const PASSPORT_PRESETS: PassportPreset[] = [
   { id: 'uae', name: 'UAE / Dubai Visa', country: 'United Arab Emirates', widthMm: 40, heightMm: 60, pxWidth: 472, pxHeight: 709, label: '40 x 60 mm' },
 ];
 
-export const BACKGROUND_COLORS = [
+const BACKGROUND_COLORS = [
   { id: 'original', name: 'Original Photo Background', value: 'transparent', border: 'border-slate-300' },
   { id: 'white', name: 'Biometric White', value: '#FFFFFF', border: 'border-slate-300' },
   { id: 'offwhite', name: 'Off-White / Light Grey', value: '#F4F5F7', border: 'border-slate-300' },
@@ -61,7 +61,7 @@ export const BACKGROUND_COLORS = [
   { id: 'red', name: 'China / Vietnam Red', value: '#E50914', border: 'border-red-600' },
 ];
 
-export const SHEET_LAYOUTS = [
+const SHEET_LAYOUTS = [
   { id: '4x6_6', name: '4x6" Print Sheet (6 Photos)', paper: '4x6 inch', cols: 3, rows: 2, sheetW: 1200, sheetH: 1800 },
   { id: '4x6_8', name: '4x6" Print Sheet (8 Photos)', paper: '4x6 inch', cols: 4, rows: 2, sheetW: 1200, sheetH: 1800 },
   { id: '5x7_8', name: '5x7" Print Sheet (8 Photos)', paper: '5x7 inch', cols: 4, rows: 2, sheetW: 1500, sheetH: 2100 },

@@ -11,7 +11,6 @@ export interface GenericToolItem {
   badge?: string;
   category?: string;
   keywords?: string[];
-  [key: string]: any;
 }
 
 /**
@@ -54,7 +53,7 @@ export function isPicsToPdfQuery(query: string): boolean {
     'pictures pdf',
   ];
 
-  if (directMatches.some((dm) => q.includes(dm) || dm.includes(q))) {
+  if (directMatches.some((dm) => q.includes(dm))) {
     return true;
   }
 
@@ -125,7 +124,7 @@ export function isHtmlOrUrlToPdfQuery(query: string): boolean {
     'convert link to pdf'
   ];
 
-  return urlPdfTerms.some((term) => q.includes(term) || term.includes(q));
+  return urlPdfTerms.some((term) => q.includes(term));
 }
 
 /**
@@ -176,7 +175,9 @@ export function matchTool(tool: GenericToolItem, query: string): boolean {
   const queryTokens = q.split(/\s+/).filter(Boolean);
   if (queryTokens.length > 1) {
     const combinedContent = `${name} ${desc} ${slug} ${badge} ${keywords.join(' ')}`;
-    const allTokensMatch = queryTokens.every((token) => combinedContent.includes(token));
+    // Require word starts so “PDF to Word” does not match “password”.
+    const words = combinedContent.split(/[^a-z0-9]+/);
+    const allTokensMatch = queryTokens.every(token => words.some(word => word.startsWith(token)));
     if (allTokensMatch) {
       return true;
     }
@@ -218,6 +219,11 @@ export function rankToolsForSearch<T extends GenericToolItem>(tools: T[], query:
     const bExact = b.name.toLowerCase() === q;
     if (aExact && !bExact) return -1;
     if (!aExact && bExact) return 1;
+
+    // Prefer a complete task phrase over a shorter match such as "split PDF".
+    const aKeyword = a.keywords?.some(keyword => keyword.toLowerCase() === q) ?? false;
+    const bKeyword = b.keywords?.some(keyword => keyword.toLowerCase() === q) ?? false;
+    if (aKeyword !== bKeyword) return aKeyword ? -1 : 1;
 
     // Starts with match priority
     const aStarts = a.name.toLowerCase().startsWith(q);

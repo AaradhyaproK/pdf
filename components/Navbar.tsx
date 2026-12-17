@@ -1,23 +1,26 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useCallback, useState, useRef, useEffect, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { usePathname, useRouter } from 'next/navigation';
-import {
-  FileText,
-  Image as ImageIcon,
-  Wrench,
-  Plus,
-  Search,
-  X,
-  ArrowLeft,
-  Download,
-  Landmark,
-  ShieldCheck,
-  Menu,
-  BookOpen,
-} from 'lucide-react';
+import { ArrowLeft, ChevronDown, Download, Menu, Search, ShieldCheck, X } from 'lucide-react';
+import { Brand } from './Brand';
+
+const menus = [
+  { id: 'pdf', label: 'PDF tools', href: '/pdf-tools' },
+  { id: 'image', label: 'Image tools', href: '/image-tools' },
+  { id: 'utility', label: 'Office & more', href: '/utility-tools' },
+] as const;
+type MenuId = typeof menus[number]['id'];
+
+function focusDirectory() {
+  const input = document.getElementById('tool-search');
+  if (!input) return false;
+  input.focus({ preventScroll: true });
+  input.scrollIntoView({ block: 'center' });
+  return true;
+}
 
 const NavbarDropdownPanel = dynamic(
   () => import('./NavbarPanels').then((mod) => mod.NavbarDropdownPanel),
@@ -32,12 +35,24 @@ const NavbarSearchPanel = dynamic(
   { ssr: false }
 );
 
+const mobileQuery = '(max-width: 767px)';
+function watchViewport(update: () => void) {
+  const query = window.matchMedia(mobileQuery);
+  query.addEventListener('change', update);
+  return () => query.removeEventListener('change', update);
+}
+
 export function Navbar() {
+  const pathname = usePathname();
+  return <Navigation key={pathname} pathname={pathname} />;
+}
+
+function Navigation({ pathname }: { pathname: string }) {
+  const isMobile = useSyncExternalStore(watchViewport, () => window.matchMedia(mobileQuery).matches, () => false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [scrolled, setScrolled] = useState(false);
   const [compressReadyInfo, setCompressReadyInfo] = useState<{ url: string; name: string } | null>(null);
-  const [activeDropdown, setActiveDropdown] = useState<'pdf' | 'image' | 'utility' | 'social' | null>(null);
+  const [activeDropdown, setActiveDropdown] = useState<MenuId | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -45,21 +60,20 @@ export function Navbar() {
   const desktopSearchInputRef = useRef<HTMLInputElement>(null);
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const selectingRef = useRef(false);
-  const pathname = usePathname();
   const router = useRouter();
 
-  const closeDropdown = () => {
+  const closeDropdown = useCallback(() => {
     if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
     setActiveDropdown(null);
-  };
+  }, []);
 
-  const closeAllNavbars = () => {
+  const closeAllNavbars = useCallback(() => {
     closeDropdown();
     setSearchOpen(false);
     setIsMobileMenuOpen(false);
-  };
+  }, [closeDropdown]);
 
-  const handleMouseEnter = (menu: 'pdf' | 'image' | 'utility' | 'social') => {
+  const handleMouseEnter = (menu: MenuId) => {
     if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
     setActiveDropdown(menu);
   };
@@ -70,20 +84,13 @@ export function Navbar() {
     }, 150);
   };
 
-  const isActive = (path: string) => {
-    if (path === '/') return pathname === '/';
-    return pathname?.startsWith(path);
-  };
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 10);
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+  useEffect(() => () => {
+    if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
   }, []);
 
   useEffect(() => {
-    const handleReady = (e: any) => {
+    const handleReady = (event: Event) => {
+      const e = event as CustomEvent<{ downloadUrl?: string; filename?: string }>;
       if (e.detail?.downloadUrl) {
         setCompressReadyInfo({ url: e.detail.downloadUrl, name: e.detail.filename || 'document.pdf' });
       }
@@ -99,12 +106,6 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    closeAllNavbars();
-    setSearchQuery('');
-    setCompressReadyInfo(null);
-  }, [pathname]);
-
-  useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (navContainerRef.current && !navContainerRef.current.contains(e.target as Node)) {
         closeDropdown();
@@ -114,33 +115,31 @@ export function Navbar() {
       document.addEventListener('mousedown', handleClickOutside);
     }
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [activeDropdown]);
+  }, [activeDropdown, closeDropdown]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      const shortcut = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k';
+      const slash = e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey &&
+        !(e.target instanceof HTMLElement && (e.target.isContentEditable || e.target.matches('input, textarea, select')));
+      if ((shortcut || slash) && focusDirectory()) {
         e.preventDefault();
-        setSearchOpen((prev) => {
-          const next = !prev;
-          if (next) {
-            setTimeout(() => {
-              if (window.innerWidth >= 768) {
-                desktopSearchInputRef.current?.focus();
-              }
-            }, 50);
-          }
-          return next;
-        });
+        closeAllNavbars();
+      } else if (shortcut) {
+        e.preventDefault();
+        setSearchOpen(true);
+        setIsMobileMenuOpen(false);
+        desktopSearchInputRef.current?.focus();
       } else if (e.key === 'Escape') {
         closeAllNavbars();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [closeAllNavbars]);
 
   useEffect(() => {
-    if ((searchOpen || isMobileMenuOpen) && window.innerWidth < 768) {
+    if ((searchOpen || isMobileMenuOpen) && isMobile) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
@@ -148,7 +147,7 @@ export function Navbar() {
     return () => {
       document.body.style.overflow = '';
     };
-  }, [searchOpen, isMobileMenuOpen]);
+  }, [searchOpen, isMobileMenuOpen, isMobile]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -156,11 +155,11 @@ export function Navbar() {
         setSearchOpen(false);
       }
     };
-    if (searchOpen) {
+    if (searchOpen && !isMobile) {
       document.addEventListener('mousedown', handleClickOutside);
     }
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [searchOpen]);
+  }, [searchOpen, isMobile]);
 
   const handleBack = () => {
     if (typeof window !== 'undefined' && window.history.length > 1) {
@@ -186,334 +185,75 @@ export function Navbar() {
     }, 400);
   };
 
+  const searchProps = {
+    searchQuery,
+    setSearchQuery,
+    onClose: () => setSearchOpen(false),
+    onSelectTool: handleSelectTool,
+  };
+
   return (
-    <header
-      ref={navContainerRef}
-      className={`sticky top-0 inset-x-0 z-50 w-full bg-white border-b border-[#e6e3dd] transition-shadow duration-150 pt-[env(safe-area-inset-top,0px)] ${
-        scrolled ? 'shadow-[0_2px_10px_rgba(36,35,34,0.06)]' : ''
-      }`}
-    >
-      {/* Tailscale Dark Upper Utility Strip */}
-      <div className="hidden md:block w-full bg-[#242322] text-white border-b border-[#353431]">
-        <div className="max-w-7xl mx-auto px-4 lg:px-8 h-9 flex items-center justify-between gap-4 text-[11px] font-mono uppercase tracking-[0.07em]">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="inline-grid grid-cols-3 gap-[2px] shrink-0" aria-hidden="true">
-              <span className="w-1 h-1 rounded-full bg-white/40" />
-              <span className="w-1 h-1 rounded-full bg-white" />
-              <span className="w-1 h-1 rounded-full bg-white/40" />
-              <span className="w-1 h-1 rounded-full bg-white" />
-              <span className="w-1 h-1 rounded-full bg-[#c93b35]" />
-              <span className="w-1 h-1 rounded-full bg-white" />
-            </span>
-            <span className="text-[#d6d3ce] truncate">
-              100% browser-local PDF &amp; photo processing.
-            </span>
-            <Link
-              prefetch={false}
-              href="/data-processing"
-              className="text-white underline underline-offset-4 decoration-white/60 hover:decoration-white py-1 shrink-0"
-            >
-              Read Privacy Spec →
-            </Link>
-          </div>
-          <nav aria-label="Secondary Utility Navigation" className="flex items-center gap-5 shrink-0 text-[#d6d3ce]">
-            <Link prefetch={false} href="/blog" className="hover:text-white py-1 transition-colors">
-              Blog
-            </Link>
-            <Link prefetch={false} href="/sitemap" className="hover:text-white py-1 transition-colors">
-              Directory
-            </Link>
-            <Link prefetch={false} href="/security" className="hover:text-white py-1 transition-colors">
-              Security
-            </Link>
-            <Link prefetch={false} href="/contact" className="hover:text-white py-1 transition-colors">
-              Contact
-            </Link>
-          </nav>
-        </div>
-      </div>
-
-      {searchOpen && (
-        <NavbarSearchPanel
-          mode="mobile"
-          searchQuery={searchQuery}
-          setSearchQuery={setSearchQuery}
-          onClose={() => {
-            setSearchOpen(false);
-            if (typeof window !== 'undefined') document.body.style.overflow = '';
-          }}
-          onSelectTool={handleSelectTool}
-        />
-      )}
-
-      {!searchOpen && (
-        <div className="md:hidden w-full px-3 py-2 flex items-center justify-between gap-2 min-h-[52px]">
-          {pathname !== '/' ? (
-            <div className="flex items-center gap-2 min-w-0">
-              <button
-                onClick={handleBack}
-                className="w-9 h-9 rounded-full bg-white hover:bg-[#f8f9fa] border border-[#e5e7eb] transition-colors cursor-pointer shrink-0 flex items-center justify-center text-[#111111]"
-                aria-label="Go Back"
-                title="Go Back to Previous Page"
-              >
-                <ArrowLeft className="w-4 h-4 text-[#111111] stroke-[2.2]" />
-              </button>
-              <Link prefetch={false} href="/" className="flex items-center gap-1.5 min-w-0 shrink">
-                <img src="/filezenith-logo.png" alt="FileZenith Logo" width={24} height={24} fetchPriority="low" decoding="async" className="w-6 h-6 object-contain shrink-0" />
-                <span className="fz-display text-sm text-[#111111] truncate tracking-tight">FileZenith</span>
+    <header ref={navContainerRef} className="fz-header">
+      <div className="fz-wrap fz-header-inner">
+        {pathname !== '/' && (
+          <button type="button" className="fz-mobile-action" onClick={handleBack} aria-label="Go back"><ArrowLeft size={19} /></button>
+        )}
+        <Brand />
+        <nav className="fz-main-nav" aria-label="Primary">
+          {menus.map(({ id, href, label }) => (
+            <div key={id} onPointerEnter={event => { if (event.pointerType === 'mouse') handleMouseEnter(id); }}
+              onPointerLeave={event => { if (event.pointerType === 'mouse') handleMouseLeave(); }}
+              onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) closeDropdown(); }}>
+              <Link prefetch={false} href={href} onClick={closeAllNavbars}
+                aria-current={pathname === href ? 'page' : undefined}>
+                {label}
               </Link>
-            </div>
-          ) : (
-            <Link prefetch={false} href="/" className="flex items-center gap-2 group shrink-0">
-              <img
-                src="/filezenith-logo.png"
-                alt="FileZenith Logo"
-                width={28}
-                height={28}
-                fetchPriority="low"
-                decoding="async"
-                className="w-7 h-7 object-contain"
-              />
-              <span className="fz-display tracking-tight text-[#242322] font-semibold leading-none text-base">
-                FileZenith
-              </span>
-            </Link>
-          )}
-
-          <div className="flex items-center gap-1.5 shrink-0">
-            {pathname === '/pdf/compress' && compressReadyInfo && (
-              <a
-                href={compressReadyInfo.url}
-                download={`compressed-${compressReadyInfo.name}`}
-                className="px-3 py-1.5 flex items-center gap-1 text-white bg-[#242322] hover:bg-[#141413] rounded-[6px] font-medium cursor-pointer shrink-0"
-                title="Download Compressed PDF"
-              >
-                <Download className="w-3.5 h-3.5 text-white stroke-[2.2]" />
-                <span className="text-xs font-medium tracking-tight">PDF</span>
-              </a>
-            )}
-
-            <button
-              onClick={() => {
-                setSearchOpen(true);
-                setIsMobileMenuOpen(false);
-              }}
-              className="px-3 h-9 flex items-center gap-1.5 text-[#242322] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] rounded-[6px] transition-colors cursor-pointer shrink-0"
-              aria-label="Search tools"
-              title="Search Tools"
-            >
-              <Search className="w-3.5 h-3.5 text-[#474542] stroke-[2.2]" />
-              <span className="text-xs font-medium text-[#242322]">Search</span>
-            </button>
-
-              <button
-                onClick={() => {
-                  setIsMobileMenuOpen((prev) => !prev);
-                  setSearchOpen(false);
-                }}
-                className={`w-9 h-9 rounded-[6px] flex items-center justify-center transition-colors cursor-pointer border shrink-0 ${
-                  isMobileMenuOpen
-                    ? 'bg-[#242322] text-white border-[#242322]'
-                    : 'bg-white text-[#242322] hover:bg-[#faf9f7] border-[#e6e3dd]'
-                }`}
-                aria-expanded={isMobileMenuOpen}
-                aria-label="Toggle menu"
-                title="Navigation Menu"
-              >
-                {isMobileMenuOpen ? <X className="w-4 h-4 stroke-[2.5]" aria-hidden="true" /> : <Menu className="w-4 h-4 stroke-[2.2]" aria-hidden="true" />}
+              <button type="button" aria-expanded={activeDropdown === id}
+                aria-label={'Toggle ' + label + ' menu'}
+                onClick={event => {
+                  if (event.detail > 0 && window.matchMedia('(hover: hover)').matches) handleMouseEnter(id);
+                  else setActiveDropdown(old => old === id ? null : id);
+                }}>
+                <ChevronDown size={15} />
               </button>
-          </div>
-        </div>
-      )}
-
-      {isMobileMenuOpen && !searchOpen && (
-        <NavbarMobileMenuPanel
-          closeAllNavbars={closeAllNavbars}
-          onClose={() => setIsMobileMenuOpen(false)}
-        />
-      )}
-
-      <div className="hidden md:flex max-w-7xl mx-auto px-4 lg:px-8 h-16 items-center justify-between gap-2 lg:gap-4">
-        <Link prefetch={false} href="/" className="flex items-center gap-2.5 group shrink-0">
-          <img
-            src="/filezenith-logo.png"
-            alt="FileZenith Logo"
-            width={30}
-            height={30}
-            fetchPriority="low"
-            decoding="async"
-            className="w-7.5 h-7.5 object-contain"
-          />
-          <span className="font-semibold text-xl tracking-[-0.03em] text-[#242322] leading-none">FileZenith</span>
-        </Link>
-
-        <nav aria-label="Primary" className="flex items-center gap-1 min-w-0">
-          {/* PDF Tools */}
-          <div className="relative py-4 flex items-center" onMouseEnter={() => handleMouseEnter('pdf')} onMouseLeave={handleMouseLeave}>
-            <Link
-              prefetch={false}
-              href="/pdf-tools"
-              onClick={closeAllNavbars}
-              aria-current={isActive('/pdf') ? 'page' : undefined}
-              className={`fz-nav-item ${isActive('/pdf') ? 'fz-nav-active' : ''}`}
-            >
-              <FileText className="w-3.5 h-3.5 text-[#5c5955] shrink-0 hidden 2xl:inline" aria-hidden="true" />
-              <span>PDF Tools</span>
-            </Link>
-            <button
-              type="button"
-              onClick={() => setActiveDropdown((p) => (p === 'pdf' ? null : 'pdf'))}
-              aria-expanded={activeDropdown === 'pdf'}
-              aria-haspopup="menu"
-              aria-label="Toggle PDF Tools menu"
-              className="p-0.5 text-[#5c5955] hover:text-[#242322] rounded cursor-pointer"
-            >
-              <Plus className={`w-3.5 h-3.5 transition-transform duration-150 ${activeDropdown === 'pdf' ? 'rotate-45 text-[#242322]' : ''}`} aria-hidden="true" />
-            </button>
-            {activeDropdown === 'pdf' && <NavbarDropdownPanel activeDropdown="pdf" closeAllNavbars={closeAllNavbars} />}
-          </div>
-
-          {/* Image Tools */}
-          <div className="relative py-4 flex items-center" onMouseEnter={() => handleMouseEnter('image')} onMouseLeave={handleMouseLeave}>
-            <Link
-              prefetch={false}
-              href="/image-tools"
-              onClick={closeAllNavbars}
-              aria-current={isActive('/image') ? 'page' : undefined}
-              className={`fz-nav-item ${isActive('/image') ? 'fz-nav-active' : ''}`}
-            >
-              <ImageIcon className="w-3.5 h-3.5 text-[#5c5955] shrink-0 hidden 2xl:inline" aria-hidden="true" />
-              <span>Image Tools</span>
-            </Link>
-            <button
-              type="button"
-              onClick={() => setActiveDropdown((p) => (p === 'image' ? null : 'image'))}
-              aria-expanded={activeDropdown === 'image'}
-              aria-haspopup="menu"
-              aria-label="Toggle Image Tools menu"
-              className="p-0.5 text-[#5c5955] hover:text-[#242322] rounded cursor-pointer"
-            >
-              <Plus className={`w-3.5 h-3.5 transition-transform duration-150 ${activeDropdown === 'image' ? 'rotate-45 text-[#242322]' : ''}`} aria-hidden="true" />
-            </button>
-            {activeDropdown === 'image' && <NavbarDropdownPanel activeDropdown="image" closeAllNavbars={closeAllNavbars} />}
-          </div>
-
-          {/* JPG to PDF */}
-          <div className="relative py-4">
-            <Link
-              prefetch={false}
-              href="/image/pics-to-pdf"
-              onClick={closeAllNavbars}
-              aria-current={isActive('/image/pics-to-pdf') ? 'page' : undefined}
-              className={`fz-nav-item ${isActive('/image/pics-to-pdf') ? 'fz-nav-active' : ''}`}
-            >
-              <ImageIcon className="w-3.5 h-3.5 text-[#5c5955] shrink-0 hidden 2xl:inline" aria-hidden="true" />
-              <span>JPG to PDF</span>
-            </Link>
-          </div>
-
-          {/* Utility Tools */}
-          <div className="relative py-4 flex items-center" onMouseEnter={() => handleMouseEnter('utility')} onMouseLeave={handleMouseLeave}>
-            <Link
-              prefetch={false}
-              href="/utility-tools"
-              onClick={closeAllNavbars}
-              aria-current={isActive('/utility') ? 'page' : undefined}
-              className={`fz-nav-item ${isActive('/utility') ? 'fz-nav-active' : ''}`}
-            >
-              <Wrench className="w-3.5 h-3.5 text-[#5c5955] shrink-0 hidden 2xl:inline" aria-hidden="true" />
-              <span>Utility Tools</span>
-            </Link>
-            <button
-              type="button"
-              onClick={() => setActiveDropdown((p) => (p === 'utility' ? null : 'utility'))}
-              aria-expanded={activeDropdown === 'utility'}
-              aria-haspopup="menu"
-              aria-label="Toggle Utility Tools menu"
-              className="p-0.5 text-[#5c5955] hover:text-[#242322] rounded cursor-pointer"
-            >
-              <Plus className={`w-3.5 h-3.5 transition-transform duration-150 ${activeDropdown === 'utility' ? 'rotate-45 text-[#242322]' : ''}`} aria-hidden="true" />
-            </button>
-            {activeDropdown === 'utility' && <NavbarDropdownPanel activeDropdown="utility" closeAllNavbars={closeAllNavbars} />}
-          </div>
-
-          {/* Guides & Blog Direct Link */}
-          <div className="relative py-4">
-            <Link
-              prefetch={false}
-              href="/blog"
-              onClick={closeAllNavbars}
-              aria-current={isActive('/blog') ? 'page' : undefined}
-              className={`fz-nav-item ${isActive('/blog') ? 'fz-nav-active' : ''}`}
-            >
-              <BookOpen className="w-3.5 h-3.5 text-[#5c5955] shrink-0 hidden 2xl:inline" aria-hidden="true" />
-              <span>Guides</span>
-            </Link>
-          </div>
-
-          {/* Privacy Direct Link */}
-          <div className="relative py-4">
-            <Link
-              prefetch={false}
-              href="/privacy"
-              onClick={closeAllNavbars}
-              aria-current={isActive('/privacy') || isActive('/data-processing') ? 'page' : undefined}
-              className={`fz-nav-item ${isActive('/privacy') || isActive('/data-processing') ? 'fz-nav-active' : ''}`}
-            >
-              <ShieldCheck className="w-3.5 h-3.5 text-[#5c5955] shrink-0 hidden 2xl:inline" aria-hidden="true" />
-              <span>Privacy</span>
-            </Link>
-          </div>
+              {activeDropdown === id && <NavbarDropdownPanel activeDropdown={id} closeAllNavbars={closeAllNavbars} />}
+            </div>
+          ))}
+          <Link prefetch={false} href="/blog" aria-current={pathname === '/blog' ? 'page' : undefined}>Guides</Link>
         </nav>
 
-        <div ref={searchContainerRef} className="relative flex items-center gap-2.5 shrink-0">
-          <div
-            className={`w-44 lg:w-52 relative flex items-center rounded-[6px] transition-colors duration-150 ${
-              searchOpen
-                ? 'bg-white border border-[#242322]'
-                : 'bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] focus-within:bg-white focus-within:border-[#242322]'
-            }`}
-          >
-            <Search className="w-3.5 h-3.5 text-[#5c5955] absolute left-3 pointer-events-none stroke-[2]" aria-hidden="true" />
-            <input
-              ref={desktopSearchInputRef}
-              type="text"
-              aria-label="Search FileZenith tools"
-              value={searchQuery}
-              onFocus={() => setSearchOpen(true)}
-              onChange={(e) => {
-                setSearchQuery(e.target.value);
-                if (!searchOpen) setSearchOpen(true);
-              }}
-              placeholder="Search tools..."
-              className="w-full h-9 pl-8 pr-10 bg-transparent text-[13px] font-medium text-[#242322] placeholder:text-[#5c5955] focus:outline-none"
-            />
-            {searchQuery ? (
-              <button
-                onClick={() => setSearchQuery('')}
-                className="absolute right-2 text-[#5c5955] hover:text-[#242322] p-1 cursor-pointer"
-                aria-label="Clear search"
-              >
-                <X className="w-3.5 h-3.5" aria-hidden="true" />
-              </button>
-            ) : (
-              <kbd className="absolute right-2 pointer-events-none px-1.5 py-0.5 text-[10px] font-mono text-[#5c5955] bg-white rounded border border-[#e6e3dd]">
-                ⌘K
-              </kbd>
-            )}
+        {pathname === '/' ? (
+          <Link href="/privacy" prefetch={false} className="fz-nav-privacy"><ShieldCheck size={18} /> Privacy</Link>
+        ) : (
+          <div className="fz-nav-search" ref={searchContainerRef}>
+            <Search size={17} aria-hidden="true" />
+            <input ref={desktopSearchInputRef} type="text" aria-label="Search FileZenith tools"
+              placeholder="Search tools" value={searchQuery} onFocus={() => setSearchOpen(true)}
+              onClick={() => setSearchOpen(true)}
+              onChange={event => { setSearchQuery(event.target.value); setSearchOpen(true); }} />
+            {searchQuery && <button type="button" onClick={() => { setSearchQuery(''); desktopSearchInputRef.current?.focus(); }} aria-label="Clear search"><X size={16} /></button>}
+            {searchOpen && !isMobile && <NavbarSearchPanel mode="desktop" {...searchProps} />}
           </div>
-
-          {searchOpen && (
-            <NavbarSearchPanel
-              mode="desktop"
-              searchQuery={searchQuery}
-              setSearchQuery={setSearchQuery}
-              onClose={() => setSearchOpen(false)}
-              onSelectTool={handleSelectTool}
-            />
-          )}
-        </div>
+        )}
+        {pathname === '/pdf/compress' && compressReadyInfo && (
+          <a href={compressReadyInfo.url} download={'compressed-' + compressReadyInfo.name}
+            className="fz-mobile-action" aria-label="Download compressed PDF">
+            <Download size={20} />
+          </a>
+        )}
+        <button type="button" className="fz-mobile-action" aria-label="Search tools"
+          onClick={() => { setIsMobileMenuOpen(false); if (!focusDirectory()) setSearchOpen(true); }}>
+          <Search size={20} />
+        </button>
+        <button type="button" className="fz-mobile-action" aria-expanded={isMobileMenuOpen} aria-label="Toggle menu"
+          onClick={() => { setIsMobileMenuOpen(open => !open); setSearchOpen(false); }}>
+          {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
       </div>
+      {searchOpen && isMobile && <NavbarSearchPanel mode="mobile" {...searchProps} />}
+      {isMobileMenuOpen && !searchOpen && (
+        <NavbarMobileMenuPanel closeAllNavbars={closeAllNavbars} onClose={() => setIsMobileMenuOpen(false)} />
+      )}
     </header>
   );
 }

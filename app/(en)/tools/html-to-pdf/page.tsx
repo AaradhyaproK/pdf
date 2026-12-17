@@ -1,3 +1,4 @@
+import { FaqSection } from '@/components/FaqSection';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { HtmlToPdfStudio } from '@/components/tools/HtmlToPdfStudio';
@@ -8,7 +9,6 @@ import {
   Sparkles,
   Printer,
   FileCheck,
-  HelpCircle,
   FileCode,
   Lock,
   Table,
@@ -95,40 +95,34 @@ export const metadata: Metadata = {
 
 const HTML_TO_PDF_FAQS = [
   {
-    question: 'How do I convert a webpage URL link to PDF for free?',
-    answer:
-      'Click the "Fetch from URL" tab, paste any website or article address (e.g., https://example.com/invoice), and click "Fetch & Convert". Our engine fetches the live webpage HTML, automatically injects base paths so images and styles resolve cleanly, and displays an instant A4 paper sheet preview ready for 1-click PDF download.'
+    question: "How do I save a public webpage as a PDF?",
+    answer: "Choose the URL option, paste the public address and fetch the page. Review the preview, set the paper size and margins, then download the PDF or use the print option.",
   },
   {
-    question: 'How do I convert raw HTML code or an .html file to PDF?',
-    answer:
-      'Simply paste your HTML and CSS markup directly into the "Code Editor" tab, or drag and drop your .html/.htm file into the "Upload .HTML" tab. Review your live document in the real-time paper preview on the right, customize your page format (A4, Letter, Legal) and margins, and click "Download PDF" or "Vector Print".'
+    question: "Can I turn an HTML file or pasted code into a PDF?",
+    answer: "Yes. Open the HTML file or paste the markup into the editor. Check the preview for missing images and fonts. A local file may refer to assets that exist only on the original computer.",
   },
   {
-    question: 'Are my private invoices, company reports, or URL contents saved on any server?',
-    answer:
-      'Raw HTML code pasted into the editor and uploaded .html files render strictly inside your local browser iframe and compile into PDF in device memory. When using "Fetch from URL", the public page URL is requested through FileZenith\'s fetch proxy to avoid CORS blocks; fetched content is not saved permanently.'
+    question: "Why is the PDF missing part of a website?",
+    answer: "A public request may receive a login page or a page without content loaded later by scripts. For account pages, use the print command in your own signed-in browser. Keep private links and access tokens out of the URL field.",
   },
   {
-    question: 'How do I ensure background colors, table headers, and CSS gradients print in the PDF?',
-    answer:
-      'Our studio automatically enables "-webkit-print-color-adjust: exact" and "print-color-adjust: exact" in the print stylesheet. You can also toggle the "CSS Backgrounds" switch in the toolbar to ensure your custom background colors, button fills, and colored table headers print with 100% visual vibrancy.'
+    question: "What information leaves my device when I convert HTML?",
+    answer: "The URL option sends the address to FileZenith’s server to retrieve the public page. Pasted or local HTML renders in the browser, but resources referenced by the document may still be requested over the network.",
+    related: { href: "/data-processing", label: "Read the processing details" },
   },
   {
-    question: 'How do I add page breaks to prevent tables or cards from getting cut midway?',
-    answer:
-      'Click the "+ Page Break" button in the toolbar or insert: <div style="page-break-after: always; break-after: page;"></div>. In addition, you can prevent tables, cards, or signatures from splitting awkwardly across pages by adding style="page-break-inside: avoid; break-inside: avoid;" to the container element.'
+    question: "How do I stop a table row or card from splitting between pages?",
+    answer: "Use the page-break control before a long section. In your print CSS, try break-inside with a value of avoid on short blocks. An element taller than the printable area will still need to split.",
   },
   {
-    question: 'Can I convert HTML and URLs to different paper sizes like A4, US Letter, or Legal?',
-    answer:
-      'Yes. Our studio lets you choose from standard international formats including A4 (210 × 297 mm), US Letter (8.5 × 11 in), Legal (8.5 × 14 in), A3 (large poster/ledger), and A5 (booklet). You can also toggle between Portrait and Landscape orientations instantly.'
+    question: "How do I keep background colors when printing a webpage?",
+    answer: "Enable CSS backgrounds in the tool and check the browser print dialog for a background graphics option. Compare the preview with the output because print styles can override screen colors.",
   },
   {
-    question: 'Why is Vector Print better than image-based PDF converters?',
-    answer:
-      'Many cloud converters rasterize your webpage into low-resolution images, resulting in blurry text when zoomed and unsearchable documents. FileZenith provides both an instant raster/vector download and a native Vector Print engine that preserves 100% sharp vector typography, selectable text for copying, and clickable hyperlinks.'
-  }
+    question: "How can I save an HTML page with selectable text?",
+    answer: "Try Vector Print and save to PDF in the browser print dialog. Reopen the file and search for a word. Text inside a screenshot or a canvas remains part of the image.",
+  },
 ];
 
 export default function HtmlToPdfPage() {
@@ -189,19 +183,6 @@ export default function HtmlToPdfPage() {
     ],
   };
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: HTML_TO_PDF_FAQS.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer,
-      },
-    })),
-  };
-
   const howToSchema = {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
@@ -239,10 +220,6 @@ export default function HtmlToPdfPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <script
         type="application/ld+json"
@@ -586,37 +563,7 @@ tfoot {
           </div>
         </section>
 
-        {/* Deep-Dive FAQ Accordion Section */}
-        <section className="bg-white rounded-[14px] border border-[#e6e3dd] p-6 sm:p-8 space-y-6">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <HelpCircle className="w-5 h-5 text-[#242322]" />
-              <h2 className="fz-display text-xl sm:text-2xl text-[#242322]">
-                Frequently Asked Questions (HTML &amp; URL to PDF)
-              </h2>
-            </div>
-            <p className="text-sm text-[#474542]">
-              Clear answers to the most common questions about URL fetching, page breaking, CSS background colors, and document security:
-            </p>
-          </div>
-
-          <div className="divide-y divide-[#e6e3dd]">
-            {HTML_TO_PDF_FAQS.map((faq, idx) => (
-              <details key={idx} className="group py-4 cursor-pointer" open={idx < 2}>
-                <summary className="flex items-center justify-between font-semibold text-[#242322] text-base hover:underline list-none">
-                  <span className="flex items-start gap-2.5">
-                    <span className="font-mono text-[#b8322c] font-semibold shrink-0 text-sm">Q{idx + 1}.</span>
-                    <span>{faq.question}</span>
-                  </span>
-                  <ChevronRight className="w-4 h-4 text-[#5c5955] group-open:rotate-90 transition-transform shrink-0 ml-4" />
-                </summary>
-                <p className="mt-3 text-sm text-[#474542] leading-relaxed pl-7 pr-4">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <FaqSection items={HTML_TO_PDF_FAQS} />
 
         {/* Related Document & PDF Tools Hub */}
         <section className="bg-white rounded-[14px] border border-[#e6e3dd] p-6 sm:p-8 space-y-6">

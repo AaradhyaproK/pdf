@@ -108,25 +108,15 @@ export function CookieConsent() {
     <>
       {/* First-visit preferences prompt */}
       {showBanner && (
-        <div className="fixed bottom-[5.5rem] left-4 right-4 md:bottom-4 md:left-6 md:right-auto z-[60] max-w-lg bg-white border border-[#e6e3dd] rounded-[16px] p-5 sm:p-6 shadow-[0_20px_50px_-15px_rgba(36,35,34,0.14)] space-y-4 animate-in slide-in-from-bottom duration-200">
+        <div className="fixed bottom-[5.5rem] left-2 right-2 md:bottom-4 md:left-auto md:right-5 z-[60] md:max-w-[400px] max-h-[70dvh] overflow-y-auto bg-white border border-[#dfe6f1] rounded-[16px] p-3.5 sm:p-5 shadow-[0_8px_36px_rgba(22,51,106,0.15)] space-y-3 animate-in slide-in-from-bottom duration-200">
           <div className="flex items-start gap-3">
-            <div className="p-2.5 bg-[#f5f4f1] text-[#242322] rounded-[8px] border border-[#e6e3dd] shrink-0 mt-0.5">
-              <ShieldCheck className="w-5 h-5 text-[#15803d]" />
-            </div>
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <h4 className="text-sm font-semibold text-[#242322]">Privacy &amp; Cookie Preferences</h4>
-                <span className="px-2 py-0.5 rounded-[6px] bg-[#f5f4f1] text-[#242322] text-[10px] font-semibold border border-[#e6e3dd]">
-                  GDPR
-                </span>
-              </div>
-              <p className="text-xs text-[#474542] leading-relaxed">
-                We use Google AdSense to show ads, and Google Analytics to measure traffic. These
-                technologies use cookies and similar technologies. Your uploaded files are processed
-                100% locally in your browser and are never saved or uploaded.
+            <div className="space-y-1.5">
+              <h4 className="text-sm font-semibold flex items-center gap-2"><ShieldCheck size={17} className="text-blue-600" />Cookie preferences</h4>
+              <p className="text-xs text-[#40526e] leading-relaxed">
+                With your permission, we use cookies for Google AdSense ads and Google Analytics traffic reports.
               </p>
               {gpcActive && (
-                <p className="text-[11px] text-[#474542] bg-[#f5f4f1] border border-[#e6e3dd] rounded-[8px] px-3 py-2 font-medium flex items-start gap-2">
+                <p className="text-[11px] text-[#40526e] bg-[#eff4fb] border border-[#dfe6f1] rounded-[8px] px-3 py-2 font-medium flex items-start gap-2">
                   <AlertCircle className="w-3.5 h-3.5 text-[#b45309] shrink-0 mt-0.5" />
                   <span>
                     Global Privacy Control is enabled in your browser, so optional advertising and
@@ -137,77 +127,57 @@ export function CookieConsent() {
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-1">
-            <button
-              onClick={openManage}
-              className="fz-btn-secondary px-3.5 py-2 text-xs cursor-pointer"
-            >
-              <Settings className="w-3.5 h-3.5" />
-              <span>Manage Options</span>
-            </button>
-
-            <button
-              onClick={handleDoNotConsent}
-              className="fz-btn-secondary px-3.5 py-2 text-xs cursor-pointer"
-            >
-              <X className="w-3.5 h-3.5" />
-              <span>Reject All</span>
-            </button>
-
-            <button
-              onClick={handleConsentAll}
-              className="fz-btn-primary px-4 py-2 text-xs cursor-pointer"
-            >
-              <Check className="w-4 h-4" />
-              <span>Accept All</span>
-            </button>
+          <div className="grid grid-cols-3 gap-2">
+            <button onClick={openManage} className="fz-btn-secondary !px-1 !text-xs">Manage</button>
+            <button onClick={handleDoNotConsent} className="fz-btn-secondary !px-1 !text-xs">Reject all</button>
+            <button onClick={handleConsentAll} className="fz-btn-primary !px-1 !text-xs">Accept all</button>
           </div>
         </div>
       )}
 
       {/* Detailed preferences modal */}
       {showManageModal && draft && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-[#242322]/40 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="relative w-full max-w-lg bg-white border border-[#e6e3dd] rounded-[16px] p-6 sm:p-8 shadow-[0_20px_50px_-15px_rgba(36,35,34,0.18)] space-y-6">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-[#142440]/40 backdrop-blur-xs animate-in fade-in duration-150">
+          <div className="relative w-full max-w-lg bg-white border border-[#dfe6f1] rounded-[16px] p-6 sm:p-8 shadow-[0_20px_50px_-15px_rgba(36,35,34,0.18)] space-y-6">
             <button
               onClick={() => setShowManageModal(false)}
-              className="absolute top-5 right-5 p-1.5 rounded-[8px] text-[#5c5955] hover:text-[#242322] hover:bg-[#f5f4f1] transition-colors"
+              className="absolute top-5 right-5 p-1.5 rounded-[8px] text-[#566780] hover:text-[#142440] hover:bg-[#eff4fb] transition-colors"
               aria-label="Close preferences"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="flex items-center gap-3">
-              <div className="p-3 bg-[#f5f4f1] text-[#242322] rounded-[8px] border border-[#e6e3dd]">
+              <div className="p-3 bg-[#eff4fb] text-[#142440] rounded-[8px] border border-[#dfe6f1]">
                 <Settings className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-[#242322]">
+                <h3 className="text-lg font-semibold text-[#142440]">
                   Manage Cookie &amp; Ad Preferences
                 </h3>
-                <p className="text-xs text-[#5c5955]">
+                <p className="text-xs text-[#566780]">
                   Change your advertising and analytics choices at any time.
                 </p>
               </div>
             </div>
 
-            <div className="space-y-4 text-xs text-[#474542]">
-              <div className="p-4 bg-[#f5f4f1] rounded-[12px] border border-[#e6e3dd] flex items-center justify-between gap-4">
+            <div className="space-y-4 text-xs text-[#40526e]">
+              <div className="p-4 bg-[#eff4fb] rounded-[12px] border border-[#dfe6f1] flex items-center justify-between gap-4">
                 <div>
-                  <span className="font-semibold text-[#242322] block">Strictly Necessary Cookies</span>
-                  <p className="text-[11px] text-[#5c5955] font-medium">
+                  <span className="font-semibold text-[#142440] block">Strictly Necessary Cookies</span>
+                  <p className="text-[11px] text-[#566780] font-medium">
                     Required for site navigation and for client-side file processing in your browser.
                   </p>
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-white border border-[#e6e3dd] text-[#15803d] text-[10px] font-semibold shrink-0">
+                <span className="px-2.5 py-1 rounded-full bg-white border border-[#dfe6f1] text-[#15803d] text-[10px] font-semibold shrink-0">
                   Always Active
                 </span>
               </div>
 
-              <div className="p-4 bg-[#f5f4f1] rounded-[12px] border border-[#e6e3dd] flex items-center justify-between gap-4">
+              <div className="p-4 bg-[#eff4fb] rounded-[12px] border border-[#dfe6f1] flex items-center justify-between gap-4">
                 <div>
-                  <span className="font-semibold text-[#242322] block">Analytics &amp; Performance</span>
-                  <p className="text-[11px] text-[#5c5955] font-medium">
+                  <span className="font-semibold text-[#142440] block">Analytics &amp; Performance</span>
+                  <p className="text-[11px] text-[#566780] font-medium">
                     Allows Google Analytics to measure aggregated pageviews and traffic trends.
                   </p>
                 </div>
@@ -220,15 +190,15 @@ export function CookieConsent() {
                       analytics_storage: e.target.checked ? 'granted' : 'denied',
                     })
                   }
-                  className="w-5 h-5 accent-[#242322] rounded cursor-pointer shrink-0"
+                  className="w-5 h-5 accent-[#142440] rounded cursor-pointer shrink-0"
                   aria-label="Allow analytics cookies"
                 />
               </div>
 
-              <div className="p-4 bg-[#f5f4f1] rounded-[12px] border border-[#e6e3dd] flex items-center justify-between gap-4">
+              <div className="p-4 bg-[#eff4fb] rounded-[12px] border border-[#dfe6f1] flex items-center justify-between gap-4">
                 <div>
-                  <span className="font-semibold text-[#242322] block">Personalized Advertising</span>
-                  <p className="text-[11px] text-[#5c5955]">
+                  <span className="font-semibold text-[#142440] block">Personalized Advertising</span>
+                  <p className="text-[11px] text-[#566780]">
                     Allows Google and certified ad vendors to serve ads based on your context and
                     prior visits.
                   </p>
@@ -244,7 +214,7 @@ export function CookieConsent() {
                       ad_personalization: e.target.checked ? 'granted' : 'denied',
                     })
                   }
-                  className="w-5 h-5 accent-[#242322] rounded cursor-pointer shrink-0"
+                  className="w-5 h-5 accent-[#142440] rounded cursor-pointer shrink-0"
                   aria-label="Allow personalized advertising cookies"
                 />
               </div>
@@ -266,12 +236,12 @@ export function CookieConsent() {
               </button>
             </div>
 
-            <p className="text-[11px] text-[#5c5955] leading-relaxed border-t border-[#e6e3dd] pt-3 flex items-start gap-2">
-              <Lock className="w-3.5 h-3.5 text-[#242322] shrink-0 mt-0.5" />
+            <p className="text-[11px] text-[#566780] leading-relaxed border-t border-[#dfe6f1] pt-3 flex items-start gap-2">
+              <Lock className="w-3.5 h-3.5 text-[#142440] shrink-0 mt-0.5" />
               <span>
                 You can revisit this page at any time via the &ldquo;Cookie Settings&rdquo; link in
                 our footer. See our{' '}
-                <a href="/privacy" className="underline underline-offset-4 font-semibold text-[#242322]">
+                <a href="/privacy" className="underline underline-offset-4 font-semibold text-[#142440]">
                   Privacy Policy
                 </a>{' '}
                 for full details on how data is used.

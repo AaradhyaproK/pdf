@@ -19,6 +19,8 @@
 ---
 
 ## Priority Document & Format Tools
+- [PDF Page Size Checker](https://www.filezenith.com/pdf/page-size-checker) measures every sheet in mm, inches or points and exports CSV.
+- [Split PDF by Paper Size](https://www.filezenith.com/pdf/split-by-paper-size) groups pages by paper and optionally orientation. [Resize PDF Pages](https://www.filezenith.com/pdf/resize-pages) fits sheets to a common size.
 - **[JPG to PDF Free Online](https://www.filezenith.com/image/pics-to-pdf):** Convert JPG, PNG, WebP, and HEIC images into ordered A4 PDFs with quality targets (`<500KB`, `<1MB`, balanced) and grayscale scan optimization locally in browser RAM.
 - **[Word to Apple Pages](https://www.filezenith.com/utility/word-to-pages):** Convert Microsoft Word `.docx` files into clean Rich Text (`.rtf`) or stripped clean `.docx` files that open cleanly for native editing inside Apple Pages on macOS, iPad, and iPhone.
 - **[Apple Pages to Word](https://www.filezenith.com/utility/pages-to-word):** Open macOS/iOS `.pages` files on Windows or Linux as editable `.docx` documents without iCloud.
@@ -33,6 +35,7 @@
 ---
 
 ## Practical Workflow Guides (`/blog`)
+- [Print mixed PDF page sizes](https://www.filezenith.com/blog/print-mixed-page-sizes-pdf)
 - **JPG to PDF Free Online Guide:** `https://www.filezenith.com/blog/jpg-to-pdf-guide`
 - **Word to Apple Pages Workflow:** `https://www.filezenith.com/blog/word-to-apple-pages-guide`
 - **Passport Photo Dimensions & 4x6 Print Grid:** `https://www.filezenith.com/blog/passport-size-photo-maker-guide`

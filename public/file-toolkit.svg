@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" fill="none">
+  <defs>
+    <linearGradient id="back" x1="0" y1="0" x2=".5" y2="1">
+      <stop stop-color="#61b5ff"/><stop offset=".32" stop-color="#3283ff"/><stop offset=".87" stop-color="#1543d7"/>
+    </linearGradient>
+    <linearGradient id="front" x1=".3" y1="0" x2=".7" y2="1">
+      <stop stop-color="#62b5ff"/><stop offset=".39" stop-color="#398aff"/><stop offset=".82" stop-color="#2563f6"/><stop offset="1" stop-color="#1855e7"/>
+    </linearGradient>
+    <linearGradient id="shine" x1=".2" y1="0" x2=".75" y2="1">
+      <stop stop-color="#d3eeff"/><stop offset=".4" stop-color="#78baff"/><stop offset="1" stop-color="#276bff" stop-opacity=".15"/>
+    </linearGradient>
+    <linearGradient id="paper" x1=".4" y1=".05" x2=".6" y2="1">
+      <stop stop-color="white"/><stop offset=".5" stop-color="#f7fbff"/><stop offset="1" stop-color="#a8c4fb"/>
+    </linearGradient>
+    <linearGradient id="sky" x2=".45" y2="1">
+      <stop stop-color="#77c2ff"/><stop offset="1" stop-color="#d0f1ff"/>
+    </linearGradient>
+    <linearGradient id="ridge" x2=".1" y2=".9">
+      <stop stop-color="#3785ff"/><stop offset="1" stop-color="#163bb6"/>
+    </linearGradient>
+    <linearGradient id="badge" x2=".25" y2="1">
+      <stop stop-color="#ff7a63"/><stop offset="1" stop-color="#ef3945"/>
+    </linearGradient>
+    <linearGradient id="fold" x2="1" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#c5d6ef"/>
+    </linearGradient>
+    <filter id="lift" x="-40%" y="-40%" width="185%" height="195%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#123b94" flood-opacity=".2"/>
+      <feDropShadow dx="0" dy="1" stdDeviation="1.6" flood-color="#1b468b" flood-opacity=".15"/>
+    </filter>
+    <filter id="haze" x="-50%" y="-250%" width="200%" height="600%"><feGaussianBlur stdDeviation="12"/></filter>
+    <path id="sheet" d="M16 0h98l39 39v144q0 15-15 15H16q-16 0-16-15V16Q0 0 16 0Z" fill="url(#paper)" stroke="#fff" stroke-width="2"/>
+    <path id="corner" d="M114 0v26q0 13 13 13h26Z" fill="url(#fold)"/>
+    <path id="star" d="M0-17C2-5 5-2 17 0 5 2 2 5 0 17-2 5-5 2-17 0-5-2-2-5 0-17Z"/>
+    <path id="cover" d="M137 212q2-17 22-20l284-31q22-2 18 19l-26 107q-5 19-25 22l-274 36q-17 2-22-8 9-1 11-14Z"/>
+  </defs>
+  <ellipse cx="284" cy="325" rx="174" ry="19" transform="rotate(-5 284 325)" fill="#295cd9" opacity=".28" filter="url(#haze)"/>
+  <path d="M88 273C12 252 5 192 59 152S196 87 293 85c120-2 201 26 223 63 24 43-20 98-85 115" stroke="#99bffb" stroke-dasharray="5 8" stroke-linecap="round" stroke-width="2"/>
+  <circle cx="51" cy="159" r="5" fill="#8cbaff"/>
+  <circle cx="506" cy="218" r="5" fill="#54b4ff"/>
+  <use href="#star" transform="translate(136 49) scale(.8)" fill="#478bff"/>
+  <use href="#star" transform="translate(464 74) scale(1.1)" fill="#ffbc3c"/>
+  <use href="#star" transform="translate(478 58) scale(.4)" fill="#ffd265"/>
+  <use href="#star" transform="translate(67 299) scale(.66)" fill="#ffbe39"/>
+  <use href="#star" transform="translate(480 296) scale(.75)" fill="#478bff"/>
+  <g filter="url(#lift)">
+    <path d="M105 327 80 136q-3-22 18-25l82-10q14-1 23 9l19 18 161-18q18-2 21 16l23 162q1 17-17 21l-274 36q-27 3-31-18Z" fill="url(#back)" stroke="#4189ff" stroke-width="2"/>
+    <path d="M82 137q-2-21 17-23l81-10q13-1 22 9l18 18" stroke="#c3e6ff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(101 114) rotate(-16) scale(.89)" filter="url(#lift)">
+    <rect width="153" height="195" rx="14" fill="url(#paper)" stroke="#fff" stroke-width="2"/>
+    <rect x="12" y="12" width="129" height="111" rx="8" fill="url(#sky)"/>
+    <circle cx="43" cy="42" r="15" fill="#ffca46"/>
+    <path d="m12 98 35-26q5-4 9 0l19 10 35-35q4-4 8 0l23 23v46q0 7-7 7H20q-8 0-8-7Z" fill="#54b4cb"/>
+    <path d="m12 87 18-14q5-4 10 0l25 21 30-24q6-4 11 0l35 25v21q0 7-7 7H20q-8 0-8-7Z" fill="url(#ridge)"/>
+  </g>
+  <g transform="translate(199 37) rotate(-6)" filter="url(#lift)">
+    <use href="#sheet"/>
+    <use href="#corner" filter="url(#lift)"/>
+    <rect x="18" y="26" width="78" height="42" rx="9" fill="url(#badge)"/>
+    <g transform="translate(32 38)" stroke="white" stroke-width="4.1" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M0 19V0h6a5.5 5.5 0 0 1 0 11H0m19 8V0h4q9 0 9 9.5T23 19Zm21 0V0h11M40 9h9"/>
+    </g>
+    <path d="M22 91h108m-108 19h94m-94 19h61" stroke="#c4d3ed" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(323 65) rotate(13) scale(.87)" filter="url(#lift)">
+    <use href="#sheet"/>
+    <use href="#corner" filter="url(#lift)"/>
+    <rect x="17" y="22" width="75" height="39" rx="8" fill="#11b587"/>
+    <g transform="translate(30 33)" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M0 0l12 17M0 17 12 0m8 0v17h10m17-15q-3-3-8-1-7 5 3 8 10 2 5 7-6 3-11-1"/>
+    </g>
+    <rect x="18" y="79" width="117" height="74" rx="6" fill="#d7f5ed" stroke="#87dac8" stroke-width="2"/>
+    <path d="M18 96h117m-117 19h117m-117 19h117M57 79v74M96 79v74" stroke="#80d4c3" stroke-width="2"/>
+    <path d="M19 96V85q0-5 5-5h105q5 0 5 5v11Z" fill="#40c6a4"/>
+  </g>
+  <g filter="url(#lift)">
+    <use href="#cover" fill="url(#front)"/>
+    <use href="#cover" fill="none" stroke="url(#shine)" stroke-width="2.5"/>
+    <path d="m141 216q1-17 20-19l279-31" stroke="#fff" stroke-opacity=".32" stroke-linecap="round" stroke-width="2"/>
+  </g>
+  <g transform="translate(290 253) rotate(-7) skewX(-14)" fill="#fff" opacity=".84">
+    <path id="blade" d="M-30-11C-36-26-12-37 5-30c12 5 13 18 3 27C5-16-6-20-19-11q-9 6-11 0Z"/>
+    <use href="#blade" transform="rotate(90)"/>
+    <use href="#blade" transform="rotate(180)"/>
+    <use href="#blade" transform="rotate(270)"/>
+  </g>
+</svg>

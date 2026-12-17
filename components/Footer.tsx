@@ -1,3 +1,4 @@
+import { Brand } from './Brand';
 import Link from 'next/link';
 import {
   ShieldCheck,
@@ -24,7 +25,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
     title: 'PDF Tools',
     accentClass: 'text-rose-600',
     links: [
-      { href: '/pdf-tools', label: 'All PDF Tools Hub →' },
+      { href: '/pdf-tools', label: 'All PDF tools →' },
       { href: '/pdf/compress', label: 'Compress PDF (Auto)' },
       { href: '/pdf/compress-to-100kb', label: 'Compress PDF to 100KB' },
       { href: '/pdf/compress-to-200kb', label: 'Compress PDF to 200KB' },
@@ -35,15 +36,15 @@ const FOOTER_COLUMNS: FooterColumn[] = [
       { href: '/pdf/pdf-to-word', label: 'PDF to Word (DOCX)' },
       { href: '/pdf/pdf-to-excel', label: 'PDF to Excel (XLSX)' },
       { href: '/pdf/protect', label: 'Password Protect PDF' },
-      { href: '/pdf/remove-password', label: 'Unlock User PDF' },
+      { href: '/pdf/remove-password', label: 'Unlock PDF' },
     ],
   },
   {
     id: 'image',
     title: 'JPG & Image Tools',
-    accentClass: 'text-[#b8322c]',
+    accentClass: 'text-[#2156cb]',
     links: [
-      { href: '/image-tools', label: 'All Image Tools Hub →' },
+      { href: '/image-tools', label: 'All image tools →' },
       { href: '/image/pics-to-pdf', label: 'JPG to PDF Online Free' },
       { href: '/image/compress', label: 'Compress Image (Target KB)' },
       { href: '/image/compress-to-20kb', label: 'Compress Image to 20KB' },
@@ -60,7 +61,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
     title: 'Apple Office & Utilities',
     accentClass: 'text-amber-700',
     links: [
-      { href: '/utility-tools', label: 'Office & Utility Tools Hub →' },
+      { href: '/utility-tools', label: 'All Office & utility tools →' },
       { href: '/utility/word-to-pages', label: 'Word to Pages (.docx to RTF)' },
       { href: '/utility/pages-to-word', label: 'Apple Pages to Word (DOCX)' },
       { href: '/utility/numbers-to-excel', label: 'Apple Numbers to Excel (XLSX)' },
@@ -75,7 +76,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
   },
   {
     id: 'company',
-    title: 'Trust, Legal & Directory',
+    title: 'About & privacy',
     accentClass: 'text-emerald-700',
     links: [
       { href: '/about', label: 'About FileZenith' },
@@ -102,45 +103,34 @@ export function Footer() {
   return (
     <footer
       id="main-footer"
-      className="w-full bg-[#1e1d1c] text-[#d6d3ce] border-t border-[#353431] py-16 px-4 sm:px-8 mt-auto"
+      className="w-full bg-[#101e38] text-[#c3cfe2] border-t border-[#2e415f] py-12 px-4 sm:px-8 mt-auto"
     >
-      <div className="max-w-7xl mx-auto space-y-10">
+      <div className="max-w-[1200px] mx-auto space-y-10">
         {/* Unified Single-DOM Brand + 4 Responsive Accordion/Grid Columns */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 sm:gap-6">
           {/* Column 1: Brand Identity */}
-          <div className="bg-[#292826] sm:bg-transparent p-5 sm:p-0 rounded-xl sm:rounded-none border border-[#353431] sm:border-none space-y-4">
-            <Link prefetch={false} href="/" className="flex items-center gap-2.5 group w-fit">
-              <img
-                src="/filezenith-logo.png"
-                alt="FileZenith Logo"
-                width={32}
-                height={32}
-                loading="lazy"
-                decoding="async"
-                className="w-8 h-8 object-contain rounded-md bg-white p-0.5"
-              />
-              <span className="font-semibold text-xl tracking-[-0.03em] text-white">FileZenith</span>
-            </Link>
+          <div className="bg-[#192b49] sm:bg-transparent p-5 sm:p-0 rounded-xl sm:rounded-none border border-[#2e415f] sm:border-none space-y-4">
+            <Brand />
 
-            <p className="text-xs text-[#d6d3ce] leading-relaxed">
-              Free browser-based PDF, image, and utility studio. Processed locally in your browser where supported without file uploads to FileZenith storage servers.
+            <p className="text-xs text-[#c3cfe2] leading-relaxed">
+              Free PDF, image and Office tools in your browser. No sign-up or watermarks.
             </p>
 
             <Link
               prefetch={false}
               href="/data-processing"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] bg-[#292826] border border-[#3f3d3a] text-white text-[12px] font-medium hover:border-[#5c5955] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] bg-[#192b49] border border-[#40526e] text-white text-[12px] font-medium hover:border-[#566780] transition-colors"
             >
               <ShieldCheck className="w-3.5 h-3.5 text-[#34d399]" aria-hidden="true" />
-              <span>Local Processing Disclosure</span>
+              <span>How we handle files</span>
             </Link>
 
-            <div className="space-y-1.5 pt-1 text-xs font-medium text-[#d6d3ce]">
+            <div className="space-y-1.5 pt-1 text-xs [overflow-wrap:anywhere] font-medium text-[#c3cfe2]">
               <a
                 href="mailto:contact@filezenith.com"
                 className="flex items-center gap-2 py-1 min-h-[28px] hover:text-white transition-colors"
               >
-                <Mail className="w-3.5 h-3.5 text-[#d6d3ce]" aria-hidden="true" />
+                <Mail className="w-3.5 h-3.5 text-[#c3cfe2]" aria-hidden="true" />
                 <span>contact@filezenith.com</span>
               </a>
               <a
@@ -149,7 +139,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 py-1 min-h-[28px] hover:text-white transition-colors"
               >
-                <ExternalLink className="w-3.5 h-3.5 text-[#d6d3ce]" aria-hidden="true" />
+                <ExternalLink className="w-3.5 h-3.5 text-[#c3cfe2]" aria-hidden="true" />
                 <span>Follow on Instagram @file_zenith</span>
               </a>
             </div>
@@ -161,10 +151,10 @@ export function Footer() {
               <input type="checkbox" id={`fz-fcol-${col.id}`} defaultChecked={idx === 0} className="sr-only" />
               <label htmlFor={`fz-fcol-${col.id}`} className="fz-flab">
                 <span className="flex items-center gap-2">
-                  <ColumnIcon id={col.id} className="text-[#d6d3ce]" />
+                  <ColumnIcon id={col.id} className="text-[#c3cfe2]" />
                   <span>{col.title}</span>
                 </span>
-                <ChevronDown className="w-4 h-4 text-[#d6d3ce] sm:hidden" aria-hidden="true" />
+                <ChevronDown className="w-4 h-4 text-[#c3cfe2] sm:hidden" aria-hidden="true" />
               </label>
 
               <ul className="fz-ful">
@@ -183,7 +173,7 @@ export function Footer() {
         </div>
 
         {/* Footer Bottom Legal & Copyright Bar */}
-        <div className="pt-6 border-t border-[#353431] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#d6d3ce]">
+        <div className="pt-6 border-t border-[#2e415f] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#c3cfe2]">
           <p className="text-center sm:text-left">
             © {new Date().getFullYear()} FileZenith. Product of{' '}
             <a

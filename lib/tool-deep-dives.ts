@@ -108,6 +108,60 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> = {
     ],
   },
 
+  '/pdf/page-size-checker': {
+    badge: 'Print dimensions',
+    heading: 'Which paper size is in your PDF?',
+    subheading: 'Zoom can make different pages look identical on screen. The measurements below describe the sheet at actual size.',
+    sections: [{
+      title: 'Common portrait page dimensions',
+      paragraphs: ['For a landscape page, swap the width and height. Each inch equals 72 PDF points.'],
+      table: {
+        headers: ['Paper', 'Millimetres', 'Inches', 'Points'],
+        rows: [
+          ['A4', '210 × 297', '8.27 × 11.69', '595.28 × 841.89'],
+          ['A3', '297 × 420', '11.69 × 16.54', '841.89 × 1190.55'],
+          ['Letter', '215.9 × 279.4', '8.5 × 11', '612 × 792'],
+          ['Legal', '215.9 × 355.6', '8.5 × 14', '612 × 1008'],
+          ['Tabloid', '279.4 × 431.8', '11 × 17', '792 × 1224'],
+        ],
+      },
+    }, {
+      title: 'Check a mixed report before printing',
+      paragraphs: ['Try the sample and look at pages 3 and 8. Both need A3 paper, though one drawing is landscape. In the CSV they share a group file and have different positions within it.'],
+    }],
+  },
+  '/pdf/split-by-paper-size': {
+    badge: 'Print order',
+    heading: 'How to put separated sheets back in order',
+    subheading: 'The ZIP includes a list of original page numbers, the new file for each page and its position in that file.',
+    sections: [{
+      title: 'An eight-page example',
+      paragraphs: ['Try the sample with orientation grouping off. The first two sheets are A4. Insert the first A3 drawing after them, then take the third A4 sheet. The second A3 drawing goes at the end.'],
+      table: {
+        headers: ['File', 'Original pages', 'Sheets for single-sided printing'],
+        rows: [['A4.pdf', '1, 2, 4', '3'], ['A3.pdf', '3, 8', '2'], ['Letter.pdf', '5, 7', '2'], ['Legal.pdf', '6', '1']],
+      },
+    }, {
+      title: 'Check the print runs',
+      paragraphs: ['Use single-sided printing when the final page order matters. If you print a group double-sided, two pages that were originally separated by another paper size may end up on opposite sides of the same sheet.'],
+    }],
+  },
+  '/pdf/resize-pages': {
+    badge: 'Print scale',
+    heading: 'How far will the page shrink?',
+    subheading: 'The tighter edge determines the scale. Any leftover space is divided equally between opposite margins.',
+    sections: [{
+      title: 'Typical conversions at zero margin',
+      paragraphs: ['These examples use portrait sheets with matching orientation. The preview recalculates the scale using the measured dimensions of your PDF.'],
+      table: {
+        headers: ['Original', 'New sheet', 'Scale', 'Limiting edge'],
+        rows: [['A3', 'A4', '70.7%', 'Width'], ['Letter', 'A4', '97.3%', 'Width'], ['A4', 'Letter', '94.1%', 'Height'], ['Legal', 'Letter', '78.6%', 'Height']],
+      },
+    }, {
+      title: 'Avoid resizing scale drawings and templates',
+      paragraphs: ['A drawing reduced to 70.7% prints a 100 mm reference line at about 71 mm. When the dimensions matter, split the document by paper size and print at actual size instead. Check one reference line with a ruler before printing the full set.'],
+    }],
+  },
   '/pdf/merge': {
     badge: 'Local Page Assembly',
     heading: 'Combining PDFs Without Breaking Page Dimensions or Order',
@@ -152,7 +206,7 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> = {
       {
         title: 'Range Syntax & Lossless Page Copying',
         paragraphs: [
-          'Instead of re-scanning a single annexure from a 40-page packet, extract exact pages cleanly by typing individual page numbers and ranges such as 1, 3, 5-8, or split every page into separate files bundled inside one ZIP archive.',
+          'To keep the first two pages and the final page of a 40-page document, enter 1-2,40 and check the three selected thumbnails. Export once for each group you want to save.',
         ],
       },
     ],
@@ -234,14 +288,14 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> = {
   },
 
   '/pdf/to-image': {
-    badge: 'DPI Raster Export',
-    heading: 'Choosing Between JPG and PNG at 72 to 300 DPI',
+    badge: 'PDF page images',
+    heading: 'Choosing between JPG and PNG',
     subheading:
       'Export PDF pages as sharp standalone images or a zipped batch directly from your browser.',
     sections: [
       {
-        title: 'DPI Guide for Web & Print',
-        paragraphs: ['Choose 150 DPI JPG for fast screen sharing or 200-300 DPI PNG/JPG for printing charts and diagrams.'],
+        title: 'Check the image before sharing',
+        paragraphs: ['Look at a few small labels in the saved image at full size. For a detailed drawing that needs to print at the original scale, keep the PDF and use the image as a preview.'],
       },
     ],
   },

@@ -12,7 +12,6 @@ import {
   X,
   ArrowLeft,
   CornerDownLeft,
-  Printer,
   BookOpen,
 } from 'lucide-react';
 
@@ -56,18 +55,18 @@ export function NavbarDropdownPanel({
 }) {
   if (activeDropdown === 'pdf') {
     return (
-      <div className="absolute top-full left-0 w-[880px] bg-white border border-[#e6e3dd] rounded-[14px] shadow-[0_20px_50px_-15px_rgba(36,35,34,0.14)] p-3.5 transition-all duration-200 max-h-[calc(100vh-80px)] flex flex-col z-50">
-        <div className="px-3 py-2 flex items-center justify-between border-b border-[#e6e3dd] shrink-0 mb-1.5">
+      <div className="absolute top-full left-1/2 -translate-x-1/2 w-[880px] max-w-[calc(100vw-32px)] bg-white border border-[#dfe6f1] rounded-[14px] shadow-[0_20px_50px_-15px_rgba(36,35,34,0.14)] p-3.5 transition-all duration-200 max-h-[calc(100vh-80px)] flex flex-col z-50">
+        <div className="px-3 py-2 flex items-center justify-between border-b border-[#dfe6f1] shrink-0 mb-1.5">
           <Link
             prefetch={false}
             href="/pdf-tools"
             onClick={closeAllNavbars}
-            className="text-xs font-mono font-semibold uppercase tracking-wider text-[#242322] hover:underline flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="text-xs font-mono font-semibold uppercase tracking-wider text-[#142440] hover:underline flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <FileText className="w-4 h-4 text-[#242322]" aria-hidden="true" />
+            <FileText className="w-4 h-4 text-[#142440]" aria-hidden="true" />
             <span>PDF Tools Hub →</span>
           </Link>
-          <span className="text-[10px] bg-[#f5f4f1] text-[#474542] px-2.5 py-0.5 rounded-[8px] font-semibold border border-[#e6e3dd]">
+          <span className="text-[10px] bg-[#eff4fb] text-[#40526e] px-2.5 py-0.5 rounded-[8px] font-semibold border border-[#dfe6f1]">
             {PDF_TOOLS.length} Tools • Browser-Local
           </span>
         </div>
@@ -80,21 +79,21 @@ export function NavbarDropdownPanel({
                 key={tool.id}
                 href={tool.slug}
                 onClick={closeAllNavbars}
-                className="p-2 rounded-[8px] hover:bg-[#faf9f7] transition-colors flex items-center gap-2.5 group/item border border-transparent hover:border-[#e6e3dd] cursor-pointer"
+                className="p-2 rounded-[8px] hover:bg-[#f7f9fd] transition-colors flex items-center gap-2.5 group/item border border-transparent hover:border-[#dfe6f1] cursor-pointer"
               >
-                <div className="p-1.5 rounded-[8px] bg-[#f5f4f1] text-[#242322] group-hover/item:bg-[#242322] group-hover/item:text-white transition-colors shrink-0">
+                <div className="p-1.5 rounded-[8px] bg-[#eff4fb] text-[#142440] group-hover/item:bg-[#142440] group-hover/item:text-white transition-colors shrink-0">
                   <Icon className="w-3.5 h-3.5" aria-hidden="true" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-semibold text-[#242322] truncate">{tool.name}</span>
+                    <span className="text-xs font-semibold text-[#142440] truncate">{tool.name}</span>
                     {tool.badge && (
-                      <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-[6px] bg-[#f5f4f1] text-[#474542] border border-[#e6e3dd] shrink-0">
+                      <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-[6px] bg-[#eff4fb] text-[#40526e] border border-[#dfe6f1] shrink-0">
                         {tool.badge}
                       </span>
                     )}
                   </div>
-                  <p className="text-[10.5px] text-[#5c5955] truncate leading-tight mt-0.5">{tool.desc}</p>
+                  <p className="text-[10.5px] text-[#566780] truncate leading-tight mt-0.5">{tool.desc}</p>
                 </div>
               </Link>
             );
@@ -111,7 +110,7 @@ export function NavbarDropdownPanel({
           label: 'JPG & Image Tools Hub →',
           Icon: ImageIcon,
           badgeText: `${IMAGE_TOOLS.length} Tools • HTML5 Canvas`,
-          badgeClass: 'bg-[#f5f4f1] text-[#474542] border-[#e6e3dd]',
+          badgeClass: 'bg-[#eff4fb] text-[#40526e] border-[#dfe6f1]',
           widthClass: 'w-[780px]',
           tools: IMAGE_TOOLS,
         }
@@ -120,7 +119,7 @@ export function NavbarDropdownPanel({
           label: 'Document Utilities Hub →',
           Icon: Wrench,
           badgeText: `${UTILITY_TOOLS.length} Utilities`,
-          badgeClass: 'bg-[#f5f4f1] text-[#474542] border-[#e6e3dd]',
+          badgeClass: 'bg-[#eff4fb] text-[#40526e] border-[#dfe6f1]',
           widthClass: 'w-[760px]',
           tools: UTILITY_TOOLS,
         };
@@ -129,16 +128,16 @@ export function NavbarDropdownPanel({
 
   return (
     <div
-      className={`absolute top-full left-1/2 -translate-x-1/2 ${config.widthClass} max-w-[calc(100vw-32px)] bg-white border border-[#e6e3dd] rounded-[14px] shadow-[0_20px_50px_-15px_rgba(36,35,34,0.14)] p-3.5 transition-all duration-200 max-h-[calc(100vh-80px)] flex flex-col z-50`}
+      className={`absolute top-full left-1/2 -translate-x-1/2 ${config.widthClass} max-w-[calc(100vw-32px)] bg-white border border-[#dfe6f1] rounded-[14px] shadow-[0_20px_50px_-15px_rgba(36,35,34,0.14)] p-3.5 transition-all duration-200 max-h-[calc(100vh-80px)] flex flex-col z-50`}
     >
-      <div className="px-3 py-2 flex items-center justify-between border-b border-[#e6e3dd] shrink-0 mb-1.5">
+      <div className="px-3 py-2 flex items-center justify-between border-b border-[#dfe6f1] shrink-0 mb-1.5">
         <Link
           prefetch={false}
           href={config.href}
           onClick={closeAllNavbars}
-          className="text-xs font-mono font-semibold uppercase tracking-wider text-[#242322] hover:underline flex items-center gap-1.5 transition-colors cursor-pointer"
+          className="text-xs font-mono font-semibold uppercase tracking-wider text-[#142440] hover:underline flex items-center gap-1.5 transition-colors cursor-pointer"
         >
-          <HeaderIcon className="w-4 h-4 text-[#242322]" aria-hidden="true" />
+          <HeaderIcon className="w-4 h-4 text-[#142440]" aria-hidden="true" />
           <span>{config.label}</span>
         </Link>
         <span className={`text-[10px] px-2.5 py-0.5 rounded-[8px] font-semibold border ${config.badgeClass}`}>
@@ -154,21 +153,21 @@ export function NavbarDropdownPanel({
               key={tool.id}
               href={tool.slug}
               onClick={closeAllNavbars}
-              className="p-2 rounded-[8px] hover:bg-[#faf9f7] transition-colors flex items-center gap-2.5 group/item border border-transparent hover:border-[#e6e3dd] cursor-pointer"
+              className="p-2 rounded-[8px] hover:bg-[#f7f9fd] transition-colors flex items-center gap-2.5 group/item border border-transparent hover:border-[#dfe6f1] cursor-pointer"
             >
-              <div className="p-1.5 rounded-[8px] bg-[#f5f4f1] text-[#242322] group-hover/item:bg-[#242322] group-hover/item:text-white transition-colors shrink-0">
+              <div className="p-1.5 rounded-[8px] bg-[#eff4fb] text-[#142440] group-hover/item:bg-[#142440] group-hover/item:text-white transition-colors shrink-0">
                 <Icon className="w-3.5 h-3.5" aria-hidden="true" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-xs font-semibold text-[#242322] truncate">{tool.name}</span>
+                  <span className="text-xs font-semibold text-[#142440] truncate">{tool.name}</span>
                   {tool.badge && (
-                    <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-[6px] bg-[#f5f4f1] text-[#474542] border border-[#e6e3dd] shrink-0">
+                    <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-[6px] bg-[#eff4fb] text-[#40526e] border border-[#dfe6f1] shrink-0">
                       {tool.badge}
                     </span>
                   )}
                 </div>
-                <p className="text-[10.5px] text-[#5c5955] truncate leading-tight mt-0.5">{tool.desc}</p>
+                <p className="text-[10.5px] text-[#566780] truncate leading-tight mt-0.5">{tool.desc}</p>
               </div>
             </Link>
           );
@@ -186,116 +185,116 @@ export function NavbarMobileMenuPanel({
   onClose: () => void;
 }) {
   return (
-    <div className="md:hidden fixed inset-0 h-[100dvh] w-full z-[100] bg-[#faf9f7] flex flex-col pt-[env(safe-area-inset-top,0px)] animate-in fade-in duration-150">
-      <div className="p-3 border-b border-[#e6e3dd] flex items-center justify-between bg-white shrink-0 min-h-[52px]">
+    <div className="md:hidden fixed inset-0 h-[100dvh] w-full z-[100] bg-[#f7f9fd] flex flex-col pt-[env(safe-area-inset-top,0px)] animate-in fade-in duration-150">
+      <div className="p-3 border-b border-[#dfe6f1] flex items-center justify-between bg-white shrink-0 min-h-[52px]">
         <div className="flex items-center gap-2">
-          <img src="/filezenith-logo.png" alt="FileZenith Logo" width={24} height={24} decoding="async" className="w-6 h-6 object-contain" />
+          <span className="fz-mark" aria-hidden="true" />
           <div>
-            <p className="text-xs font-mono font-semibold text-[#242322] uppercase tracking-wider leading-none">Navigation Menu</p>
-            <p className="text-[10px] text-[#5c5955] font-medium mt-0.5">Browse {UNIQUE_TOOL_COUNT} browser tools</p>
+            <p className="text-xs font-mono font-semibold text-[#142440] uppercase tracking-wider leading-none">Navigation Menu</p>
+            <p className="text-[10px] text-[#566780] font-medium mt-0.5">Browse {UNIQUE_TOOL_COUNT} browser tools</p>
           </div>
         </div>
         <button
           onClick={onClose}
-          className="w-9 h-9 rounded-full bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] flex items-center justify-center active:scale-90 transition-transform cursor-pointer"
+          className="w-9 h-9 rounded-full bg-[#eff4fb] hover:bg-[#dfe6f1] text-[#142440] flex items-center justify-center active:scale-90 transition-transform cursor-pointer"
           aria-label="Close menu"
         >
-          <X className="w-5 h-5 text-[#242322] stroke-[2.2]" />
+          <X className="w-5 h-5 text-[#142440] stroke-[2.2]" />
         </button>
       </div>
 
-      <div className="flex-1 overflow-y-auto overscroll-contain p-4 pb-36 space-y-4 bg-[#faf9f7]">
-        <div className="p-4 rounded-[14px] bg-white border border-[#e6e3dd] space-y-2.5">
+      <div className="flex-1 overflow-y-auto overscroll-contain p-4 pb-36 space-y-4 bg-[#f7f9fd]">
+        <div className="p-4 rounded-[14px] bg-white border border-[#dfe6f1] space-y-2.5">
           <div className="flex items-center justify-between">
             <Link prefetch={false} href="/pdf-tools" onClick={closeAllNavbars} className="flex items-center gap-2 group cursor-pointer">
-              <div className="p-2 rounded-[8px] bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd]">
+              <div className="p-2 rounded-[8px] bg-[#eff4fb] text-[#142440] border border-[#dfe6f1]">
                 <FileText className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-xs font-semibold text-[#242322]">PDF Studio</h4>
-                <p className="text-[11px] text-[#5c5955]">Merge, compress, edit &amp; OCR</p>
+                <h4 className="text-xs font-semibold text-[#142440]">PDF Studio</h4>
+                <p className="text-[11px] text-[#566780]">Merge, compress, edit &amp; OCR</p>
               </div>
             </Link>
-            <Link prefetch={false} href="/pdf-tools" onClick={closeAllNavbars} className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd] hover:bg-[#242322] hover:text-white transition-colors">
+            <Link prefetch={false} href="/pdf-tools" onClick={closeAllNavbars} className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#eff4fb] text-[#142440] border border-[#dfe6f1] hover:bg-[#142440] hover:text-white transition-colors">
               Open Hub →
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-[#e6e3dd]">
+          <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-[#dfe6f1]">
             {PDF_TOOLS.slice(0, 6).map((tool) => (
-              <Link prefetch={false} key={tool.id} href={tool.slug} onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">
+              <Link prefetch={false} key={tool.id} href={tool.slug} onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#f7f9fd] hover:bg-[#eff4fb] border border-[#dfe6f1] text-[11px] font-medium text-[#142440] truncate block transition-colors">
                 {tool.name}
               </Link>
             ))}
           </div>
         </div>
 
-        <div className="p-4 rounded-[14px] bg-white border border-[#e6e3dd] space-y-2.5">
+        <div className="p-4 rounded-[14px] bg-white border border-[#dfe6f1] space-y-2.5">
           <div className="flex items-center justify-between">
             <Link prefetch={false} href="/image-tools" onClick={closeAllNavbars} className="flex items-center gap-2 group cursor-pointer">
-              <div className="p-2 rounded-[8px] bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd]">
+              <div className="p-2 rounded-[8px] bg-[#eff4fb] text-[#142440] border border-[#dfe6f1]">
                 <ImageIcon className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-xs font-semibold text-[#242322]">Image Studio</h4>
-                <p className="text-[11px] text-[#5c5955]">Compress, convert &amp; passport photos</p>
+                <h4 className="text-xs font-semibold text-[#142440]">Image Studio</h4>
+                <p className="text-[11px] text-[#566780]">Compress, convert &amp; passport photos</p>
               </div>
             </Link>
-            <Link prefetch={false} href="/image-tools" onClick={closeAllNavbars} className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd] hover:bg-[#242322] hover:text-white transition-colors">
+            <Link prefetch={false} href="/image-tools" onClick={closeAllNavbars} className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#eff4fb] text-[#142440] border border-[#dfe6f1] hover:bg-[#142440] hover:text-white transition-colors">
               Open Hub →
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-[#e6e3dd]">
+          <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-[#dfe6f1]">
             {IMAGE_TOOLS.slice(0, 6).map((tool) => (
-              <Link prefetch={false} key={tool.id} href={tool.slug} onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">
+              <Link prefetch={false} key={tool.id} href={tool.slug} onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#f7f9fd] hover:bg-[#eff4fb] border border-[#dfe6f1] text-[11px] font-medium text-[#142440] truncate block transition-colors">
                 {tool.name}
               </Link>
             ))}
           </div>
         </div>
 
-        <div className="p-4 rounded-[14px] bg-white border border-[#e6e3dd] space-y-2.5">
+        <div className="p-4 rounded-[14px] bg-white border border-[#dfe6f1] space-y-2.5">
           <div className="flex items-center justify-between">
             <Link prefetch={false} href="/utility-tools" onClick={closeAllNavbars} className="flex items-center gap-2 group cursor-pointer">
-              <div className="p-2 rounded-[8px] bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd]">
+              <div className="p-2 rounded-[8px] bg-[#eff4fb] text-[#142440] border border-[#dfe6f1]">
                 <Wrench className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-xs font-semibold text-[#242322]">Document Utilities</h4>
-                <p className="text-[11px] text-[#5c5955]">Metadata, iWork, Invoices &amp; Age</p>
+                <h4 className="text-xs font-semibold text-[#142440]">Document Utilities</h4>
+                <p className="text-[11px] text-[#566780]">Metadata, iWork, Invoices &amp; Age</p>
               </div>
             </Link>
-            <Link prefetch={false} href="/utility-tools" onClick={closeAllNavbars} className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd] hover:bg-[#242322] hover:text-white transition-colors">
+            <Link prefetch={false} href="/utility-tools" onClick={closeAllNavbars} className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#eff4fb] text-[#142440] border border-[#dfe6f1] hover:bg-[#142440] hover:text-white transition-colors">
               Open Hub →
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-[#e6e3dd]">
+          <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-[#dfe6f1]">
             {UTILITY_TOOLS.slice(0, 6).map((tool) => (
-              <Link prefetch={false} key={tool.id} href={tool.slug} onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">
+              <Link prefetch={false} key={tool.id} href={tool.slug} onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#f7f9fd] hover:bg-[#eff4fb] border border-[#dfe6f1] text-[11px] font-medium text-[#142440] truncate block transition-colors">
                 {tool.name}
               </Link>
             ))}
           </div>
         </div>
 
-        <div className="p-4 rounded-[14px] bg-white border border-[#e6e3dd] space-y-2.5">
+        <div className="p-4 rounded-[14px] bg-white border border-[#dfe6f1] space-y-2.5">
           <div className="flex items-center justify-between">
             <Link prefetch={false} href="/blog" onClick={closeAllNavbars} className="flex items-center gap-2 group cursor-pointer">
-              <div className="p-2 rounded-[8px] bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd]">
+              <div className="p-2 rounded-[8px] bg-[#eff4fb] text-[#142440] border border-[#dfe6f1]">
                 <BookOpen className="w-4 h-4" aria-hidden="true" />
               </div>
               <div>
-                <h4 className="text-xs font-semibold text-[#242322]">Practical Workflow Guides</h4>
-                <p className="text-[11px] text-[#5c5955]">JPG to PDF, Apple Pages &amp; Passport Print</p>
+                <h4 className="text-xs font-semibold text-[#142440]">Practical Workflow Guides</h4>
+                <p className="text-[11px] text-[#566780]">JPG to PDF, Apple Pages &amp; Passport Print</p>
               </div>
             </Link>
-            <Link prefetch={false} href="/blog" onClick={closeAllNavbars} className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd] hover:bg-[#242322] hover:text-white transition-colors">
+            <Link prefetch={false} href="/blog" onClick={closeAllNavbars} className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#eff4fb] text-[#142440] border border-[#dfe6f1] hover:bg-[#142440] hover:text-white transition-colors">
               Read All →
             </Link>
           </div>
-          <div className="grid grid-cols-1 gap-1.5 pt-1 border-t border-[#e6e3dd]">
-            <Link prefetch={false} href="/blog/jpg-to-pdf-guide" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">JPG to PDF Online Free Guide</Link>
-            <Link prefetch={false} href="/blog/word-to-apple-pages-guide" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">Word to Apple Pages Workflow</Link>
-            <Link prefetch={false} href="/blog/passport-size-photo-maker-guide" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">Passport Photo Dimensions &amp; 4x6 Grid</Link>
+          <div className="grid grid-cols-1 gap-1.5 pt-1 border-t border-[#dfe6f1]">
+            <Link prefetch={false} href="/blog/jpg-to-pdf-guide" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#f7f9fd] hover:bg-[#eff4fb] border border-[#dfe6f1] text-[11px] font-medium text-[#142440] truncate block transition-colors">JPG to PDF Online Free Guide</Link>
+            <Link prefetch={false} href="/blog/word-to-apple-pages-guide" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#f7f9fd] hover:bg-[#eff4fb] border border-[#dfe6f1] text-[11px] font-medium text-[#142440] truncate block transition-colors">Word to Apple Pages Workflow</Link>
+            <Link prefetch={false} href="/blog/passport-size-photo-maker-guide" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#f7f9fd] hover:bg-[#eff4fb] border border-[#dfe6f1] text-[11px] font-medium text-[#142440] truncate block transition-colors">Passport Photo Dimensions &amp; 4x6 Grid</Link>
           </div>
         </div>
       </div>
@@ -333,9 +332,12 @@ export function NavbarSearchPanel({
     return rankToolsForSearch(matches, q);
   }, [searchQuery, selectedCategory]);
 
-  useEffect(() => {
+  const selectionKey = selectedCategory + ':' + searchQuery;
+  const [previousKey, setPreviousKey] = useState(selectionKey);
+  if (selectionKey !== previousKey) {
+    setPreviousKey(selectionKey);
     setSelectedIndex(0);
-  }, [searchQuery, selectedCategory]);
+  }
 
   useEffect(() => {
     if (mode === 'mobile') {
@@ -345,6 +347,7 @@ export function NavbarSearchPanel({
 
   useEffect(() => {
     const handleNavigationKeys = (e: KeyboardEvent) => {
+      if (e.isComposing || !(e.target instanceof HTMLInputElement)) return;
       if (e.key === 'ArrowDown') {
         e.preventDefault();
         setSelectedIndex((prev) => (filteredTools.length > 0 ? (prev + 1) % filteredTools.length : 0));
@@ -377,38 +380,37 @@ export function NavbarSearchPanel({
     { id: 'pdf', label: 'PDF Studio', count: PDF_TOOLS.length },
     { id: 'image', label: 'JPG & Image', count: IMAGE_TOOLS.length },
     { id: 'utility', label: 'Utilities', count: UTILITY_TOOLS.length },
-  ];
+  ] as const;
 
   if (mode === 'mobile') {
     return (
-      <div className="md:hidden fixed inset-0 h-[100dvh] w-full z-[100] bg-[#faf9f7] flex flex-col pt-[env(safe-area-inset-top,0px)] animate-in fade-in duration-150">
-        <div className="p-3 border-b border-[#e6e3dd] flex items-center gap-2.5 bg-white shrink-0">
+      <div className="md:hidden fixed inset-0 h-[100dvh] w-full z-[100] bg-[#f7f9fd] flex flex-col pt-[env(safe-area-inset-top,0px)] animate-in fade-in duration-150">
+        <div className="p-3 border-b border-[#dfe6f1] flex items-center gap-2.5 bg-white shrink-0">
           <button
             onClick={() => {
               onClose();
               setSearchQuery('');
             }}
-            className="w-9 h-9 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322] flex items-center justify-center active:scale-95 transition-transform shrink-0 cursor-pointer"
+            className="w-9 h-9 rounded-[8px] bg-[#eff4fb] border border-[#dfe6f1] text-[#142440] flex items-center justify-center active:scale-95 transition-transform shrink-0 cursor-pointer"
             aria-label="Close search"
           >
-            <ArrowLeft className="w-5 h-5 text-[#242322]" />
+            <ArrowLeft className="w-5 h-5 text-[#142440]" />
           </button>
 
           <div className="flex-1 relative flex items-center">
-            <Search className="w-4 h-4 text-[#5c5955] absolute left-3.5 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#566780] absolute left-3.5 pointer-events-none" />
             <input
               ref={searchInputRef}
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search PDF, Image & Utility tools..."
-              className="w-full pl-9 pr-9 py-2 bg-[#faf9f7] border border-[#e6e3dd] rounded-[8px] text-xs font-medium text-[#242322] placeholder:text-[#5c5955] focus:outline-none focus:bg-white focus:border-[#242322] transition-colors"
-              autoFocus
+              className="w-full pl-9 pr-9 py-2 bg-[#f7f9fd] border border-[#dfe6f1] rounded-[8px] text-xs font-medium text-[#142440] placeholder:text-[#566780] focus:outline-none focus:bg-white focus:border-[#142440] transition-colors"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2.5 text-[#5c5955] hover:text-[#242322] p-1 cursor-pointer"
+                className="absolute right-2.5 text-[#566780] hover:text-[#142440] p-1 cursor-pointer"
                 aria-label="Clear search"
               >
                 <X className="w-4 h-4" />
@@ -417,21 +419,21 @@ export function NavbarSearchPanel({
           </div>
         </div>
 
-        <div className="p-2.5 bg-[#f5f4f1] border-b border-[#e6e3dd] flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+        <div className="p-2.5 bg-[#eff4fb] border-b border-[#dfe6f1] flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
           {tabs.map((tab) => {
             const isTabActive = selectedCategory === tab.id;
             return (
               <button
                 key={tab.id}
-                onClick={() => setSelectedCategory(tab.id as any)}
+                onClick={() => setSelectedCategory(tab.id)}
                 className={`px-3 py-1.5 rounded-[8px] text-xs font-semibold transition-colors shrink-0 flex items-center gap-1.5 border cursor-pointer ${
                   isTabActive
-                    ? 'bg-[#242322] text-white border-[#242322]'
-                    : 'bg-white text-[#474542] border-[#e6e3dd] hover:bg-[#faf9f7] hover:text-[#242322]'
+                    ? 'bg-[#205ded] text-white border-[#142440]'
+                    : 'bg-white text-[#40526e] border-[#dfe6f1] hover:bg-[#f7f9fd] hover:text-[#142440]'
                 }`}
               >
                 <span>{tab.label}</span>
-                <span className={`px-1.5 py-0.5 rounded-[6px] text-[9px] font-bold ${isTabActive ? 'bg-white/20 text-white' : 'bg-[#f5f4f1] text-[#5c5955]'}`}>
+                <span className={`px-1.5 py-0.5 rounded-[6px] text-[9px] font-bold ${isTabActive ? 'bg-white/20 text-white' : 'bg-[#eff4fb] text-[#566780]'}`}>
                   {tab.count}
                 </span>
               </button>
@@ -446,16 +448,16 @@ export function NavbarSearchPanel({
         >
           {filteredTools.length === 0 ? (
             <div className="py-12 text-center space-y-2">
-              <div className="w-12 h-12 rounded-[12px] bg-[#f5f4f1] text-[#5c5955] flex items-center justify-center mx-auto border border-[#e6e3dd]">
+              <div className="w-12 h-12 rounded-[12px] bg-[#eff4fb] text-[#566780] flex items-center justify-center mx-auto border border-[#dfe6f1]">
                 <Search className="w-6 h-6" />
               </div>
-              <p className="text-sm font-semibold text-[#474542]">No tools found matching &quot;{searchQuery}&quot;</p>
+              <p className="text-sm font-semibold text-[#40526e]">No tools found matching &quot;{searchQuery}&quot;</p>
               <button
                 onClick={() => {
                   setSearchQuery('');
                   setSelectedCategory('all');
                 }}
-                className="text-xs font-semibold text-[#242322] underline cursor-pointer"
+                className="text-xs font-semibold text-[#142440] underline cursor-pointer"
               >
                 Reset search filter
               </button>
@@ -475,22 +477,22 @@ export function NavbarSearchPanel({
                     }
                     onSelectTool(tool.slug);
                   }}
-                  className="w-full text-left p-3 rounded-[12px] bg-white hover:bg-[#f5f4f1] border border-[#e6e3dd] flex items-center justify-between transition-colors cursor-pointer group select-none"
+                  className="w-full text-left p-3 rounded-[12px] bg-white hover:bg-[#eff4fb] border border-[#dfe6f1] flex items-center justify-between transition-colors cursor-pointer group select-none"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="p-2 rounded-[8px] shrink-0 bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd] group-hover:bg-[#242322] group-hover:text-white transition-colors">
+                    <div className="p-2 rounded-[8px] shrink-0 bg-[#eff4fb] text-[#142440] border border-[#dfe6f1] group-hover:bg-[#142440] group-hover:text-white transition-colors">
                       <Icon className="w-5 h-5" />
                     </div>
                     <div className="min-w-0">
-                      <span className="text-xs font-semibold text-[#242322] block truncate">{tool.name}</span>
-                      <p className="text-[11px] text-[#5c5955] truncate mt-0.5">{tool.desc}</p>
+                      <span className="text-xs font-semibold text-[#142440] block truncate">{tool.name}</span>
+                      <p className="text-[11px] text-[#566780] truncate mt-0.5">{tool.desc}</p>
                     </div>
                   </div>
                   {(() => {
                     const isRecommended = isPicsToPdfQuery(searchQuery) && tool.slug === '/image/pics-to-pdf';
                     const badgeText = isRecommended ? 'Recommended' : tool.badge;
                     return badgeText ? (
-                      <span className={`text-[9px] font-semibold px-2 py-0.5 rounded-[6px] shrink-0 ml-2 border ${isRecommended ? 'bg-[#c93b35] text-white border-[#c93b35]' : 'bg-[#f5f4f1] text-[#474542] border-[#e6e3dd]'}`}>
+                      <span className={`text-[9px] font-semibold px-2 py-0.5 rounded-[6px] shrink-0 ml-2 border ${isRecommended ? 'bg-[#205ded] text-white border-[#205ded]' : 'bg-[#eff4fb] text-[#40526e] border-[#dfe6f1]'}`}>
                         {badgeText}
                       </span>
                     ) : null;
@@ -505,22 +507,22 @@ export function NavbarSearchPanel({
   }
 
   return (
-    <div className="hidden md:block absolute top-full right-0 mt-2 w-[480px] lg:w-[540px] bg-white border border-[#e6e3dd] rounded-[14px] shadow-[0_20px_50px_-15px_rgba(36,35,34,0.16)] z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-      <div className="p-3 bg-[#f5f4f1] border-b border-[#e6e3dd] flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+    <div className="hidden md:block absolute top-full right-0 mt-2 w-[480px] lg:w-[540px] bg-white border border-[#dfe6f1] rounded-[14px] shadow-[0_20px_50px_-15px_rgba(36,35,34,0.16)] z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+      <div className="p-3 bg-[#eff4fb] border-b border-[#dfe6f1] flex items-center gap-1.5 overflow-x-auto no-scrollbar">
         {tabs.map((tab) => {
           const isTabActive = selectedCategory === tab.id;
           return (
             <button
               key={tab.id}
-              onClick={() => setSelectedCategory(tab.id as any)}
+              onClick={() => setSelectedCategory(tab.id)}
               className={`px-3 py-1 rounded-[8px] text-[11px] font-semibold transition-colors shrink-0 flex items-center gap-1.5 border cursor-pointer ${
                 isTabActive
-                  ? 'bg-[#242322] text-white border-[#242322]'
-                  : 'bg-white text-[#474542] border-[#e6e3dd] hover:bg-[#faf9f7] hover:text-[#242322]'
+                  ? 'bg-[#205ded] text-white border-[#142440]'
+                  : 'bg-white text-[#40526e] border-[#dfe6f1] hover:bg-[#f7f9fd] hover:text-[#142440]'
               }`}
             >
               <span>{tab.label}</span>
-              <span className={`px-1.5 py-0.5 rounded-[6px] text-[9px] font-bold ${isTabActive ? 'bg-white/20 text-white' : 'bg-[#f5f4f1] text-[#5c5955]'}`}>
+              <span className={`px-1.5 py-0.5 rounded-[6px] text-[9px] font-bold ${isTabActive ? 'bg-white/20 text-white' : 'bg-[#eff4fb] text-[#566780]'}`}>
                 {tab.count}
               </span>
             </button>
@@ -535,16 +537,16 @@ export function NavbarSearchPanel({
       >
         {filteredTools.length === 0 ? (
           <div className="py-10 text-center space-y-2">
-            <div className="w-10 h-10 rounded-[12px] bg-[#f5f4f1] text-[#5c5955] flex items-center justify-center mx-auto border border-[#e6e3dd]">
+            <div className="w-10 h-10 rounded-[12px] bg-[#eff4fb] text-[#566780] flex items-center justify-center mx-auto border border-[#dfe6f1]">
               <Search className="w-5 h-5" />
             </div>
-            <p className="text-xs font-medium text-[#5c5955]">No tools found matching &quot;{searchQuery}&quot;</p>
+            <p className="text-xs font-medium text-[#566780]">No tools found matching &quot;{searchQuery}&quot;</p>
             <button
               onClick={() => {
                 setSearchQuery('');
                 setSelectedCategory('all');
               }}
-              className="text-[11px] font-semibold text-[#242322] underline cursor-pointer"
+              className="text-[11px] font-semibold text-[#142440] underline cursor-pointer"
             >
               Reset search query
             </button>
@@ -568,8 +570,8 @@ export function NavbarSearchPanel({
                 onMouseEnter={() => setSelectedIndex(idx)}
                 className={`p-2.5 rounded-[10px] flex items-center justify-between transition-colors border cursor-pointer select-none ${
                   isSelected
-                    ? 'bg-[#242322] text-white border-[#242322]'
-                    : 'hover:bg-[#f5f4f1] border-transparent text-[#242322]'
+                    ? 'bg-[#205ded] text-white border-[#142440]'
+                    : 'hover:bg-[#eff4fb] border-transparent text-[#142440]'
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
@@ -577,14 +579,14 @@ export function NavbarSearchPanel({
                     className={`p-2 rounded-[8px] shrink-0 transition-colors border ${
                       isSelected
                         ? 'bg-white/15 text-white border-white/20'
-                        : 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]'
+                        : 'bg-[#eff4fb] text-[#142440] border-[#dfe6f1]'
                     }`}
                   >
                     <Icon className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className={`text-xs font-semibold truncate ${isSelected ? 'text-white' : 'text-[#242322]'}`}>{tool.name}</span>
+                      <span className={`text-xs font-semibold truncate ${isSelected ? 'text-white' : 'text-[#142440]'}`}>{tool.name}</span>
                       {(() => {
                         const isRecommended = isPicsToPdfQuery(searchQuery) && tool.slug === '/image/pics-to-pdf';
                         const badgeText = isRecommended ? 'Recommended' : tool.badge;
@@ -592,10 +594,10 @@ export function NavbarSearchPanel({
                           <span
                             className={`text-[9px] font-semibold px-1.5 py-0.5 rounded-[6px] shrink-0 border ${
                               isRecommended
-                                ? 'bg-[#c93b35] text-white border-[#c93b35]'
+                                ? 'bg-[#205ded] text-white border-[#205ded]'
                                 : isSelected
                                 ? 'bg-white/20 text-white border-white/30'
-                                : 'bg-[#f5f4f1] text-[#474542] border-[#e6e3dd]'
+                                : 'bg-[#eff4fb] text-[#40526e] border-[#dfe6f1]'
                             }`}
                           >
                             {badgeText}
@@ -603,14 +605,14 @@ export function NavbarSearchPanel({
                         ) : null;
                       })()}
                     </div>
-                    <p className={`text-[11px] truncate mt-0.5 ${isSelected ? 'text-[#d6d3ce]' : 'text-[#5c5955]'}`}>
+                    <p className={`text-[11px] truncate mt-0.5 ${isSelected ? 'text-[#c3cfe2]' : 'text-[#566780]'}`}>
                       {tool.desc}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0 ml-2">
-                  <span className={`text-[9px] font-mono font-semibold px-2 py-0.5 rounded-[6px] uppercase tracking-wider ${isSelected ? 'bg-white/20 text-white' : 'bg-[#f5f4f1] text-[#5c5955]'}`}>
+                  <span className={`text-[9px] font-mono font-semibold px-2 py-0.5 rounded-[6px] uppercase tracking-wider ${isSelected ? 'bg-white/20 text-white' : 'bg-[#eff4fb] text-[#566780]'}`}>
                     {tool.catLabel}
                   </span>
                   {isSelected && <CornerDownLeft className="w-3.5 h-3.5 text-white" />}
@@ -621,23 +623,23 @@ export function NavbarSearchPanel({
         )}
       </div>
 
-      <div className="px-4 py-2 bg-[#f5f4f1] border-t border-[#e6e3dd] flex items-center justify-between text-[10px] text-[#5c5955] font-medium">
+      <div className="px-4 py-2 bg-[#eff4fb] border-t border-[#dfe6f1] flex items-center justify-between text-[10px] text-[#566780] font-medium">
         <div className="flex items-center gap-3">
           <span className="flex items-center gap-1">
-            <kbd className="px-1.5 py-0.5 bg-white border border-[#e6e3dd] rounded-[6px] font-semibold text-[#242322]">↑</kbd>
-            <kbd className="px-1.5 py-0.5 bg-white border border-[#e6e3dd] rounded-[6px] font-semibold text-[#242322]">↓</kbd>
+            <kbd className="px-1.5 py-0.5 bg-white border border-[#dfe6f1] rounded-[6px] font-semibold text-[#142440]">↑</kbd>
+            <kbd className="px-1.5 py-0.5 bg-white border border-[#dfe6f1] rounded-[6px] font-semibold text-[#142440]">↓</kbd>
             <span>Navigate</span>
           </span>
           <span className="flex items-center gap-1">
-            <kbd className="px-1.5 py-0.5 bg-white border border-[#e6e3dd] rounded-[6px] font-semibold text-[#242322]">↵</kbd>
+            <kbd className="px-1.5 py-0.5 bg-white border border-[#dfe6f1] rounded-[6px] font-semibold text-[#142440]">↵</kbd>
             <span>Select</span>
           </span>
           <span className="flex items-center gap-1">
-            <kbd className="px-1.5 py-0.5 bg-white border border-[#e6e3dd] rounded-[6px] font-semibold text-[#242322]">ESC</kbd>
+            <kbd className="px-1.5 py-0.5 bg-white border border-[#dfe6f1] rounded-[6px] font-semibold text-[#142440]">ESC</kbd>
             <span>Close</span>
           </span>
         </div>
-        <span className="font-semibold text-[#242322]">{filteredTools.length} tools available</span>
+        <span className="font-semibold text-[#142440]">{filteredTools.length} tools available</span>
       </div>
     </div>
   );

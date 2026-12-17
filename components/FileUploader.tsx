@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState, useRef, ChangeEvent, DragEvent } from 'react';
 import { UploadCloud, FileText, Image as ImageIcon, Trash2, ArrowUp, ArrowDown, FolderPlus } from 'lucide-react';
 
@@ -108,10 +109,10 @@ export function FileUploader({
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         onClick={() => inputRef.current?.click()}
-        className={`relative w-full border border-dashed rounded-[14px] p-6 sm:p-10 text-center cursor-pointer transition-colors duration-150 flex flex-col items-center justify-center ${
+        className={`relative w-full border-2 border-dashed rounded-[16px] px-4 py-8 sm:py-12 text-center cursor-pointer transition-colors duration-150 flex flex-col items-center justify-center ${
           isDragOver
-            ? 'border-[#242322] bg-[#f5f4f1]'
-            : 'border-[#d6d3ce] bg-[#faf9f7] hover:border-[#242322] hover:bg-[#f5f4f1]'
+            ? 'border-blue-600 bg-blue-100'
+            : 'border-blue-200 bg-blue-50/50 hover:border-blue-500 hover:bg-blue-50'
         }`}
       >
         <input
@@ -124,11 +125,11 @@ export function FileUploader({
           className="hidden"
         />
 
-        <div className="w-12 h-12 rounded-[12px] bg-white text-[#242322] flex items-center justify-center mb-3 border border-[#e6e3dd]">
-          <UploadCloud className="w-6 h-6 text-[#242322]" aria-hidden="true" />
+        <div className="w-14 h-14 rounded-[16px] bg-white shadow-sm flex items-center justify-center mb-4 border border-blue-100">
+          <UploadCloud className="w-7 h-7 text-blue-600" aria-hidden="true" />
         </div>
 
-        <h2 className="text-sm sm:text-base font-semibold text-[#242322] mb-1 px-2 leading-snug">
+        <h2 className="text-base sm:text-lg font-semibold tracking-tight text-[#142440] mb-1 px-2 leading-snug">
           {title}
         </h2>
         <p className="text-xs sm:text-sm text-[#4b5563] mb-4 max-w-md px-2 leading-relaxed">
@@ -137,7 +138,7 @@ export function FileUploader({
 
         <div className="fz-btn-primary w-full sm:w-auto">
           <FolderPlus className="w-4 h-4" aria-hidden="true" />
-          <span>Browse Files from Device</span>
+          <span>{multiple ? 'Choose files' : 'Choose file'}</span>
         </div>
       </div>
 
@@ -146,14 +147,14 @@ export function FileUploader({
         <div
           role="status"
           aria-live="polite"
-          className="w-full bg-[#f5f4f1] rounded-[12px] p-4 border border-[#e6e3dd] space-y-2 transition-all duration-200"
+          className="w-full bg-[#eff4fb] rounded-[12px] p-4 border border-[#dfe6f1] space-y-2 transition-all duration-200"
         >
           <div className="flex justify-between text-xs font-semibold">
-            <span className="text-[#242322] truncate pr-2 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#c93b35] animate-ping" aria-hidden="true" />
+            <span className="text-[#142440] truncate pr-2 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#205ded] animate-ping" aria-hidden="true" />
               <span>{progressStatus || 'Processing files locally...'}</span>
             </span>
-            <span className="text-[#242322] shrink-0">{progressPercent}%</span>
+            <span className="text-[#142440] shrink-0">{progressPercent}%</span>
           </div>
           <div
             role="progressbar"
@@ -161,10 +162,10 @@ export function FileUploader({
             aria-valuemin={0}
             aria-valuemax={100}
             aria-label="File processing progress"
-            className="w-full bg-[#e6e3dd] h-2 rounded-full overflow-hidden"
+            className="w-full bg-[#dfe6f1] h-2 rounded-full overflow-hidden"
           >
             <div
-              className="bg-[#242322] h-full transition-all duration-300 ease-out rounded-full"
+              className="bg-blue-600 h-full transition-all duration-300 ease-out rounded-full"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -177,7 +178,7 @@ export function FileUploader({
           <div className="flex items-center justify-between px-1">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#4b5563] flex items-center gap-1.5">
               <span>Selected Files</span>
-              <span className="px-2 py-0.5 rounded-full bg-[#f5f4f1] text-[#242322] text-[11px] font-semibold border border-[#e6e3dd]">
+              <span className="px-2 py-0.5 rounded-full bg-[#eff4fb] text-[#142440] text-[11px] font-semibold border border-[#dfe6f1]">
                 {files.length}
               </span>
             </span>
@@ -185,7 +186,7 @@ export function FileUploader({
               <button
                 type="button"
                 onClick={() => inputRef.current?.click()}
-                className="text-xs font-semibold text-[#242322] hover:bg-[#f5f4f1] flex items-center gap-1 bg-white px-3 py-1.5 rounded-[8px] border border-[#e6e3dd] transition-colors cursor-pointer"
+                className="text-xs font-semibold text-[#142440] hover:bg-[#eff4fb] flex items-center gap-1 bg-white px-3 py-1.5 rounded-[8px] border border-[#dfe6f1] transition-colors cursor-pointer"
               >
                 <FolderPlus className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Add More</span>
@@ -197,35 +198,35 @@ export function FileUploader({
             {files.map((item, index) => (
               <div
                 key={item.id}
-                className="flex items-center justify-between p-3 bg-white border border-[#e6e3dd] rounded-[12px] hover:border-[#242322] transition-colors gap-3"
+                className="flex items-center justify-between p-3 bg-white border border-[#dfe6f1] rounded-[12px] hover:border-[#142440] transition-colors gap-3"
               >
                   <div className="flex items-center gap-3 min-w-0 pr-1">
                     {/* Sequence Order Number Badge */}
-                    <span className="w-6 h-6 rounded-[6px] bg-[#f5f4f1] text-[#242322] text-[11px] font-mono font-semibold flex items-center justify-center shrink-0 border border-[#e6e3dd]">
+                    <span className="w-6 h-6 rounded-[6px] bg-[#eff4fb] text-[#142440] text-[11px] font-mono font-semibold flex items-center justify-center shrink-0 border border-[#dfe6f1]">
                       #{index + 1}
                     </span>
 
                     {item.previewUrl ? (
-                      <img
+                      <Image unoptimized width={40} height={40}
                         src={item.previewUrl}
                         alt={item.file.name}
-                        className="w-10 h-10 rounded-[8px] object-cover bg-[#f5f4f1] border border-[#e6e3dd] shrink-0"
+                        className="w-10 h-10 rounded-[8px] object-cover bg-[#eff4fb] border border-[#dfe6f1] shrink-0"
                       />
                     ) : item.file.type.includes('pdf') ? (
-                      <div className="w-10 h-10 rounded-[8px] bg-[#fdf2f2] text-[#b8322c] flex items-center justify-center shrink-0 border border-[#f5d0ce]">
+                      <div className="w-10 h-10 rounded-[8px] bg-[#fdf2f2] text-[#be3a34] flex items-center justify-center shrink-0 border border-[#f5d0ce]">
                         <FileText className="w-5 h-5" aria-hidden="true" />
                       </div>
                     ) : (
-                      <div className="w-10 h-10 rounded-[8px] bg-[#f5f4f1] text-[#242322] flex items-center justify-center shrink-0 border border-[#e6e3dd]">
+                      <div className="w-10 h-10 rounded-[8px] bg-[#eff4fb] text-[#142440] flex items-center justify-center shrink-0 border border-[#dfe6f1]">
                         <ImageIcon className="w-5 h-5" aria-hidden="true" />
                       </div>
                     )}
 
                     <div className="min-w-0">
-                      <p className="text-xs sm:text-sm font-semibold text-[#242322] truncate">
+                      <p className="text-xs sm:text-sm font-semibold text-[#142440] truncate">
                         {item.file.name}
                       </p>
-                      <p className="text-[11px] font-mono text-[#5c5955]">
+                      <p className="text-[11px] font-mono text-[#566780]">
                         {(item.file.size / (1024 * 1024)).toFixed(2)} MB
                       </p>
                     </div>
@@ -233,12 +234,12 @@ export function FileUploader({
 
                   <div className="flex items-center gap-1 shrink-0">
                     {onReorderFiles && multiple && files.length > 1 && (
-                      <div className="flex items-center gap-1 bg-[#faf9f7] p-1 rounded-[8px] border border-[#e6e3dd]">
+                      <div className="flex items-center gap-1 bg-[#f7f9fd] p-1 rounded-[8px] border border-[#dfe6f1]">
                         <button
                           type="button"
                           onClick={() => moveItem(index, 'up')}
                           disabled={index === 0}
-                          className="w-7 h-7 flex items-center justify-center rounded-[6px] text-[#5c5955] hover:text-[#242322] hover:bg-white disabled:opacity-25 transition-all cursor-pointer"
+                          className="w-7 h-7 flex items-center justify-center rounded-[6px] text-[#566780] hover:text-[#142440] hover:bg-white disabled:opacity-25 transition-all cursor-pointer"
                           title="Move Up"
                           aria-label={`Move ${item.file.name} up`}
                         >
@@ -248,7 +249,7 @@ export function FileUploader({
                           type="button"
                           onClick={() => moveItem(index, 'down')}
                           disabled={index === files.length - 1}
-                          className="w-7 h-7 flex items-center justify-center rounded-[6px] text-[#5c5955] hover:text-[#242322] hover:bg-white disabled:opacity-25 transition-all cursor-pointer"
+                          className="w-7 h-7 flex items-center justify-center rounded-[6px] text-[#566780] hover:text-[#142440] hover:bg-white disabled:opacity-25 transition-all cursor-pointer"
                           title="Move Down"
                           aria-label={`Move ${item.file.name} down`}
                         >
@@ -261,7 +262,7 @@ export function FileUploader({
                       <button
                         type="button"
                         onClick={() => onRemoveFile(item.id)}
-                        className="w-8 h-8 flex items-center justify-center rounded-[8px] text-[#5c5955] hover:text-[#b8322c] hover:bg-[#fdf2f2] border border-transparent hover:border-[#f5d0ce] transition-all cursor-pointer"
+                        className="w-8 h-8 flex items-center justify-center rounded-[8px] text-[#566780] hover:text-[#be3a34] hover:bg-[#fdf2f2] border border-transparent hover:border-[#f5d0ce] transition-all cursor-pointer"
                         title="Remove file"
                         aria-label={`Remove ${item.file.name}`}
                       >

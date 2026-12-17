@@ -34,7 +34,7 @@ interface ImageItem {
   resizedBlob?: Blob;
 }
 
-export const SOCIAL_PRESETS = [
+const SOCIAL_PRESETS = [
   { id: 'insta_sq', name: 'Instagram Square Post', width: 1080, height: 1080, label: '1080 × 1080 px (1:1)' },
   { id: 'insta_story', name: 'Instagram Story / Reel', width: 1080, height: 1920, label: '1080 × 1920 px (9:16)' },
   { id: 'yt_thumb', name: 'YouTube Thumbnail', width: 1280, height: 720, label: '1280 × 720 px (16:9)' },
@@ -457,7 +457,7 @@ export default function ResizeImagePage() {
                   <span className="text-xs font-medium text-[#474542]">Export Format:</span>
                   <select
                     value={outputFormat}
-                    onChange={(e) => setOutputFormat(e.target.value as any)}
+                    onChange={(e) => setOutputFormat(e.target.value as typeof outputFormat)}
                     className="bg-white border border-[#e6e3dd] rounded-[8px] px-3 py-1.5 text-xs font-medium text-[#242322] focus:border-[#242322] cursor-pointer"
                   >
                     <option value="original">Keep Original Format</option>

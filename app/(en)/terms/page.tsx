@@ -1,3 +1,4 @@
+import { FaqSection } from '@/components/FaqSection';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FileText, ShieldAlert, CheckCircle, Scale } from 'lucide-react';
@@ -32,6 +33,22 @@ export const metadata: Metadata = {
     images: ['https://www.filezenith.com/api/og?title=Terms%20of%20Service&category=Legal&badge=FileZenith'],
   },
 };
+
+const questions = [
+  {
+    question: "What should I check before processing someone else’s file?",
+    answer: "Confirm you have permission to use and modify the document or image. Review the acceptable use section above and keep any restrictions on the source file in mind.",
+  },
+  {
+    question: "Does using a preset guarantee a form will accept my file?",
+    answer: "No. A preset can help meet a size or format requirement. The receiving service can also check dimensions, document content and other criteria. Review its current instructions before submitting.",
+  },
+  {
+    question: "Where should I send a question about these terms?",
+    answer: "Use the contact page or email contact@filezenith.com. Refer to the section you are asking about and describe the intended use without attaching confidential documents.",
+    related: { href: "/contact", label: "Ask about the terms" },
+  },
+];
 
 export default function TermsPage() {
   return (
@@ -124,6 +141,7 @@ export default function TermsPage() {
           </p>
         </section>
       </div>
+      <FaqSection items={questions} />
     </main>
   );
 }

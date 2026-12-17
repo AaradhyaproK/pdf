@@ -1,54 +1,51 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { LazyAdSlot } from '@/components/LazyAdSlot';
 import { LandingToolGrid } from '@/components/LandingToolGrid';
-import { HomepageHeroShowcase } from '@/components/HomepageHeroShowcase';
 import { HomepageTrustSection } from '@/components/HomepageTrustSection';
-import { HomepageFAQAccordion } from '@/components/HomepageFAQAccordion';
+import { FaqSection } from '@/components/FaqSection';
 import { HomepageKnowledgeHub } from '@/components/HomepageKnowledgeHub';
-import {
-  CheckCircle2,
-  ShieldCheck,
-  ArrowRight,
-  Lock,
-} from 'lucide-react';
-
 const HOMEPAGE_FAQS = [
   {
-    q: 'How is FileZenith different from online tools like iLovePDF or Smallpdf?',
-    a: 'Traditional cloud tools upload documents to remote processing clusters. FileZenith executes core PDF, image, Apple iWork, and utility routines inside your local browser memory via JavaScript, HTML5 Canvas, and WebAssembly (except optional URL fetching inside HTML-to-PDF and one-time static model weights fetched from CDNs).',
+    question: "How do I find the right FileZenith tool for my file?",
+    answer: "Search for the result you want, such as “merge PDF”, “photo under 50 KB” or “Pages to Word”. You can also filter by file type or task. Use the bookmark on a tool to save it in this browser.",
   },
   {
-    q: 'Is there any account signup, watermark, or daily file cap?',
-    a: 'Tools are free to use without registration, per-file quotas, or output watermarks across PDF, JPG-to-PDF, image, Apple Office, and utility workflows.',
+    question: "Are FileZenith tools free to use without an account?",
+    answer: "Yes. You can open a tool, process a file and download the result without registering. FileZenith adds no watermark to your output.",
   },
   {
-    q: 'Can I compress PDF files under 100KB or 200KB for email and web forms?',
-    a: 'FileZenith includes dedicated 100KB and 200KB presets (/pdf/compress-to-100kb and /pdf/compress-to-200kb) plus manual target KB sliders inside /pdf/compress.',
+    question: "Do I have to upload my files to use FileZenith?",
+    answer: "The main PDF and image tools work in your browser. OCR and background removal may download extra resources. Using the URL option in HTML to PDF sends that address to a server to retrieve the webpage.",
+    related: { href: "/data-processing", label: "Check how each feature handles data" },
   },
   {
-    q: 'How do Word to Pages and Apple Pages to Word work without macOS or iCloud?',
-    a: 'Pages to Word unpacks Mac .pages containers inside browser memory into Word .docx. Word to Pages converts .docx files into clean Rich Text (.rtf) or stripped DOCX that Apple Pages opens and edits directly on macOS, iPadOS, and iOS.',
+    question: "Can I use the tools on an iPhone or Android phone?",
+    answer: "Yes. Choose a file from your phone, complete the task and save the result. If a large scan makes the tab reload, try a smaller batch or a device with more memory.",
   },
   {
-    q: 'Does FileZenith work on mobile phones and tablets?',
-    a: 'The interface runs in Android Chrome, iPhone Safari, Edge, and Firefox browsers alongside desktop systems—note that multi-hundred-page scan PDFs can hit mobile device RAM limits on phones with 4GB memory or less.',
+    question: "Where can I find the file I just downloaded?",
+    answer: "Open the browser’s downloads list or check the Downloads folder in your file manager. If a preview opened instead, use its save or share option to keep a copy before closing the tab.",
+  },
+  {
+    question: "What is the difference between resizing a PDF and compressing it?",
+    answer: "Resize a PDF to change the size of the paper it prints on. Compress it to reduce the number of KB or MB in the file. If you need both, adjust the paper size first and check the final file size.",
+    related: { href: "/pdf-tools", label: "Browse PDF tools" },
   },
 ];
 
 export const dynamic = 'force-static';
 
 export const metadata: Metadata = {
-  title: 'FileZenith — Browser PDF, JPG to PDF & Office Tools',
+  title: 'Free PDF, Image & Office Tools Online | FileZenith',
   description:
-    'Convert JPG to PDF free online, convert Word to Apple Pages and .pages to Word, and compress or edit PDFs privately inside your browser.',
+    'Merge and compress PDFs, convert JPG to PDF, check page sizes for printing and open Apple Pages files in Word. Free browser tools with no sign-up.',
   alternates: {
     canonical: 'https://www.filezenith.com/',
   },
   openGraph: {
-    title: 'FileZenith — Browser PDF, JPG to PDF & Office Tools',
+    title: 'Free PDF, Image & Office Tools Online | FileZenith',
     description:
-      'Convert JPG to PDF free online, convert Word to Apple Pages and .pages to Word, and compress or edit PDFs privately inside your browser.',
+      'Merge and compress PDFs, convert JPG to PDF, check page sizes for printing and open Apple Pages files in Word. Free browser tools with no sign-up.',
     url: 'https://www.filezenith.com',
     siteName: 'FileZenith',
     images: [
@@ -64,9 +61,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'FileZenith — Browser PDF, JPG to PDF & Office Tools',
+    title: 'Free PDF, Image & Office Tools Online | FileZenith',
     description:
-      'Convert JPG to PDF free online, convert Word to Apple Pages and .pages to Word, and compress PDFs privately in your browser.',
+      'Merge PDFs, prepare pages for printing, convert photos and open Apple Pages files in Word. Use free tools in your browser.',
     images: ['https://www.filezenith.com/filezenith-og.png'],
   },
 };
@@ -94,23 +91,12 @@ const JSON_LD_SCHEMAS = [
       priceCurrency: 'USD',
     },
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: HOMEPAGE_FAQS.map((faq) => ({
-      '@type': 'Question',
-      name: faq.q,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.a,
-      },
-    })),
-  },
+
 ];
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-[#faf9f7] text-[#242322]">
+    <main className="fz-home">
       {/* Inject Structured Data Schemas */}
       {JSON_LD_SCHEMAS.map((schema, idx) => (
         <script
@@ -120,82 +106,13 @@ export default function HomePage() {
         />
       ))}
 
-      {/* Tailscale Centered Hero Section on Warm Stone Alabaster Canvas */}
-      <section className="bg-[#faf9f7] pt-10 sm:pt-16 pb-2 px-4 sm:px-6 lg:px-8 text-center">
-        <div className="max-w-4xl mx-auto space-y-5">
-          <h1 className="fz-display text-[36px] sm:text-[52px] lg:text-[60px] text-[#242322] leading-[1.06] tracking-[-0.03em]">
-            Every PDF, JPG &amp; Office tool, kept off the cloud.
-          </h1>
-
-          <p className="text-base sm:text-lg text-[#5c5955] max-w-2xl mx-auto leading-relaxed">
-            A browser-native document studio replacing risky server uploads. Convert JPG to PDF free online, bridge Word to Apple Pages, compress under 200KB, and edit files directly on your device.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
-            <a href="#tools" className="fz-btn-primary">
-              <span>Explore all tools</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </a>
-            <Link
-              prefetch={false}
-              href="/image/pics-to-pdf"
-              className="text-sm font-medium text-[#242322] underline underline-offset-4 decoration-[#d6d2ca] hover:decoration-[#242322] py-2"
-            >
-              JPG to PDF Online Free
-            </Link>
-            <Link
-              prefetch={false}
-              href="/utility/word-to-pages"
-              className="text-sm font-medium text-[#242322] underline underline-offset-4 decoration-[#d6d2ca] hover:decoration-[#242322] py-2"
-            >
-              Word to Apple Pages
-            </Link>
-          </div>
-
-          <div className="pt-1 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] font-medium text-[#5c5955]">
-            <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#242322]" aria-hidden="true" />
-              Free &bull; No Watermark
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Lock className="w-4 h-4 text-[#242322]" aria-hidden="true" />
-              No Sign-Up Required
-            </span>
-            <Link prefetch={false} href="/data-processing" className="inline-flex items-center gap-1.5 text-[#242322] underline underline-offset-2">
-              <ShieldCheck className="w-4 h-4 text-[#242322]" aria-hidden="true" />
-              Local Browser Architecture
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Interactive Tailscale 5-Tab Feature Switcher + Showcase Card */}
-      <HomepageHeroShowcase />
-
-      {/* Leaderboard Ad Slot */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
+      <LandingToolGrid />
+      <div className="fz-wrap">
         <LazyAdSlot slotType="header-leaderboard" />
       </div>
-
-      {/* All Tools Showcase Section with Search & Category Filters */}
-      <section id="tools" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <LandingToolGrid />
-      </section>
-
-      {/* Warm Stone Feature Trust Section */}
-      <div className="bg-[#faf9f7]">
-        <HomepageTrustSection />
-      </div>
-
-      {/* White Guides Hub */}
-      <div className="bg-white border-y border-[#e6e3dd]">
-        <HomepageKnowledgeHub />
-      </div>
-
-      {/* Warm Stone FAQ Accordion */}
-      <div className="bg-[#faf9f7]">
-        <HomepageFAQAccordion faqs={HOMEPAGE_FAQS} />
-      </div>
+      <HomepageTrustSection />
+      <HomepageKnowledgeHub />
+      <FaqSection items={HOMEPAGE_FAQS} className="fz-wrap fz-home-faq" />
     </main>
   );
 }

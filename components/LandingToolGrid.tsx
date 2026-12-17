@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef, useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { matchTool, rankToolsForSearch, isPicsToPdfQuery } from '@/lib/tool-search';
+import { matchTool, rankToolsForSearch } from '@/lib/tool-search';
 import { TOOLS_NAV_LIST, type NavToolItem } from '@/lib/tools-nav-list';
 import {
+  type LucideIcon,
   FileText,
   Edit3,
   Minimize2,
@@ -22,7 +23,12 @@ import {
   Lock,
   Search,
   X,
-  Stamp,
+  Bookmark,
+  ArrowRightLeft,
+  LayoutGrid,
+  SearchX,
+  BriefcaseBusiness,
+  CheckCircle2,
   Sliders,
   Layers,
   Crop as CropIcon,
@@ -40,11 +46,14 @@ import {
   BookOpen,
 } from 'lucide-react';
 
-const TOOL_ICON_BY_ID: Record<string, any> = {
+const TOOL_ICON_BY_ID: Record<string, LucideIcon> = {
   'compress-pdf': Minimize2,
   'compress-pdf-200kb': Minimize2,
   'compress-pdf-100kb': Minimize2,
   'merge-pdf': Combine,
+  'pdf-page-size-checker': Table,
+  'split-by-paper-size': Split,
+  'resize-pdf-pages': Printer,
   'combine-marksheets': GraduationCap,
   'split-pdf': Split,
   'organize-pdf': Grid,
@@ -78,320 +87,210 @@ const TOOL_ICON_BY_ID: Record<string, any> = {
   'age-calculator': Calendar,
 };
 
-const TOOL_ICON_SYMBOLS: ReadonlyArray<readonly [any, string]> = [
-  [BookOpen, 'book-open'],
-  [Calendar, 'calendar'],
-  [Camera, 'camera'],
-  [Combine, 'combine'],
-  [CropIcon, 'crop'],
-  [Edit3, 'pen-line'],
-  [EyeOff, 'eye-off'],
-  [FileCheck, 'file-check'],
-  [FileCode, 'file-code'],
-  [FileImage, 'file-image'],
-  [FileSpreadsheet, 'file-spreadsheet'],
-  [FileText, 'file-text'],
-  [Globe, 'globe'],
-  [GraduationCap, 'graduation-cap'],
-  [Grid, 'grid3x3'],
-  [ImageIcon, 'image'],
-  [Layers, 'layers'],
-  [Lock, 'lock'],
-  [Minimize2, 'minimize2'],
-  [PenTool, 'pen-tool'],
-  [Printer, 'printer'],
-  [Receipt, 'receipt'],
-  [Scissors, 'scissors'],
-  [ShieldCheck, 'shield-check'],
-  [Sliders, 'sliders-vertical'],
-  [Smartphone, 'smartphone'],
-  [Split, 'split'],
-  [Stamp, 'stamp'],
-  [Table, 'table'],
-  [Unlock, 'lock-open'],
-  [UserCheck, 'user-check'],
+export interface ToolItem extends NavToolItem {
+  icon: LucideIcon;
+}
+
+const firstTools = [
+  'merge-pdf', 'split-pdf', 'compress-pdf', 'pics-to-pdf',
+  'pdf-to-word', 'edit-pdf', 'compress-image', 'resize-image',
+  'word-to-pdf', 'pdf-to-image', 'pdf-to-excel', 'remove-background',
+  'pdf-page-size-checker', 'split-by-paper-size', 'resize-pdf-pages', 'organize-pdf',
 ];
 
-const ICON_SYMBOL_MAP = new Map<any, string>(TOOL_ICON_SYMBOLS);
-
-function getToolThemeClass(iconBgClass: string): string {
-  const m = iconBgClass.match(/bg-([a-z]+)-/);
-  const c = m?.[1];
-  if (c === 'blue') return 'tb';
-  if (c === 'indigo') return 'ti';
-  if (c === 'emerald') return 'te';
-  if (c === 'rose') return 'tr';
-  if (c === 'purple') return 'tp';
-  if (c === 'teal') return 'tt';
-  if (c === 'slate') return 'ts';
-  if (c === 'amber') return 'ta';
-  if (c === 'orange') return 'to';
-  if (c === 'cyan') return 'tc';
-  if (c === 'red') return 'td';
-  if (c === 'pink') return 'tk';
-  if (c === 'sky') return 'ty';
-  if (c === 'violet') return 'tv';
-  if (c === 'fuchsia') return 'tf';
-  if (c === 'green') return 'tg';
-  return 'ts';
+function order(id: string) {
+  const index = firstTools.indexOf(id);
+  return index === -1 ? firstTools.length : index;
 }
 
-export interface ToolItem extends NavToolItem {
-  icon: any;
-}
-
-export const ALL_TOOLS: ToolItem[] = TOOLS_NAV_LIST.map((item) => ({
+const ALL_TOOLS: ToolItem[] = TOOLS_NAV_LIST.map((item) => ({
   ...item,
   icon: TOOL_ICON_BY_ID[item.id] || FileText,
-}));
+})).sort((a, b) => order(a.id) - order(b.id));
 
-type CategoryFilter =
-  | 'all'
-  | 'organize'
-  | 'compress'
-  | 'convert-to'
-  | 'convert-from'
-  | 'edit-security'
-  | 'image'
-  | 'utility';
+function subscribeToQuery(onChange: () => void) {
+  window.addEventListener('popstate', onChange);
+  return () => window.removeEventListener('popstate', onChange);
+}
 
+// OpenSearch links can prefill the search while static HTML lists every tool.
 export function LandingToolGrid() {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeFilter, setActiveFilter] = useState<CategoryFilter>('all');
+  const initialQuery = useSyncExternalStore(subscribeToQuery,
+    () => new URLSearchParams(window.location.search).get('q')?.slice(0, 160) ?? '', () => '');
+  return <ToolDirectory key={initialQuery} initialQuery={initialQuery} />;
+}
 
-  const filteredTools = useMemo(() => {
-    const q = searchQuery.toLowerCase().trim();
-    if (!q) {
-      return activeFilter === 'all'
-        ? ALL_TOOLS
-        : ALL_TOOLS.filter((tool) => tool.tags.includes(activeFilter as any));
-    }
+const filters = [
+  { id: 'all', label: 'All tools', icon: LayoutGrid },
+  { id: 'pdf', label: 'PDF', icon: FileText },
+  { id: 'image', label: 'Image', icon: ImageIcon },
+  { id: 'utility', label: 'Office & more', icon: BriefcaseBusiness },
+  { id: 'convert', label: 'Convert', icon: ArrowRightLeft },
+  { id: 'compress', label: 'Compress', icon: Minimize2 },
+  { id: 'organize', label: 'Organize', icon: Layers },
+  { id: 'edit-security', label: 'Edit & sign', icon: Edit3 },
+] as const;
 
-    const matches = ALL_TOOLS.filter((tool) => matchTool(tool, q));
-    return rankToolsForSearch(matches, q);
-  }, [searchQuery, activeFilter]);
+type Filter = typeof filters[number]['id'] | 'saved';
 
-  const categoryCounts = useMemo(() => {
-    return {
-      all: ALL_TOOLS.length,
-      organize: ALL_TOOLS.filter((t) => t.tags.includes('organize')).length,
-      compress: ALL_TOOLS.filter((t) => t.tags.includes('compress')).length,
-      'convert-to': ALL_TOOLS.filter((t) => t.tags.includes('convert-to')).length,
-      'convert-from': ALL_TOOLS.filter((t) => t.tags.includes('convert-from')).length,
-      'edit-security': ALL_TOOLS.filter((t) => t.tags.includes('edit-security')).length,
-      image: ALL_TOOLS.filter((t) => t.tags.includes('image')).length,
-      utility: ALL_TOOLS.filter((t) => t.tags.includes('utility')).length,
-    };
-  }, []);
+function inGroup(tool: ToolItem, group: Filter, saved: Set<string>) {
+  switch (group) {
+    case 'all': return true;
+    case 'saved': return saved.has(tool.id);
+    case 'pdf': return tool.category === 'pdf' || tool.tags.includes('convert-to');
+    case 'image': return tool.tags.includes('image');
+    case 'utility': return tool.category === 'utility' || ['pdf-to-excel', 'pdf-to-word', 'word-to-pdf'].includes(tool.id);
+    case 'convert': return tool.tags.includes('convert-to') || tool.tags.includes('convert-from') ||
+      ['convert-heic', 'webp-to-jpg', 'png-to-jpg'].includes(tool.id);
+    case 'edit-security': return tool.tags.includes(group) ||
+      ['online-signature-maker', 'crop-image', 'resize-image', 'remove-background'].includes(tool.id);
+    default: return tool.tags.includes(group);
+  }
+}
+
+// Store only tool IDs. A blocked storage API still allows saving during this visit.
+const savedKey = 'filezenith.savedTools.v1';
+let sessionBookmarks: string | undefined;
+
+function readBookmarks() {
+  try { return sessionBookmarks ?? localStorage.getItem(savedKey) ?? ''; }
+  catch { return sessionBookmarks ?? ''; }
+}
+
+function subscribeToBookmarks(refresh: () => void) {
+  window.addEventListener('storage', refresh);
+  window.addEventListener('fz-bookmarks', refresh);
+  return () => {
+    window.removeEventListener('storage', refresh);
+    window.removeEventListener('fz-bookmarks', refresh);
+  };
+}
+
+function toggleBookmark(id: string, saved: Set<string>) {
+  const next = new Set(saved);
+  if (!next.delete(id)) next.add(id);
+  const ids = [...next].join(',');
+  try {
+    localStorage.setItem(savedKey, ids);
+    sessionBookmarks = undefined;
+  } catch { sessionBookmarks = ids; }
+  window.dispatchEvent(new window.Event('fz-bookmarks'));
+}
+
+function ToolDirectory({ initialQuery }: { initialQuery: string }) {
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
+  const [activeFilter, setFilter] = useState<Filter>('all');
+  const search = useRef<HTMLInputElement>(null);
+  const results = useRef<HTMLDivElement>(null);
+  const bookmarks = useSyncExternalStore(subscribeToBookmarks, readBookmarks, () => '');
+  const saved = useMemo(() => {
+    const ids = new Set(bookmarks.split(','));
+    return new Set(ALL_TOOLS.filter(t => ids.has(t.id)).map(t => t.id));
+  }, [bookmarks]);
+  const query = searchQuery.toLowerCase().trim();
+  const tools = useMemo(() => {
+    const group = ALL_TOOLS.filter(tool => inGroup(tool, activeFilter, saved));
+    return query ? rankToolsForSearch(group.filter(tool => matchTool(tool, query)), query) : group;
+  }, [query, activeFilter, saved]);
+  const emptySaved = activeFilter === 'saved' && !saved.size;
+
+  function clearSearch() {
+    setSearchQuery('');
+    search.current?.focus();
+  }
 
   return (
-    <div className="space-y-6 sm:space-y-10">
-      {/* Search Input & Horizontal Swipeable Category Pills Bar */}
-      <div className="space-y-4 sm:space-y-6">
-        <div className="relative max-w-2xl mx-auto">
-          <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#5c5955]">
-            <Search className="w-4 h-4 text-[#5c5955]" aria-hidden="true" />
-          </div>
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search tool (e.g. JPG to PDF, Word to Pages, Compress 200KB, HEIC)..."
-            aria-label="Search tools directory"
-            className="w-full h-11 pl-10 pr-10 bg-white border border-[#e6e3dd] rounded-[6px] text-[#242322] placeholder:text-[#5c5955] text-sm font-medium focus:outline-none focus:border-[#242322] transition-colors"
-          />
-          {searchQuery && (
-            <button
-              onClick={() => setSearchQuery('')}
-              className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#5c5955] hover:text-[#242322] transition-colors cursor-pointer"
-              aria-label="Clear search"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          )}
-        </div>
-
-        {/* Pill Filter Bar */}
-        <div className="flex justify-center px-1">
-          <div className="fz-pill-group inline-flex flex-wrap items-center justify-center gap-1 rounded-[16px] max-w-full">
-            {[
-              { id: 'all', label: 'All Tools', count: categoryCounts.all },
-              { id: 'image', label: 'JPG & Image Studio', count: categoryCounts.image },
-              { id: 'compress', label: 'Compress & Target KB', count: categoryCounts.compress },
-              { id: 'convert-to', label: 'Convert to PDF', count: categoryCounts['convert-to'] },
-              { id: 'convert-from', label: 'Word, Pages & PDF Export', count: categoryCounts['convert-from'] },
-              { id: 'organize', label: 'Merge & Organize', count: categoryCounts.organize },
-              { id: 'edit-security', label: 'Edit & Unlock', count: categoryCounts['edit-security'] },
-              { id: 'utility', label: 'iWork & Utilities', count: categoryCounts.utility },
-            ].map((pill) => {
-              const isActive = activeFilter === pill.id;
-              return (
-                <button
-                  key={pill.id}
-                  onClick={() => setActiveFilter(pill.id as CategoryFilter)}
-                  className={`fz-pill ${isActive ? 'active' : ''}`}
-                >
-                  <span>{pill.label}</span>
-                  <span className="px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-[#f5f5f5] text-[#4b5563]">
-                    {pill.count}
-                  </span>
-                </button>
-              );
-            })}
+    <>
+      <section className="fz-hero" aria-labelledby="home-title">
+        <div className="fz-wrap fz-hero-inner">
+          <h1 id="home-title">Free PDF, image <span>&amp; Office tools.</span></h1>
+          <div className="fz-folder" aria-hidden="true" />
+          <p>Convert, compress and edit files right in your browser.</p>
+          <form
+            action="/#tools"
+            role="search"
+            className="fz-search"
+            id="tools"
+            onSubmit={event => {
+              event.preventDefault();
+              results.current?.querySelector('a')?.focus();
+            }}
+          >
+            <Search size={22} aria-hidden="true" />
+            <input
+              id="tool-search"
+              ref={search}
+              type="text"
+              name="q"
+              enterKeyHint="search"
+              aria-label="Search tools directory"
+              aria-controls="directory-results"
+              placeholder={'Search ' + ALL_TOOLS.length + ' tools, e.g. “Merge PDF”'}
+              maxLength={160}
+              value={searchQuery}
+              onChange={event => {
+                setSearchQuery(event.target.value);
+                if (!query && activeFilter !== 'all') setFilter('all');
+              }}
+              onKeyDown={e => { if (e.key === 'Escape') clearSearch(); }}
+            />
+            {searchQuery ? (
+              <button type="button" onClick={clearSearch} aria-label="Clear search"><X size={20} /></button>
+            ) : <kbd aria-hidden="true">/</kbd>}
+          </form>
+          <div className="fz-benefits">
+            <span><CheckCircle2 />No sign-up</span>
+            <span><CheckCircle2 />No watermarks</span>
+            <Link href="/data-processing" prefetch={false}><ShieldCheck />File privacy</Link>
           </div>
         </div>
-
-        {/* Category Hubs Shortcut Links */}
-        <div className="pt-1 flex flex-col sm:flex-row items-center justify-center gap-2">
-          <span className="text-[11px] uppercase tracking-wider text-[#4b5563] font-semibold flex items-center gap-1">
-            <Layers className="w-3 h-3 text-[#4b5563]" aria-hidden="true" />
-            Category Hubs:
-          </span>
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full no-scrollbar flex-wrap justify-center px-1">
-            <Link href="/pdf-tools" prefetch={false} className="fz-hub-pill">
-              <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>PDF Tools</span>
-            </Link>
-            <Link href="/image-tools" prefetch={false} className="fz-hub-pill">
-              <ImageIcon className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>JPG &amp; Image Tools</span>
-            </Link>
-            <Link href="/utility-tools" prefetch={false} className="fz-hub-pill">
-              <Receipt className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Apple iWork &amp; Utilities</span>
-            </Link>
+      </section>
+      <section className="fz-wrap fz-directory" aria-labelledby="tool-heading">
+        <h2 className="sr-only" id="tool-heading">Browse FileZenith tools</h2>
+        <div className="fz-filter-bar" role="group" aria-label="Filter tools">
+          <div className="fz-filter-scroll no-scrollbar">
+            {filters.map(({ id, label, icon: Icon }) => (
+              <button key={id} type="button" aria-pressed={activeFilter === id}
+                onClick={() => setFilter(id)}>
+                <Icon size={17} aria-hidden="true" />{label}
+              </button>
+            ))}
           </div>
+          <button type="button" aria-pressed={activeFilter === 'saved'} onClick={() => setFilter('saved')}>
+            <Bookmark size={17} aria-hidden="true" />Saved{saved.size > 0 && <span>{saved.size}</span>}
+          </button>
         </div>
-      </div>
-
-      {/* Grid Results Title Header */}
-      <div className="flex items-center justify-between border-b border-[#e5e7eb] pb-3 pt-1 px-1">
-        <div className="flex items-center gap-2.5">
-          <h2 className="fz-display text-xl sm:text-3xl text-[#111111]">
-            {activeFilter === 'all'
-              ? 'All Browser Tools'
-              : activeFilter === 'organize'
-              ? 'Merge & Organize PDF'
-              : activeFilter === 'compress'
-              ? 'Compress & Target KB'
-              : activeFilter === 'convert-to'
-              ? 'Convert to PDF'
-              : activeFilter === 'convert-from'
-              ? 'Convert from PDF & iWork'
-              : activeFilter === 'edit-security'
-              ? 'Edit, Sign & Unlock PDFs'
-              : activeFilter === 'image'
-              ? 'JPG to PDF & Image Studio'
-              : 'Apple iWork & Utilities'}
-          </h2>
-        </div>
-        <span className="text-xs font-medium text-[#4b5563] bg-[#f5f5f5] px-3 py-1 rounded-full border border-[#e5e7eb]">
-          {filteredTools.length} Tools
-        </span>
-      </div>
-
-      {/* Shared SVG Sprite Definitions */}
-      <svg aria-hidden="true" width={0} height={0} style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden' }}>
-        <defs>
-          <symbol id="fa" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
-          <symbol id="fi-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></symbol>
-          <symbol id="fi-calendar" viewBox="0 0 24 24"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></symbol>
-          <symbol id="fi-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /><circle cx="12" cy="13" r="3" /></symbol>
-          <symbol id="fi-combine" viewBox="0 0 24 24"><path d="M14 3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1" /><path d="M19 3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1" /><path d="m7 15 3 3" /><path d="m7 21 3-3H5a2 2 0 0 1-2-2v-2" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="3" width="7" height="7" rx="1" /></symbol>
-          <symbol id="fi-crop" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14" /><path d="M18 22V8a2 2 0 0 0-2-2H2" /></symbol>
-          <symbol id="fi-pen-line" viewBox="0 0 24 24"><path d="M13 21h8" /><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></symbol>
-          <symbol id="fi-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /><path d="m2 2 20 20" /></symbol>
-          <symbol id="fi-file-check" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="m9 15 2 2 4-4" /></symbol>
-          <symbol id="fi-file-code" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 12.5 8 15l2 2.5" /><path d="m14 12.5 2 2.5-2 2.5" /></symbol>
-          <symbol id="fi-file-image" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><circle cx="10" cy="12" r="2" /><path d="m20 17-1.296-1.296a2.41 2.41 0 0 0-3.408 0L9 22" /></symbol>
-          <symbol id="fi-file-spreadsheet" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M8 13h2" /><path d="M14 13h2" /><path d="M8 17h2" /><path d="M14 17h2" /></symbol>
-          <symbol id="fi-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol>
-          <symbol id="fi-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></symbol>
-          <symbol id="fi-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
-          <symbol id="fi-grid3x3" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M3 15h18" /><path d="M9 3v18" /><path d="M15 3v18" /></symbol>
-          <symbol id="fi-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol>
-          <symbol id="fi-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
-          <symbol id="fi-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
-          <symbol id="fi-minimize2" viewBox="0 0 24 24"><path d="m14 10 7-7" /><path d="M20 10h-6V4" /><path d="m3 21 7-7" /><path d="M4 14h6v6" /></symbol>
-          <symbol id="fi-pen-tool" viewBox="0 0 24 24"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z" /><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18" /><path d="m2.3 2.3 7.286 7.286" /><circle cx="11" cy="11" r="2" /></symbol>
-          <symbol id="fi-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></symbol>
-          <symbol id="fi-receipt" viewBox="0 0 24 24"><path d="M12 17V7" /><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" /><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></symbol>
-          <symbol id="fi-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3" /><path d="M8.12 8.12 12 12" /><path d="M20 4 8.12 15.88" /><circle cx="6" cy="18" r="3" /><path d="M14.8 14.8 20 20" /></symbol>
-          <symbol id="fi-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
-          <symbol id="fi-sliders-vertical" viewBox="0 0 24 24"><path d="M10 8h4" /><path d="M12 21v-9" /><path d="M12 8V3" /><path d="M17 16h4" /><path d="M19 12V3" /><path d="M19 21v-5" /><path d="M3 14h4" /><path d="M5 10V3" /><path d="M5 21v-7" /></symbol>
-          <symbol id="fi-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" /></symbol>
-          <symbol id="fi-split" viewBox="0 0 24 24"><path d="M16 3h5v5" /><path d="M8 3H3v5" /><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" /><path d="m15 9 6-6" /></symbol>
-          <symbol id="fi-stamp" viewBox="0 0 24 24"><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13" /><path d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z" /><path d="M5 22h14" /></symbol>
-          <symbol id="fi-table" viewBox="0 0 24 24"><path d="M12 3v18" /><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M3 15h18" /></symbol>
-          <symbol id="fi-lock-open" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 9.9-1" /></symbol>
-          <symbol id="fi-user-check" viewBox="0 0 24 24"><path d="m16 11 2 2 4-4" /><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></symbol>
-        </defs>
-      </svg>
-
-      {filteredTools.length > 0 ? (
-        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
-          {filteredTools.map((tool) => {
-            const IconComp = tool.icon;
-            const iconSym = ICON_SYMBOL_MAP.get(IconComp);
-            const isRecommended = isPicsToPdfQuery(searchQuery) && tool.id === 'pics-to-pdf';
-            const themeClass = getToolThemeClass(tool.iconBgClass);
+        <p role="status" className={query ? 'fz-matches' : 'sr-only'}>
+          {tools.length} {tools.length === 1 ? 'tool' : 'tools'}{query && <> for “{searchQuery.trim()}”</>}
+        </p>
+        <div ref={results} id="directory-results" className="fz-grid">
+          {tools.map(({ id, slug, icon: Icon, name, desc, iconBgClass }) => {
+            const starred = saved.has(id);
             return (
-              <Link
-                key={tool.id}
-                href={tool.slug}
-                prefetch={false}
-                className={`fz-card ${themeClass}${isRecommended ? ' fz-card-featured ring-2 ring-emerald-400/25' : ''}`}
-              >
-                <div>
-                  <span>
-                    {iconSym ? (
-                      <svg aria-hidden="true"><use href={`#fi-${iconSym}`} /></svg>
-                    ) : (
-                      <IconComp />
-                    )}
-                  </span>
-
-                  {isRecommended ? (
-                    <span className="bg-emerald-50 text-emerald-700 border-emerald-300 shadow-xs">
-                      Best Match
-                    </span>
-                  ) : tool.badge ? (
-                    <span>{tool.badge}</span>
-                  ) : null}
-                </div>
-
-                <div>
-                  <h3>
-                    <span>{tool.name}</span>
-                    <svg aria-hidden="true"><use href="#fa" /></svg>
-                  </h3>
-                  <p>{tool.desc}</p>
-                </div>
-              </Link>
+              <article key={id} className="fz-tool">
+                <Link prefetch={false} href={slug}>
+                  <span className={'fz-symbol ' + iconBgClass}><Icon size={24} strokeWidth={2} aria-hidden="true" /></span>
+                  <h3>{name}</h3>
+                  <p>{desc}</p>
+                </Link>
+                <button type="button" aria-label={'Save ' + name} aria-pressed={starred}
+                  title={starred ? 'Remove from saved tools' : 'Save tool'}
+                  onClick={() => toggleBookmark(id, saved)}>
+                  <Bookmark size={18} fill={starred ? 'currentColor' : 'none'} aria-hidden="true" />
+                </button>
+              </article>
             );
           })}
         </div>
-      ) : (
-        <div className="text-center py-12 px-4 bg-[#f5f4f1] rounded-[14px] border border-[#e6e3dd] space-y-3">
-          <div className="w-11 h-11 rounded-full bg-white border border-[#e6e3dd] text-[#242322] flex items-center justify-center mx-auto">
-            <Search className="w-5 h-5" />
+        {!tools.length && (
+          <div className="fz-no-tools">
+            {emptySaved ? <Bookmark /> : <SearchX />}
+            <h3>{emptySaved ? 'No saved tools yet' : 'No matching tools'}</h3>
+            <p>{emptySaved ? 'Use the bookmark on a tool to save it in this browser.' : 'Try another search or browse the full directory.'}</p>
+            <button type="button" className="fz-btn-primary" onClick={() => { setFilter('all'); clearSearch(); }}>Show all tools</button>
           </div>
-          <h3 className="text-base font-medium text-[#242322]">No tools found matching &quot;{searchQuery}&quot;</h3>
-          <p className="text-sm text-[#474542] max-w-md mx-auto">
-            Try searching for &quot;jpg to pdf&quot;, &quot;word to pages&quot;, &quot;compress 200kb&quot;, or reset filters.
-          </p>
-          <button
-            onClick={() => {
-              setSearchQuery('');
-              setActiveFilter('all');
-            }}
-            className="fz-btn-primary"
-          >
-            <X className="w-4 h-4" />
-            Reset All Filters
-          </button>
-        </div>
-      )}
-    </div>
+        )}
+      </section>
+    </>
   );
 }
