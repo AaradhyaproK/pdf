@@ -1,11 +1,10 @@
 import Link from 'next/link';
 import { TOOLS_NAV_LIST, type NavToolItem } from '@/lib/tools-nav-list';
-import { ArrowRight, FileText, Image as ImageIcon, Share2, Wrench } from 'lucide-react';
+import { ArrowRight, FileText, Image as ImageIcon, Wrench } from 'lucide-react';
 
 function getCategoryIcon(category: NavToolItem['category']) {
   if (category === 'pdf') return FileText;
   if (category === 'image') return ImageIcon;
-  if (category === 'social') return Share2;
   return Wrench;
 }
 
@@ -32,7 +31,7 @@ export function RelatedToolsSection({ currentSlug }: RelatedToolsSectionProps) {
         <div>
           <span className="fz-eyebrow block mb-1">Next Step Workflows</span>
           <h3 className="fz-display text-lg sm:text-xl text-[#242322]">
-            Explore Related FileZenith Tools
+            Related Tools
           </h3>
         </div>
 

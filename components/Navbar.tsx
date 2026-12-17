@@ -223,8 +223,8 @@ export function Navbar() {
             <Link prefetch={false} href="/sitemap" className="hover:text-white py-1 transition-colors">
               Directory
             </Link>
-            <Link prefetch={false} href="/download-app" className="hover:text-white py-1 transition-colors">
-              Download
+            <Link prefetch={false} href="/security" className="hover:text-white py-1 transition-colors">
+              Security
             </Link>
             <Link prefetch={false} href="/contact" className="hover:text-white py-1 transition-colors">
               Contact
@@ -418,8 +418,8 @@ export function Navbar() {
               prefetch={false}
               href="/utility-tools"
               onClick={closeAllNavbars}
-              aria-current={isActive('/utility') || isActive('/social') ? 'page' : undefined}
-              className={`fz-nav-item ${isActive('/utility') || isActive('/social') ? 'fz-nav-active' : ''}`}
+              aria-current={isActive('/utility') ? 'page' : undefined}
+              className={`fz-nav-item ${isActive('/utility') ? 'fz-nav-active' : ''}`}
             >
               <Wrench className="w-3.5 h-3.5 text-[#5c5955] shrink-0 hidden 2xl:inline" aria-hidden="true" />
               <span>Utility Tools</span>
@@ -468,7 +468,7 @@ export function Navbar() {
 
         <div ref={searchContainerRef} className="relative flex items-center gap-2.5 shrink-0">
           <div
-            className={`w-36 lg:w-44 relative flex items-center rounded-[6px] transition-colors duration-150 ${
+            className={`w-44 lg:w-52 relative flex items-center rounded-[6px] transition-colors duration-150 ${
               searchOpen
                 ? 'bg-white border border-[#242322]'
                 : 'bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] focus-within:bg-white focus-within:border-[#242322]'
@@ -502,15 +502,6 @@ export function Navbar() {
               </kbd>
             )}
           </div>
-
-          <Link
-            prefetch={false}
-            href="/studio"
-            className="hidden lg:inline-flex fz-btn-primary shrink-0 !min-h-[38px] !px-4 !text-[13px]"
-          >
-            <span className="hidden xl:inline">Open Studio — it&apos;s free!</span>
-            <span className="xl:hidden">Open Studio</span>
-          </Link>
 
           {searchOpen && (
             <NavbarSearchPanel

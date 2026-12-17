@@ -162,10 +162,10 @@ export default function CompressPDFTo100KBPage() {
               Compress to 200KB →
             </Link>
             <Link
-              href="/pdf/compress-to-1mb"
+              href="/pdf/compress"
               className="px-2.5 py-1 bg-[#f5f4f1] hover:bg-[#242322] hover:text-white text-[#242322] border border-[#e6e3dd] rounded-[6px] font-medium transition-colors"
             >
-              Compress to 1MB →
+              300KB, 500KB &amp; 1MB Targets →
             </Link>
           </div>
 

@@ -206,21 +206,21 @@ export async function GET(request: NextRequest) {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{ fontSize: '18px' }}>🛡️</span>
+                <span style={{ width: '8px', height: '8px', borderRadius: '9999px', backgroundColor: '#10b981' }} />
                 <span style={{ fontSize: '15px', fontWeight: 700, color: '#e2e8f0' }}>
-                  100% In-Browser Privacy
+                  In-Browser Processing
                 </span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{ fontSize: '18px' }}>⚡</span>
+                <span style={{ width: '8px', height: '8px', borderRadius: '9999px', backgroundColor: '#38bdf8' }} />
                 <span style={{ fontSize: '15px', fontWeight: 700, color: '#e2e8f0' }}>
-                  Zero Server Uploads
+                  No File Storage Servers
                 </span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{ fontSize: '18px' }}>✨</span>
+                <span style={{ width: '8px', height: '8px', borderRadius: '9999px', backgroundColor: '#f59e0b' }} />
                 <span style={{ fontSize: '15px', fontWeight: 700, color: '#e2e8f0' }}>
-                  Unlimited & Free Forever
+                  Free &amp; No Watermarks
                 </span>
               </div>
             </div>

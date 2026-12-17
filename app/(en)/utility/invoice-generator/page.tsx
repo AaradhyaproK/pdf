@@ -48,10 +48,10 @@ export default function InvoiceGeneratorPage() {
   const [currency, setCurrency] = useState('$');
 
   // Business / Invoice States
-  const [fromName, setFromName] = useState('Alex Rivera / Studio Zenith');
-  const [fromEmail, setFromEmail] = useState('alex@zenithstudio.com');
-  const [toName, setToName] = useState('Acme Corporation Inc.');
-  const [toEmail, setToEmail] = useState('billing@acmecorp.com');
+  const [fromName, setFromName] = useState('Studio Zenith Services');
+  const [fromEmail, setFromEmail] = useState('accounts@example.com');
+  const [toName, setToName] = useState('Sample Client Ltd.');
+  const [toEmail, setToEmail] = useState('billing@example.com');
   const [invoiceNumber, setInvoiceNumber] = useState(`INV-${new Date().getFullYear()}-001`);
   const [invoiceDate, setInvoiceDate] = useState(new Date().toISOString().split('T')[0]);
   const [dueDate, setDueDate] = useState(
@@ -822,53 +822,53 @@ export default function InvoiceGeneratorPage() {
           </button>
         </div>
 
-        {/* E-Invoice & Compliance Hub */}
-        <div className="bg-[#faf9f7] border border-[#e6e3dd] rounded-[14px] p-5 sm:p-6 space-y-4">
+        {/* HRA Rent Receipt & E-Invoice Reference */}
+        <div className="bg-[#faf9f7] border border-[#e6e3dd] rounded-[14px] p-5 sm:p-6 space-y-5">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-[#e6e3dd] pb-4">
             <div>
-              <h3 className="text-sm font-black text-[#242322]">
-                GST E-Invoice Rules &amp; Official Portal Access (einvoice1.gst.gov.in)
+              <h3 className="text-sm font-semibold text-[#242322]">
+                HRA Section 10(13A) Rent Receipts &amp; GST E-Invoice Reference
               </h3>
               <p className="text-xs text-[#474542] mt-0.5">
-                Understand invoice meanings and statutory requirements for B2B e-invoicing and E-Way bills.
+                Practical formatting requirements for Indian payroll HRA tax exemption claims and B2B billing.
               </p>
             </div>
             <a
               href="https://einvoice1.gst.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1e1d1c] hover:bg-[#141413] text-white font-bold text-xs shrink-0 transition"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[8px] bg-[#1e1d1c] hover:bg-[#141413] text-white font-semibold text-xs shrink-0 transition"
             >
-              <span>E-Invoice Portal Login</span>
+              <span>GST IRP Portal</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
             <div className="p-3.5 rounded-[12px] bg-white border border-[#e6e3dd] space-y-1">
-              <p className="font-black text-[#242322]">1. Invoice Meaning</p>
+              <p className="font-semibold text-[#242322]">HRA Landlord PAN Rule</p>
               <p className="text-[#474542] text-[11px] leading-relaxed">
-                A commercial document detailing products, quantities, and agreed prices. Tax invoices are legal demands for payment; proforma invoices are advance estimates.
+                Under Section 10(13A) payroll proof checks, if annual rent exceeds ₹1,00,000 (~₹8,333/month), include your landlord&apos;s PAN on the receipt alongside monthly rental period and property address.
               </p>
             </div>
 
             <div className="p-3.5 rounded-[12px] bg-white border border-[#e6e3dd] space-y-1">
-              <p className="font-black text-[#242322]">2. E-Invoice Portal (IRP)</p>
+              <p className="font-semibold text-[#242322]">Revenue Stamp &amp; Signing</p>
               <p className="text-[#474542] text-[11px] leading-relaxed">
-                Under GST, businesses exceeding ₹5 Cr turnover must report B2B invoices to the Invoice Registration Portal (einvoice1.gst.gov.in) to generate a unique 64-character IRN and QR code.
+                Print the generated PDF and obtain the landlord&apos;s handwritten signature across the bottom corner (some employers ask for a ₹1 revenue stamp on cash receipts over ₹5,000).
               </p>
             </div>
 
             <div className="p-3.5 rounded-[12px] bg-white border border-[#e6e3dd] space-y-1">
-              <p className="font-black text-[#242322]">3. E-Way Bill Auto-Generation</p>
+              <p className="font-semibold text-[#242322]">Tax vs Proforma Invoices</p>
               <p className="text-[#474542] text-[11px] leading-relaxed">
-                When you register an e-invoice with transport details (vehicle number), Part A and Part B of the E-Way bill are generated simultaneously.
+                A Proforma Invoice serves as a preliminary quote before supply, whereas a Tax Invoice documents a completed GST or service demand for payment.
               </p>
             </div>
           </div>
         </div>
 
-        {/* Celebratory Completion Modal with Preview & Confetti */}
+        {/* Download Modal */}
         <FileReadyModal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}

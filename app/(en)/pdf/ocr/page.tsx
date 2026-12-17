@@ -152,7 +152,7 @@ export default function PDFOCRPage() {
     <ToolLayout
       slug="/pdf/ocr"
       title="Client-Side PDF OCR (Text Extractor)"
-      subtitle="Extract editable plain text from scanned PDFs in Hindi, Marathi, English & world languages using AI Wasm Tesseract. 100% Private."
+      subtitle="Extract editable plain text from scanned PDFs in Hindi, Marathi, English & world languages locally via Tesseract WASM OCR."
       badgeText="Hindi, Marathi & Global OCR"
     >
       <div className="space-y-6">

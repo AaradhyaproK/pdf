@@ -34,16 +34,6 @@ const SERVER_ASSISTED_TOOLS: Record<
       'Converting raw HTML code or uploaded .html files runs locally in your browser. Only the "Fetch from Live URL" tab calls FileZenith’s /api/fetch-url proxy to retrieve public HTML across CORS.',
     hosts: ['filezenith.com (/api/fetch-url)'],
   },
-  '/social/youtube-thumbnail-downloader': {
-    summary:
-      'Fetches public video metadata from YouTube oEmbed / noembed and downloads thumbnails through /api/download-image so save-to-disk headers work cleanly.',
-    hosts: ['www.youtube.com', 'noembed.com', 'img.youtube.com', 'filezenith.com (/api/download-image)'],
-  },
-  '/social/youtube-tag-extractor': {
-    summary:
-      'Fetches public video titles and oEmbed metadata for the YouTube URL you enter. No authentication tokens or files are uploaded.',
-    hosts: ['www.youtube.com', 'noembed.com'],
-  },
   '/contact': {
     summary:
       'Form submissions send your entered name, email, subject, and message to FileZenith’s /api/contact endpoint for support delivery.',

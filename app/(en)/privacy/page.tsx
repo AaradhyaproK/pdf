@@ -128,7 +128,7 @@ export default function PrivacyPolicyPage() {
             <strong className="text-[#242322]">Tab Close &amp; Memory Limits:</strong> Temporary browser memory, Canvas buffers, and generated Object URLs remain only in your active page session and are released when you reset the tool or close the browser tab.
           </li>
           <li>
-            <strong className="text-[#242322]">Network-Assisted Helpers:</strong> Optional features requiring cross-origin fetches — Live URL lookup in HTML-to-PDF (<code>/api/fetch-url</code>), YouTube thumbnail/tag lookups (<code>/api/download-image</code>, <code>youtube.com/oembed</code>, <code>noembed.com</code>), and support submissions (<code>/api/contact</code>) — transmit only the URL or form fields you enter. Review our{' '}
+            <strong className="text-[#242322]">Network-Assisted Helpers:</strong> Optional features requiring cross-origin fetches — Live URL lookup in HTML-to-PDF (<code>/api/fetch-url</code>) and support submissions (<code>/api/contact</code>) — transmit only the URL or form fields you enter. Review our{' '}
             <Link href="/data-processing" className="text-[#242322] font-semibold underline underline-offset-4">
               Data Processing Architecture
             </Link>{' '}

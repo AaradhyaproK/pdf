@@ -55,21 +55,21 @@ const COPY = {
     links: [
       { href: '/mr/mpsc-police-bharti-photo-resizer', label: 'MPSC / पोलीस फोटो' },
       { href: '/mr/satbara-utara-pdf', label: '७/१२ उतारा PDF' },
-      { href: '/mr/pdf-compress-200kb', label: 'PDF 200KB' },
+      { href: '/pdf/compress-to-200kb', label: 'PDF 200KB' },
       { href: '/mr/aadhaar-card-print-size', label: 'आधार प्रिंट' },
     ],
     footerIntro:
-      'FileZenith मराठी विभाग — MPSC, महाराष्ट्र पोलीस भरती, महाडीबीटी, डिजिटल ७/१२ PDF कॉम्प्रेशन आणि आधार-पॅन टूल्स थेट तुमच्या ब्राउझरमध्ये मोफत चालतात.',
-    privacyBadge: '१००% लोकल ब्राउझर प्रोसेसिंग • अपलोड नाही',
+      'FileZenith मराठी विभाग — MPSC, महाराष्ट्र पोलीस भरती, महाडीबीटी, डिजिटल ७/१२ PDF कॉम्प्रेशन आणि आधार प्रिंट टूल्स थेट तुमच्या ब्राउझरमध्ये चालतात.',
+    privacyBadge: 'लोकल ब्राउझर प्रोसेसिंग • अपलोड नाही',
     col1Title: 'मराठी सरकारी व PDF टूल्स',
     col1Links: [
       { href: '/mr', label: 'सर्व मराठी टूल्स हब →' },
       { href: '/mr/mpsc-police-bharti-photo-resizer', label: 'MPSC व पोलीस भरती फोटो रिसाइझर' },
       { href: '/mr/satbara-utara-pdf', label: 'डिजिटल ७/१२ व ८-अ PDF कॉम्प्रेसर' },
-      { href: '/mr/pdf-compress-200kb', label: 'PDF 200KB / 100KB लहान करा' },
       { href: '/mr/aadhaar-card-print-size', label: 'आधार कार्ड प्रिंट (PVC व A4)' },
-      { href: '/mr/pan-card-photo-resizer', label: 'पॅन कार्ड फोटो 213×213 px' },
-      { href: '/mr/signature-resizer-10-20kb', label: 'स्वाक्षरी 10–20KB व क्लीनर' },
+      { href: '/pdf/compress-to-200kb', label: 'PDF 200KB / 100KB लहान करा' },
+      { href: '/tools/pan-card-photo-resizer', label: 'पॅन कार्ड फोटो 213×213 px' },
+      { href: '/tools/signature-resizer-10-to-20kb', label: 'स्वाक्षरी 10–20KB रिसाइझर' },
     ],
     col2Title: 'हिंदी व प्रमुख इंग्लिश टूल्स',
     col2Links: [

@@ -39,794 +39,397 @@ export interface CategoryConfig {
 export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
   'pdf-tools': {
     slug: 'pdf-tools',
-    title: 'Free Online PDF Tools: Merge, Split, Compress & Edit PDF Files',
-    metaTitle: 'Online PDF Tools: Merge, Compress & Split | FileZenith',
-    metaDescription: 'Free browser PDF tools: merge PDFs, split pages, compress files to 100KB or 200KB, convert PDF to Word DOCX, OCR, and mask Aadhaar locally.',
-    h1: 'Free Online PDF Tools & Document Utilities',
-    intro: 'Organize, compress, convert, and edit your PDF files directly inside your browser. Powered by WebAssembly and local client-side processing — your confidential documents are never uploaded to any cloud server, with zero file size caps and zero subscriptions.',
+    title: 'Online PDF Tools: Merge, Split, Compress & Edit PDF Files',
+    metaTitle: 'Online PDF Tools: Merge, Split & Compress | FileZenith',
+    metaDescription: 'Compress PDFs to 100KB or 200KB, merge documents, split pages, extract tables to Excel, OCR scans, and mask Aadhaar locally in your browser.',
+    h1: 'Browser PDF Tools & Document Converters',
+    intro: 'Organize, compress, convert, and edit PDF files locally in your browser using WebAssembly and PDF-Lib. Routine PDF jobs stay on your device with no file upload queues or account wall.',
     subgroups: [
       {
-        title: 'PDF Compression & Optimization',
-        description: 'Reduce PDF file size for email attachments, university submissions, and sarkari portal uploads.',
+        title: 'PDF Compression & Target-KB Presets',
+        description: 'Reduce PDF byte size for scholarship portals, job applications, admissions, and email caps.',
         tools: [
-          { name: 'Compress PDF', slug: '/pdf/compress', description: 'Universal PDF compressor to shrink file size up to 80% without losing text sharpness or quality.', isPopular: true, badge: 'Popular', iconName: 'Minimize2' },
-          { name: 'Compress PDF to 100KB', slug: '/pdf/compress-to-100kb', description: 'Target 100KB PDF compressor for sarkari exam, UPSC, SSC, and state recruitment portals.', isPopular: true, badge: 'Target 100KB', iconName: 'Minimize2' },
-          { name: 'Compress PDF to 200KB', slug: '/pdf/compress-to-200kb', description: 'Target 200KB compressor for college admissions, job applications & visa portals.', isPopular: true, badge: 'Target 200KB', iconName: 'Minimize2' },
-          { name: 'Compress PDF to 300KB', slug: '/pdf/compress-to-300kb', description: 'Target 300KB compressor for UPSC OTR, State PSC forms & judicial e-filing.', isPopular: true, badge: 'UPSC 300KB', iconName: 'Minimize2' },
-          { name: 'Compress PDF to 500KB', slug: '/pdf/compress-to-500kb', description: 'Target 500KB compressor for Passport Sewa, High Courts & university submissions.', isPopular: true, badge: 'Target 500KB', iconName: 'Minimize2' },
-          { name: 'Compress PDF to 1MB', slug: '/pdf/compress-to-1mb', description: 'Compress multi-page PDFs under 1MB for email attachments & corporate portal uploads.', isPopular: true, badge: 'Target 1MB', iconName: 'Minimize2' }
-        ]
+          { name: 'Compress PDF', slug: '/pdf/compress', description: 'Shrink multi-page PDFs with custom byte targets including 300KB, 500KB, and 1MB.', isPopular: true, badge: 'Custom Target', iconName: 'Minimize2' },
+          { name: 'Compress PDF to 100KB', slug: '/pdf/compress-to-100kb', description: 'Tight 100KB compressor tuned for strict scholarship, state PSC, and certificate upload slots.', isPopular: true, badge: '100KB Limit', iconName: 'Minimize2' },
+          { name: 'Compress PDF to 200KB', slug: '/pdf/compress-to-200kb', description: 'Target 200KB compressor for college admissions, KYC forms, and recruitment portals.', isPopular: true, badge: '200KB Limit', iconName: 'Minimize2' },
+        ],
       },
       {
-        title: 'PDF Page Organization & Merging',
-        description: 'Organize, rearrange, merge, and split PDF documents with drag-and-drop simplicity.',
+        title: 'PDF Merging & Page Organization',
+        description: 'Combine marksheets, split page ranges, rotate sideways scans, and reorder multi-page files.',
         tools: [
-          { name: 'Merge PDF Files', slug: '/pdf/merge', description: 'Combine multiple PDF documents into a single organized master PDF file in seconds.', isPopular: true, badge: 'Most Used', iconName: 'Combine' },
-          { name: 'Combine Marksheets', slug: '/pdf/combine-marksheets', description: 'Merge 10th, 12th & Degree marksheets into 1 uniform A4 PDF strictly under 500KB.', isPopular: true, badge: 'College Ready', iconName: 'GraduationCap' },
-          { name: 'Split PDF Pages', slug: '/pdf/split', description: 'Extract specific pages or separate PDF into distinct documents with custom page ranges.', isPopular: true, badge: 'Popular', iconName: 'Split' },
-          { name: 'Organize PDF Pages', slug: '/pdf/organize', description: 'Reorder pages with drag-and-drop, rotate orientations, and delete unwanted pages.', iconName: 'Grid' },
-          { name: 'PDF Page Numberer', slug: '/pdf/page-numbers', description: 'Add custom "Page X of Y" numbering, headers, and footers with custom placement.', badge: 'New', iconName: 'Hash' }
-        ]
+          { name: 'Merge PDF Files', slug: '/pdf/merge', description: 'Combine multiple PDF documents in exact order inside browser memory.', isPopular: true, badge: 'Merge', iconName: 'Combine' },
+          { name: 'Combine Marksheets (<500KB)', slug: '/pdf/combine-marksheets', description: 'Merge 10th, 12th, and degree certificates onto uniform A4 pages under 500KB.', isPopular: true, badge: 'Admission', iconName: 'GraduationCap' },
+          { name: 'Split PDF Pages', slug: '/pdf/split', description: 'Extract specific page ranges or split every page into separate PDF files.', isPopular: true, badge: 'Split', iconName: 'Split' },
+          { name: 'Organize PDF Pages', slug: '/pdf/organize', description: 'Drag to reorder, rotate 90°/180°, or delete unwanted pages before saving.', iconName: 'Grid' },
+        ],
       },
       {
-        title: 'PDF & Office Document Conversion',
-        description: 'Convert between PDF and Microsoft Word DOCX, high-res images, and camera scans.',
+        title: 'Document & Office Conversions',
+        description: 'Move between PDF, Word DOCX, Excel XLSX, JPG/PNG images, HTML, and Kindle AZW3.',
         tools: [
-          { name: 'PDF to Excel Converter', slug: '/pdf/pdf-to-excel', description: 'Convert PDF tables into formula-ready Microsoft Excel (.xlsx), CSV & TSV spreadsheets with multi-line row stitching.', isPopular: true, badge: 'Popular', iconName: 'FileSpreadsheet' },
-          { name: 'PDF to Word Converter', slug: '/pdf/pdf-to-word', description: 'Convert PDF documents into fully editable Microsoft Word (.docx) files 100% privately.', isPopular: true, badge: 'Popular', iconName: 'FileText' },
-          { name: 'Word to PDF Converter', slug: '/pdf/word-to-pdf', description: 'Convert Word DOCX documents into crisp, publication-ready PDF files instantly.', isPopular: true, badge: 'New', iconName: 'FileCode' },
-          { name: 'HTML & URL to PDF Converter', slug: '/tools/html-to-pdf', description: 'Convert website URLs, HTML code, templates & files into vector A4 & Letter PDF.', isPopular: true, badge: 'Popular', iconName: 'Globe' },
-          { name: 'PDF to JPG / PNG Converter', slug: '/pdf/to-image', description: 'Extract and convert every PDF page into high-resolution JPG or PNG image files.', iconName: 'FileImage' },
-          { name: 'Pics to PDF Converter', slug: '/image/pics-to-pdf', description: 'Combine photos, camera scans, JPG, PNG & WebP images into a single clean PDF document.', isPopular: true, badge: 'Popular', iconName: 'Camera' },
-          { name: 'PDF to AZW3 (Kindle eBook)', slug: '/pdf/pdf-to-azw3', description: 'Convert PDF documents into reflowable Kindle eBooks (.azw3, .epub) with Bookerly fonts for Paperwhite & Oasis.', isPopular: true, badge: 'Kindle KF8', iconName: 'BookOpen' }
-        ]
+          { name: 'PDF to Excel (XLSX / CSV)', slug: '/pdf/pdf-to-excel', description: 'Extract structured tables from bank statements and invoices into Excel XLSX or CSV.', isPopular: true, badge: 'Tables', iconName: 'FileSpreadsheet' },
+          { name: 'PDF to Word (DOCX)', slug: '/pdf/pdf-to-word', description: 'Convert digital or scanned PDF text into editable Microsoft Word DOCX.', isPopular: true, badge: 'DOCX', iconName: 'FileText' },
+          { name: 'Word to PDF', slug: '/pdf/word-to-pdf', description: 'Render DOCX documents cleanly into printable PDF pages.', iconName: 'FileCode' },
+          { name: 'HTML & URL to PDF', slug: '/tools/html-to-pdf', description: 'Export HTML markup, templates, or fetched webpages into clean A4 or Letter PDFs.', iconName: 'Globe' },
+          { name: 'PDF to JPG / PNG', slug: '/pdf/to-image', description: 'Render each PDF page out as high-DPI JPG or PNG images.', iconName: 'FileImage' },
+          { name: 'Pics to PDF', slug: '/image/pics-to-pdf', description: 'Bundle camera photos and scans into a multi-page A4 PDF.', isPopular: true, badge: 'Image to PDF', iconName: 'Camera' },
+          { name: 'PDF to AZW3 / EPUB', slug: '/pdf/pdf-to-azw3', description: 'Reflow text-based PDFs into readable e-ink Kindle books (.azw3 or .epub).', badge: 'Kindle', iconName: 'BookOpen' },
+        ],
       },
       {
-        title: 'PDF Editing, Security & OCR Text Extraction',
-        description: 'Annotate PDFs, extract selectable text from scans, encrypt files, or unlock bank statements.',
+        title: 'Editing, Aadhaar Masking, OCR & Passwords',
+        description: 'Annotate forms, mask Aadhaar digits locally, extract text with OCR, and lock/unlock PDFs.',
         tools: [
-          { name: 'Edit PDF Online', slug: '/pdf/edit', description: 'Add custom text, whiteout sensitive details, draw annotations, and add digital signatures.', isPopular: true, badge: 'Interactive', iconName: 'Edit3' },
-          { name: 'Mask Aadhaar Card', slug: '/pdf/mask-aadhaar', description: 'Hide the first 8 digits of your Aadhaar card into XXXX-XXXX-1234 offline for KYC.', isPopular: true, badge: 'UIDAI Ready', iconName: 'ShieldCheck' },
-          { name: 'Redact PDF Permanently', slug: '/pdf/redact', description: 'True zero-leak blackout tool that flattens vector layers to permanently destroy text underneath.', isPopular: true, badge: 'Zero-Leak', iconName: 'Eraser' },
-          { name: 'PDF OCR Text Extractor', slug: '/pdf/ocr', description: 'Extract selectable text from scanned PDF pages and images using browser Tesseract OCR.', isPopular: true, badge: 'AI Wasm', iconName: 'FileCheck' },
-          { name: 'Password Protect PDF', slug: '/pdf/protect', description: 'Encrypt your PDF documents with 128-bit RC4 password protection locally in your browser before sharing.', badge: 'Secure', iconName: 'Lock' },
-          { name: 'Remove PDF Password', slug: '/pdf/remove-password', description: 'Unlock and remove owner passwords from bank statements, payslips, and e-Aadhaar PDFs.', isPopular: true, badge: 'Unlock', iconName: 'Unlock' },
-          { name: 'Watermark PDF', slug: '/pdf/watermark', description: 'Overlay custom confidential stamps, logos, or text watermarks across PDF pages.', iconName: 'Stamp' }
-        ]
-      }
+          { name: 'Edit PDF Online', slug: '/pdf/edit', description: 'Place text boxes, whiteout boxes, signatures, stamps, and page annotations.', isPopular: true, badge: 'Editor', iconName: 'Edit3' },
+          { name: 'Mask Aadhaar Card', slug: '/pdf/mask-aadhaar', description: 'Hide the first 8 Aadhaar digits (XXXX-XXXX-1234) offline before KYC sharing.', isPopular: true, badge: 'KYC Safety', iconName: 'ShieldCheck' },
+          { name: 'PDF OCR Text Extractor', slug: '/pdf/ocr', description: 'Recognize selectable text from scanned PDFs and camera shots via Tesseract WASM.', badge: 'Local OCR', iconName: 'FileCheck' },
+          { name: 'Password Protect PDF', slug: '/pdf/protect', description: 'Encrypt user-owned PDFs locally before sending or archiving.', iconName: 'Lock' },
+          { name: 'Remove PDF Password', slug: '/pdf/remove-password', description: 'Save an unlocked copy of bank statements or e-Aadhaar PDFs once you enter your password.', isPopular: true, badge: 'Unlock', iconName: 'Unlock' },
+        ],
+      },
     ],
     popularTools: [
-      { name: 'PDF to Excel Converter', slug: '/pdf/pdf-to-excel', description: 'Extract tables from PDF to editable Excel XLSX & CSV with highest accuracy.' },
-      { name: 'PDF to Word Converter', slug: '/pdf/pdf-to-word', description: 'Convert PDF to editable Word DOCX 100% privately without cloud uploads.' },
-      { name: 'Merge PDF Files', slug: '/pdf/merge', description: 'Combine multiple PDF documents into one master file effortlessly.' },
-      { name: 'Compress PDF to 200KB', slug: '/pdf/compress-to-200kb', description: 'Target 200KB PDF compressor for email, university, and job forms.' },
-      { name: 'Edit PDF Online', slug: '/pdf/edit', description: 'Annotate, sign, whiteout, and add text to PDF documents in your browser.' },
-      { name: 'Word to PDF Converter', slug: '/pdf/word-to-pdf', description: 'Convert Word documents to high-quality PDF files with perfect styling.' },
-      { name: 'Pics to PDF (JPG to PDF)', slug: '/image/pics-to-pdf', description: 'Convert camera photos, scans, and images into a single organized PDF.' }
+      { name: 'PDF to Excel (XLSX)', slug: '/pdf/pdf-to-excel', description: 'Extract PDF tables and bank statements into Excel spreadsheets.' },
+      { name: 'Compress PDF to 200KB', slug: '/pdf/compress-to-200kb', description: 'Shrink documents strictly under 200KB for portal uploads.' },
+      { name: 'Merge PDF Files', slug: '/pdf/merge', description: 'Combine multiple PDFs cleanly in browser memory.' },
+      { name: 'Mask Aadhaar Card', slug: '/pdf/mask-aadhaar', description: 'Conceal the first 8 digits before sharing KYC copies.' },
+      { name: 'Remove PDF Password', slug: '/pdf/remove-password', description: 'Decrypt user-owned e-Aadhaar or statement PDFs locally.' },
+      { name: 'Pics to PDF', slug: '/image/pics-to-pdf', description: 'Turn mobile scans and photos into an A4 PDF.' },
     ],
     faqs: [
       {
-        question: 'Are my uploaded PDF documents saved or visible on your servers?',
-        answer: 'No! FileZenith is built on a 100% client-side engine. When you merge, split, compress, or edit PDFs, your files are processed entirely in your web browser memory using WebAssembly and PDF-Lib. Zero bytes are ever uploaded to any cloud server or stored in any database.'
+        question: 'Are PDFs uploaded to a server during compression, merging, or editing?',
+        answer: 'Core PDF tools—compression, merging, splitting, organizing, editing, Aadhaar masking, encryption, password unlocking, and PDF-to-Word/Excel—run inside your browser using JavaScript and WebAssembly. The exception is URL-to-PDF mode inside /tools/html-to-pdf, where only a user-submitted public URL is fetched server-side.',
       },
       {
-        question: 'Is there any file size limit for merging or compressing PDFs?',
-        answer: 'Unlike traditional online PDF converters that impose strict 15MB or 50MB file size caps, FileZenith has zero artificial file size limits. You can process large documents with hundreds of pages as long as your device has enough RAM memory.'
+        question: 'What is the maximum file size I can open in browser PDF tools?',
+        answer: 'There is no artificial server upload cap, though real browser RAM limits apply. Desktop browsers comfortably handle multi-hundred-page PDFs (often 100MB+), whereas mid-range mobile devices can hit out-of-memory slowdowns above 50–80MB of heavy bitmap scans.',
       },
       {
-        question: 'How can I compress a PDF under 100KB or 200KB for government job portals?',
-        answer: 'Use our dedicated "Compress PDF to 100KB" or "Compress PDF to 200KB" tools. Simply select your document, and our adaptive compression algorithm automatically calibrates image DPI, font subsets, and vector streams to meet the exact KB limit required by SSC, UPSC, and state portals.'
+        question: 'How should I compress a certificate under 300KB, 500KB, or 1MB?',
+        answer: 'Use /pdf/compress and enter a custom target KB size, or choose /pdf/compress-to-100kb and /pdf/compress-to-200kb for common recruitment and college limits.',
       },
       {
-        question: 'Can I convert scanned or image-based PDFs into editable Word (.docx) documents?',
-        answer: 'Yes! Our PDF to Word Converter incorporates client-side OCR technology. If your PDF contains scanned pages or images of text, our OCR engine recognizes characters and formats them into editable Microsoft Word paragraphs and tables.'
+        question: 'Why does PDF to Word keep vector fonts editable while scanned PDFs need OCR?',
+        answer: 'Digital PDFs created from Word contain selectable Unicode text streams that map directly to DOCX paragraphs. Image-only scans have no text layer, so OCR recognition is needed to turn pixels back into editable characters.',
       },
-      {
-        question: 'How do I remove passwords from encrypted bank statements or payslips?',
-        answer: 'Use our "Remove PDF Password" tool. Enter your document password once in your browser; the tool decrypts the PDF locally and exports an unlocked, permanent version that you can open anytime without typing passwords.'
-      },
-      {
-        question: 'Can I use FileZenith PDF tools on mobile phones (Android & iPhone)?',
-        answer: 'Yes! FileZenith is completely responsive and optimized for mobile browsers including Google Chrome, Safari, and Firefox. You can merge PDFs, compress documents, and convert files directly on your smartphone without downloading heavy apps.'
-      },
-      {
-        question: 'Is FileZenith completely free, or will I be asked to pay a subscription?',
-        answer: 'FileZenith is 100% free with no hidden subscriptions, trial periods, or file count quotas. All tools are unlocked for everyone, funded cleanly through unobtrusive web advertisements.'
-      },
-      {
-        question: 'How does FileZenith compare to Adobe Acrobat Pro or iLovePDF?',
-        answer: 'Traditional platforms upload your confidential files to their cloud servers, retain data for hours, and limit you to 2 free tasks per day before demanding $12-$20/month subscriptions. FileZenith processes everything locally on your device with absolute privacy, unlimited usage, and zero wait queues.'
-      }
     ],
     relatedCategories: [
-      { name: 'Image Tools', slug: '/image-tools', desc: 'Compress photos, convert HEIC, and resize passport images.' },
-      { name: 'Utility & Calculators', slug: '/utility-tools', desc: 'Financial calculators, converters, and daily productivity tools.' },
-      { name: 'CSC & Cyber Cafe Hub', slug: '/csc-cyber-cafe-tools', desc: 'Aadhaar print, PAN 213×213, and marksheet merger workflows.' },
-      { name: 'Govt Job Exam Tools', slug: '/govt-job-tools', desc: 'SSC, UPSC, Aadhaar print, and signature resizers.' }
+      { name: 'Image Tools', slug: '/image-tools', desc: 'Compress to 20KB/50KB, convert HEIC/WebP, crop passport prints.' },
+      { name: 'Govt Exam Tools', slug: '/govt-job-tools', desc: 'SSC, UPSC, IBPS, RRB, NEET, JEE, and Aadhaar formats.' },
+      { name: 'CSC & Cyber Cafe Tools', slug: '/csc-cyber-cafe-tools', desc: 'A4/PVC Aadhaar cropping, PAN 213×213, and marksheet bundling.' },
+      { name: 'Utility Tools', slug: '/utility-tools', desc: 'Metadata scrubbers, iWork converters, invoices, and exam age math.' },
     ],
     keywords: [
-      'free online pdf tools',
-      'merge pdf online free',
-      'combine pdf files free',
-      'compress pdf to 200kb',
-      'compress pdf to 100kb',
-      'compress pdf to 500kb',
-      'compress pdf under 1mb',
-      'reduce pdf file size online',
-      'pdf to word converter free without email',
-      'word to pdf converter online',
-      'split pdf pages free',
-      'extract pages from pdf',
-      'edit pdf online free without watermark',
-      'redact pdf permanently zero leak',
-      'mask aadhaar card online free',
-      'combine marksheets into single pdf',
-      'remove password from bank statement pdf',
-      'unlock pdf online free',
-      'pdf ocr text extractor',
-      'organize pdf pages drag and drop',
-      'add page numbers to pdf free',
-      'rotate pdf pages online',
-      'watermark pdf free',
-      'pics to pdf converter',
-      'jpg to pdf online free',
-      'pdf to jpg converter',
-      'printable habit tracker pdf a4',
-      'sarkari result pdf compressor 100kb 200kb',
-      'upsc ssc form pdf compressor',
-      'client side private pdf tools'
-    ]
+      'browser pdf tools',
+      'compress pdf 100kb 200kb',
+      'merge split pdf locally',
+      'pdf to excel word docx',
+      'mask aadhaar card pdf',
+      'remove bank statement pdf password',
+    ],
   },
 
   'image-tools': {
     slug: 'image-tools',
-    title: 'Free Online Image Tools: Compress, Convert, Resize & Edit Images',
-    metaTitle: 'Online Image Tools: Compress & Resize | FileZenith',
-    metaDescription: 'Free browser image tools: compress to 20KB or 50KB, resize dimensions, convert HEIC/WebP to JPG, remove backgrounds, and crop passport photos.',
-    h1: 'Free Online Image Tools & Compressors',
-    intro: 'Process, compress, convert, and resize images directly in your browser. No files uploaded to external servers, no watermark, and no account required.',
+    title: 'Online Image Tools: Compress, Convert, Crop & Passport Maker',
+    metaTitle: 'Online Image Tools: Compress, Crop & Convert | FileZenith',
+    metaDescription: 'Compress photos to 20KB or 50KB, convert HEIC, WebP, and PNG to JPG, crop passport photos, and remove backgrounds directly in your browser.',
+    h1: 'Browser Image Tools, Compressors & Converters',
+    intro: 'Compress JPEGs to exact KB limits, decode iPhone HEIC photos, crop biometric passport sizes, and remove backgrounds inside HTML5 Canvas without sending private photos to a file server.',
     subgroups: [
       {
-        title: 'Image Compression Tools',
-        description: 'Reduce image file size in KB while preserving sharp visual quality.',
+        title: 'Image Compression by Target KB',
+        description: 'Control file size directly in kilobytes without guessing abstract percentage sliders.',
         tools: [
-          { name: 'Compress Image', slug: '/image/compress', description: 'Universal JPEG/PNG image compressor with interactive quality slider.', isPopular: true, badge: 'Popular', iconName: 'Minimize2' },
-          { name: 'Compress Image to 20KB', slug: '/image/compress-to-20kb', description: 'Compress signature & photo under 20KB for online forms.', isPopular: true, badge: 'Target 20KB', iconName: 'Minimize2' },
-          { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', description: 'Target 50KB passport photo compressor for recruitment portals.', isPopular: true, badge: 'Target 50KB', iconName: 'Minimize2' },
-          { name: 'Compress Image to 100KB', slug: '/image/compress-to-100kb', description: 'Compress document scans and certificates under 100KB.', iconName: 'Minimize2' }
-        ]
+          { name: 'Compress Image', slug: '/image/compress', description: 'Tune JPG, PNG, and WebP quality and target KB size with live file-size readout.', isPopular: true, badge: 'Custom KB', iconName: 'Minimize2' },
+          { name: 'Compress Image to 20KB', slug: '/image/compress-to-20kb', description: 'Shrink signatures and form thumbnails under the strict 20KB cap.', isPopular: true, badge: '20KB Cap', iconName: 'Minimize2' },
+          { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', description: 'Fit passport photos cleanly below 50KB for exam and ID uploads.', isPopular: true, badge: '50KB Cap', iconName: 'Minimize2' },
+        ],
       },
       {
-        title: 'Image Conversion Tools',
-        description: 'Convert between popular raster and vector image formats.',
+        title: 'Format Conversion & Photo Utilities',
+        description: 'Turn mobile HEIC, WebP, or transparent PNG files into standard sRGB JPEGs or PDFs.',
         tools: [
-          { name: 'WebP to JPG Converter', slug: '/image/webp-to-jpg', description: 'Convert WebP images to JPG format with white background fill.', isPopular: true, badge: 'Popular', iconName: 'FileImage' },
-          { name: 'JPG to WebP Converter', slug: '/image/jpg-to-webp', description: 'Convert JPG/PNG images to modern WebP (up to 80% smaller).', isPopular: true, badge: 'Fast Web', iconName: 'Zap' },
-          { name: 'PNG to JPG Converter', slug: '/image/png-to-jpg', description: 'Convert PNG images to JPG with white background.', isPopular: true, iconName: 'FileImage' },
-          { name: 'JPG to PNG Converter', slug: '/image/jpg-to-png', description: 'Convert JPG photos to lossless PNG format.', iconName: 'FileImage' },
-          { name: 'Apple HEIC to JPG Converter', slug: '/image/convert-heic', description: 'Convert iPhone and iPad HEIC camera photos to standard JPG.', isPopular: true, badge: 'iOS Photo', iconName: 'Smartphone' },
-          { name: 'SVG Vector Converter', slug: '/image/svg-converter', description: 'Convert SVG vector files to high-res PNG or JPG.', iconName: 'FileCode' }
-        ]
+          { name: 'Apple HEIC to JPG', slug: '/image/convert-heic', description: 'Decode iPhone .heic and .heif photos to universal JPG in Chrome, Edge, or Firefox.', isPopular: true, badge: 'iOS Photos', iconName: 'Smartphone' },
+          { name: 'WebP to JPG', slug: '/image/webp-to-jpg', description: 'Convert WebP downloads to standard JPG with clean white alpha fill.', isPopular: true, badge: 'WebP', iconName: 'FileImage' },
+          { name: 'PNG to JPG', slug: '/image/png-to-jpg', description: 'Flatten PNG screenshots and transparent cutouts onto white JPG backgrounds.', iconName: 'FileImage' },
+          { name: 'Pics to PDF', slug: '/image/pics-to-pdf', description: 'Combine multiple camera photos into an organized A4 PDF.', isPopular: true, badge: 'Multi-Page', iconName: 'Camera' },
+        ],
       },
       {
-        title: 'Image Resizing & Biometric Framing',
-        description: 'Resize dimensions, crop frames, and prepare official photos.',
+        title: 'Cropping, Resizing & Background Removal',
+        description: 'Prepare exact pixel sizes, aspect ratios, printable passport sheets, and subject cutouts.',
         tools: [
-          { name: 'Passport Photo Maker', slug: '/image/passport-maker', description: 'Create 3.5x4.5cm and 2x2" passport photos with official dimensions.', isPopular: true, badge: 'Official Format', iconName: 'UserCheck' },
-          { name: 'Online Visa Photo Maker', slug: '/image/visa-photo-maker', description: 'Create official photos for US DS-160 (2x2"), Schengen, UK & Canada with biometric oval guide & 4x6 sheet.', isPopular: true, badge: 'US DS-160', iconName: 'UserCheck' },
-          { name: 'Image Cropper & Aspect Ratio', slug: '/image/crop', description: 'Crop images to 1:1, 16:9, 4:3, or custom aspect ratios.', iconName: 'Crop' },
-          { name: 'Resize Image Dimensions', slug: '/image/resize', description: 'Resize pixel width and height or scale by percentage.', iconName: 'Sliders' },
-          { name: 'Pics to PDF Converter', slug: '/image/pics-to-pdf', description: 'Convert multiple photos into a single PDF document.', isPopular: true, badge: 'Popular', iconName: 'Camera' },
-          { name: 'AI Background Remover', slug: '/image/remove-background', description: 'Remove photo backgrounds automatically in your browser.', isPopular: true, badge: '100% Local AI', iconName: 'Scissors' },
-          { name: 'Color Palette Extractor', slug: '/image/color-palette-extractor', description: 'Extract dominant hex color codes from any image.', iconName: 'Palette' },
-          { name: 'YouTube Thumbnail Downloader', slug: '/social/youtube-thumbnail-downloader', description: 'Download HD & 4K cover thumbnails from public YouTube URLs.', badge: 'HD Covers', iconName: 'Image' }
-        ]
+          { name: 'Passport Photo Maker', slug: '/image/passport-maker', description: 'Crop 3.5×4.5 cm (India/Schengen) or 2×2" (US) photos and build printable 4×6 sheets.', isPopular: true, badge: 'Passport', iconName: 'UserCheck' },
+          { name: 'Resize Image Pixels', slug: '/image/resize', description: 'Set exact width × height pixels or scale images for specific portal dimension rules.', iconName: 'Sliders' },
+          { name: 'Crop & Aspect Ratio', slug: '/image/crop', description: 'Crop images cleanly to 1:1, 3:4, 4:3, 16:9, or freeform dimensions.', iconName: 'Crop' },
+          { name: 'Background Remover', slug: '/image/remove-background', description: 'Cut subjects onto transparent PNGs in browser (downloads ~40MB ONNX model once into cache).', isPopular: true, badge: 'Local Cutout', iconName: 'Scissors' },
+        ],
       },
       {
-        title: 'Govt Job Exam Resizers & ID Tools',
-        description: 'Specialized 100% in-browser photo, signature, and ID card tools for Indian recruitment portals.',
+        title: 'Exam & ID Size Presets',
+        description: 'Dedicated presets pairing exact pixel frames with target kilobyte bounds.',
         tools: [
-          { name: 'Online Signature Maker (Draw & Type)', slug: '/tools/online-signature-maker', description: 'Draw or type smooth digital signatures with transparent PNG and 10-20KB govt JPEG export.', isPopular: true, badge: 'Draw & Type', iconName: 'PenTool' },
-          { name: 'Aadhaar Card Print Tool (A4 & PVC)', slug: '/tools/aadhaar-card-print', description: 'Crop and print e-Aadhaar on A4 sheet & PVC card (85.6x54 mm).', isPopular: true, badge: 'A4 & PVC', iconName: 'Printer' },
-          { name: 'PAN Card Photo Resizer (213x213)', slug: '/tools/pan-card-photo-resizer', description: 'NSDL & UTIITSL standard 213x213 pixels, 300 DPI, under 50KB JPEG photo crop.', isPopular: true, badge: 'NSDL & UTI', iconName: 'UserCheck' },
-          { name: 'SSC Photo Resizer (20-50KB)', slug: '/tools/ssc-photo-resizer', description: 'Format SSC CGL, CHSL, MTS photo with Name & Date stamp.', isPopular: true, badge: 'SSC 20-50KB', iconName: 'UserCheck' },
-          { name: 'Signature Resizer 10 to 20KB', slug: '/tools/signature-resizer-10-to-20kb', description: 'Resize signature to 10-20KB with Magic B&W cleanup.', isPopular: true, badge: '10-20KB', iconName: 'Stamp' },
-          { name: 'Railway RRB Photo Resizer', slug: '/tools/rrb-railway-photo-resizer', description: 'RRB NTPC, ALP, Group D 20-50KB photo resizer.', isPopular: true, badge: 'RRB 20-50KB', iconName: 'UserCheck' },
-          { name: 'IBPS Photo Resizer', slug: '/tools/ibps-sbi-photo-resizer', description: 'IBPS PO, Clerk, RRB 200x230 px photo resizer.', isPopular: true, badge: 'IBPS 20-50KB', iconName: 'UserCheck' },
-          { name: 'SBI PO Photo Resizer', slug: '/tools/ibps-sbi-photo-resizer', description: 'SBI PO & Clerk photo & signature resizer.', badge: 'SBI PO', iconName: 'UserCheck' },
-          { name: 'JEE Main Photo Resizer', slug: '/tools/jee-cuet-photo-resizer', description: 'JEE Main & Advanced 10-200KB photo resizer with DOP.', isPopular: true, badge: 'JEE 10-200KB', iconName: 'UserCheck' },
-          { name: 'CUET Photo Resizer', slug: '/tools/jee-cuet-photo-resizer', description: 'CUET UG/PG 10-200KB photo & signature resizer.', badge: 'CUET NTA', iconName: 'UserCheck' },
-          { name: 'UPSC Photo Resizer', slug: '/tools/upsc-photo-resizer', description: '350x350 px OTR square photo format with Name & Date.', badge: 'UPSC OTR', iconName: 'UserCheck' },
-          { name: 'NEET Photo Resizer', slug: '/tools/neet-photo-resizer', description: 'NEET passport & postcard 4"x6" photo with DOP stamp.', badge: 'NEET UG', iconName: 'UserCheck' },
-          { name: 'Photo Name & Date Generator', slug: '/tools/photo-name-date-generator', description: 'Overlay candidate full name and date on passport photos.', badge: 'Name & Date', iconName: 'Calendar' }
-        ]
-      }
+          { name: 'PAN Card Photo Resizer (213×213)', slug: '/tools/pan-card-photo-resizer', description: 'NSDL & UTIITSL 213×213 px @ 300 DPI under 50KB JPEG crop.', isPopular: true, badge: 'PAN Form', iconName: 'UserCheck' },
+          { name: 'Aadhaar Card Print Tool', slug: '/tools/aadhaar-card-print', description: 'Crop e-Aadhaar to ISO 85.6×54 mm PVC or A4 lamination layout.', isPopular: true, badge: 'A4 & PVC', iconName: 'Printer' },
+          { name: 'SSC Photo Resizer (20–50KB)', slug: '/tools/ssc-photo-resizer', description: '3.5×4.5 cm crop with optional Candidate Name & DOP strip.', isPopular: true, badge: 'SSC', iconName: 'UserCheck' },
+          { name: 'Signature Resizer (10–20KB)', slug: '/tools/signature-resizer-10-to-20kb', description: 'Resize paper signature photos to 10–20KB with B&W shadow cleanup.', isPopular: true, badge: '10–20KB', iconName: 'Stamp' },
+          { name: 'Online Signature Maker', slug: '/tools/online-signature-maker', description: 'Draw with mouse/touch or type a signature and save PNG or 10–20KB JPG.', iconName: 'PenTool' },
+        ],
+      },
     ],
     popularTools: [
-      { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', description: 'Target 50KB for SSC, IBPS, and Railway application forms.' },
-      { name: 'Apple HEIC to JPG Converter', slug: '/image/convert-heic', description: 'Convert Apple iPhone HEIC photos to JPG format instantly.' },
-      { name: 'Passport Photo Maker', slug: '/image/passport-maker', description: 'Format passport size photos for job forms with official specs.' },
-      { name: 'Aadhaar Card Print Tool', slug: '/tools/aadhaar-card-print', description: 'Crop & print e-Aadhaar on A4 sheet or PVC card.' },
-      { name: 'Signature Resizer 10 to 20KB', slug: '/tools/signature-resizer-10-to-20kb', description: 'Clean signature with Magic B&W cleanup for portals.' },
-      { name: 'AI Background Remover', slug: '/image/remove-background', description: 'Remove backgrounds 100% in-browser with zero uploads.' }
+      { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', description: 'Fit passport photos below 50KB for recruitment portals.' },
+      { name: 'Compress Image to 20KB', slug: '/image/compress-to-20kb', description: 'Shrink signatures and small thumbnails under 20KB.' },
+      { name: 'Apple HEIC to JPG', slug: '/image/convert-heic', description: 'Convert iPhone HEIC shots into standard JPEG files.' },
+      { name: 'Passport Photo Maker', slug: '/image/passport-maker', description: 'Crop 3.5×4.5 cm or 2×2" prints onto a 4×6" sheet.' },
+      { name: 'PAN Card Photo Resizer', slug: '/tools/pan-card-photo-resizer', description: 'Exact 213×213 px NSDL/UTIITSL photo formatting.' },
+      { name: 'Background Remover', slug: '/image/remove-background', description: 'Local ONNX subject cutout with transparent PNG output.' },
     ],
     faqs: [
       {
-        question: 'Are my uploaded images saved on any server?',
-        answer: 'No! All FileZenith image processing occurs locally inside your browser using HTML5 Canvas and WebAssembly. Your images are never stored or uploaded to any remote server.'
+        question: 'Are photos sent to remote servers during compression or background removal?',
+        answer: 'No. Image resizing, HEIC decoding, JPEG binary compression, and ONNX segmentation run in your browser tab after page assets load. Background Remover fetches open-weight segmentation files from a static CDN once on first use and processes your pixels locally.',
       },
       {
-        question: 'How do I compress an image to exactly 20KB or 50KB for job application forms?',
-        answer: 'Use our dedicated "Compress Image to 20KB" or "Compress Image to 50KB" tools. Upload your photo or signature, and our algorithm iteratively calculates the exact compression ratio so your file meets strict portal ceilings.'
+        question: 'How does FileZenith hit strict 20KB or 50KB JPEG targets?',
+        answer: 'Instead of exporting at a single guessed quality slider, the compressor runs binary search across JPEG quality steps inside HTML5 Canvas—and scales oversized camera dimensions when needed—so the resulting file lands cleanly below your target ceiling.',
       },
       {
-        question: 'How do I convert iPhone HEIC photos to JPG format on Windows or Android?',
-        answer: 'Use our "HEIC to JPG Converter". It decodes Apple High-Efficiency Image Container (HEIC) files directly in your web browser and outputs standard JPEG files that open on any PC or phone.'
+        question: 'Why do transparent PNG signatures turn black when converted to JPG elsewhere?',
+        answer: 'The JPEG format has no alpha channel. FileZenith composites transparent pixels over solid white (#FFFFFF) before JPEG encoding so dark pen signatures remain clear.',
       },
       {
-        question: 'What is the standard passport size photo dimension for official applications?',
-        answer: 'The standard Indian passport photo dimension is 3.5 cm width by 4.5 cm height (approx 413 x 531 pixels at 300 DPI). For US Visas, it is 2x2 inches (600x600 pixels). Our Passport Photo Maker provides pre-set templates for both.'
+        question: 'What passport dimensions does Passport Photo Maker support?',
+        answer: 'It covers Indian/Schengen/UK 3.5×4.5 cm (413×531 px at 300 DPI) and US 2×2" (600×600 px), plus optional multi-copy 4×6" photo paper grids.',
       },
-      {
-        question: 'How can I crop and print an e-Aadhaar card on A4 paper or PVC card?',
-        answer: 'Our Aadhaar Card Print Tool automatically crops the official UIDAI cut-piece and arranges it either as a 5-copy A4 sheet for cyber cafes or a standard 85.6 x 53.98 mm ISO/IEC 7810 ID-1 card format for PVC card printing.'
-      },
-      {
-        question: 'Does FileZenith reduce image clarity when compressing photos?',
-        answer: 'No. FileZenith uses intelligent bicubic re-sampling and progressive quantization. It eliminates invisible metadata and redundant color frequency while preserving sharp edges on text, facial features, and signatures.'
-      },
-      {
-        question: 'How do I add my name and date of photo (DOP) on an SSC or exam photo?',
-        answer: 'Use our "Photo Name & Date Generator" or "SSC Photo Resizer". Simply enter your candidate name and the date when the photo was taken, and the tool renders an official white text banner at the bottom of your passport photo.'
-      },
-      {
-        question: 'Can I remove image backgrounds without installing software or paying?',
-        answer: 'Yes! Our AI Background Remover runs an ONNX neural segmentation model locally in your browser. It detects the subject and removes the background cleanly, outputting a transparent PNG with zero server upload.'
-      }
     ],
     relatedCategories: [
-      { name: 'PDF Tools', slug: '/pdf-tools', desc: 'Merge, split, and compress PDF documents.' },
-      { name: 'Govt Job Exam Tools', slug: '/govt-job-tools', desc: 'SSC, UPSC, Aadhaar print, and signature resizers.' },
-      { name: 'Utility & Calculators', slug: '/utility-tools', desc: 'Calculators, converters, and daily productivity tools.' },
-      { name: 'Private File Tools', slug: '/private-file-tools', desc: 'Zero-upload local PDF redaction, masking & compression tools.' }
+      { name: 'Govt Exam Tools', slug: '/govt-job-tools', desc: 'SSC, UPSC OTR, IBPS, RRB, NEET, JEE, and CUET presets.' },
+      { name: 'PDF Tools', slug: '/pdf-tools', desc: 'Compress to 100KB/200KB, merge marksheets, and mask Aadhaar.' },
+      { name: 'CSC & Cyber Cafe Tools', slug: '/csc-cyber-cafe-tools', desc: 'Aadhaar A4/PVC print layout and PAN 213×213 resizing.' },
+      { name: 'Utility Tools', slug: '/utility-tools', desc: 'EXIF metadata scrubbers, invoices, and exam age calculators.' },
     ],
     keywords: [
-      'free online image tools',
-      'compress image to 20kb',
-      'compress image to 50kb',
-      'compress image to 100kb',
-      'image compressor in kb',
-      'photo size reducer in kb',
-      'passport photo maker online free',
-      'passport size photo 3.5 x 4.5 cm',
-      'us visa photo maker 2x2 inches ds 160',
-      'schengen visa photo maker online',
-      'heic to jpg converter free iphone',
-      'convert apple heic to jpg windows',
-      'webp to jpg converter bulk free',
-      'jpg to webp converter core web vitals',
-      'png to jpg converter white background',
-      'jpg to png transparent free',
-      'svg to png high resolution converter',
-      'ssc photo resizer 20kb to 50kb',
-      'signature resizer 10 to 20 kb online',
-      'aadhaar card print tool a4 pvc 85.6x54mm',
-      'crop e-aadhaar for pvc card printing',
-      'railway rrb photo resizer 20-50kb',
-      'ibps po clerk photo resizer 200x230',
-      'jee main photo resizer with dop date',
-      'upsc otr photo resizer 350x350',
-      'photo name and date generator online',
-      'ai background remover transparent png free',
-      'pics to pdf converter free',
-      'printable greeting card maker a4 bifold',
-      'vintage polaroid photo card maker',
-      'sarkari photo signature resizer online'
-    ]
+      'compress image 20kb 50kb',
+      'heic to jpg converter',
+      'webp png to jpg',
+      'passport photo maker 3.5x4.5',
+      'local background remover',
+    ],
   },
 
   'utility-tools': {
     slug: 'utility-tools',
-    title: 'Free Online Utility Tools: Calculators, Converters & Daily Productivity',
-    metaTitle: 'Online Utilities, Calculators & Converters | FileZenith',
-    metaDescription: 'Free browser utilities: electricity bill, EPF, age, EMI and tax calculators, Apple Pages/Numbers converters, text tools, and developer formatters.',
-    h1: 'Free Online Utilities, Calculators & Productivity Tools',
-    intro: 'A complete suite of free browser utilities for students, developers, job seekers, and daily productivity. Calculate loans and taxes, convert Apple Pages and Numbers, format text, and generate passwords directly in your browser.',
+    title: 'Browser Utility Tools: Metadata Scrub, Apple iWork, Invoice & Age',
+    metaTitle: 'Online Utility Tools: iWork, Invoice & Age | FileZenith',
+    metaDescription: 'Strip EXIF and PDF metadata, convert Apple Pages or Numbers files, generate HRA rent receipts and invoices, and check exam cutoff age in browser.',
+    h1: 'Document & Everyday Browser Utilities',
+    intro: 'Focused utilities for privacy hygiene, cross-platform Apple iWork documents, tax-season HRA rent receipts, client invoices, and exact date-of-birth cutoffs—executed inside your browser.',
     subgroups: [
       {
-        title: 'Financial & Government Calculators',
-        description: 'Instant, precise financial and educational calculators for loans, taxes, EPF, age, and marks.',
+        title: 'Document Privacy, Billing & Student Utilities',
+        description: 'Remove hidden GPS/camera metadata, generate printable HRA rent receipts, convert Apple iWork files, and verify exam age limits.',
         tools: [
-          { name: 'Electricity Bill Calculator', slug: '/utility/electricity-bill-calculator', description: 'Calculate monthly electricity bill with state tariff slabs & subsidies.', isPopular: true, badge: 'State Slabs', iconName: 'DollarSign' },
-          { name: 'EPF Balance Growth Calculator', slug: '/utility/epf-calculator', description: 'EPFO 8.25% retirement interest and maturity corpus calculator.', isPopular: true, badge: 'EPFO 8.25%', iconName: 'Coins' },
-          { name: 'Age Calculator & Birthday', slug: '/utility/age-calculator', description: 'Calculate exact age in years, months, days, hours, and minutes with cut-off dates.', isPopular: true, badge: '#1 Trending', iconName: 'Calendar' },
-          { name: 'Percentage Calculator', slug: '/utility/percentage-calculator', description: 'Calculate percentage difference, marks percentage, and discounts.', isPopular: true, badge: 'Daily Tool', iconName: 'Percent' },
-          { name: 'CGPA to Percentage Calculator', slug: '/utility/cgpa-to-percentage', description: 'Convert CBSE, University CGPA/SGPA to percentage using standard 9.5 formula.', isPopular: true, badge: 'Student Tool', iconName: 'GraduationCap' },
-          { name: 'EMI Loan Calculator', slug: '/utility/emi-calculator', description: 'Calculate home, car, and personal loan monthly EMI with amortization schedule.', isPopular: true, badge: 'High RPM', iconName: 'DollarSign' },
-          { name: 'Bike Loan EMI Calculator', slug: '/utility/bike-emi-calculator', description: 'Two-wheeler EMI from on-road price, down payment, rate and tenure.', isPopular: true, badge: 'Bike Finance', iconName: 'DollarSign' },
-          { name: 'Income Tax Calculator (Old vs New)', slug: '/utility/income-tax-calculator', description: 'Compare Old vs New Tax Regime savings for FY 2026-27.', isPopular: true, badge: 'Tax Season', iconName: 'DollarSign' },
-          { name: 'SIP Mutual Fund Calculator', slug: '/utility/sip-calculator', description: 'Calculate future wealth compounding returns for monthly SIP investments.', isPopular: true, badge: 'Wealth', iconName: 'DollarSign' },
-          { name: 'Step-Up SIP Calculator', slug: '/utility/step-up-sip-calculator', description: 'Raise your SIP every year and see the year-by-year corpus growth.', isPopular: true, badge: 'Step-Up Plan', iconName: 'TrendingUp' },
-          { name: 'CTC to In-Hand Salary Calculator', slug: '/utility/salary-calculator', description: 'Calculate monthly take-home salary after PF, PT, and TDS deductions.', isPopular: true, badge: 'Salary', iconName: 'DollarSign' },
-          { name: 'Free Invoice & Rent Receipt Maker', slug: '/utility/invoice-generator', description: 'Create professional client invoices and HRA rent receipts with instant vector PDF download.', isPopular: true, badge: 'Zero Sign-Up', iconName: 'Receipt' },
-          { name: 'GST Tax Calculator', slug: '/utility/gst-calculator', description: 'Add or remove GST tax for 5%, 12%, 18%, 28% slabs with CGST/SGST split.', isPopular: true, badge: 'Tax Tool', iconName: 'Percent' },
-          { name: 'BMI & Health Calculator', slug: '/utility/bmi-calculator', description: 'Calculate Body Mass Index, health category, and ideal weight target.', isPopular: true, badge: 'Health', iconName: 'Zap' }
-        ]
+          { name: 'PDF & EXIF Metadata Remover', slug: '/utility/metadata-remover', description: 'Strip GPS coordinates, camera make/model, software tags, and PDF author properties before sharing.', isPopular: true, badge: 'Privacy', iconName: 'EyeOff' },
+          { name: 'Invoice & HRA Rent Receipt Maker', slug: '/utility/invoice-generator', description: 'Create print-ready client invoices and monthly HRA Section 10(13A) rent receipts as clean vector PDFs.', isPopular: true, badge: 'HRA & Billing', iconName: 'Receipt' },
+          { name: 'Apple Pages to Word (DOCX)', slug: '/utility/pages-to-word', description: 'Convert macOS/iOS .pages documents into editable Word (.docx) on Windows or Android.', isPopular: true, badge: 'Apple .pages', iconName: 'FileText' },
+          { name: 'Apple Numbers to Excel (XLSX)', slug: '/utility/numbers-to-excel', description: 'Extract sheets from Apple .numbers workbooks into Excel .xlsx or CSV.', isPopular: true, badge: 'Apple .numbers', iconName: 'Table' },
+          { name: 'Exam Cutoff & Age Calculator', slug: '/utility/age-calculator', description: 'Compute exact age in years, months, and days against SSC, UPSC, or PSC notification cutoff dates.', isPopular: true, badge: 'Eligibility', iconName: 'Calendar' },
+        ],
       },
-      {
-        title: 'Apple iWork & Office Document Converters',
-        description: 'Convert between Apple Pages, Numbers, Microsoft Word, and Excel formats.',
-        tools: [
-          { name: 'PDF to Word (DOCX)', slug: '/utility/pages-to-word', description: 'Convert Apple Pages (.pages) to editable Word (.docx) for Windows PC.', isPopular: true, badge: 'Apple Tool', iconName: 'FileText' },
-          { name: 'Word to Pages Converter', slug: '/utility/word-to-pages', description: 'Convert Microsoft Word (.docx) documents to Apple Pages format.', isPopular: true, badge: 'New', iconName: 'FileCode' },
-          { name: 'Numbers to Excel (XLSX)', slug: '/utility/numbers-to-excel', description: 'Convert Apple Numbers (.numbers) spreadsheets to Microsoft Excel (.xlsx).', isPopular: true, badge: 'Apple Tool', iconName: 'Table' },
-          { name: 'Excel to Numbers Converter', slug: '/utility/excel-to-numbers', description: 'Convert Excel workbooks to Apple Numbers format cleanly.', isPopular: true, badge: 'New', iconName: 'Table' },
-          { name: 'Keynote to PowerPoint & PDF', slug: '/utility/keynote-to-powerpoint', description: 'Convert Apple Keynote (.key) presentations into universal PDF and slide decks.', isPopular: true, badge: 'Keynote .key', iconName: 'Presentation' },
-          { name: 'Markdown Editor & PDF', slug: '/utility/markdown-editor', description: 'Live Markdown preview editor with instant PDF and HTML export.', iconName: 'FileText' }
-        ]
-      },
-      {
-        title: 'Writing, Speech & Text Utilities',
-        description: 'Count words, test typing speed, generate stylish fonts, and convert numbers to words.',
-        tools: [
-          { name: 'Word & Character Counter', slug: '/utility/word-counter', description: 'Count words, characters, sentences, paragraphs, and reading time in real-time.', isPopular: true, badge: 'Upgraded', iconName: 'Type' },
-          { name: 'Typing Speed Test (WPM Cert)', slug: '/utility/typing-speed-test', description: 'Test typing speed in WPM with accuracy score and downloadable PNG certificate.', isPopular: true, badge: 'Viral Test', iconName: 'Zap' },
-          { name: 'Number to Words Converter', slug: '/utility/number-to-words', description: 'Convert numbers into words and currency cheques (USD / INR Lakhs & Crores).', isPopular: true, badge: 'Cheque Tool', iconName: 'DollarSign' },
-          { name: 'Text Case Converter', slug: '/utility/case-converter', description: 'Convert text to UPPERCASE, lowercase, Title Case, camelCase, and snake_case.', badge: 'Writing', iconName: 'Type' },
-          { name: 'Free Text to Speech (TTS)', slug: '/utility/text-to-speech', description: 'Browser-based voice synthesizer with zero character caps.', badge: 'No Limit', iconName: 'Volume2' }
-        ]
-      },
-      {
-        title: 'Developer & Security Utilities',
-        description: 'Fast, secure utilities for web developers and programmers.',
-        tools: [
-          { name: 'Password Generator', slug: '/utility/password-generator', description: 'Generate strong, cryptographically secure passwords 100% offline.', isPopular: true, badge: 'Secure', iconName: 'Lock' },
-          { name: 'PDF & EXIF Metadata Remover', slug: '/utility/metadata-remover', description: 'Scrub hidden camera EXIF, GPS location, author name, and editing software from PDFs and images.', isPopular: true, badge: 'Privacy Scrub', iconName: 'EyeOff' },
-          { name: 'QR Code Generator', slug: '/utility/qr-generator', description: 'Create custom QR codes for URLs, WiFi credentials, vCards, and text.', isPopular: true, badge: 'Custom QR', iconName: 'QrCode' },
-          { name: 'JSON Formatter & Validator', slug: '/utility/json-formatter', description: 'Format, beautify, minify, and validate JSON data with syntax highlighting.', isPopular: true, badge: 'Popular', iconName: 'Code2' },
-          { name: 'Base64 Encoder / Decoder', slug: '/utility/base64', description: 'Encode or decode text, files, and images into Base64 format securely.', isPopular: true, iconName: 'Code2' },
-          { name: 'Hash Generator (MD5 / SHA)', slug: '/utility/hash-generator', description: 'Generate MD5, SHA-1, SHA-256 and verify file checksum integrity.', isPopular: true, badge: 'Checksum', iconName: 'Hash' },
-          { name: 'URL Encoder / Decoder', slug: '/utility/url-encoder-decoder', description: 'Encode or decode URLs and inspect query parameters cleanly.', isPopular: true, badge: 'RFC 3986', iconName: 'FileCode' },
-          { name: 'WhatsApp Direct Chat Link', slug: '/social/whatsapp-direct-chat', description: 'Start WhatsApp messages directly without saving contacts on your phone.', badge: 'WhatsApp', iconName: 'MessageSquare' },
-          { name: 'YouTube Tag Extractor', slug: '/social/youtube-tag-extractor', description: 'Inspect public topic tags and keywords from YouTube video URLs.', badge: 'Video Tags', iconName: 'Code2' }
-        ]
-      }
     ],
     popularTools: [
-      { name: 'Electricity Bill Calculator', slug: '/utility/electricity-bill-calculator', description: 'Calculate monthly electricity bill with state tariff slabs & subsidies.' },
-      { name: 'Age Calculator & Birthday', slug: '/utility/age-calculator', description: 'Find your exact age down to days and minutes for exam forms.' },
-      { name: 'EMI Loan Calculator', slug: '/utility/emi-calculator', description: 'Calculate monthly EMI loan repayments for home and car loans.' },
-      { name: 'Income Tax Calculator', slug: '/utility/income-tax-calculator', description: 'Compare Old vs New Tax Regime savings for FY 2026-27.' },
-      { name: 'Pages to Word (DOCX)', slug: '/utility/pages-to-word', description: 'Convert Apple Pages files to Microsoft Word on Windows PC.' },
-      { name: 'Typing Speed Test', slug: '/utility/typing-speed-test', description: 'Test your WPM typing speed and download a verified certificate.' }
+      { name: 'Invoice & HRA Rent Receipt Maker', slug: '/utility/invoice-generator', description: 'Print monthly HRA rent receipts and client invoices.' },
+      { name: 'PDF & EXIF Metadata Remover', slug: '/utility/metadata-remover', description: 'Remove hidden GPS tags and PDF properties locally.' },
+      { name: 'Apple Pages to Word (DOCX)', slug: '/utility/pages-to-word', description: 'Open .pages files on Windows as DOCX.' },
+      { name: 'Apple Numbers to Excel (XLSX)', slug: '/utility/numbers-to-excel', description: 'Convert .numbers spreadsheets into .xlsx.' },
+      { name: 'Exam Cutoff & Age Calculator', slug: '/utility/age-calculator', description: 'Verify exact years/months/days on form cutoff dates.' },
     ],
     faqs: [
       {
-        question: 'Are FileZenith financial calculators updated with the latest 2026-27 rules?',
-        answer: 'Yes! Our Income Tax Calculator incorporates both the revised Old and New Tax Regimes for FY 2026-27 (AY 2027-28), including updated standard deduction caps and slab thresholds. Our EPF Calculator uses the official 8.25% EPFO interest rate.'
+        question: 'Can I open Apple .pages or .numbers files on a Windows PC without iCloud?',
+        answer: 'Windows does not support Apple iWork packages natively. FileZenith unpacks the internal ZIP container and embedded preview/index data in browser memory to build standard DOCX or XLSX files.',
       },
       {
-        question: 'How does the Electricity Bill Calculator handle state tariff slabs and subsidies?',
-        answer: 'Our Electricity Bill Calculator includes pre-configured tariff slabs for major state electricity boards (including MSEDCL, BSES Delhi, UPPCL, BESCOM, TANGEDCO). It automatically factors in free unit subsidies (such as Delhi 200 units or Karnataka Gruha Jyothi) and fixed meter charges.'
+        question: 'What metadata can /utility/metadata-remover strip from photos and PDFs?',
+        answer: 'It removes EXIF GPS latitude/longitude, phone model, shutter timestamps, IPTC/XMP tags from JPEG/PNG/WebP files, and Author, Producer, Title, and Creator properties from PDFs.',
       },
       {
-        question: 'How can I open Apple Pages (.pages) or Numbers (.numbers) on a Windows PC?',
-        answer: 'Windows PC cannot natively open Apple iWork files. Use our "Pages to Word" or "Numbers to Excel" converters. Upload your .pages or .numbers file, and our tool extracts the internal document XML and converts it into standard Microsoft Word (.docx) or Excel (.xlsx) formats.'
+        question: 'How should I use the HRA Rent Receipt mode in Invoice Generator?',
+        answer: 'Switch the template selector inside /utility/invoice-generator to HRA Rent Receipt, enter tenant name, landlord name, optional landlord PAN, monthly rent, and period, then export the printable PDF.',
       },
       {
-        question: 'Are generated passwords safe and kept private?',
-        answer: 'Yes. Our Password Generator utilizes your browser native window.crypto.getRandomValues() cryptographic API. Passwords are generated strictly in your computer local memory and are never transmitted across the network or stored in any log.'
+        question: 'How accurate is the Age Calculator for SSC or UPSC notification cutoffs?',
+        answer: 'Enter your date of birth and the exact cut-off date stated in your recruitment notice (e.g., 01/08/2026) to see elapsed calendar years, months, and days calculated precisely across leap years.',
       },
-      {
-        question: 'How does the Typing Speed Test calculate WPM and accuracy?',
-        answer: 'WPM (Words Per Minute) is calculated using the international standard formula: (Total Characters typed / 5) divided by time in minutes. Errors reduce your Net WPM score. Once finished, you can download a personalized PNG certificate showing your typing speed and accuracy.'
-      },
-      {
-        question: 'Does the QR Code Generator create permanent, non-expiring QR codes?',
-        answer: 'Yes! FileZenith generates static QR codes where your data (URL, WiFi, text) is directly encoded into the matrix. Static QR codes never expire, have zero scan limits, and do not redirect through third-party servers.'
-      },
-      {
-        question: 'How do I convert CGPA to percentage using the official formula?',
-        answer: 'For CBSE Class 10/12 and most Indian engineering universities, the standard formula is Percentage = CGPA × 9.5. Our CGPA to Percentage Calculator computes this instantly and also supports university-specific multipliers (such as Mumbai University or VTU).'
-      },
-      {
-        question: 'Can I use these utility tools offline without an active internet connection?',
-        answer: 'Yes! Once the page is loaded in your browser, virtually all utility tools (calculators, text converters, password generators, and decision tools) execute purely via client-side JavaScript and work completely offline.'
-      }
     ],
     relatedCategories: [
-      { name: 'PDF Tools', slug: '/pdf-tools', desc: 'Merge, split, and compress PDF documents.' },
-      { name: 'Image Tools', slug: '/image-tools', desc: 'Compress, convert, and resize images.' },
-      { name: 'Calculators', slug: '/calculators', desc: 'Tax, EMI, SIP, EPF, CGPA, and salary calculators.' },
-      { name: 'Govt Job Exam Tools', slug: '/govt-job-tools', desc: 'SSC, UPSC, Aadhaar print, and signature resizers.' }
+      { name: 'PDF Tools', slug: '/pdf-tools', desc: 'Compress, merge, split, and extract tables from PDFs.' },
+      { name: 'Image Tools', slug: '/image-tools', desc: 'Compress photos, convert HEIC, and make passport prints.' },
+      { name: 'Govt Exam Tools', slug: '/govt-job-tools', desc: 'Photo, signature, and Aadhaar formatting tools.' },
     ],
     keywords: [
-      'free online utility tools',
-      'online calculators and converters',
-      'electricity bill calculator india',
-      'calculate electricity bill from meter reading',
-      'msedcl electricity bill calculator',
-      'bses delhi electricity bill calculator',
-      'uppcl bijli bill calculator',
-      'bescom tangedco power tariff calculator',
-      'gruha jyothi free electricity calculator',
-      'epf balance growth calculator 8.25',
-      'epfo pension maturity corpus calculator',
-      'age calculator online exact years months days',
-      'date of birth age calculator for sarkari exams',
-      'income tax calculator old vs new regime 2026-27',
-      'ctc to in hand take home salary calculator',
-      'home loan emi calculator with amortization schedule',
-      'car loan personal loan emi calculator',
-      'sip mutual fund compounding return calculator',
-      'gst calculator add remove gst 5 12 18 28',
-      'cgpa to percentage cbse 9.5 calculator',
-      'mumbai university vtu cgpa to percentage',
-      'percentage marks discount difference calculator',
-      'pages to word converter free apple mac',
-      'convert .pages to docx windows pc',
-      'numbers to excel converter online .numbers to .xlsx',
-      'keynote to powerpoint pptx converter',
-      'free invoice generator and hra rent receipt maker',
-      'typing speed test online wpm certificate free',
-      'word and character counter reading time',
-      'fancy text generator for bio',
-      'free offline password generator cryptographically secure',
-      'exif metadata remover pdf photo privacy scrub',
-      'custom vector qr code generator with logo colors',
-      'json formatter validator beautifier minify',
-      'base64 encoder decoder image to data url',
-      'pomodoro timer 25 min study clock',
-      'spin the wheel random winner picker confetti'
-    ]
-  },
-
-  'calculators': {
-    slug: 'calculators',
-    title: 'Free Online Calculators: Age, Percentage, EMI & CGPA to Percentage',
-    metaTitle: 'Free Online Calculators: Age, Percentage & CGPA | FileZenith',
-    metaDescription: 'Calculate exact age, percentage discounts, marks percentage, and convert CGPA to percentage instantly with free online calculators.',
-    h1: 'Free Online Financial & Educational Calculators',
-    intro: 'Instant, precise, mobile-friendly calculators for students, job applicants, business owners, and daily financial planning.',
-    subgroups: [
-      {
-        title: 'Popular Financial & Student Calculators',
-        description: 'Calculators for loans, income tax, mutual funds, salary, GST, age, and marks.',
-        tools: [
-          { name: 'Electricity Bill Calculator', slug: '/utility/electricity-bill-calculator', description: 'Calculate monthly electricity bill with state tariff slabs & subsidies.', isPopular: true, badge: 'State Slabs', iconName: 'DollarSign' },
-          { name: 'EPF Balance Growth Calculator', slug: '/utility/epf-calculator', description: 'EPFO 8.25% retirement interest and maturity calculator.', isPopular: true, badge: 'EPFO 8.25%', iconName: 'Coins' },
-          { name: 'Age Calculator', slug: '/utility/age-calculator', description: 'Calculate exact age in years, months, days, hours, and minutes.', isPopular: true, badge: '#1 Trending', iconName: 'Calendar' },
-          { name: 'Percentage Calculator', slug: '/utility/percentage-calculator', description: 'Calculate percentage difference, increase/decrease, and discount.', isPopular: true, badge: 'Daily Tool', iconName: 'Percent' },
-          { name: 'CGPA to Percentage Calculator', slug: '/utility/cgpa-to-percentage', description: 'Convert CBSE, University CGPA/SGPA to percentage.', isPopular: true, badge: 'Student Tool', iconName: 'GraduationCap' },
-          { name: 'EMI Loan Calculator', slug: '/utility/emi-calculator', description: 'Calculate home, car, and personal loan monthly EMI with schedule.', isPopular: true, badge: 'High RPM', iconName: 'DollarSign' },
-          { name: 'Bike Loan EMI Calculator', slug: '/utility/bike-emi-calculator', description: 'Two-wheeler EMI from on-road price and down payment.', isPopular: true, badge: 'Bike Finance', iconName: 'DollarSign' },
-          { name: 'Income Tax Calculator (Old vs New)', slug: '/utility/income-tax-calculator', description: 'Compare Old vs New Tax Regime savings for FY 2026-27.', isPopular: true, badge: 'Tax Season', iconName: 'DollarSign' },
-          { name: 'SIP Mutual Fund Calculator', slug: '/utility/sip-calculator', description: 'Calculate future wealth compounding returns for monthly SIP investments.', isPopular: true, badge: 'Wealth', iconName: 'DollarSign' },
-          { name: 'Step-Up SIP Calculator', slug: '/utility/step-up-sip-calculator', description: 'Raise your SIP yearly and project the corpus.', isPopular: true, badge: 'Step-Up Plan', iconName: 'TrendingUp' },
-          { name: 'CTC to In-Hand Salary Calculator', slug: '/utility/salary-calculator', description: 'Calculate monthly take-home salary after PF, PT, and TDS.', isPopular: true, badge: 'Salary', iconName: 'DollarSign' },
-          { name: 'GST Calculator', slug: '/utility/gst-calculator', description: 'Add or remove GST tax for 5%, 12%, 18%, 28% slabs.', isPopular: true, badge: 'Tax Tool', iconName: 'Percent' },
-          { name: 'BMI Calculator', slug: '/utility/bmi-calculator', description: 'Calculate Body Mass Index and ideal weight target.', isPopular: true, badge: 'Health', iconName: 'Zap' }
-        ]
-      }
+      'exif metadata remover pdf',
+      'hra rent receipt generator pdf',
+      'pages to word converter windows',
+      'numbers to excel xlsx converter',
+      'exam cutoff age calculator',
     ],
-    popularTools: [
-      { name: 'EMI Loan Calculator', slug: '/utility/emi-calculator', description: 'Calculate monthly EMI loan repayments.' },
-      { name: 'Income Tax Calculator', slug: '/utility/income-tax-calculator', description: 'Compare Old vs New Tax Regime.' },
-      { name: 'Age Calculator', slug: '/utility/age-calculator', description: 'Find your exact age down to days and minutes.' },
-      { name: 'Percentage Calculator', slug: '/utility/percentage-calculator', description: 'Quick marks percentage and discount math.' }
-    ],
-    faqs: [
-      {
-        question: 'How is CGPA to Percentage calculated for CBSE and Indian universities?',
-        answer: 'For CBSE Class 10 and 12, the official conversion formula is Percentage = CGPA × 9.5. For universities following a 10-point scale (such as AICTE, VTU, Mumbai University), our tool supports both the 9.5 multiplier and custom college grade conversion formulas.'
-      },
-      {
-        question: 'Can I calculate my exact age down to days and minutes for competitive exam eligibility?',
-        answer: 'Yes! Enter your Date of Birth and the official exam notification cut-off date. The Age Calculator outputs your exact age in years, months, days, hours, and minutes to ensure 100% eligibility compliance for UPSC, SSC, IBPS, and State PSC forms.'
-      },
-      {
-        question: 'How does the Electricity Bill Calculator factor in state tariff slabs and free subsidies?',
-        answer: 'Our calculator includes built-in tariff schedules for Indian state discoms (MSEDCL, BSES, UPPCL, BESCOM, TANGEDCO). It factors in progressive energy tiers, fuel adjustment charges (FAC), fixed meter fees, and government subsidies like Delhi 200 free units or Karnataka Gruha Jyothi.'
-      },
-      {
-        question: 'What is the difference between Old and New Income Tax Regimes for FY 2026-27?',
-        answer: 'The New Tax Regime provides lower progressive tax slab rates and an increased standard deduction (up to ₹75,000), but eliminates exemptions like HRA and 80C. The Old Regime permits deductions for Home Loan interest (24b), 80C, 80D, and HRA. Our calculator compares both side-by-side to find your maximum tax savings.'
-      },
-      {
-        question: 'How is monthly loan EMI calculated using standard amortization formulas?',
-        answer: 'Loan EMI is calculated using the standard formula: EMI = [P × R × (1+R)^N] / [(1+R)^N - 1], where P is Principal, R is monthly interest rate, and N is tenure in months. Our tool also plots full annual and monthly principal vs interest amortization schedules.'
-      },
-      {
-        question: 'What is the current EPFO interest rate and how does EPF growth compound?',
-        answer: 'Our EPF Calculator applies the official 8.25% annual interest declared by the Employees Provident Fund Organisation (EPFO). It factors in your basic salary, annual salary increment percentage, and mandatory 12% employee + 3.67% employer EPF contribution until retirement age.'
-      },
-      {
-        question: 'How does the SIP Calculator compute long-term mutual fund wealth compounding?',
-        answer: 'Our Systematic Investment Plan (SIP) calculator uses compound interest formula M = P × [((1 + i)^n - 1) / i] × (1 + i) to project expected wealth creation based on monthly investment amount, tenure, and expected annual return rate.'
-      },
-      {
-        question: 'How is In-Hand Take-Home Salary derived from total annual CTC?',
-        answer: 'CTC includes employer contributions, medical benefits, and variable pay. The In-Hand Salary Calculator deducts employee EPF (12%), Professional Tax (PT), and estimated monthly TDS from gross salary to give your exact bank credit amount.'
-      }
-    ],
-    relatedCategories: [
-      { name: 'Daily Utilities', slug: '/utility-tools', desc: 'Calculators, text formatters, and utilities.' },
-      { name: 'Govt Job Exam Tools', slug: '/govt-job-tools', desc: 'Exam age cutoffs, SSC, UPSC & banking resizers.' },
-      { name: 'Private File Tools', slug: '/private-file-tools', desc: 'Browser-local PDF compression and privacy tools.' }
-    ]
   },
 
   'govt-job-tools': {
     slug: 'govt-job-tools',
-    title: 'Free Govt Job Exam Resizers & ID Tools: SSC, UPSC, Aadhaar Card Print',
-    metaTitle: 'Govt Job Photo & Signature Resizers, e-Aadhaar Print | FileZenith',
-    metaDescription: 'Free exam photo and signature resizers for SSC 20-50KB, UPSC OTR 350x350, 10-20KB signatures, NEET postcards, and e-Aadhaar A4 or PVC printing.',
-    h1: 'Govt Job Exam Resizers & Official ID Print Tools',
-    intro: 'Format passport photos, signatures, and ID cards for Indian recruitment portals and official identity prints directly in your web browser with 100% client-side privacy.',
+    title: 'Govt Exam Photo, Signature & Aadhaar Tools: SSC, UPSC, IBPS, RRB',
+    metaTitle: 'Govt Exam Photo, Signature & Aadhaar Tools | FileZenith',
+    metaDescription: 'Resize photos and signatures for SSC, UPSC OTR, IBPS, SBI, RRB NTPC, NEET, and CUET, or format e-Aadhaar prints locally in your browser.',
+    h1: 'Govt Exam Photo, Signature & ID Sizing Tools',
+    intro: 'Prepare photographs, paper signatures, and supporting PDF documents for Indian central and state application portals directly in your browser. Always verify current cycle dimensions against your active notification PDF.',
     subgroups: [
       {
-        title: 'Govt Exam Photo & Signature Resizers',
-        description: 'Exact dimensions, byte limits (KB), and formats for SSC, UPSC, IBPS, and State PSC recruitment portals.',
+        title: 'Recruitment & Entrance Exam Presets',
+        description: 'Portal-calibrated pixel crops and KB ranges for SSC, UPSC, Banking, Railways, and NTA exams.',
         tools: [
-          { name: 'Online Signature Maker (Draw & Type)', slug: '/tools/online-signature-maker', description: 'Draw or type digital signature with transparent PNG & 10-20KB govt exam JPEG.', isPopular: true, badge: 'Draw & Type', iconName: 'PenTool' },
-          { name: 'SSC CGL Photo & Signature Resizer', slug: '/tools/ssc-photo-resizer', description: 'Official 20-50KB photo with Name & DOP stamp and 10-20KB signature.', isPopular: true, badge: 'CGL 2026', iconName: 'UserCheck' },
-          { name: 'UPSC OTR Photo Resizer (350x350)', slug: '/tools/upsc-photo-resizer', description: 'Square 350x350 px photo (20-300KB) with candidate name and date.', isPopular: true, badge: 'OTR Square', iconName: 'UserCheck' },
-          { name: 'CTET Photo & Signature Resizer', slug: '/tools/ctet-photo-signature-resizer', description: 'CBSE CTET 10-100KB photo and 3-30KB signature resizer.', badge: 'CTET 2026', iconName: 'UserCheck' },
-          { name: 'SSC Photo Resizer (20-50KB)', slug: '/tools/ssc-photo-resizer', description: 'Format SSC CGL, CHSL, MTS 3.5x4.5cm photo with Name & Date stamp.', isPopular: true, badge: 'SSC 20-50KB', iconName: 'UserCheck' },
-          { name: 'Signature Resizer 10 to 20KB', slug: '/tools/signature-resizer-10-to-20kb', description: 'Resize signature to 10-20KB with Magic B&W cleanup.', isPopular: true, badge: '10-20KB', iconName: 'Stamp' },
-          { name: 'UPSC Photo Resizer', slug: '/tools/upsc-photo-resizer', description: '350x350 px OTR square photo format with Name & Date.', isPopular: true, badge: 'UPSC OTR', iconName: 'UserCheck' },
-          { name: 'NEET Photo Resizer', slug: '/tools/neet-photo-resizer', description: 'NEET passport & postcard 4"x6" photo with DOP stamp.', badge: 'NEET UG', iconName: 'UserCheck' },
-          { name: 'Photo Name & Date Generator', slug: '/tools/photo-name-date-generator', description: 'Overlay candidate full name and date on passport photos.', badge: 'Name & Date', iconName: 'Calendar' },
-          { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', description: 'General passport photo compressor under 50KB.', badge: 'Target 50KB', iconName: 'Minimize2' },
-          { name: 'Compress Image to 20KB', slug: '/image/compress-to-20kb', description: 'Compress signature & photo under 20KB.', badge: 'Target 20KB', iconName: 'Minimize2' },
-          { name: 'Passport Photo Maker', slug: '/image/passport-maker', description: 'Crop to standard 3.5x4.5cm official passport photo.', badge: '3.5x4.5cm', iconName: 'UserCheck' }
-        ]
+          { name: 'SSC Photo Resizer (20–50KB)', slug: '/tools/ssc-photo-resizer', description: '3.5×4.5 cm (413×531 px) photo with optional Name & Date strip for SSC forms.', isPopular: true, badge: 'SSC', iconName: 'UserCheck' },
+          { name: 'Signature Resizer 10 to 20KB', slug: '/tools/signature-resizer-10-to-20kb', description: 'Crop paper signature scans, lift grey shadows to white, and target 10–20KB JPG.', isPopular: true, badge: '10–20KB', iconName: 'Stamp' },
+          { name: 'UPSC OTR Photo Resizer (350×350)', slug: '/tools/upsc-photo-resizer', description: '1:1 square crop (350×350 min, 20–300KB) with optional Name & DOP strip.', isPopular: true, badge: 'UPSC OTR', iconName: 'UserCheck' },
+          { name: 'IBPS & SBI Photo Resizer', slug: '/tools/ibps-sbi-photo-resizer', description: '200×230 px (20–50KB) passport preset for IBPS PO, Clerk, RRB, and SBI.', isPopular: true, badge: 'Banking', iconName: 'UserCheck' },
+          { name: 'RRB Railway Photo Resizer', slug: '/tools/rrb-railway-photo-resizer', description: '30–50KB photo sizing preset for RRB NTPC, ALP, and Group D forms.', isPopular: true, badge: 'Railways', iconName: 'UserCheck' },
+          { name: 'NEET UG Photo Resizer', slug: '/tools/neet-photo-resizer', description: 'Passport (10–200KB) and 4"×6" postcard framing with Name & DOP bar.', isPopular: true, badge: 'NEET UG', iconName: 'UserCheck' },
+          { name: 'JEE & CUET Photo Resizer', slug: '/tools/jee-cuet-photo-resizer', description: 'NTA 10–200KB white-background portrait resizer with 80% face framing.', isPopular: true, badge: 'NTA', iconName: 'UserCheck' },
+          { name: 'Photo Name & Date Generator', slug: '/tools/photo-name-date-generator', description: 'Overlay uppercase Candidate Name and Date of Photo (DOP) on a clean bottom bar.', badge: 'Name & DOP', iconName: 'Calendar' },
+          { name: 'Online Signature Maker', slug: '/tools/online-signature-maker', description: 'Draw or type a signature and download clean PNG or 10–20KB JPG.', badge: 'Draw & Type', iconName: 'PenTool' },
+        ],
       },
       {
-        title: 'Official ID Printing & Document Tools',
-        description: 'Tools for cyber cafes, CSC centers, and citizens to prepare ID cards and forms.',
+        title: 'Identity Cards, Eligibility & Certificate PDFs',
+        description: 'Prepare Aadhaar printouts, PAN photos, merged marksheets, and age checks.',
         tools: [
-          { name: 'Aadhaar Card Print Tool (A4 & PVC)', slug: '/tools/aadhaar-card-print', description: 'Crop and print e-Aadhaar on A4 sheet & PVC card (85.6x54 mm).', isPopular: true, badge: 'A4 & PVC', iconName: 'Printer' },
-          { name: 'Compress PDF to 200KB', slug: '/pdf/compress-to-200kb', description: 'Reduce document size under 200KB for portal uploads.', isPopular: true, badge: 'Form Preset', iconName: 'Minimize2' },
-          { name: 'Pics to PDF Converter', slug: '/image/pics-to-pdf', description: 'Combine marksheets and certificates into single PDF.', badge: 'Documents', iconName: 'Camera' },
-          { name: 'Password Protect PDF', slug: '/pdf/protect', description: 'Encrypt documents before sharing.', badge: 'Secure', iconName: 'Lock' },
-          { name: 'Remove PDF Password', slug: '/pdf/remove-password', description: 'Unlock encrypted PDF documents offline.', iconName: 'Unlock' }
-        ]
-      }
+          { name: 'Aadhaar Card Print Tool (A4 & PVC)', slug: '/tools/aadhaar-card-print', description: 'Crop front/back e-Aadhaar to ISO 85.6×54 mm PVC or multi-card A4 sheets.', isPopular: true, badge: 'A4 & PVC', iconName: 'Printer' },
+          { name: 'PAN Card Photo Resizer (213×213)', slug: '/tools/pan-card-photo-resizer', description: 'NSDL & UTIITSL 213×213 px @ 300 DPI crop under 50KB JPEG.', isPopular: true, badge: 'PAN Form', iconName: 'UserCheck' },
+          { name: 'Combine Marksheets (<500KB)', slug: '/pdf/combine-marksheets', description: 'Bundle 10th, 12th, and degree certificates into one A4 PDF under 500KB.', badge: 'PDF Bundle', iconName: 'GraduationCap' },
+          { name: 'Compress PDF to 200KB', slug: '/pdf/compress-to-200kb', description: 'Shrink category, domicile, or income certificates strictly under 200KB.', badge: '200KB Limit', iconName: 'Minimize2' },
+          { name: 'Compress PDF to 100KB', slug: '/pdf/compress-to-100kb', description: 'Tight 100KB PDF compression for strict state portal certificate fields.', badge: '100KB Limit', iconName: 'Minimize2' },
+          { name: 'Exam Cutoff & Age Calculator', slug: '/utility/age-calculator', description: 'Verify exact years, months, and days against notification cut-off dates.', badge: 'Eligibility', iconName: 'Calendar' },
+        ],
+      },
     ],
     popularTools: [
-      { name: 'Aadhaar Card Print Tool', slug: '/tools/aadhaar-card-print', description: 'Print e-Aadhaar on A4 sheet or PVC card.' },
-      { name: 'SSC Photo Resizer (20-50KB)', slug: '/tools/ssc-photo-resizer', description: '3.5x4.5cm photo with candidate name & date.' },
-      { name: 'Signature Resizer 10 to 20KB', slug: '/tools/signature-resizer-10-to-20kb', description: 'Clean signature with Magic B&W cleanup.' },
-      { name: 'UPSC Photo Resizer', slug: '/tools/upsc-photo-resizer', description: 'Square 350x350 px photo for UPSC OTR.' }
+      { name: 'SSC Photo Resizer (20–50KB)', slug: '/tools/ssc-photo-resizer', description: '3.5×4.5 cm portrait with optional Name & DOP bar.' },
+      { name: 'Signature Resizer 10 to 20KB', slug: '/tools/signature-resizer-10-to-20kb', description: 'B&W shadow cleanup and 10–20KB compression.' },
+      { name: 'Aadhaar Card Print Tool', slug: '/tools/aadhaar-card-print', description: 'ISO 85.6×54 mm PVC and A4 lamination sheets.' },
+      { name: 'UPSC OTR Photo Resizer', slug: '/tools/upsc-photo-resizer', description: 'Square 350×350 px OTR photo preparation.' },
     ],
     faqs: [
       {
-        question: 'Why do government recruitment portals (SSC, UPSC, IBPS) have strict photo and signature KB limits?',
-        answer: 'Central and state portals handle millions of applicants. Strict limits (20-50KB for passport photos, 10-20KB for signatures) prevent server bandwidth bottlenecks and ensure biometric photos display instantly on candidate admit cards and attendance sheets.'
+        question: 'Why do Indian exam portals reject photos that look fine on a phone?',
+        answer: 'Form validators inspect three things automatically: file size brackets (such as 20–50KB or 30–50KB), pixel width × height or aspect ratio (1:1 for UPSC OTR vs 3.5:4.5 for SSC/IBPS), and plain .jpg encoding without hidden PNG/WebP extensions.',
       },
       {
-        question: 'Will my SSC CGL/CHSL application be rejected without candidate name and date on the photo?',
-        answer: 'Certain SSC and State PSC notifications mandate that the photograph must clearly feature the candidate full name and Date of Photo (DOP) printed at the bottom. Our SSC Photo Resizer stamps this official white banner automatically with your exact details.'
+        question: 'Do SSC, UPSC, and JEE still require Name and Date printed on the photograph?',
+        answer: 'Requirements vary by exam and recruitment cycle. Several SSC forms now rely on live webcam capture, while UPSC CSE and certain state notifications ask for Name and Date of Photo within a strict freshness window. Always read your active PDF brochure before printing the banner.',
       },
       {
-        question: 'What is the exact photo dimension and file size for UPSC OTR registration?',
-        answer: 'UPSC One Time Registration (OTR) specifies a square photograph of 350 × 350 pixels (or 3:4 aspect ratio) with file size strictly between 20KB and 300KB. Our UPSC Photo Resizer formats your image to these exact specifications in one click.'
+        question: 'How do I fix a dark grey paper signature photo under 20KB?',
+        answer: 'Use /tools/signature-resizer-10-to-20kb and enable B&W Cleanup. Raising paper pixels to #FFFFFF cuts background noise so the ink strokes retain sharpness cleanly inside 14–18 KB.',
       },
       {
-        question: 'How do I resize signatures between 10KB and 20KB without making them blurry or illegible?',
-        answer: 'Our Signature Resizer features a Magic B&W cleanup algorithm that removes grey paper shadows and camera noise, sharpens ink strokes, and compresses the image to stay strictly within the 10KB to 20KB boundary while keeping strokes crisp.'
+        question: 'Where do my biometric photos and e-Aadhaar PDFs get processed?',
+        answer: 'Inside local browser memory via HTML5 Canvas and PDF.js. Identity documents, passwords, and portraits are not sent to FileZenith servers.',
       },
-      {
-        question: 'What is the standard Aadhaar card size for A4 sheet and PVC plastic card printing?',
-        answer: 'The standard Aadhaar card size follows the ISO/IEC 7810 ID-1 format: 85.60 mm width × 53.98 mm height (3.370 × 2.125 inches). Our tool formats UIDAI e-Aadhaar cut-pieces for both PVC card printers and 5-copy sheets on standard A4 paper.'
-      },
-      {
-        question: 'Are any of my identity documents, biometric photos, or Aadhaar scans stored on your server?',
-        answer: 'Zero bytes are ever uploaded! All image cropping, dimension formatting, and PDF rendering run 100% locally inside your web browser using HTML5 Canvas and WebAssembly. Your identity credentials remain completely private on your device.'
-      },
-      {
-        question: 'How do I crop and compress a NEET UG postcard size (4"x6") photo?',
-        answer: 'NEET UG requires both a passport size (3.5x4.5cm) and a postcard size (4x6 inches, 10x15cm) photo with name and date stamp. Our NEET Photo Resizer exports both formats with the mandatory 50KB-300KB file size and white background.'
-      },
-      {
-        question: 'How can I compress my marksheet or certificate PDF under 200KB for portal uploads?',
-        answer: 'Use our Compress PDF to 200KB tool. It optimizes image streams, strips unnecessary metadata, and recompresses pages to ensure your academic certificate or caste certificate stays under 200KB while text remains sharp and legible.'
-      }
     ],
     relatedCategories: [
-      { name: 'CSC & Cyber Cafe Tools', slug: '/csc-cyber-cafe-tools', desc: 'Aadhaar PVC print, marksheets & PAN 213x213.' },
-      { name: 'Image Tools', slug: '/image-tools', desc: 'Compress, crop, and convert images.' },
-      { name: 'PDF Tools', slug: '/pdf-tools', desc: 'Merge, split, and compress PDFs.' },
-      { name: 'Daily Utilities', slug: '/utility-tools', desc: 'Age, tax, and salary calculators.' }
-    ]
+      { name: 'CSC & Cyber Cafe Tools', slug: '/csc-cyber-cafe-tools', desc: 'Aadhaar PVC print, PAN 213×213, and marksheet merging.' },
+      { name: 'Image Tools', slug: '/image-tools', desc: 'General 20KB/50KB compression and passport sizing.' },
+      { name: 'PDF Tools', slug: '/pdf-tools', desc: 'Mask Aadhaar, unlock PDFs, and shrink documents.' },
+      { name: 'Hindi Govt Guides (/hi)', slug: '/hi', desc: 'SSC, RRB, PAN, and Aadhaar guides in Hindi.' },
+    ],
   },
 
   'csc-cyber-cafe-tools': {
     slug: 'csc-cyber-cafe-tools',
-    title: 'CSC & Cyber Cafe Fast Toolkit: 1-Click Aadhaar Print, PAN 213x213, Marksheet PDF Merger & Exam Resizers',
-    metaTitle: 'CSC & Cyber Cafe Toolkit: Aadhaar, PAN & Exam Tools | FileZenith',
-    metaDescription: 'Daily browser toolkit for CSC VLEs & cyber cafes: e-Aadhaar print cropper, PAN 213x213 resizer, 500KB marksheet merger, and 10-20KB signature tools.',
-    h1: 'CSC & Cyber Cafe Daily Fast Toolkit',
-    intro: 'High-speed daily workstation for CSC VLEs, Jan Seva Kendra operators, and Cyber Cafe owners. Format customer photos, resize signatures, merge educational marksheets under 500KB, crop e-Aadhaar for instant PVC / A4 printing, and prepare sarkari exam forms in seconds with 100% private in-browser processing.',
+    title: 'CSC & Cyber Cafe Toolkit: Aadhaar Print, PAN 213x213 & PDFs',
+    metaTitle: 'CSC & Cyber Cafe Tools: Aadhaar, PAN & PDF | FileZenith',
+    metaDescription: 'Format e-Aadhaar A4 and PVC prints, PAN 213x213 photos, combined marksheet PDFs, and 10-20KB signatures in your browser without desktop apps.',
+    h1: 'CSC & Cyber Cafe Workstation Tools',
+    intro: 'Daily browser workflows for CSC VLEs, Jan Seva Kendras, Setu offices, and cyber cafes: crop customer e-Aadhaar cards for PVC or A4 lamination, format NSDL/UTIITSL PAN photos, unlock bank statements, and merge marksheets locally without Photoshop.',
     subgroups: [
       {
-        title: 'Daily Customer ID & Card Printing',
-        description: 'Instant formatting for Aadhaar cards, PAN card photos, and identity documents without Photoshop.',
+        title: 'Customer ID Printing, PAN & Aadhaar Workflows',
+        description: 'Prepare walk-in Aadhaar printouts, masked KYC PDFs, PAN Form 49A images, and customer passport sheets.',
         tools: [
-          { name: 'Aadhaar Card Print Tool (A4 & PVC)', slug: '/tools/aadhaar-card-print', description: 'Crop e-Aadhaar front & back with exact 85.6x54mm dimensions for PVC card printers and 5-copy A4 sheets.', isPopular: true, badge: 'A4 & PVC', iconName: 'Printer' },
-          { name: 'PAN Card Photo Resizer (213x213)', slug: '/tools/pan-card-photo-resizer', description: 'NSDL & UTIITSL standard 213x213 pixels, 300 DPI, under 50KB JPEG photo crop.', isPopular: true, badge: 'NSDL & UTI', iconName: 'UserCheck' },
-          { name: 'Mask Aadhaar Card', slug: '/pdf/mask-aadhaar', description: 'Conceal the first 8 digits (XXXX-XXXX-1234) offline for customer KYC & bank compliance.', isPopular: true, badge: 'UIDAI Ready', iconName: 'ShieldCheck' },
-          { name: 'Remove PDF Password', slug: '/pdf/remove-password', description: 'Instantly unlock password-protected e-Aadhaar PDFs, bank statements & salary slips in the browser.', isPopular: true, badge: 'Instant Unlock', iconName: 'Unlock' },
-          { name: 'Passport Photo Maker', slug: '/image/passport-maker', description: 'Standard 3.5x4.5cm passport photo crop with printable 8-photo grid for customer photo sheets.', isPopular: true, badge: '3.5x4.5cm', iconName: 'UserCheck' }
-        ]
+          { name: 'Aadhaar Card Print Tool (A4 & PVC)', slug: '/tools/aadhaar-card-print', description: 'Decrypt user e-Aadhaar PDF in browser and arrange 85.6×54 mm cards on A4 or PVC tray.', isPopular: true, badge: 'A4 & PVC', iconName: 'Printer' },
+          { name: 'PAN Card Photo Resizer (213×213)', slug: '/tools/pan-card-photo-resizer', description: 'Exact 213×213 px @ 300 DPI crop under 50KB JPEG for NSDL and UTIITSL PAN.', isPopular: true, badge: 'PAN Form', iconName: 'UserCheck' },
+          { name: 'Mask Aadhaar Card PDF', slug: '/pdf/mask-aadhaar', description: 'Conceal the first 8 Aadhaar digits (XXXX-XXXX-1234) offline before customer KYC sharing.', isPopular: true, badge: 'KYC Safety', iconName: 'ShieldCheck' },
+          { name: 'Remove PDF Password', slug: '/pdf/remove-password', description: 'Save unlocked copies of customer e-Aadhaar PDFs and bank statements once unlocked.', isPopular: true, badge: 'Unlock PDF', iconName: 'Unlock' },
+          { name: 'Passport Photo Maker', slug: '/image/passport-maker', description: 'Arrange 3.5×4.5 cm or 2×2" customer photos onto printable 4×6" grids.', isPopular: true, badge: 'Print Grid', iconName: 'UserCheck' },
+        ],
       },
       {
-        title: 'Govt Exam Photo & Signature Resizers',
-        description: 'Meet strict sarkari recruitment portal KB requirements for SSC, UPSC, IBPS, and State PSCs.',
+        title: 'Exam Application Photo & Signature Tools',
+        description: 'Match recruitment form pixel dimensions and strict KB bounds on walk-in smartphones scans.',
         tools: [
-          { name: 'Online Signature Maker (Draw & Type)', slug: '/tools/online-signature-maker', description: 'Instant in-browser signature drawing canvas & cursive generator with transparent PNG & 10-20KB JPEG.', isPopular: true, badge: 'Draw & Type', iconName: 'PenTool' },
-          { name: 'Signature Resizer 10 to 20KB', slug: '/tools/signature-resizer-10-to-20kb', description: 'Resize signature strictly between 10KB and 20KB with Magic B&W cleanup for dirty phone photos.', isPopular: true, badge: '10-20KB Safe', iconName: 'Stamp' },
-          { name: 'Photo & Signature Joiner', slug: '/tools/photo-signature-joiner', description: 'Merge customer photo (top) and signature (bottom) into one single file under 50KB for single-upload forms.', isPopular: true, badge: 'Single File', iconName: 'Combine' },
-          { name: 'Photo Name & Date Stamp Generator', slug: '/tools/photo-name-date-generator', description: 'Add candidate full name and Date of Photo (DOP) on white bottom strip without Photoshop.', isPopular: true, badge: 'SSC & Police', iconName: 'Calendar' },
-          { name: 'SSC Photo Resizer (20-50KB)', slug: '/tools/ssc-photo-resizer', description: '3.5x4.5cm photo (20-50KB) with mandatory name & date stamp for SSC CGL, CHSL, MTS & GD.', isPopular: true, badge: 'SSC 20-50KB', iconName: 'UserCheck' },
-          { name: 'Clean Black & White Signature', slug: '/tools/clean-black-white-signature', description: 'Turn phone camera shadow signatures on yellow paper into crisp pure white background black ink.', isPopular: false, badge: 'Magic B&W', iconName: 'Stamp' },
-          { name: 'UPSC OTR Photo Resizer (350x350)', slug: '/tools/upsc-photo-resizer', description: 'Official square 350x350 pixel format (20-300KB) for UPSC One Time Registration.', isPopular: false, badge: 'OTR Square', iconName: 'UserCheck' }
-        ]
+          { name: 'Signature Resizer 10 to 20KB', slug: '/tools/signature-resizer-10-to-20kb', description: 'Strip yellow phone-camera paper tint with B&W Cleanup and export 10–20KB JPEGs.', isPopular: true, badge: '10–20KB', iconName: 'Stamp' },
+          { name: 'Online Signature Maker', slug: '/tools/online-signature-maker', description: 'Capture stylus/mouse signatures or cursive text onto white or transparent backgrounds.', isPopular: true, badge: 'Draw & Type', iconName: 'PenTool' },
+          { name: 'Photo Name & Date Generator', slug: '/tools/photo-name-date-generator', description: 'Add Candidate Name & Date of Photo strip at the base of passport prints.', isPopular: true, badge: 'Name & DOP', iconName: 'Calendar' },
+          { name: 'SSC Photo Resizer (20–50KB)', slug: '/tools/ssc-photo-resizer', description: 'Format 3.5×4.5 cm SSC portraits between 20KB and 50KB.', isPopular: true, badge: 'SSC', iconName: 'UserCheck' },
+          { name: 'UPSC OTR Photo Resizer (350×350)', slug: '/tools/upsc-photo-resizer', description: 'Square 350×350 px crop (20–300KB) for UPSC OTR uploads.', badge: 'UPSC OTR', iconName: 'UserCheck' },
+        ],
       },
       {
-        title: 'Customer Marksheet & Certificate PDF Preparation',
-        description: 'Merge and shrink multi-page documents to pass portal upload checks on the first attempt.',
+        title: 'Marksheet PDFs, Table Extraction & Billing',
+        description: 'Bundle student documents, extract statement tables, and print customer receipts.',
         tools: [
-          { name: 'Combine Marksheets into PDF (<500KB)', slug: '/pdf/combine-marksheets', description: 'Merge 10th, 12th & Degree certificates into 1 uniform A4 PDF strictly under 500KB.', isPopular: true, badge: 'College Ready', iconName: 'GraduationCap' },
-          { name: 'Compress PDF to 200KB', slug: '/pdf/compress-to-200kb', description: 'Shrink admission & caste certificate PDFs strictly under 200KB while keeping text crisp.', isPopular: true, badge: 'Govt Form Preset', iconName: 'Minimize2' },
-          { name: 'Compress PDF to 300KB', slug: '/pdf/compress-to-300kb', description: 'Compress documents under 300KB for UPSC OTR and State PSC recruitment portals.', isPopular: true, badge: 'UPSC 300KB', iconName: 'Minimize2' },
-          { name: 'Compress PDF to 500KB', slug: '/pdf/compress-to-500kb', description: 'Compress certificates under 500KB for Passport Sewa and high court submissions.', isPopular: true, badge: 'Target 500KB', iconName: 'Minimize2' },
-          { name: 'Compress PDF to 100KB', slug: '/pdf/compress-to-100kb', description: 'Aggressive compression under 100KB for strict state scholarship and teacher recruitment forms.', isPopular: true, badge: 'Target 100KB', iconName: 'Minimize2' },
-          { name: 'Pics to PDF Converter', slug: '/image/pics-to-pdf', description: 'Convert customer smartphone photos or flatbed scanner JPGs into a clean multi-page A4 PDF.', isPopular: true, badge: 'Multi-Scan', iconName: 'Camera' }
-        ]
+          { name: 'Combine Marksheets (<500KB)', slug: '/pdf/combine-marksheets', description: 'Merge 10th, 12th, and degree scans onto A4 pages kept under 500KB.', isPopular: true, badge: 'Admission', iconName: 'GraduationCap' },
+          { name: 'Compress PDF to 200KB', slug: '/pdf/compress-to-200kb', description: 'Shrink caste, income, and domicile PDFs below 200KB.', isPopular: true, badge: '200KB Limit', iconName: 'Minimize2' },
+          { name: 'Compress PDF to 100KB', slug: '/pdf/compress-to-100kb', description: 'Tight 100KB compression for state scholarship and recruitment boxes.', isPopular: true, badge: '100KB Limit', iconName: 'Minimize2' },
+          { name: 'Compress PDF (Custom Target)', slug: '/pdf/compress', description: 'Choose 300KB, 500KB, or 1MB caps for UPSC, Passport Sewa, or court filings.', badge: '300KB–1MB', iconName: 'Minimize2' },
+          { name: 'Pics to PDF Converter', slug: '/image/pics-to-pdf', description: 'Convert flatbed scanner or phone document photos into a single A4 PDF.', isPopular: true, badge: 'Scan to PDF', iconName: 'Camera' },
+          { name: 'PDF to Excel (Bank Statements)', slug: '/pdf/pdf-to-excel', description: 'Extract customer bank statement or invoice tables into Excel XLSX/CSV.', isPopular: true, badge: 'XLSX', iconName: 'FileSpreadsheet' },
+          { name: 'Invoice & HRA Rent Receipt Maker', slug: '/utility/invoice-generator', description: 'Generate print-ready customer service bills and HRA rent receipts.', isPopular: true, badge: 'Receipts', iconName: 'FileText' },
+          { name: 'PDF OCR Text Extractor', slug: '/pdf/ocr', description: 'Extract selectable Hindi/English text from scanned customer notices in browser.', badge: 'Local OCR', iconName: 'FileCheck' },
+        ],
       },
-      {
-        title: 'Billing, Receipts & Document Utilities',
-        description: 'Generate customer receipts, calculate GST & E-Way bill thresholds, check electricity bills, and secure documents.',
-        tools: [
-          { name: 'GST & E-Way Bill Calculator', slug: '/utility/gst-calculator', description: 'Calculate 5%, 12%, 18% & 28% GST, CGST/SGST splits, and verify mandatory ₹50,000 E-Way Bill thresholds.', isPopular: true, badge: 'GST / E-Way Bill', iconName: 'Receipt' },
-          { name: 'Electricity Bill Calculator (UPPCL & APDCL)', slug: '/utility/electricity-bill-calculator', description: 'Estimate monthly power bills with official UPPCL UP, APDCL Assam, and state slab tariffs.', isPopular: true, badge: 'UPPCL & APDCL', iconName: 'Zap' },
-          { name: 'Convert Bank Statement to Excel', slug: '/pdf/pdf-to-excel', description: 'Extract multi-page customer bank statements & tax invoices into clean Excel (.xlsx) spreadsheets.', isPopular: true, badge: 'Bank Stmt', iconName: 'FileSpreadsheet' },
-          { name: 'Free Invoice & Rent Receipt Generator', slug: '/utility/invoice-generator', description: 'Create print-ready HRA rent receipts, customer bills, and service invoices with shop details & seal.', isPopular: true, badge: 'HRA / Billing', iconName: 'FileText' },
-          { name: 'PDF OCR Text Extractor', slug: '/pdf/ocr', description: 'Extract selectable text from scanned customer notices, FIRs, and court papers in browser.', isPopular: false, badge: 'AI Wasm', iconName: 'FileCheck' },
-          { name: 'Password Protect PDF', slug: '/pdf/protect', description: 'Add strong password encryption to customer confidential records before emailing.', isPopular: false, badge: 'Secure', iconName: 'Lock' },
-          { name: 'Watermark PDF', slug: '/pdf/watermark', description: 'Add "VERIFIED COPY" or your cyber cafe name stamp diagonally across PDF pages.', isPopular: false, badge: 'Cafe Stamp', iconName: 'Stamp' }
-        ]
-      }
     ],
     popularTools: [
-      { name: 'Aadhaar Card Print Tool (A4 & PVC)', slug: '/tools/aadhaar-card-print', description: 'Print e-Aadhaar on PVC card (85.6x54mm) or 5-up sheet on A4 paper.' },
-      { name: 'PAN Card Photo Resizer (213x213)', slug: '/tools/pan-card-photo-resizer', description: 'NSDL & UTIITSL standard 213x213 px photo under 50KB.' },
-      { name: 'Combine Marksheets (<500KB)', slug: '/pdf/combine-marksheets', description: 'Merge 10th & 12th certificates in 1 A4 PDF under 500KB.' },
-      { name: 'Signature Resizer 10 to 20KB', slug: '/tools/signature-resizer-10-to-20kb', description: 'Clean and format signature for sarkari recruitment forms.' }
+      { name: 'Aadhaar Card Print Tool', slug: '/tools/aadhaar-card-print', description: 'PVC (85.6×54 mm) and multi-copy A4 e-Aadhaar layouts.' },
+      { name: 'PAN Card Photo Resizer', slug: '/tools/pan-card-photo-resizer', description: '213×213 px @ 300 DPI NSDL/UTIITSL photo crop under 50KB.' },
+      { name: 'Combine Marksheets (<500KB)', slug: '/pdf/combine-marksheets', description: 'Merge academic certificates into one A4 PDF under 500KB.' },
+      { name: 'Signature Resizer 10 to 20KB', slug: '/tools/signature-resizer-10-to-20kb', description: 'Clean phone signature photos onto pure white paper.' },
     ],
     faqs: [
       {
-        question: 'How do cyber cafe operators print customer e-Aadhaar cards on PVC cards or A4 paper?',
-        answer: 'Our Aadhaar Card Print Tool accepts any UIDAI e-Aadhaar PDF or mobile camera scan. It automatically decrypts the file in-browser, crops the official front and back ID portion, and formats it to the exact ISO/IEC 7810 ID-1 standard (85.60 mm × 53.98 mm). You can output a 1-click print layout for direct PVC card printers or a 5-card layout on standard A4 photo paper for lamination.'
+        question: 'How should cyber cafes print customer e-Aadhaar cards at true PVC size?',
+        answer: 'Open /tools/aadhaar-card-print, unlock the customer PDF in browser memory, choose either Direct PVC Tray or multi-card A4 Layout, and in your browser print dialog set Scale to 100% (Actual Size)—not Fit to Page—so cuts align with standard 65×95 mm pouches and CR80 cards (85.60 × 53.98 mm).',
       },
       {
-        question: 'What are the exact photo and signature specifications for NSDL and UTIITSL PAN card applications?',
-        answer: 'Both NSDL e-Gov and UTIITSL portals require candidate photos to be exactly 213 × 213 pixels (2.5 cm × 2.5 cm) at 300 DPI, with file size strictly under 50KB in JPEG format. Signatures must be 444 × 205 pixels (under 50KB). Our PAN Card Photo Resizer automates this crop and byte limit in one second.'
+        question: 'What dimensions do NSDL (Protean) and UTIITSL PAN Form 49A accept?',
+        answer: 'PAN photo guidelines require 213 × 213 pixels (2.5 × 2.5 cm) at 300 DPI under 50KB in JPEG, and signatures at roughly 444 × 205 pixels (600 DPI 4.5 × 2 cm) under 60KB.',
       },
       {
-        question: 'How can cyber cafes merge 10th, 12th marksheets, and graduation degrees into one PDF under 500KB?',
-        answer: 'Use our Combine Marksheets tool. Simply upload multi-page phone scans or certificate photos in sequence. The engine rescales each image to standard A4 proportions, applies color balance, and compresses the final merged master PDF strictly under 500KB so it passes sarkari portal upload validation on the first attempt.'
+        question: 'How do I merge multiple customer marksheets under 500KB without Photoshop?',
+        answer: 'Drop scanned certificates or phone photos into /pdf/combine-marksheets. It standardizes orientation onto A4 pages and compresses the merged PDF under 500KB inside browser memory.',
       },
       {
-        question: 'How do I add Candidate Name and Date of Photo (DOP) on passport photos without Photoshop?',
-        answer: 'Open our Photo Name & Date Generator tool, upload the customer passport photo, type their full name and photo capture date. The tool instantly generates a clean white nameplate banner at the bottom with crisp sans-serif black lettering complying with SSC, UPSC, and state police recruitment standards.'
+        question: 'How is customer privacy handled on shared counter computers?',
+        answer: 'Files stay inside active tab RAM during formatting and are cleared when the tab closes or resets. Still, always delete any local Downloads folder copies created for a walk-in customer once printed.',
       },
-      {
-        question: 'How do I resize a mobile phone photo of a signature to 10KB–20KB without blur?',
-        answer: 'Our Signature Resizer includes an automatic Magic B&W thresholding algorithm. It strips grey paper shadows, yellow light tints, and desk background noise, transforming dark pen strokes into crisp vector-like ink on a pure white background, then compresses the JPEG strictly between 10KB and 20KB.'
-      },
-      {
-        question: 'How does Photo & Signature Joiner combine two files into a single image?',
-        answer: 'Many state recruitment boards (such as MPPEB, UPSSSC, and Rajasthan RSMSSB) require photo and signature in a single uploaded image. Drop the candidate photo in top dropzone and signature in bottom dropzone; the tool stacks them with a clean border and compresses the combined file under 50KB.'
-      },
-      {
-        question: 'Is customer Aadhaar, PAN, and certificate data safe from data theft or leaks on FileZenith?',
-        answer: '100% safe! FileZenith operates entirely inside your local web browser using WebAssembly and client-side JavaScript. Customer documents, Aadhaar numbers, biometric photos, and bank statements are never transmitted over the internet or uploaded to any cloud server.'
-      },
-      {
-        question: 'Can CSC VLEs generate HRA rent receipts and customer service invoices with shop seals?',
-        answer: 'Yes! Our Free Invoice & Rent Receipt Generator lets cyber cafe owners create professional GST/non-GST receipts and monthly HRA rent receipts for customers. You can input shop name, customer details, amount in words, revenue stamp placeholder, and download an instant print-ready vector PDF.'
-      }
     ],
     relatedCategories: [
-      { name: 'Govt Job Tools', slug: '/govt-job-tools', desc: 'Resizers for SSC, UPSC, and state exams.' },
-      { name: 'PDF Tools', slug: '/pdf-tools', desc: 'Merge, split, compress, and edit PDF documents.' },
-      { name: 'Image Tools', slug: '/image-tools', desc: 'Crop, compress, and convert photo formats.' }
+      { name: 'Govt Exam Tools', slug: '/govt-job-tools', desc: 'SSC, UPSC, IBPS, RRB, NEET, and JEE sizing presets.' },
+      { name: 'PDF Tools', slug: '/pdf-tools', desc: 'Merge, split, compress, and unlock PDF documents.' },
+      { name: 'Image Tools', slug: '/image-tools', desc: 'Compress to 20KB/50KB and convert mobile HEIC/WebP files.' },
+      { name: 'Marathi & Hindi Tools (/mr, /hi)', slug: '/mr', desc: 'MPSC, Satbara PDF, and Hindi counter instructions.' },
     ],
     keywords: [
-      'csc cyber cafe tools',
-      'csc aadhaar card print online',
-      'eaadhaar pvc card print software online free',
-      'cyber cafe tools online',
-      'pan card photo resizer 213x213 nsdl uti',
-      'photo signature joiner online',
-      'combine marksheets into pdf under 500kb',
-      'signature resizer 10 to 20 kb',
-      'ssc photo name date stamp generator',
-      'jan seva kendra online tools',
-      'csc center fast photo resizer',
-      'aadhaar card print action file alternative'
-    ]
+      'csc aadhaar print online',
+      'pan card photo 213x213 resizer',
+      'combine marksheets pdf under 500kb',
+      'cyber cafe document tools',
+    ],
   },
-
-  'private-file-tools': {
-    slug: 'private-file-tools',
-    title: 'Private Browser File Tools: No Upload PDF, Redaction & Document Hub',
-    metaTitle: 'Private In-Browser PDF & Image Tools | FileZenith',
-    metaDescription: 'Use private browser-based PDF, redaction, password, Aadhaar masking, and image tools with local processing where supported and zero FileZenith file storage.',
-    h1: 'Private Browser-Based PDF & Image Tools',
-    intro: 'Designed for privacy-sensitive workflows: compress, redact, mask IDs, merge, split, unlock, and scrub metadata from PDFs and photos locally inside your browser without uploading document files to FileZenith storage servers.',
-    subgroups: [
-      {
-        title: 'Local Document Privacy & Redaction Tools',
-        description: 'Redact sensitive text, mask Aadhaar digits, scrub EXIF metadata, and manage PDF passwords on your device.',
-        tools: [
-          { name: 'Permanently Redact PDF', slug: '/pdf/redact', description: 'Black out sensitive clauses, account numbers, and names locally in browser memory.', isPopular: true, badge: 'Redaction', iconName: 'EyeOff' },
-          { name: 'Mask Aadhaar Card PDF', slug: '/pdf/mask-aadhaar', description: 'Hide the first 8 digits of e-Aadhaar PDFs locally before offline verification.', isPopular: true, badge: 'Local Masking', iconName: 'ShieldCheck' },
-          { name: 'PDF & EXIF Metadata Remover', slug: '/utility/metadata-remover', description: 'Remove author tags, device software traces, and GPS EXIF coordinates locally.', isPopular: true, badge: 'Metadata Scrub', iconName: 'ShieldCheck' },
-          { name: 'Password Protect PDF', slug: '/pdf/protect', description: 'Lock PDFs with standard 128-bit password encryption directly inside your browser.', badge: 'Encryption', iconName: 'Lock' },
-          { name: 'Unlock User-Owned PDF', slug: '/pdf/remove-password', description: 'Remove known passwords from bank statements and forms without server uploads.', badge: 'Local Unlock', iconName: 'LockOpen' }
-        ]
-      },
-      {
-        title: 'Local Compression, Conversion & Portal Sizing',
-        description: 'Prepare job forms, marksheets, and passport photos without sending private documents to remote file servers.',
-        tools: [
-          { name: 'Compress PDF to 200KB', slug: '/pdf/compress-to-200kb', description: 'Shrink sensitive certificates and marksheets under 200KB in browser RAM.', isPopular: true, badge: '200KB Target', iconName: 'Minimize2' },
-          { name: 'Compress PDF to 100KB', slug: '/pdf/compress-to-100kb', description: 'Tight local PDF compression for portal forms.', badge: '100KB Target', iconName: 'Minimize2' },
-          { name: 'Merge PDF Locally', slug: '/pdf/merge', description: 'Combine multiple scanned PDFs in order without server queues.', isPopular: true, badge: 'Local Merge', iconName: 'Combine' },
-          { name: 'Split PDF Pages', slug: '/pdf/split', description: 'Extract specific pages from sensitive multi-page PDFs locally.', badge: 'Split', iconName: 'Split' },
-          { name: 'PDF to Word (DOCX)', slug: '/pdf/pdf-to-word', description: 'Extract text into editable DOCX directly in browser memory.', badge: 'DOCX', iconName: 'FileText' },
-          { name: 'PDF to Excel (XLSX)', slug: '/pdf/pdf-to-excel', description: 'Convert local financial statements and tables into Excel XLSX.', badge: 'XLSX', iconName: 'Table' },
-          { name: 'Pics to PDF Converter', slug: '/image/pics-to-pdf', description: 'Bundle private scans and photos into PDF locally.', badge: 'Local PDF', iconName: 'Camera' },
-          { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', description: 'Shrink identity photos locally using HTML5 Canvas.', badge: '50KB Target', iconName: 'Image' }
-        ]
-      }
-    ],
-    popularTools: [
-      { name: 'Mask Aadhaar Card PDF', slug: '/pdf/mask-aadhaar', description: 'Mask the first 8 Aadhaar digits locally in browser RAM.' },
-      { name: 'Permanently Redact PDF', slug: '/pdf/redact', description: 'Remove private details from PDF pages locally.' },
-      { name: 'PDF & EXIF Metadata Remover', slug: '/utility/metadata-remover', description: 'Scrub GPS location and hidden metadata tags locally.' },
-      { name: 'Compress PDF to 200KB', slug: '/pdf/compress-to-200kb', description: 'Compress sensitive PDFs privately without file uploads.' }
-    ],
-    faqs: [
-      {
-        question: 'Which FileZenith tools process documents strictly on my device?',
-        answer: 'PDF compression, merge, split, edit, organize, redaction, Aadhaar masking, PDF password encryption/unlocking, PDF-to-Word/Excel, image compression/conversion, metadata removal, and calculators run inside your browser without uploading files to FileZenith servers. Exceptions for URL fetch and CDN AI/OCR models are documented on our Data Processing page.'
-      },
-      {
-        question: 'What happens to temporary file buffers when I close the tab?',
-        answer: 'Uploaded files stay only in active tab RAM during conversion. Resetting the tool or closing your browser tab releases temporary memory buffers and Object URLs.'
-      },
-      {
-        question: 'Where can I check technical request details, memory caps, and analytics disclosures?',
-        answer: 'Review our Data Processing Transparency page (/data-processing), Privacy Policy (/privacy), and Security Architecture (/security) for per-tool breakdowns.'
-      }
-    ],
-    relatedCategories: [
-      { name: 'PDF Tools', slug: '/pdf-tools', desc: 'Complete PDF editing and conversion suite' },
-      { name: 'Image Tools', slug: '/image-tools', desc: 'Compression, cropping & format conversion' },
-      { name: 'Government Exam Tools', slug: '/govt-job-tools', desc: 'SSC, UPSC, IBPS, RRB, PAN & Aadhaar sizing' }
-    ],
-    keywords: [
-      'private browser pdf tools',
-      'no upload pdf compressor and editor',
-      'offline pdf redaction and metadata removal',
-      'client-side file converter privacy'
-    ]
-  }
 };
 
 export function getCategoryMetadata(slug: string): Metadata {
@@ -834,17 +437,10 @@ export function getCategoryMetadata(slug: string): Metadata {
   if (!category) return {};
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.filezenith.com';
   const url = `${siteUrl}/${slug}`;
-  const ogImageUrl = `${siteUrl}/api/og?title=${encodeURIComponent(category.h1 || category.title)}&category=${encodeURIComponent('Tool Directory')}&desc=${encodeURIComponent(category.metaDescription)}&badge=${encodeURIComponent('All-In-One Studio')}`;
+  const ogImageUrl = `${siteUrl}/api/og?title=${encodeURIComponent(category.h1 || category.title)}&category=${encodeURIComponent('Tool Directory')}&desc=${encodeURIComponent(category.metaDescription)}&badge=${encodeURIComponent('Browser Utilities')}`;
 
   const languages =
-    slug === 'govt-job-tools'
-      ? {
-          'en-IN': url,
-          'hi-IN': `${siteUrl}/hi`,
-          'mr-IN': `${siteUrl}/mr`,
-          'x-default': url,
-        }
-      : slug === 'csc-cyber-cafe-tools'
+    slug === 'govt-job-tools' || slug === 'csc-cyber-cafe-tools'
       ? {
           'en-IN': url,
           'hi-IN': `${siteUrl}/hi`,

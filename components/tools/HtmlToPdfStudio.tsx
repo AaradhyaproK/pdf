@@ -46,9 +46,9 @@ import { triggerBrowserDownload } from '@/lib/download-helper';
 // Starter Templates for instant high-value conversion
 const STARTER_TEMPLATES = {
   invoice: {
-    name: 'Professional Invoice',
-    icon: '💼',
-    desc: 'Itemized business invoice with taxes and payment details',
+    name: 'Service Invoice (Sample)',
+    icon: 'INV',
+    desc: 'Itemized business invoice with tax breakdown and payment terms',
     code: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 800px; margin: 0 auto; color: #1e293b; line-height: 1.5; padding: 8px;">
   <!-- Header -->
   <div style="display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 24px; border-bottom: 2px solid #e2e8f0;">
@@ -147,19 +147,19 @@ const STARTER_TEMPLATES = {
     <div style="font-size: 12px; color: #64748b; line-height: 1.6;">
       <p style="margin: 0; font-weight: 600; color: #334155;">Terms & Conditions</p>
       <p style="margin: 2px 0 0 0;">Payment is due within 14 calendar days of issuance.</p>
-      <p style="margin: 0;">Thank you for partnering with Acme Cloud!</p>
+      <p style="margin: 0;">Payment due within 14 calendar days.</p>
     </div>
     <div style="text-align: center; width: 180px;">
-      <div style="font-family: 'Brush Script MT', cursive, sans-serif; font-size: 26px; color: #0369a1; height: 36px;">Alex Vance</div>
+      <div style="font-family: 'Brush Script MT', cursive, sans-serif; font-size: 26px; color: #0369a1; height: 36px;">R. Sharma</div>
       <div style="border-top: 1px solid #94a3b8; padding-top: 4px; font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Authorized Signatory</div>
     </div>
   </div>
 </div>`
   },
   report: {
-    name: 'Executive Business Report',
-    icon: '📊',
-    desc: 'Clean corporate report with KPI metric cards and analytics',
+    name: 'Quarterly Operations Summary',
+    icon: 'RPT',
+    desc: 'Clean report layout with summary cards and data table',
     code: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 800px; margin: 0 auto; color: #0f172a; line-height: 1.6; padding: 12px;">
   <div style="padding-bottom: 16px; border-bottom: 3px solid #2563eb;">
     <div style="display: inline-block; padding: 4px 10px; background: #dbeafe; color: #1d4ed8; font-size: 11px; font-weight: 700; border-radius: 4px; text-transform: uppercase;">CONFIDENTIAL</div>
@@ -232,19 +232,19 @@ const STARTER_TEMPLATES = {
 </div>`
   },
   resume: {
-    name: 'Modern Tech Resume',
-    icon: '📄',
-    desc: 'Two-column software engineer resume with clean typography',
+    name: 'Clean One-Page Resume',
+    icon: 'CV',
+    desc: 'Two-section engineer resume layout with crisp print typography',
     code: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 800px; margin: 0 auto; color: #1e293b; line-height: 1.5; padding: 12px;">
   <!-- Header -->
   <div style="border-bottom: 2px solid #0f172a; padding-bottom: 16px;">
-    <h1 style="margin: 0; font-size: 30px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px;">DAVID CHEN</h1>
-    <h2 style="margin: 4px 0 0 0; font-size: 16px; font-weight: 600; color: #2563eb;">Senior Full-Stack & Systems Engineer</h2>
+    <h1 style="margin: 0; font-size: 30px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px;">CANDIDATE NAME</h1>
+    <h2 style="margin: 4px 0 0 0; font-size: 16px; font-weight: 600; color: #2563eb;">Full-Stack Software Engineer</h2>
     <div style="margin-top: 8px; font-size: 13px; color: #64748b; display: flex; gap: 16px; flex-wrap: wrap;">
-      <span>📍 San Francisco, CA</span>
-      <span>✉️ david.chen@devmail.io</span>
-      <span>🌐 github.com/davidchen</span>
-      <span>💼 linkedin.com/in/dchen-tech</span>
+      <span>Bengaluru, IN</span>
+      <span>name@example.com</span>
+      <span>github.com/username</span>
+      <span>linkedin.com/in/username</span>
     </div>
   </div>
 
@@ -301,9 +301,9 @@ const STARTER_TEMPLATES = {
 </div>`
   },
   receipt: {
-    name: 'Retail Payment Receipt',
-    icon: '🧾',
-    desc: 'Customer transaction slip with barcode and purchase summary',
+    name: 'Sample Transaction Receipt',
+    icon: 'RCPT',
+    desc: 'Monospace purchase receipt layout with itemized summary',
     code: `<div style="font-family: 'Courier New', Courier, monospace; max-width: 440px; margin: 0 auto; padding: 20px; background: #ffffff; border: 1px dashed #94a3b8; color: #0f172a;">
   <div style="text-align: center; border-bottom: 1px dashed #94a3b8; padding-bottom: 14px;">
     <h2 style="margin: 0; font-size: 20px; font-weight: bold; letter-spacing: 1px;">ZENITH CAFE & ROASTERY</h2>
@@ -354,7 +354,7 @@ const STARTER_TEMPLATES = {
   },
   blank: {
     name: 'Blank Clean Document',
-    icon: '📝',
+    icon: 'HTML',
     desc: 'Clean starting slate for custom HTML and styled CSS',
     code: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 800px; margin: 0 auto; color: #1e293b; line-height: 1.6; padding: 16px;">
   <h1 style="color: #0f172a; font-size: 28px; margin-bottom: 8px;">Document Title</h1>

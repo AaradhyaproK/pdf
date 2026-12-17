@@ -272,7 +272,7 @@ export function PanCardResizerStudio() {
         magicBW: true,
         bwThreshold: 160,
       });
-      toast.success('Signature loaded successfully! Magic B&W cleanup applied.');
+      toast.success('Signature loaded. B&W shadow cleanup applied.');
     } catch (err: any) {
       toast.error(err?.message || 'Could not load signature file.');
     }
@@ -504,7 +504,7 @@ export function PanCardResizerStudio() {
       ctx.drawImage(sigState.img, -drawW / 2, -drawH / 2, drawW, drawH);
       ctx.restore();
 
-      // Magic B&W cleanup for paper signature
+      // B&W shadow cleanup for paper signature
       if (sigState.magicBW) {
         const imgData = ctx.getImageData(0, 0, TARGET_W, TARGET_H);
         const data = imgData.data;
@@ -1232,7 +1232,7 @@ export function PanCardResizerStudio() {
                       }`}
                     >
                       <Sparkles className={`w-3.5 h-3.5 ${sigState.magicBW ? 'text-white' : 'text-[#b8322c]'}`} />
-                      <span>Magic B&amp;W Cleanup: {sigState.magicBW ? 'ON' : 'OFF'}</span>
+                      <span>B&amp;W Shadow Cleanup: {sigState.magicBW ? 'ON' : 'OFF'}</span>
                     </button>
 
                     <button

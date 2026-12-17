@@ -4,6 +4,7 @@ import { useState, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { matchTool, rankToolsForSearch, isPicsToPdfQuery } from '@/lib/tool-search';
+import { TOOLS_NAV_LIST, type NavToolItem } from '@/lib/tools-nav-list';
 import {
   FileText,
   Image as ImageIcon,
@@ -11,126 +12,17 @@ import {
   Search,
   X,
   ShieldCheck,
-  Edit3,
-  Minimize2,
-  Combine,
-  Split,
-  Grid,
-  FileCheck,
-  Stamp,
-  Lock,
-  Camera,
-  FileImage,
-  UserCheck,
-  Scissors,
-  Smartphone,
-  QrCode,
-  Type,
-  Code2,
-  Crop as CropIcon,
-  Hash,
-  FileCode,
-  Calendar,
-  Percent,
-  GraduationCap,
-  Zap,
-  Sparkles as SparklesIcon,
-  DollarSign,
-  Coins,
-  Unlock,
-  Table,
-  Timer,
-  Dices,
-  Palette,
-  Volume2,
 } from 'lucide-react';
 
-const PDF_TOOLS = [
-  { name: 'Edit PDF Online', slug: '/pdf/edit', desc: 'Add text, whiteout & sign', icon: Edit3, badge: 'Popular' },
-  { name: 'Compress PDF', slug: '/pdf/compress', desc: 'Shrink PDF up to 80%', icon: Minimize2, badge: 'Popular' },
-  { name: 'Compress PDF to 200KB', slug: '/pdf/compress-to-200kb', desc: 'Target portal size', icon: Minimize2 },
-  { name: 'Merge PDF', slug: '/pdf/merge', desc: 'Combine multiple PDFs', icon: Combine },
-  { name: 'Split PDF', slug: '/pdf/split', desc: 'Extract pages & ranges', icon: Split },
-  { name: 'PDF Page Numberer', slug: '/pdf/page-numbers', desc: 'Add Page X of Y & footers', icon: Hash, badge: 'New' },
-  { name: 'Organize PDF', slug: '/pdf/organize', desc: 'Rotate, reorder & delete', icon: Grid },
-  { name: 'PDF OCR Text Extractor', slug: '/pdf/ocr', desc: 'Extract text via AI Wasm', icon: FileCheck, badge: 'AI Wasm' },
-  { name: 'Watermark PDF', slug: '/pdf/watermark', desc: 'Add watermark overlay', icon: Stamp },
-  { name: 'Password Protect PDF', slug: '/pdf/protect', desc: 'Encrypt PDF with password', icon: Lock },
-  { name: 'Remove PDF Password', slug: '/pdf/remove-password', desc: 'Unlock secured PDF', icon: Unlock, badge: 'Unlock' },
-  { name: 'Compress PDF to 100KB', slug: '/pdf/compress-to-100kb', desc: 'Target 100KB for exam & govt portals', icon: Minimize2, badge: '100KB' },
-  { name: 'Compress PDF to 1MB', slug: '/pdf/compress-to-1mb', desc: 'Compress multi-page PDF under 1MB', icon: Minimize2, badge: '1MB' },
-  { name: 'PDF to Word (DOCX)', slug: '/pdf/pdf-to-word', desc: 'Convert PDF to editable Word', icon: FileText, badge: 'Popular' },
-  { name: 'Word to PDF Converter', slug: '/pdf/word-to-pdf', desc: 'Convert Word DOCX to PDF', icon: FileCode, badge: 'New' },
-  { name: 'PDF to JPG / PNG', slug: '/pdf/to-image', desc: 'Convert PDF to images', icon: ImageIcon },
-  {
-    name: 'Pics to PDF (JPG to PDF)',
-    slug: '/image/pics-to-pdf',
-    desc: 'Turn photos, JPG & PNG to PDF',
-    icon: Camera,
-    badge: 'Popular',
-    keywords: ['jpg to pdf', 'jpeg to pdf', 'png to pdf', 'image to pdf', 'photo to pdf', 'photos to pdf', 'pics to pdf', 'pic to pdf', 'convert photo to pdf', 'convert jpg to pdf', 'jpg2pdf', 'png2pdf'],
-  },
-];
+function getCategoryIcon(category: NavToolItem['category']) {
+  if (category === 'pdf') return FileText;
+  if (category === 'image') return ImageIcon;
+  return Wrench;
+}
 
-const IMAGE_TOOLS = [
-  { name: 'WebP to JPG Converter', slug: '/image/webp-to-jpg', desc: 'Convert WebP to JPG format', icon: FileImage, badge: 'Bulk' },
-  { name: 'JPG to WebP Converter', slug: '/image/jpg-to-webp', desc: 'Convert JPG/PNG to modern WebP', icon: Zap, badge: 'Fast Web' },
-  { name: 'Railway RRB Photo Resizer', slug: '/tools/rrb-railway-photo-resizer', desc: 'RRB NTPC, ALP, Group D 20-50KB photo', icon: UserCheck, badge: 'RRB 20-50KB' },
-  { name: 'IBPS & SBI PO Photo Resizer', slug: '/tools/ibps-sbi-photo-resizer', desc: 'IBPS PO, SBI PO, Clerk, RRB 20-50KB photo', icon: UserCheck, badge: 'IBPS/SBI' },
-  { name: 'JEE Main Photo Resizer', slug: '/tools/jee-cuet-photo-resizer', desc: 'JEE 10-200KB photo resizer with DOP', icon: UserCheck, badge: 'JEE 10-200KB' },
-  { name: 'CUET Photo Resizer', slug: '/tools/jee-cuet-photo-resizer', desc: 'CUET UG/PG 10-200KB photo & signature', icon: UserCheck, badge: 'CUET NTA' },
-  { name: 'Image Cropper & Aspect', slug: '/image/crop', desc: 'Crop 1:1, 16:9, rotate & flip', icon: CropIcon, badge: 'New' },
-  { name: 'Color Palette Extractor', slug: '/image/color-palette-extractor', desc: 'Extract HEX color codes from photos', icon: Palette, badge: 'Design' },
-  { name: 'SVG Vector Converter', slug: '/image/svg-converter', desc: 'Convert SVG to 2x/4x PNG/JPG', icon: FileCode, badge: 'New' },
-  {
-    name: 'Pics to PDF (JPG to PDF)',
-    slug: '/image/pics-to-pdf',
-    desc: 'Turn photos, JPG & PNG to PDF',
-    icon: Camera,
-    badge: 'Popular',
-    keywords: ['jpg to pdf', 'jpeg to pdf', 'png to pdf', 'image to pdf', 'photo to pdf', 'photos to pdf', 'pics to pdf', 'pic to pdf', 'convert photo to pdf', 'convert jpg to pdf', 'jpg2pdf', 'png2pdf'],
-  },
-  { name: 'PNG to JPG Converter', slug: '/image/png-to-jpg', desc: 'Convert PNG to JPG', icon: FileImage, badge: 'Bulk' },
-  { name: 'JPG to PNG Converter', slug: '/image/jpg-to-png', desc: 'Lossless quality converter', icon: FileImage },
-  { name: 'Compress Image (Target KB)', slug: '/image/compress', desc: 'Compress to <50KB, <100KB', icon: Minimize2, badge: 'Target KB' },
-  { name: 'Passport Photo Maker', slug: '/image/passport-maker', desc: 'US, UK, Schengen & India', icon: UserCheck, badge: 'Presets' },
-  { name: 'AI Background Remover', slug: '/image/remove-background', desc: 'Isolate subjects 100% locally', icon: Scissors, badge: 'AI Wasm' },
-  { name: 'Apple HEIC to JPG', slug: '/image/convert-heic', desc: 'Convert iPhone HEIC photos', icon: Smartphone },
-  { name: 'Resize Image', slug: '/image/resize', desc: 'Resize pixels & percent', icon: ImageIcon },
-];
-
-const UTILITY_TOOLS = [
-  { name: 'Electricity Bill Calculator', slug: '/utility/electricity-bill-calculator', desc: 'Calculate electricity bill with state slabs', icon: DollarSign, badge: 'State Slabs' },
-  { name: 'URL Encoder & Decoder', slug: '/utility/url-encoder-decoder', desc: 'Encode or decode URLs and params', icon: FileCode, badge: 'RFC 3986' },
-  { name: 'Hash Generator (MD5 / SHA)', slug: '/utility/hash-generator', desc: 'Generate MD5, SHA-256 and checksums', icon: Hash, badge: 'Checksum' },
-  { name: 'Pomodoro Focus Timer', slug: '/utility/pomodoro-timer', desc: 'Custom intervals, day/night & chimes', icon: Timer, badge: 'Focus' },
-  { name: 'Pages to Word (DOCX)', slug: '/utility/pages-to-word', desc: 'Convert Apple Pages to Word', icon: FileText, badge: 'Apple' },
-  { name: 'Word to Pages Converter', slug: '/utility/word-to-pages', desc: 'Convert Word DOCX to Pages', icon: FileCode, badge: 'New' },
-  { name: 'Numbers to Excel (XLSX)', slug: '/utility/numbers-to-excel', desc: 'Convert Numbers to Excel', icon: Table, badge: 'Apple' },
-  { name: 'Excel to Numbers Converter', slug: '/utility/excel-to-numbers', desc: 'Convert Excel to Numbers', icon: Table, badge: 'New' },
-  { name: 'EPF Balance Growth Calculator', slug: '/utility/epf-calculator', desc: 'EPFO 8.25% retirement interest math', icon: Coins, badge: 'EPFO 8.25%' },
-  { name: 'Age Calculator & Birthday', slug: '/utility/age-calculator', desc: 'Years, months, days, seconds & zodiac', icon: Calendar, badge: '#1 Tool' },
-  { name: 'Percentage Calculator', slug: '/utility/percentage-calculator', desc: '% increase, discount, marks & ratio', icon: Percent, badge: 'Popular' },
-  { name: 'CGPA to Percentage', slug: '/utility/cgpa-to-percentage', desc: 'CBSE, Mumbai Univ, VTU, DU & SGPA', icon: GraduationCap, badge: 'College' },
-  { name: 'Word & Character Counter', slug: '/utility/word-counter', desc: 'Real-time text stats, reading time & SEO', icon: Type },
-  { name: 'Typing Speed Test (WPM Cert)', slug: '/utility/typing-speed-test', desc: 'Test WPM speed & export PNG certificate', icon: Zap, badge: 'Viral Cert' },
-  { name: 'Password Generator', slug: '/utility/password-generator', desc: 'Generate strong passwords 100% offline', icon: Lock, badge: 'Secure' },
-  { name: 'Text to Speech AI Voice', slug: '/utility/text-to-speech', desc: 'Convert text to natural speech audio', icon: Volume2, badge: 'Voice' },
-  { name: 'Number to Words Converter', slug: '/utility/number-to-words', desc: 'Cheque & invoice amount words (Rupees/$)', icon: DollarSign, badge: 'Cheque' },
-  { name: 'EMI Loan Calculator', slug: '/utility/emi-calculator', desc: 'Home, car & personal loan monthly EMI', icon: DollarSign, badge: 'Loan' },
-  { name: 'Bike Loan EMI Calculator', slug: '/utility/bike-emi-calculator', desc: 'Two-wheeler EMI from on-road price', icon: DollarSign, badge: 'Bike' },
-  { name: 'Income Tax Calculator', slug: '/utility/income-tax-calculator', desc: 'Old vs New Regime tax savings', icon: DollarSign, badge: 'Tax' },
-  { name: 'SIP Mutual Fund Calculator', slug: '/utility/sip-calculator', desc: 'Compounding growth for monthly SIP', icon: DollarSign, badge: 'Wealth' },
-  { name: 'Step-Up SIP Calculator', slug: '/utility/step-up-sip-calculator', desc: 'Raise SIP yearly, project the corpus', icon: DollarSign, badge: 'Step-Up' },
-  { name: 'CTC to In-Hand Salary', slug: '/utility/salary-calculator', desc: 'Monthly take-home salary after EPF & TDS', icon: DollarSign, badge: 'Salary' },
-  { name: 'GST Tax Calculator', slug: '/utility/gst-calculator', desc: 'Add or Remove GST 5%, 12%, 18%, 28%', icon: Percent, badge: 'B2B' },
-  { name: 'BMI & Health Calculator', slug: '/utility/bmi-calculator', desc: 'Body Mass Index & ideal weight range', icon: Zap, badge: 'Health' },
-  { name: 'Text Case Converter', slug: '/utility/case-converter', desc: 'UPPER, lower, Title, camel & snake case', icon: Type, badge: 'Writing' },
-  { name: 'Base64 Encoder & Decoder', slug: '/utility/base64', desc: 'Convert files/images to Data URLs', icon: Code2, badge: 'New' },
-  { name: 'Markdown Editor & PDF', slug: '/utility/markdown-editor', desc: 'Live Markdown preview & PDF export', icon: FileText, badge: 'New' },
-  { name: 'QR Code Generator', slug: '/utility/qr-generator', desc: 'Create custom QR codes with logo & colors', icon: QrCode, badge: 'Custom' },
-  { name: 'JSON Formatter & CSV', slug: '/utility/json-formatter', desc: 'Beautify, validate & convert JSON', icon: Code2 },
-];
+const PDF_TOOLS = TOOLS_NAV_LIST.filter((t) => t.category === 'pdf').map((t) => ({ ...t, icon: getCategoryIcon(t.category) }));
+const IMAGE_TOOLS = TOOLS_NAV_LIST.filter((t) => t.category === 'image').map((t) => ({ ...t, icon: getCategoryIcon(t.category) }));
+const UTILITY_TOOLS = TOOLS_NAV_LIST.filter((t) => t.category === 'utility').map((t) => ({ ...t, icon: getCategoryIcon(t.category) }));
 
 export function MobileBottomDrawer({
   activeDrawer,
@@ -223,15 +115,15 @@ export function MobileBottomDrawer({
               <h3 className="text-sm font-semibold text-[#242322] capitalize tracking-tight flex items-center gap-1.5">
                 <span>
                   {activeDrawer === 'pdf'
-                    ? 'PDF Studio Tools'
+                    ? 'PDF Tools Hub'
                     : activeDrawer === 'image'
-                    ? 'Image Studio Tools'
-                    : 'Daily Quick Utilities'}
+                    ? 'Image & Exam Tools'
+                    : 'Document Utilities'}
                 </span>
                 <span className="text-[10px] text-[#242322] font-semibold group-hover:translate-x-0.5 transition-transform">→ Hub</span>
               </h3>
               <p className="text-[10px] text-[#5c5955] font-medium flex items-center gap-1">
-                <ShieldCheck className="w-3 h-3 text-[#15803d]" /> 100% Client-Side • Tap to Open Hub
+                <ShieldCheck className="w-3 h-3 text-[#15803d]" /> Local Browser Processing
               </p>
             </div>
           </Link>
@@ -310,7 +202,7 @@ export function MobileBottomDrawer({
                   </div>
                   {(() => {
                     const isRecommended = isPicsToPdfQuery(searchQuery) && tool.slug === '/image/pics-to-pdf';
-                    const badgeText = isRecommended ? 'Recommended' : tool.badge;
+                    const badgeText = isRecommended ? 'Best Match' : tool.badge;
                     return badgeText ? (
                       <span
                         className={`text-[9px] font-semibold px-2 py-0.5 rounded-[6px] border shrink-0 ${

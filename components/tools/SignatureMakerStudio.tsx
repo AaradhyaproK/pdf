@@ -1884,7 +1884,7 @@ export function SignatureMakerStudio() {
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[6px] text-[10px] font-mono uppercase tracking-wider bg-[#fdf2f2] text-[#b8322c] border border-[#f5d0ce]">
                 <Sparkles className="w-3 h-3 text-[#b8322c]" />
-                Zero Watermarks &bull; 100% Free
+                No Watermarks &bull; Local Canvas Export
               </span>
             </div>
             <h3 className="fz-display text-lg sm:text-2xl text-[#242322] mt-1.5">

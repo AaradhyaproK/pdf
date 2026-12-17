@@ -92,7 +92,8 @@ export function PWAInstaller() {
       setDeferredPrompt(null);
       setShowInstallBanner(false);
     } else {
-      window.location.href = '/download-app';
+      toast.info('Open your browser menu and choose "Add to Home Screen" or "Install app".');
+      setShowInstallBanner(false);
     }
   };
 

@@ -1,13 +1,79 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
+const GONE_410_PATHS = new Set<string>([
+  '/pdf/habit-tracker-planner',
+  '/image/color-palette-extractor',
+  '/image/polaroid-maker',
+  '/image/greeting-card-maker',
+  '/social/youtube-tag-extractor',
+  '/social/youtube-thumbnail-downloader',
+  '/social/whatsapp-direct-chat',
+  '/social/instagram-caption-copier',
+  '/social/youtube-downloader',
+  '/social/youtube-shorts-downloader',
+  '/social/twitter-downloader',
+  '/social/linkedin-downloader',
+  '/social/instagram-downloader',
+  '/social/instagram-reels-downloader',
+  '/utility/base64',
+  '/utility/bike-emi-calculator',
+  '/utility/bmi-calculator',
+  '/utility/case-converter',
+  '/utility/cgpa-to-percentage',
+  '/utility/coin-flip',
+  '/utility/dice-roller',
+  '/utility/roll-the-dice',
+  '/utility/electricity-bill-calculator',
+  '/utility/emi-calculator',
+  '/utility/epf-calculator',
+  '/utility/excel-to-numbers',
+  '/utility/fancy-text-generator',
+  '/utility/glassmorphism-generator',
+  '/utility/gst-calculator',
+  '/utility/hash-generator',
+  '/utility/income-tax-calculator',
+  '/utility/json-formatter',
+  '/utility/keynote-to-powerpoint',
+  '/utility/love-calculator',
+  '/utility/markdown-editor',
+  '/utility/number-to-words',
+  '/utility/password-generator',
+  '/utility/percentage-calculator',
+  '/utility/pomodoro-timer',
+  '/utility/qr-generator',
+  '/utility/random-number-picker',
+  '/utility/salary-calculator',
+  '/utility/sip-calculator',
+  '/utility/spin-the-wheel',
+  '/utility/step-up-sip-calculator',
+  '/utility/text-repeater',
+  '/utility/text-to-speech',
+  '/utility/typing-speed-test',
+  '/utility/url-encoder-decoder',
+  '/utility/word-counter',
+  '/utility/word-to-pages',
+  '/blog/ctc-to-in-hand-salary-calculator-guide',
+  '/blog/old-vs-new-tax-regime-calculator-guide',
+  '/blog/income-tax-slabs-fy-2025-26',
+  '/blog/emi-calculator-guide',
+  '/blog/how-to-calculate-sip-returns-wealth-guide',
+  '/blog/how-to-calculate-electricity-bill-from-meter-reading',
+  '/blog/uppcl-view-bill-apdcl-bill-online-check-download-guide',
+  '/blog/how-to-create-printable-habit-tracker-planner-pdf',
+  '/guides/ctc-to-in-hand-salary-calculator-guide',
+  '/guides/old-vs-new-tax-regime-calculator-guide',
+  '/guides/emi-calculator-guide',
+  '/guides/how-to-calculate-sip-returns-wealth-guide',
+  '/guides/how-to-calculate-electricity-bill-from-meter-reading',
+]);
+
 export function proxy(request: NextRequest) {
   const rawHost = (request.headers.get('host') || request.nextUrl.host || '')
     .split(':')[0]
     .toLowerCase();
 
-  // Perform 301 Permanent Redirect from non-www filezenith.com and *.workers.dev preview/service origins
-  // to https://www.filezenith.com preserving path and query string.
+  // Enforce 301 canonical redirect from apex domain and *.workers.dev previews
   const isNonWww = rawHost === 'filezenith.com';
   const isWorkersDev = rawHost.endsWith('.workers.dev');
 
@@ -17,9 +83,6 @@ export function proxy(request: NextRequest) {
     url.host = 'www.filezenith.com';
     url.port = '';
 
-    // ads.txt / app-ads.txt must be served at the exact domain root without a
-    // redirect so that Google's ads.txt crawler always resolves the record.
-    // Serving the identical content on both hosts is the recommended setup.
     const isAdsTxt =
       isNonWww && (url.pathname === '/ads.txt' || url.pathname === '/app-ads.txt');
 
@@ -28,21 +91,30 @@ export function proxy(request: NextRequest) {
     }
   }
 
+  const normalizedPath =
+    request.nextUrl.pathname.length > 1
+      ? request.nextUrl.pathname.replace(/\/+$/, '')
+      : request.nextUrl.pathname;
+
+  if (GONE_410_PATHS.has(normalizedPath)) {
+    return new NextResponse(
+      '410 Gone — This page has been permanently removed.',
+      {
+        status: 410,
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'X-Robots-Tag': 'noindex, nofollow',
+          'Cache-Control': 'public, max-age=86400, s-maxage=86400',
+        },
+      }
+    );
+  }
+
   return NextResponse.next();
 }
 
 export const config = {
   matcher: [
-    /*
-     * Match all request paths except for:
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     * - heavy binary media and script assets (*.svg, *.png, *.webp, *.jpg, *.mjs, *.wasm, etc.)
-     * Note: .txt and .xml (robots.txt, sitemap.xml, ads.txt) are deliberately MATCHED so
-     * non-www to www 301 canonical redirects are guaranteed. ads.txt and app-ads.txt
-     * are explicitly allowed through without a redirect (see above).
-     */
     '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|woff|woff2|ttf|eot|mjs|wasm|json|css|js)$).*)',
   ],
 };

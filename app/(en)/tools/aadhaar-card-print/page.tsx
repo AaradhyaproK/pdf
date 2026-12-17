@@ -372,8 +372,8 @@ export default function AadhaarCardPrintPage() {
                   >
                     <summary className="font-semibold text-xs sm:text-sm text-[#242322] flex justify-between items-center select-none">
                       <span>{item.name}</span>
-                      <span className="text-[#242322] font-bold group-open:rotate-180 transition-transform">
-                        ▼
+                      <span className="text-[#242322] font-bold group-open:rotate-90 transition-transform shrink-0">
+                        <ChevronRight className="w-4 h-4" aria-hidden="true" />
                       </span>
                     </summary>
                     <p className="text-xs text-[#474542] font-medium leading-relaxed mt-2 pt-2 border-t border-[#e6e3dd]">
@@ -384,18 +384,18 @@ export default function AadhaarCardPrintPage() {
               </div>
             </section>
 
-            {/* High-Traffic Goldmine Search Keywords & Printing Guide Section */}
+            {/* Paper Size & Tray Printing Reference */}
             <section className="bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] space-y-5">
               <div className="flex items-center gap-2 border-b border-[#e6e3dd] pb-3">
-                <Sparkles className="w-5 h-5 text-[#c93b35]" />
+                <Printer className="w-5 h-5 text-[#c93b35]" />
                 <h2 className="fz-display text-base sm:text-lg text-[#242322]">
-                  Popular e-Aadhaar Print &amp; PVC Card Search Queries
+                  Lamination Sheet &amp; CR80 PVC Print Specs
                 </h2>
               </div>
 
               <div className="space-y-4">
                 <p className="text-xs sm:text-sm text-[#474542] leading-relaxed font-medium">
-                  FileZenith’s Aadhaar print studio replaces complex Photoshop actions and manual Microsoft Word cropping for cyber cafes, CSC digital seva kendras, and citizens across India:
+                  Print e-Aadhaar front and back sides scaled cleanly to physical CR80 credit-card proportions without desktop Photoshop cropping actions:
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -428,46 +428,11 @@ export default function AadhaarCardPrintPage() {
 
                   <div className="p-3.5 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] space-y-1">
                     <span className="font-semibold text-[#242322] flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" /> 100% In-Browser Privacy
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" /> Local Browser Processing
                     </span>
                     <p className="text-[11px] text-[#5c5955] leading-relaxed">
-                      Zero server uploads. Your e-Aadhaar PDF password, Aadhaar number, and biometric data never leave your browser memory.
+                      e-Aadhaar PDF decryption, cropping, and A4 sheet generation run inside your active browser tab without saving copies on external servers.
                     </p>
-                  </div>
-                </div>
-
-                {/* Search Keywords Tags Matrix */}
-                <div className="pt-2">
-                  <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#5c5955] block mb-2">
-                    High Search Volume Queries:
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {[
-                      'e-Aadhaar Card Print Online',
-                      'e-Aadhaar to PVC Card Converter',
-                      'Aadhaar Card Size in mm (85.6 x 54.0 mm)',
-                      'Aadhaar Card Size in cm (8.56 x 5.398 cm)',
-                      'Print e-Aadhaar Front & Back on Single A4',
-                      'Cyber Cafe Aadhaar Photoshop Action Alternative',
-                      'Unlock e-Aadhaar PDF Password Online',
-                      'Aadhaar Card Lamination Size 65x95 mm',
-                      '5 Copies Aadhaar Batch Sheet on A4',
-                      'Crop Aadhaar Card Online Free',
-                      'Standard 85.6x54 mm Document Scaler',
-                      'How to Print e-Aadhaar on Photo Paper',
-                      'Aadhaar Card Print Ready PDF',
-                      'e-Aadhaar PDF Password Format ANIL1995',
-                      'CR80 Wallet Card Size Scaling',
-                      'Identity Document Paper Print Assistant',
-                      'Epson Canon Inkjet Aadhaar Print Scaling 100%',
-                    ].map((kw, i) => (
-                      <span
-                        key={i}
-                        className="px-2.5 py-1 rounded-full bg-[#f5f4f1] border border-[#e6e3dd] text-[10px] font-medium text-[#474542]"
-                      >
-                        {kw}
-                      </span>
-                    ))}
                   </div>
                 </div>
               </div>
@@ -493,7 +458,7 @@ export default function AadhaarCardPrintPage() {
                   {
                     name: 'Signature Resizer 10 to 20KB',
                     slug: '/tools/signature-resizer-10-to-20kb',
-                    desc: 'Clean signature scan with Magic B&W cleanup.',
+                    desc: 'Clean signature scan with B&W shadow cleanup.',
                   },
                   {
                     name: 'UPSC Photo Resizer',

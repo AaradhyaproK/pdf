@@ -23,6 +23,7 @@ const FORBIDDEN_CLAIMS = [
   { label: 'False offline/count boast', re: /\b(?:Works 100% Offline Anytime|100% Offline Execution|All 100\+ Tools Included)\b/i },
   { label: 'Fake badge/social-proof claim', re: /(?:★\s*(?:Popular|Trending|Top Rated)|Thousands of creators use our tool)/i },
   { label: 'ESIGN/eIDAS legal validity claim', re: /under the ESIGN Act and UETA.*eIDAS Regulation/i },
+  { label: 'Deprecated AI hype/template token', re: /\b(?:Magic B&W|High RPM|AI Wasm|Free Forever|Goldmine)\b/i },
 ];
 
 const NOINDEX_FILE_PATH = path.join(ROOT, 'lib', 'noindex-slugs.ts');
@@ -445,8 +446,8 @@ export function validateBuiltSite({ root = ROOT } = {}) {
   if (fs.existsSync(builtBlogIndex)) {
     const blogHtml = fs.readFileSync(builtBlogIndex, 'utf8');
     const plainBlog = stripHtmlTags(blogHtml.replace(/<!--[\s\S]*?-->/g, ''));
-    if (plainBlog.includes('0+ Verified Tutorials') || !plainBlog.includes(`${mdxCount}+`)) {
-      errors.push(`/blog rendered empty or mismatched post count instead of ${mdxCount}+`);
+    if (plainBlog.includes('0 Reference Guides') || !plainBlog.includes(`${mdxCount}`)) {
+      errors.push(`/blog rendered empty or missing post count ${mdxCount}`);
     }
   }
 

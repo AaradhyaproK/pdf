@@ -523,7 +523,7 @@ export function ExamResizerStudio({
                   className="w-5 h-5 accent-[#242322] rounded cursor-pointer focus:ring-2 focus:ring-[#242322]"
                 />
                 <label htmlFor="magicBW" className="font-medium text-[#242322] cursor-pointer select-none">
-                  Magic B&W Signature Cleanup
+                  B&amp;W Signature Shadow Cleanup
                 </label>
               </div>
 

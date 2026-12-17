@@ -22,483 +22,150 @@ interface ArticleRecommendation {
 }
 
 function getRelatedGuidesAndArticles(slug: string, category: string): ArticleRecommendation[] {
-  if (slug === '/pdf/compress' || slug === '/pdf/compress-to-200kb') {
+  if (slug.startsWith('/pdf')) {
     return [
       {
-        title: 'How to Compress PDF to 200KB Online (Without Blurry Text)',
-        desc: 'Complete walkthrough to hit under 200KB for UPSC, SSC, and visa portals.',
-        url: '/blog/how-to-compress-pdf-to-200kb-online',
-        badge: 'Blog Guide',
-        readTime: '5 min read',
-        type: 'blog'
+        title: 'Aadhaar Card Print Size Guide (85.6 × 54 mm PVC & A4)',
+        desc: 'Physical CR80 dimensions, e-Aadhaar password format, and 100% print scale rules.',
+        url: '/blog/aadhaar-card-print-size-guide',
+        badge: 'Print Guide',
+        readTime: '7 min read',
+        type: 'blog',
       },
       {
-        title: 'Compress PDF Without Losing Quality: 4 Pro Tricks',
-        desc: 'Preserve crisp text while slashing file sizes up to 80%.',
-        url: '/blog/compress-pdf-without-losing-quality',
-        badge: 'Pro Tips',
-        readTime: '4 min read',
-        type: 'blog'
-      },
-      {
-        title: 'SSC CGL/CHSL PDF 200KB Preset',
-        desc: 'Pre-configured compression target for Staff Selection Commission.',
-        url: '/pdf/compress-to-200kb',
-        badge: 'Official Preset',
-        readTime: 'Direct Tool',
-        type: 'preset'
-      },
-      {
-        title: 'How to Convert Scanned PDF to Editable Word',
-        desc: 'Turn locked scans into editable DOCX without formatting loss.',
-        url: '/blog/how-to-convert-scanned-pdf-to-editable-word',
-        badge: 'Tutorial',
-        readTime: '6 min read',
-        type: 'blog'
-      }
-    ];
-  }
-
-  if (slug === '/pdf/pdf-to-excel') {
-    return [
-      {
-        title: 'How to Convert PDF to Excel Free Online (Without Losing Formatting)',
-        desc: 'Complete walkthrough to convert bank statements, invoices, and tables to clean Excel spreadsheets.',
-        url: '/blog/how-to-convert-pdf-to-excel-spreadsheet-free',
-        badge: 'Excel Guide',
+        title: 'How to Mask Aadhaar First 8 Digits for Offline KYC',
+        desc: 'Generate a masked e-Aadhaar copy locally before handing out verification prints.',
+        url: '/blog/how-to-mask-aadhaar-card-online-offline-protect-privacy',
+        badge: 'KYC Privacy',
         readTime: '6 min read',
         type: 'blog',
       },
       {
-        title: 'How to Remove Password from PDF Permanently',
-        desc: 'Unlock password-protected bank statements and payslips for instant table extraction.',
-        url: '/blog/how-to-remove-password-from-pdf',
-        badge: 'Security',
-        readTime: '5 min read',
-        type: 'blog',
-      },
-      {
-        title: 'How to Convert Scanned PDF to Editable Word',
-        desc: 'Step-by-step guide to extract and format text from image-only scans with zero data leakage.',
-        url: '/blog/how-to-convert-scanned-pdf-to-editable-word',
-        badge: 'Featured',
+        title: 'PAN Card Photo & Signature Size Guidelines',
+        desc: 'NSDL and UTIITSL Form 49A photo, signature, and 300KB PDF document rules.',
+        url: '/blog/pan-card-photo-and-signature-size-guidelines-2026',
+        badge: 'PAN Specs',
         readTime: '6 min read',
         type: 'blog',
       },
+      {
+        title: 'Combine Marksheets PDF (<500KB)',
+        desc: 'Merge 10th, 12th, and graduation scans onto A4 pages under 500KB.',
+        url: '/pdf/combine-marksheets',
+        badge: 'Related Tool',
+        readTime: 'Browser Tool',
+        type: 'preset',
+      },
     ];
   }
 
-  if (slug === '/pdf/pdf-to-word' || slug === '/pdf/word-to-pdf' || slug === '/pdf/ocr') {
+  if (slug === '/image/passport-maker' || slug.includes('passport') || slug.includes('pan')) {
     return [
       {
-        title: 'How to Convert Scanned PDF to Editable Word',
-        desc: 'Step-by-step guide to convert scanned PDFs into DOCX with zero formatting loss.',
-        url: '/blog/how-to-convert-scanned-pdf-to-editable-word',
-        badge: 'Featured',
-        readTime: '6 min read',
-        type: 'blog'
-      },
-      {
-        title: 'How to Remove Password from PDF Permanently',
-        desc: 'Unlock payslips, bank statements, and tax returns for easy editing.',
-        url: '/blog/how-to-remove-password-from-pdf',
-        badge: 'Security',
-        readTime: '5 min read',
-        type: 'blog'
-      },
-      {
-        title: 'How to Compress PDF to 200KB Online',
-        desc: 'Shrink your converted documents for email attachments and portal uploads.',
-        url: '/blog/how-to-compress-pdf-to-200kb-online',
-        badge: 'PDF Guide',
-        readTime: '5 min read',
-        type: 'blog'
-      },
-      {
-        title: 'Word to PDF Converter',
-        desc: 'Convert edited Word files back into secure, polished PDF documents.',
-        url: '/pdf/word-to-pdf',
-        badge: 'Tool',
-        readTime: 'Free',
-        type: 'preset'
-      }
-    ];
-  }
-
-  if (slug === '/pdf/remove-password' || slug === '/pdf/protect') {
-    return [
-      {
-        title: 'How to Remove Password from Bank Statements & Payslips',
-        desc: 'Permanently decrypt protected PDF files safely in your browser.',
-        url: '/blog/how-to-remove-password-from-pdf',
-        badge: 'Security Guide',
-        readTime: '5 min read',
-        type: 'blog'
-      },
-      {
-        title: 'How to Convert Scanned PDF to Editable Word',
-        desc: 'Turn unlocked documents into fully editable Word documents.',
-        url: '/blog/how-to-convert-scanned-pdf-to-editable-word',
-        badge: 'Guide',
-        readTime: '6 min read',
-        type: 'blog'
-      },
-      {
-        title: 'How to Compress PDF to 200KB Online',
-        desc: 'Shrink bank statements and documents for mortgage and loan portal uploads.',
-        url: '/blog/how-to-compress-pdf-to-200kb-online',
-        badge: 'Guide',
-        readTime: '5 min read',
-        type: 'blog'
-      },
-      {
-        title: 'Merge PDF Files Free',
-        desc: 'Combine 6 months of bank statements into one clean master PDF.',
-        url: '/pdf/merge',
-        badge: 'Tool',
-        readTime: 'Free',
-        type: 'preset'
-      }
-    ];
-  }
-
-  if (category === 'pdf') {
-    return [
-      {
-        title: 'How to Compress PDF to 200KB Online Free',
-        desc: 'Shrink documents for online application forms without blurry text.',
-        url: '/blog/how-to-compress-pdf-to-200kb-online',
-        badge: 'Top Guide',
-        readTime: '5 min read',
-        type: 'blog'
-      },
-      {
-        title: 'How to Convert Scanned PDF to Editable Word',
-        desc: 'Extract and edit scanned text in Microsoft Word with OCR.',
-        url: '/blog/how-to-convert-scanned-pdf-to-editable-word',
-        badge: 'Guide',
-        readTime: '6 min read',
-        type: 'blog'
-      },
-      {
-        title: 'How to Merge Multiple PDF Files Free',
-        desc: 'Combine multiple PDF pages and certificates into one organized file.',
-        url: '/blog/how-to-merge-pdf-files-free',
-        badge: 'Tutorial',
-        readTime: '4 min read',
-        type: 'blog'
-      },
-      {
-        title: 'How to Remove Password from PDF Permanently',
-        desc: 'Safely unlock encrypted bank statements and salary slips in browser.',
-        url: '/blog/how-to-remove-password-from-pdf',
-        badge: 'Security',
-        readTime: '5 min read',
-        type: 'blog'
-      }
-    ];
-  }
-
-  if (slug === '/image/passport-maker' || slug === '/image/passport-photo-maker' || slug.includes('passport') || slug.includes('exam')) {
-    return [
-      {
-        title: 'The Ultimate Passport Size Photo Maker Guide',
-        desc: 'Official dimensions (2x2", 3.5x4.5cm), white background rules, and form specs.',
+        title: 'Passport Size Photo Maker Guide (India, US, Schengen)',
+        desc: 'Dimensions (3.5×4.5 cm, 2×2 in), head height margins, and 4×6" sheet layouts.',
         url: '/blog/passport-size-photo-maker-guide',
-        badge: 'Official Specs',
+        badge: 'Dimensions',
         readTime: '6 min read',
-        type: 'blog'
+        type: 'blog',
       },
       {
-        title: 'How to Remove Background from Image Free in HD',
-        desc: 'Get transparent or pure white backgrounds without watermarks.',
-        url: '/blog/how-to-remove-background-from-image-free',
-        badge: 'HD Cutout',
-        readTime: '5 min read',
-        type: 'blog'
+        title: 'PAN Card Photo & Signature Size Guidelines',
+        desc: 'NSDL and UTIITSL 213×213 px @ 300 DPI and 444×205 px signature limits.',
+        url: '/blog/pan-card-photo-and-signature-size-guidelines-2026',
+        badge: 'PAN Form 49A',
+        readTime: '6 min read',
+        type: 'blog',
       },
       {
-        title: 'SSC Photo Size & Specification Guide',
-        desc: 'Staff Selection Commission official photo dimensions and file limits.',
-        url: '/blog/ssc-photo-size-requirements',
+        title: 'SSC Photo & Signature Formatting Guide',
+        desc: '3.5×4.5 cm portrait bounds (20–50KB) and white-paper signature prep.',
+        url: '/blog/ssc-gd-constable-photo-signature-resizer-guide-2026',
         badge: 'Exam Guide',
-        readTime: '4 min read',
-        type: 'guide'
+        readTime: '7 min read',
+        type: 'blog',
       },
       {
-        title: 'UPSC Online Application Photo Specs',
-        desc: 'Union Public Service Commission photo and signature requirements.',
-        url: '/blog/upsc-photo-size-requirements',
-        badge: 'Exam Guide',
-        readTime: '4 min read',
-        type: 'guide'
-      }
-    ];
-  }
-
-  if (slug === '/image/greeting-card-maker') {
-    return [
-      {
-        title: 'Free Polaroid & Vintage Memory Card Maker',
-        desc: 'Turn couple memories & snapshots into vintage Polaroid prints with date stamps.',
-        url: '/image/polaroid-maker',
-        badge: 'Top Creative Tool',
-        readTime: 'Free Tool',
-        type: 'preset'
+        title: 'RRB NTPC Photo & Signature Guidelines',
+        desc: 'Avoiding under-30KB upload rejections on Indian Railways CEN forms.',
+        url: '/blog/rrb-ntpc-photo-signature-guidelines-2026',
+        badge: 'RRB Specs',
+        readTime: '7 min read',
+        type: 'blog',
       },
-      {
-        title: 'Pics to PDF (Photos to High-Res PDF Album)',
-        desc: 'Combine romantic vacation photos and photo albums into an uncompressed PDF.',
-        url: '/image/pics-to-pdf',
-        badge: 'Photo Studio',
-        readTime: 'Free Tool',
-        type: 'preset'
-      },
-      {
-        title: 'Printable Habit Tracker & Goal Planner PDF',
-        desc: 'Design daily gratitude, couple milestone trackers, and 30-day goal grids.',
-        url: '/pdf/habit-tracker-planner',
-        badge: 'Printable A4',
-        readTime: 'Free Tool',
-        type: 'preset'
-      },
-      {
-        title: 'AI Background Remover (Free HD Cutouts)',
-        desc: 'Extract clean portrait silhouettes of couples for custom card designs.',
-        url: '/image/remove-background',
-        badge: 'AI Studio',
-        readTime: 'Free Tool',
-        type: 'preset'
-      }
-    ];
-  }
-
-  if (slug === '/image/polaroid-maker') {
-    return [
-      {
-        title: 'Free Printable Greeting & Love Card Maker',
-        desc: 'Design folding bi-fold A4 greeting cards with romantic vows and personal photos.',
-        url: '/image/greeting-card-maker',
-        badge: 'Trending Studio',
-        readTime: 'Free Tool',
-        type: 'preset'
-      },
-      {
-        title: 'Free Image Cropper & Aspect Ratio Tool',
-        desc: 'Crop photos into perfect 1:1 squares for authentic vintage Polaroid framing.',
-        url: '/image/crop',
-        badge: 'Image Studio',
-        readTime: 'Free Tool',
-        type: 'preset'
-      },
-      {
-        title: 'Pics to PDF (Photo Scrapbook Generator)',
-        desc: 'Compile memory prints and photobooth strips into a printable keepsake booklet.',
-        url: '/image/pics-to-pdf',
-        badge: 'Keepsake Book',
-        readTime: 'Free Tool',
-        type: 'preset'
-      },
-      {
-        title: 'AI Background Remover (HD Cutout)',
-        desc: 'Create aesthetic floating transparent cutouts for custom retro collages.',
-        url: '/image/remove-background',
-        badge: 'AI Cutout',
-        readTime: 'Free Tool',
-        type: 'preset'
-      }
-    ];
-  }
-
-  if (slug === '/pdf/habit-tracker-planner') {
-    return [
-      {
-        title: 'How to Create a Printable Habit Tracker PDF (A4 & Letter)',
-        desc: 'Comprehensive guide to designing, personalizing, and printing 300 DPI vector habit planners.',
-        url: '/blog/how-to-create-printable-habit-tracker-planner-pdf',
-        badge: 'Top Guide',
-        readTime: '5 min read',
-        type: 'blog'
-      },
-      {
-        title: 'Free Printable Greeting & Love Card Maker',
-        desc: 'Celebrate habit streaks and goal milestones with printable folding gift cards.',
-        url: '/image/greeting-card-maker',
-        badge: 'Printable A4',
-        readTime: 'Free Tool',
-        type: 'preset'
-      },
-      {
-        title: 'Free Invoice & Rent Receipt Generator',
-        desc: 'Instant vector PDF receipts for HRA tax exemption and financial tracking.',
-        url: '/utility/invoice-generator',
-        badge: 'Finance Tool',
-        readTime: 'Free Tool',
-        type: 'preset'
-      },
-      {
-        title: 'Merge PDF Files Free',
-        desc: 'Combine 12 monthly habit tracker sheets into an all-in-one yearly goal journal.',
-        url: '/pdf/merge',
-        badge: 'PDF Tool',
-        readTime: 'Free Tool',
-        type: 'preset'
-      },
-      {
-        title: 'Compress PDF to 200KB Online',
-        desc: 'Shrink digital journals and planner files for cloud backups and email.',
-        url: '/blog/how-to-compress-pdf-to-200kb-online',
-        badge: 'PDF Guide',
-        readTime: '5 min read',
-        type: 'blog'
-      }
-    ];
-  }
-
-  if (slug === '/image/remove-background') {
-    return [
-      {
-        title: 'How to Remove Background from Image Free in HD',
-        desc: 'Neural AI edge detection in browser with zero watermarks or credit limits.',
-        url: '/blog/how-to-remove-background-from-image-free',
-        badge: 'Featured',
-        readTime: '5 min read',
-        type: 'blog'
-      },
-      {
-        title: 'The Ultimate Passport Size Photo Maker Guide',
-        desc: 'Create compliant white background headshots for visa and job portals.',
-        url: '/blog/passport-size-photo-maker-guide',
-        badge: 'Guide',
-        readTime: '6 min read',
-        type: 'blog'
-      },
-      {
-        title: 'How to Resize Signature Online for Govt Portals',
-        desc: 'Clean up and format digital signatures for exam applications.',
-        url: '/blog/how-to-resize-signature-online',
-        badge: 'Guide',
-        readTime: '4 min read',
-        type: 'blog'
-      },
-      {
-        title: 'JPEG vs PNG for Online Applications: Which to Pick',
-        desc: 'Understand compression and format compliance for government forms.',
-        url: '/blog/jpeg-vs-png-for-online-forms',
-        badge: 'Knowledge',
-        readTime: '3 min read',
-        type: 'guide'
-      }
-    ];
-  }
-
-  if (slug === '/image/compress' || slug.includes('compress-to') || slug === '/image/resize-signature') {
-    return [
-      {
-        title: 'How to Compress Image to Under 20KB for Portals',
-        desc: 'Step-by-step canvas compression for signatures and small headshots.',
-        url: '/blog/how-to-compress-image-to-20kb',
-        badge: 'Guide',
-        readTime: '4 min read',
-        type: 'blog'
-      },
-      {
-        title: 'How to Compress Image to 50KB Without Blur',
-        desc: 'Balance pixel clarity and file weight for state PSC and police exams.',
-        url: '/blog/how-to-compress-image-to-50kb',
-        badge: 'Guide',
-        readTime: '4 min read',
-        type: 'blog'
-      },
-      {
-        title: 'The Ultimate Passport Size Photo Maker Guide',
-        desc: 'Biometric dimensions, background color, and printing grids.',
-        url: '/blog/passport-size-photo-maker-guide',
-        badge: 'Featured',
-        readTime: '6 min read',
-        type: 'blog'
-      },
-      {
-        title: 'Photo Dimensions vs File Size Explained',
-        desc: 'Understand DPI, resolution, and JPEG quality quantization.',
-        url: '/blog/photo-size-and-file-size-explained',
-        badge: 'Explainer',
-        readTime: '3 min read',
-        type: 'guide'
-      }
     ];
   }
 
   if (category === 'image') {
     return [
       {
-        title: 'The Ultimate Passport Size Photo Maker Guide',
-        desc: 'Official photo standards for US Visa, Schengen, India, and exams.',
+        title: 'Passport Photo Dimensions & Print Grid Guide',
+        desc: 'Standard 3.5×4.5 cm and 2×2" photo specs across visa and recruitment forms.',
         url: '/blog/passport-size-photo-maker-guide',
-        badge: 'Top Guide',
+        badge: 'Passport Guide',
         readTime: '6 min read',
-        type: 'blog'
+        type: 'blog',
       },
       {
-        title: 'How to Remove Background from Image Free in HD',
-        desc: 'In-browser AI background removal with transparent PNG output.',
-        url: '/blog/how-to-remove-background-from-image-free',
-        badge: 'AI Cutout',
-        readTime: '5 min read',
-        type: 'blog'
+        title: 'IBPS & SBI PO Photo, Signature & Declaration Specs',
+        desc: '200×230 px portrait, 10–20KB signature, thumb impression, and 800×400 declaration rules.',
+        url: '/blog/ibps-sbi-po-photo-signature-guidelines',
+        badge: 'Banking Exam',
+        readTime: '6 min read',
+        type: 'blog',
       },
       {
-        title: 'How to Compress Image to 20KB Online',
-        desc: 'Reduce signatures and thumbnails below strict application limits.',
-        url: '/blog/how-to-compress-image-to-20kb',
-        badge: 'Guide',
-        readTime: '4 min read',
-        type: 'blog'
+        title: 'JEE Main & CUET Photo and Signature Requirements',
+        desc: 'NTA 80% face coverage rules, white background notes, and signature KB brackets.',
+        url: '/blog/jee-main-cuet-photo-signature-requirements',
+        badge: 'NTA Specs',
+        readTime: '6 min read',
+        type: 'blog',
       },
       {
-        title: 'How to Resize Signature Online',
-        desc: 'Crop, enhance contrast, and scale signature files for exams.',
-        url: '/blog/how-to-resize-signature-online',
-        badge: 'Guide',
-        readTime: '4 min read',
-        type: 'blog'
-      }
+        title: 'PAN Card 213×213 px & 300 DPI Rules',
+        desc: 'JPEG pixel sizing and binary JFIF 300 DPI header requirements for Form 49A.',
+        url: '/blog/pan-card-photo-and-signature-size-guidelines-2026',
+        badge: 'PAN Specs',
+        readTime: '6 min read',
+        type: 'blog',
+      },
     ];
   }
 
   return [
     {
-      title: 'How to Calculate Home & Car Loan EMI Accurately',
-      desc: 'Understand principal reduction, amortization schedules, and prepayments.',
-      url: '/blog/emi-calculator-guide',
-      badge: 'Financial Guide',
-      readTime: '4 min read',
-      type: 'blog'
+      title: 'Aadhaar Card Print Size Guide (A4 & PVC)',
+      desc: 'Physical CR80 dimensions and actual-size 100% browser printing settings.',
+      url: '/blog/aadhaar-card-print-size-guide',
+      badge: 'Print Guide',
+      readTime: '7 min read',
+      type: 'blog',
     },
     {
-      title: 'Calculate Exact Age for Competitive Exam Eligibility',
-      desc: 'Determine cut-off date eligibility for UPSC, SSC, and state tests.',
-      url: '/blog/age-calculator-india',
-      badge: 'Exam Guide',
-      readTime: '4 min read',
-      type: 'blog'
+      title: 'SSC Photo & Signature Formatting Guide',
+      desc: 'Age cutoff awareness alongside 20–50KB photo and 10–20KB signature bounds.',
+      url: '/blog/ssc-gd-constable-photo-signature-resizer-guide-2026',
+      badge: 'Exam Specs',
+      readTime: '7 min read',
+      type: 'blog',
     },
     {
-      title: 'Free Vector QR Code Generator',
-      desc: 'Generate high-resolution SVG and PNG QR codes with zero expiration.',
-      url: '/utility/qr-generator',
-      badge: 'Popular Tool',
-      readTime: 'Free',
-      type: 'preset'
+      title: 'PDF & EXIF Metadata Remover',
+      desc: 'Strip GPS coordinates, phone metadata, and PDF author properties in browser.',
+      url: '/utility/metadata-remover',
+      badge: 'Privacy Tool',
+      readTime: 'Browser Tool',
+      type: 'preset',
     },
     {
-      title: 'Word Counter & Keyword Density Analyzer',
-      desc: 'Check word counts, character lengths, and reading time in real-time.',
-      url: '/utility/word-counter',
-      badge: 'SEO Tool',
-      readTime: 'Free',
-      type: 'preset'
-    }
+      title: 'Invoice & HRA Rent Receipt Maker',
+      desc: 'Create Section 10(13A) HRA rent receipts and commercial PDF invoices.',
+      url: '/utility/invoice-generator',
+      badge: 'HRA & Billing',
+      readTime: 'Browser Tool',
+      type: 'preset',
+    },
   ];
 }
 
@@ -617,16 +284,12 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
       : 'file';
 
   const isIWorkOfficeTool = [
-    '/utility/excel-to-numbers',
     '/utility/numbers-to-excel',
-    '/utility/word-to-pages',
     '/utility/pages-to-word',
   ].includes(slug);
 
   const iWorkOfficeCluster = [
-    { name: 'Excel to Numbers Converter', slug: '/utility/excel-to-numbers', desc: 'Convert XLSX/CSV workbooks into Apple Numbers packages.' },
-    { name: 'Numbers to Excel Converter', slug: '/utility/numbers-to-excel', desc: 'Convert Apple Numbers spreadsheets to Microsoft Excel XLSX.' },
-    { name: 'Word to Pages Converter', slug: '/utility/word-to-pages', desc: 'Convert Word DOCX documents to Apple Pages packages.' },
+    { name: 'Numbers to Excel Converter', slug: '/utility/numbers-to-excel', desc: 'Convert Apple Numbers spreadsheets to Microsoft Excel XLSX or CSV.' },
     { name: 'Pages to Word Converter', slug: '/utility/pages-to-word', desc: 'Convert Apple Pages files to editable Microsoft Word DOCX.' },
   ];
 
@@ -635,28 +298,27 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
     ? iWorkOfficeCluster
         .filter((item) => item.slug !== slug)
         .concat([
-          { name: 'PDF to Excel Converter', slug: '/pdf/pdf-to-excel', desc: 'Extract PDF tables into formula-ready Excel XLSX spreadsheets.' },
-          { name: 'JSON Formatter & CSV Converter', slug: '/utility/json-formatter', desc: 'Convert spreadsheets and tabular records instantly.' },
+          { name: 'PDF to Excel Converter', slug: '/pdf/pdf-to-excel', desc: 'Extract PDF tables into Excel XLSX and CSV spreadsheets.' },
+          { name: 'PDF to Word Converter', slug: '/pdf/pdf-to-word', desc: 'Convert PDF documents to editable Word DOCX locally.' },
         ])
     : slug.startsWith('/pdf/compress')
     ? [
+        { name: 'Compress PDF (Custom Target)', slug: '/pdf/compress', desc: 'Choose custom 300KB, 500KB, or 1MB PDF targets.' },
         { name: 'Compress PDF to 100KB', slug: '/pdf/compress-to-100kb', desc: 'High compression for strict 100KB certificate uploads.' },
-        { name: 'Compress PDF to 200KB', slug: '/pdf/compress-to-200kb', desc: 'Balanced 200KB target for job & admission portals.' },
-        { name: 'Compress PDF to 300KB', slug: '/pdf/compress-to-300kb', desc: 'UPSC OTR & court e-filing 300KB target.' },
-        { name: 'Compress PDF to 500KB', slug: '/pdf/compress-to-500kb', desc: 'Passport & university 500KB document target.' },
-        { name: 'Merge PDF Files Free', slug: '/pdf/merge', desc: 'Combine multiple PDF documents into one.' },
+        { name: 'Compress PDF to 200KB', slug: '/pdf/compress-to-200kb', desc: 'Balanced 200KB target for admission and exam portals.' },
+        { name: 'Merge PDF Files', slug: '/pdf/merge', desc: 'Combine multiple PDF documents into one.' },
         { name: 'Split PDF Pages', slug: '/pdf/split', desc: 'Extract specific pages into smaller files.' },
-        { name: 'PDF to JPG / PNG', slug: '/pdf/to-image', desc: 'Export PDF pages as crisp image files.' },
+        { name: 'PDF to JPG / PNG', slug: '/pdf/to-image', desc: 'Export PDF pages as image files.' },
       ]
         .filter((t) => t.slug !== slug)
         .slice(0, 6)
     : tool.category === 'pdf'
     ? [
-        { name: 'PDF to Excel Converter', slug: '/pdf/pdf-to-excel', desc: 'Extract PDF tables into formula-ready Excel XLSX & CSV.' },
+        { name: 'PDF to Excel Converter', slug: '/pdf/pdf-to-excel', desc: 'Extract PDF tables into Excel XLSX and CSV.' },
         { name: 'PDF to Word Converter', slug: '/pdf/pdf-to-word', desc: 'Convert PDF to editable Word DOCX locally.' },
-        { name: 'Compress PDF Online (Under 200KB)', slug: '/pdf/compress-to-200kb', desc: 'Reduce PDF file size for portal submissions.' },
+        { name: 'Compress PDF to 200KB', slug: '/pdf/compress-to-200kb', desc: 'Reduce PDF file size for portal submissions.' },
         { name: 'Unlock User PDF Password', slug: '/pdf/remove-password', desc: 'Remove known passwords from statements locally.' },
-        { name: 'Merge PDF Files Free', slug: '/pdf/merge', desc: 'Combine multiple PDF documents into one.' },
+        { name: 'Merge PDF Files', slug: '/pdf/merge', desc: 'Combine multiple PDF documents into one.' },
         { name: 'Split PDF Pages', slug: '/pdf/split', desc: 'Extract selected pages into a separate PDF.' },
       ].filter((t) => t.slug !== slug)
     : slug.includes('signature')
@@ -671,22 +333,15 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
     ? [
         { name: 'Compress Image to 20KB', slug: '/image/compress-to-20kb', desc: 'Shrink signature & photo scans under 20KB.' },
         { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', desc: 'Shrink photo under 50KB for online forms.' },
-        { name: 'Convert PNG to JPG Online', slug: '/image/png-to-jpg', desc: 'Bulk convert PNG images to JPG with custom fill.' },
+        { name: 'Convert PNG to JPG Online', slug: '/image/png-to-jpg', desc: 'Convert PNG images to JPG with custom white fill.' },
         { name: 'Turn Pics to PDF Document', slug: '/image/pics-to-pdf', desc: 'Combine photos, scans, and receipts into PDF.' },
         { name: 'Passport Photo Maker', slug: '/image/passport-maker', desc: 'Prepare passport photos with standard presets.' },
       ].filter((t) => t.slug !== slug)
-    : tool.category === 'social'
-    ? [
-        { name: 'YouTube Thumbnail Downloader', slug: '/social/youtube-thumbnail-downloader', desc: 'Save HD 1280×720 video cover thumbnails.' },
-        { name: 'YouTube Tag Extractor', slug: '/social/youtube-tag-extractor', desc: 'Inspect public keywords on YouTube URLs.' },
-        { name: 'WhatsApp Direct Chat', slug: '/social/whatsapp-direct-chat', desc: 'Message unsaved phone numbers directly.' },
-        { name: 'Image Cropper & Aspect Tool', slug: '/image/crop', desc: 'Crop covers and thumbnails locally.' },
-      ].filter((t) => t.slug !== slug)
     : [
-        { name: 'Word Counter & Density Analyzer', slug: '/utility/word-counter', desc: 'Count words, characters, and reading speed locally.' },
-        { name: 'Text Case Converter', slug: '/utility/case-converter', desc: 'Switch between Title Case, UPPERCASE, and snake_case.' },
-        { name: 'Free Vector QR Code Generator', slug: '/utility/qr-generator', desc: 'Create SVG/PNG QR codes with custom logos.' },
-        { name: 'JSON Formatter & CSV Converter', slug: '/utility/json-formatter', desc: 'Validate, format, and convert JSON arrays to CSV/YAML.' },
+        { name: 'PDF & EXIF Metadata Remover', slug: '/utility/metadata-remover', desc: 'Scrub GPS coordinates, EXIF data, and PDF author tags.' },
+        { name: 'Invoice & HRA Rent Receipt Maker', slug: '/utility/invoice-generator', desc: 'Generate monthly HRA receipts and invoices as vector PDFs.' },
+        { name: 'Apple Pages to Word (DOCX)', slug: '/utility/pages-to-word', desc: 'Convert .pages documents into Word DOCX on Windows.' },
+        { name: 'Exam Cutoff & Age Calculator', slug: '/utility/age-calculator', desc: 'Verify exact years, months, and days on form cutoff dates.' },
       ].filter((t) => t.slug !== slug);
 
   const recommendedArticles = getRelatedGuidesAndArticles(slug, tool.category);
@@ -706,21 +361,11 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
       '/image/compress-to-50kb',
       '/tools/aadhaar-card-print',
       '/utility/pages-to-word',
-      '/utility/word-to-pages',
       '/utility/numbers-to-excel',
-      '/utility/excel-to-numbers',
-      '/utility/markdown-editor',
-      '/utility/base64',
-      '/utility/json-formatter',
+      '/utility/metadata-remover',
     ].includes(slug);
 
-  const isCalculator =
-    slug.includes('calculator') ||
-    [
-      '/utility/cgpa-to-percentage',
-      '/utility/percentage-calculator',
-      '/utility/number-to-words',
-    ].includes(slug);
+  const isCalculator = slug.includes('calculator');
 
   return (
     <div className="w-full space-y-8 mt-8 pt-8 border-t border-[#e6e3dd] text-[#474542]">
@@ -738,7 +383,7 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
       <section className="space-y-3 bg-[#f5f4f1] border border-[#e6e3dd] rounded-[14px] p-6 sm:p-8">
         <div className="flex items-center gap-2.5">
           <div className="p-1.5 rounded-[8px] bg-white text-[#242322] border border-[#e6e3dd] shrink-0">
-            <Sparkles className="w-4 h-4 text-[#242322]" aria-hidden="true" />
+            <BookOpen className="w-4 h-4 text-[#242322]" aria-hidden="true" />
           </div>
           <h2 className="fz-display text-lg sm:text-2xl text-[#242322]">
             About {cleanTitle}
@@ -798,7 +443,7 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
         <section className="space-y-4">
           <div className="text-center max-w-2xl mx-auto space-y-1.5">
             <h2 className="fz-display text-xl sm:text-2xl text-[#242322]">
-              Why Choose FileZenith?
+              Browser Processing vs Cloud Upload Tools
             </h2>
             <p className="text-xs sm:text-sm text-[#4b5563]">
               {isFileTool
@@ -828,7 +473,7 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
                       {row.feature}
                     </td>
                     <td className="p-3 sm:p-4 font-semibold text-[#242322] bg-[#f5f4f1]">
-                      {row.omnitool}
+                      {row.filezenith}
                     </td>
                     <td className="p-3 sm:p-4 text-[#5c5955]">
                       {row.standardCloud}
@@ -962,7 +607,7 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
       <section className="space-y-4 pt-2">
         <div className="flex items-center justify-between">
           <h2 className="fz-display text-lg sm:text-2xl text-[#242322]">
-            Explore Related FileZenith Tools
+            Related Tools
           </h2>
           <Link href="/" prefetch={false} className="text-xs font-semibold text-[#242322] hover:underline flex items-center gap-1">
             <span>View All</span>
@@ -986,7 +631,7 @@ export function SEOContent({ slug, payload: explicitPayload }: SEOContentProps) 
                 </p>
               </div>
               <div className="pt-2 flex items-center text-xs font-semibold text-[#242322]">
-                <span>Use Tool Now &rarr;</span>
+                <span>Open Tool &rarr;</span>
               </div>
             </Link>
           ))}

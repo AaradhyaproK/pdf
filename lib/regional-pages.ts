@@ -39,7 +39,6 @@ export const HINDI_PAGES: Record<string, RegionalPageConfig> = {
     slug: 'pdf-compress-200kb',
     path: '/hi/pdf-compress-200kb',
     enPath: '/pdf/compress-to-200kb',
-    altLocalePath: '/mr/pdf-compress-200kb',
     widget: 'pdf-compress-200kb',
     name: 'PDF साइज 200KB / 100KB कम करें',
     badge: 'सरकारी फॉर्म • 200KB / 100KB',
@@ -145,7 +144,7 @@ export const HINDI_PAGES: Record<string, RegionalPageConfig> = {
       },
       {
         problem: 'हस्ताक्षर अपलोड में बैकग्राउंड ग्रे दिखता है',
-        fix: 'सिग्नेचर के लिए हमारे Magic B&W सिग्नेचर टूल (/hi/signature-resizer-10-20kb) से कागज़ की ग्रे छाया हटाकर 10–20KB में सेव करें।',
+        fix: 'सिग्नेचर के लिए हमारे B&W सिग्नेचर क्लीनर (/hi/signature-resizer-10-20kb) से कागज़ की ग्रे छाया हटाकर 10–20KB में सेव करें।',
       },
     ],
     faqs: [
@@ -241,7 +240,6 @@ export const HINDI_PAGES: Record<string, RegionalPageConfig> = {
     slug: 'pan-card-photo-resizer',
     path: '/hi/pan-card-photo-resizer',
     enPath: '/tools/pan-card-photo-resizer',
-    altLocalePath: '/mr/pan-card-photo-resizer',
     widget: 'pan-photo',
     name: 'पैन कार्ड फोटो व सिग्नेचर रिसाइज़र (213×213)',
     badge: 'NSDL • UTIITSL 300 DPI',
@@ -308,20 +306,19 @@ export const HINDI_PAGES: Record<string, RegionalPageConfig> = {
     slug: 'signature-resizer-10-20kb',
     path: '/hi/signature-resizer-10-20kb',
     enPath: '/tools/signature-resizer-10-to-20kb',
-    altLocalePath: '/mr/signature-resizer-10-20kb',
     widget: 'signature-10-20kb',
-    name: 'सिग्नेचर 10KB से 20KB रिसाइज़र (Magic B&W)',
+    name: 'सिग्नेचर 10KB से 20KB रिसाइज़र (सफ़ेद बैकग्राउंड)',
     badge: '10KB–20KB • साफ़ सफ़ेद बैकग्राउंड',
     metaTitle: 'सिग्नेचर 10KB से 20KB रिसाइज़र — साफ़ सफेद हिंदी',
     metaDescription: 'मोबाइल से खींचे गए सिग्नेचर फोटो की ग्रे छाया हटाकर एकदम सफ़ेद बैकग्राउंड और 10KB–20KB साइज में बदलें। SSC, IBPS, UPSC व रेलवे के लिए।',
     h1: 'सिग्नेचर 10KB से 20KB रिसाइज़र व बैकग्राउंड क्लीनर',
-    intro: 'फ़ोन कैमरे से कागज़ पर किए हस्ताक्षर की तस्वीर लेने पर पेपर पीला या धूसर (Grey) दिखता है और फ़ाइल साइज 200KB–1MB बन जाती है। हमारा Magic B&W इंजन कागज़ की छाया हटाकर हस्ताक्षर को शुद्ध सफ़ेद पृष्ठभूमि और 10–20KB के सटीक दायरे में सेट करता है।',
+    intro: 'फ़ोन कैमरे से कागज़ पर किए हस्ताक्षर की तस्वीर लेने पर पेपर पीला या धूसर (Grey) दिखता है और फ़ाइल साइज 200KB–1MB बन जाती है। हमारा B&W बैकग्राउंड क्लीनर कागज़ की छाया हटाकर हस्ताक्षर को शुद्ध सफ़ेद पृष्ठभूमि और 10–20KB के सटीक दायरे में सेट करता है।',
     privacyNote: 'हस्ताक्षर की इमेज आपके ब्राउज़र से बाहर नहीं जाती — प्रोसेसिंग स्थानीय Canvas पर होती है।',
     specs: [
       { label: 'लक्ष्य फ़ाइल साइज', value: '10 KB से 20 KB (डिफ़ॉल्ट सुरक्षित मान: 15–18 KB)' },
       { label: 'डायमेंशन अनुपात', value: '400 × 200 px (या 140 × 60 px • 2:1 आयताकार)' },
       { label: 'स्याही व कागज़ मानक', value: 'बिना लाइन वाले सफ़ेद कागज़ पर काला/नीला पेन' },
-      { label: 'Magic B&W क्लीनअप', value: 'पीलापन व शैडो हटाकर शुद्ध #FFFFFF बैकग्राउंड' },
+      { label: 'B&W बैकग्राउंड क्लीनर', value: 'पीलापन व शैडो हटाकर शुद्ध #FFFFFF बैकग्राउंड' },
     ],
     useCases: [
       {
@@ -336,7 +333,7 @@ export const HINDI_PAGES: Record<string, RegionalPageConfig> = {
     steps: [
       'बिना लाइन वाले कोरे सफेद कागज़ पर काली या गहरी नीली स्याही से हस्ताक्षर करें।',
       'साफ रोशनी में बिना फ़्लैश चमक के फोटो खींचें और यहाँ अपलोड करें।',
-      '“Magic B&W” टॉगल चालू करें ताकि पृष्ठभूमि एकदम सफ़ेद हो जाए।',
+      '“B&W Cleanup” टॉगल चालू करें ताकि पृष्ठभूमि एकदम सफ़ेद हो जाए।',
       'स्लाइडर से ~16 KB चुनें (यदि बड़ा 10–20KB सीमा है) और JPEG डाउनलोड करें।',
     ],
     troubleshooting: [
@@ -352,7 +349,7 @@ export const HINDI_PAGES: Record<string, RegionalPageConfig> = {
     faqs: [
       {
         question: 'हस्ताक्षर की फोटो से ग्रे छाया या पीला कागज़ कैसे साफ़ करें?',
-        answer: 'अपलोड करने के बाद Magic B&W विकल्प ऑन करें। यह हल्के ग्रे रंग को #FFFFFF सफ़ेद में बदल देता है और पेन की स्याही को गहरा काला रखता है।',
+        answer: 'अपलोड करने के बाद B&W Cleanup विकल्प ऑन करें। यह हल्के ग्रे रंग को #FFFFFF सफ़ेद में बदल देता है और पेन की स्याही को गहरा काला रखता है।',
       },
       {
         question: 'सरकारी परीक्षाओं में नीली स्याही चलेगी या सिर्फ़ काला पेन ज़रूरी है?',
@@ -508,7 +505,7 @@ export const MARATHI_PAGES: Record<string, RegionalPageConfig> = {
     locale: 'mr',
     slug: 'mpsc-police-bharti-photo-resizer',
     path: '/mr/mpsc-police-bharti-photo-resizer',
-    enPath: '/tools/mpsc-photo-resizer',
+    enPath: '/govt-job-tools',
     altLocalePath: '/hi/ssc-photo-signature-resizer',
     widget: 'mpsc-photo',
     name: 'MPSC व पोलीस भरती फोटो रिसाइझर',
@@ -538,7 +535,7 @@ export const MARATHI_PAGES: Record<string, RegionalPageConfig> = {
       'सपाट फिकट/पांढऱ्या पार्श्वभूमीवर समोर पाहून काढलेला पासपोर्ट फोटो निवडा.',
       'चेहरा व दोन्ही कान स्पष्ट दिसतील असा क्रॉप फ्रेम मध्यभागी ठेवा.',
       'आकार ~42 KB वर ठेवून .JPG फॉरमॅटमध्ये फाईल सेव्ह करा.',
-      'सही स्वच्छ करण्यासाठी आमच्या मराठी सिग्नेचर क्लीनर (/mr/signature-resizer-10-20kb) चा वापर करा (अंतिम अर्ज मर्यादा अधिकृत जाहिरातीवरून तपासा).',
+      'सही स्वच्छ करण्यासाठी आमच्या सिग्नेचर क्लीनर (/tools/signature-resizer-10-to-20kb) चा वापर करा (अंतिम अर्ज मर्यादा अधिकृत जाहिरातीवरून तपासा).',
     ],
     troubleshooting: [
       {
@@ -547,7 +544,7 @@ export const MARATHI_PAGES: Record<string, RegionalPageConfig> = {
       },
       {
         problem: 'पोलीस भरतीसाठी जादा कागदपत्रे कमी KB मध्ये जोडायची आहेत',
-        fix: 'तुमची १०वी-१२वी व जात प्रमाणपत्रे एका PDF मध्ये एकत्र व 200KB खाली आणण्यासाठी /mr/pdf-compress-200kb वापरा.',
+        fix: 'तुमची १०वी-१२वी व जात प्रमाणपत्रे एका PDF मध्ये एकत्र व 200KB खाली आणण्यासाठी /pdf/compress-to-200kb किंवा /mr/satbara-utara-pdf वापरा.',
       },
     ],
     faqs: [
@@ -561,14 +558,14 @@ export const MARATHI_PAGES: Record<string, RegionalPageConfig> = {
       },
       {
         question: 'पोलीस भरती व तलाठी अर्जासाठी स्वाक्षरी कशी तयार करावी?',
-        answer: 'पांढऱ्या कागदावर काळ्या शाईच्या पेनाने सही करून /mr/signature-resizer-10-20kb मधून कागदाची करडी सावली काढून 10–20KB मध्ये सेव्ह करा.',
+        answer: 'पांढऱ्या कागदावर काळ्या शाईच्या पेनाने सही करून /tools/signature-resizer-10-to-20kb मधून कागदाची करडी सावली काढून 10–20KB मध्ये सेव्ह करा.',
       },
       {
         question: 'माझे फोटो FileZenith सर्व्हरवर जतन केले जातात का?',
         answer: 'नाही. फोटो क्रॉप व कॉम्प्रेस करण्याची संपूर्ण प्रक्रिया फक्त तुमच्या डिव्हाइसच्या ब्राउझरमध्ये होते.',
       },
     ],
-    relatedSlugs: ['signature-resizer-10-20kb', 'pdf-compress-200kb', 'aadhaar-card-print-size'],
+    relatedSlugs: ['satbara-utara-pdf', 'aadhaar-card-print-size'],
   },
 
   'satbara-utara-pdf': {
@@ -634,74 +631,7 @@ export const MARATHI_PAGES: Record<string, RegionalPageConfig> = {
         answer: 'होय, कोणत्याही जुन्या स्कॅन केलेल्या किंवा मोबाईल कॅमेरा PDF चे आकारमान कमी करून अपलोड करता येते.',
       },
     ],
-    relatedSlugs: ['pdf-compress-200kb', 'aadhaar-card-print-size', 'pan-card-photo-resizer'],
-  },
-
-  'pdf-compress-200kb': {
-    locale: 'mr',
-    slug: 'pdf-compress-200kb',
-    path: '/mr/pdf-compress-200kb',
-    enPath: '/pdf/compress-to-200kb',
-    altLocalePath: '/hi/pdf-compress-200kb',
-    widget: 'pdf-compress-200kb',
-    name: 'PDF फाईल 200KB / 100KB मध्ये लहान करा',
-    badge: 'MahaDBT • CET • आपले सरकार',
-    metaTitle: 'PDF फाईल 200KB आणि 100KB लहान करा (मराठी)',
-    metaDescription: 'तुमची मोठी PDF फाईल ब्राउझरमध्ये 100KB किंवा 200KB खाली आणा. महाडीबीटी शिष्यवृत्ती, MHT-CET प्रवेश, सेतू केंद्र व सरकारी अर्जासाठी मोफत.',
-    h1: 'PDF फाईल 200KB किंवा 100KB खाली लहान करा (सुरक्षित मराठी टूल)',
-    intro: 'महाडीबीटी (MahaDBT) शिष्यवृत्ती, MHT-CET प्रवेश प्रक्रिया, सेतू कार्यालय आणि नोकरीच्या पोर्टलवर 200KB किंवा 256KB पेक्षा मोठ्या PDF स्वीकारल्या जात नाहीत. येथे मजकूर पुसट न करता थेट तुमच्या मोबाईलवर फाईल आकार कमी करा.',
-    privacyNote: 'तुमची कागदपत्रे इंटरनेटवर कुठेही न पाठवता तुमच्या ब्राउझरमध्येच प्रोसेस होतात.',
-    specs: [
-      { label: 'MahaDBT शिष्यवृत्ती कागदपत्रे', value: '256 KB किंवा 200 KB च्या आत PDF' },
-      { label: 'MHT-CET / प्रवेश दस्तऐवज', value: '150 KB – 300 KB (गुणपत्रक व जात प्रमाणपत्र)' },
-      { label: 'कठीण शासकीय अर्ज मर्यादा', value: '100 KB पर्यंत कम्प्रेशन पर्याय उपलब्ध' },
-      { label: 'फाईल्स अपलोड न करता गोपनीयता', value: '१००% लोकल ब्राउझर मेमोरीवर कार्यरत' },
-    ],
-    useCases: [
-      {
-        title: 'महाडीबीटी (MahaDBT) शिष्यवृत्ती व उत्पन्न दाखला अपलोड',
-        detail: 'उत्पन्नाचा दाखला, रेशन कार्ड व फी पावती एकत्र करून 200KB मर्यादेत अचूक बसवा.',
-      },
-      {
-        title: 'कॉलेज अ‍ॅडमिशन व MPSC प्रमाणपत्र तपासणी',
-        detail: 'सर्व्हरवर रांग न लावता विद्यार्थ्यांचे गुणपत्रक व टीसी सुरक्षितपणे कमी साईझमध्ये मिळवा.',
-      },
-    ],
-    steps: [
-      'वर दिलेल्या जागेत तुमची मोठी PDF फाईल निवडा.',
-      'पोर्टल सूचनेनुसार 100KB, 200KB किंवा स्वतःचा KB आकडा टाका.',
-      'बटण दाबताच काही सेकंदांत लहान केलेली फाईल तयार होईल.',
-      'फाईल सेव्ह करून सर्व मजकूर स्पष्ट वाचता येतो का ते खात्री करा.',
-    ],
-    troubleshooting: [
-      {
-        problem: 'अनेक पानांच्या PDF मध्ये एकापेक्षा जास्त दाखले आहेत',
-        fix: 'वेगवेगळ्या विभागांसाठी /pdf/split वापरून स्वतंत्र दाखल्यांची वेगळी PDF करा, म्हणजे प्रत्येक फाईल अधिक स्पष्ट राहील.',
-      },
-      {
-        problem: 'फोटो काढून PDF केली असता साईझ ५MB पेक्षा जास्त झाली आहे',
-        fix: 'मोबाईलने फोटो काढल्यास थेट टार्गेट 180KB निवडा — हे टूल इमेज रिझोल्यूशन योग्य प्रमाणात घटवून फाईल आवरते.',
-      },
-    ],
-    faqs: [
-      {
-        question: 'PDF फाईल लहान केल्यावर गुणपत्रकाचे गुण अस्पष्ट होतील का?',
-        answer: 'आवश्यकतेपेक्षा जास्त कमी केबी ठेवले तर स्कॅन अस्पष्ट होऊ शकते, म्हणून नेहमी पोर्टल अनुमती देते त्या कमाल मर्यादेजवळ (उदा. 200KB पैकी 175KB) सेट करा.',
-      },
-      {
-        question: 'ही सेवा मोफत आहे का? रोज काही मर्यादा आहे का?',
-        answer: 'ही सेवा पूर्णपणे मोफत आहे आणि फाइल संख्येवर किंवा रोजच्या वापरावर कोणतेही निर्बंध नाहीत.',
-      },
-      {
-        question: 'आधार किंवा बँक पासबुक लॉक असल्यास ते येथे उघडता येते का?',
-        answer: 'पासवर्ड माहित असल्यास प्रथम /hi/pdf-password-unlock किंवा /pdf/remove-password ने लॉक काढा आणि मग साईझ लहान करा.',
-      },
-      {
-        question: 'फाईल इंटरनेटशिवाय किंवा मोबाईल नेटवर्कवर चालते का?',
-        answer: 'एकदा पेज उघडल्यावर कम्प्रेशन ब्राउझरमध्येच होत असल्याने तुमचा मोबाईल डेटा वाचतो आणि वेग जास्त मिळतो.',
-      },
-    ],
-    relatedSlugs: ['satbara-utara-pdf', 'mpsc-police-bharti-photo-resizer', 'signature-resizer-10-20kb'],
+    relatedSlugs: ['mpsc-police-bharti-photo-resizer', 'aadhaar-card-print-size'],
   },
 
   'aadhaar-card-print-size': {
@@ -768,74 +698,7 @@ export const MARATHI_PAGES: Record<string, RegionalPageConfig> = {
         answer: 'होय, तुम्ही मोबाईलवर तयार PDF डाउनलोड करून जवळच्या प्रिंट शॉपमध्ये प्रिंट घेऊ शकता.',
       },
     ],
-    relatedSlugs: ['pan-card-photo-resizer', 'pdf-compress-200kb', 'mpsc-police-bharti-photo-resizer'],
-  },
-
-  'pan-card-photo-resizer': {
-    locale: 'mr',
-    slug: 'pan-card-photo-resizer',
-    path: '/mr/pan-card-photo-resizer',
-    enPath: '/tools/pan-card-photo-resizer',
-    altLocalePath: '/hi/pan-card-photo-resizer',
-    widget: 'pan-photo',
-    name: 'पॅन कार्ड फोटो व सही रिसाइझर (213×213)',
-    badge: 'NSDL • UTIITSL 300 DPI',
-    metaTitle: 'पॅन कार्ड फोटो व सही रिसाइझर 213×213 मराठी',
-    metaDescription: 'NSDL (Protean) व UTIITSL पॅन कार्डसाठी अचूक 213×213 px (300 DPI) फोटो आणि 444×205 px स्वाक्षरी ब्राउझरमध्ये काही सेकंदात तयार करा.',
-    h1: 'पॅन कार्ड फोटो व स्वाक्षरी रिसाइझर (213×213 px • 300 DPI)',
-    intro: 'नवीन पॅन कार्ड काढताना किंवा दुरुस्ती करताना NSDL व UTIITSL संकेतस्थळावर फोटोचे पिक्सेल व DPI अचूक नसल्यास अर्ज पुढे जात नाही. कोणतेही डेस्कटॉप सॉफ्टवेअर न वापरता या पेजवर फोटो आणि सही तंतोतंत फॉरमॅट करा.',
-    privacyNote: 'आवेदकांचा फोटो व स्वाक्षरी तुमच्याच संगणकाच्या किंवा फोनच्या ब्राउझरमध्ये तयार होतात.',
-    specs: [
-      { label: 'पॅन कार्ड फोटो माप', value: '213 × 213 पिक्सल (2.5 × 2.5 सेमी @ 300 DPI)' },
-      { label: 'फोटो फाईल मर्यादा', value: '50 KB खाली रंगीत JPEG इमेज' },
-      { label: 'पॅन कार्ड सही माप', value: '444 × 205 px • काळ्या/निळ्या शाईत पांढऱ्या कागदावर' },
-      { label: 'कागदपत्रे अपलोड', value: 'आधार/पत्ता पुरावा 300KB खाली PDF स्वरूपात' },
-    ],
-    useCases: [
-      {
-        title: 'NSDL (Protean) आणि UTIITSL पॅन दुरुस्ती अर्ज',
-        detail: 'सर्व सर्वसामान्य इमेज एरर टाळून पोर्टलच्या 300 DPI व चौरस क्रॉपच्या नियमाप्रमाणे फाइल डाउनलोड करा.',
-      },
-      {
-        title: 'आपले सरकार / महा-ई-सेवा केंद्र चालक',
-        detail: 'ग्राहकांच्या पासपोर्ट फोटोला चटकन 213×213 px चौरसात कापून सेव्ह करा.',
-      },
-    ],
-    steps: [
-      'ग्राहकाचा किंवा तुमचा स्पष्ट पासपोर्ट फोटो अपलोड करा आणि चौरस बॉक्समध्ये चेहरा मधोमध ठेवा.',
-      'सहीसाठी वेगळ्या सेक्शनमध्ये पांढऱ्या कागदावरील स्वाक्षरी निवडा.',
-      '50KB पेक्षा कमी साईझची JPEG फाईल डाउनलोड करा.',
-      'फॉर्मवर अपलोड करण्यापूर्वी त्या-त्या पॅन पोर्टलवर दाखवलेली ताजी सूचना तपासा.',
-    ],
-    troubleshooting: [
-      {
-        problem: 'फोटो अपलोड करताना DPI किंवा डायमेंशन चुकीचे दाखवते',
-        fix: 'व्हाट्सॲपवर आलेली कमी क्वालिटीची PNG न वापरता शक्यतो मूळ फोटो थेट स्टुडिओत क्रॉप करून .jpg मध्ये सेव्ह करा.',
-      },
-      {
-        problem: 'सही खूप फिकट दिसत आहे',
-        fix: 'कोऱ्या पांढऱ्या कागदावर गडद काळ्या पेनाने सही करा आणि प्रखर उजेडात फोटो काढा.',
-      },
-    ],
-    faqs: [
-      {
-        question: 'पॅन कार्ड फॉर्मसाठी फोटोचे नेमके पिक्सल किती असतात?',
-        answer: 'NSDL व UTIITSL साठी पॅन कार्ड फोटो 213 × 213 पिक्सल (2.5 × 2.5 सेमी @ 300 DPI) आणि 50KB पेक्षा कमी JPEG लागतो.',
-      },
-      {
-        question: 'पॅन स्वाक्षरीसाठी कागद कसा असावा?',
-        answer: 'ओळी नसलेल्या पूर्ण पांढऱ्या कागदावर गडद काळ्या शाईत केलेली सही स्पष्ट स्कॅन किंवा स्वच्छ फोटोतून अपलोड करावी.',
-      },
-      {
-        question: 'मोबाईलमधून पॅन फोटो तयार होऊ शकतो का?',
-        answer: 'होय, तुम्ही मोबाईल ब्राउझरमध्ये देखील दोन्ही फोटो व सही काही सेकंदात तयार करू शकता.',
-      },
-      {
-        question: 'तुम्ही ग्राहकांचे फोटो सेव्ह ठेवता का?',
-        answer: 'नाही, FileZenith सर्वरवर कोणताही फोटो किंवा स्वाक्षरी अपलोड होत नाही.',
-      },
-    ],
-    relatedSlugs: ['signature-resizer-10-20kb', 'aadhaar-card-print-size', 'mpsc-police-bharti-photo-resizer'],
+    relatedSlugs: ['satbara-utara-pdf', 'mpsc-police-bharti-photo-resizer'],
   },
 
   'signature-resizer-10-20kb': {
@@ -850,13 +713,13 @@ export const MARATHI_PAGES: Record<string, RegionalPageConfig> = {
     metaTitle: 'स्वाक्षरी 10KB ते 20KB रिसाइझर व क्लीनर मराठी',
     metaDescription: 'मोबाईलने काढलेल्या सहीवरील पिवळसर किंवा करडी सावली काढून 10KB–20KB मध्ये स्वच्छ पांढरी JPEG स्वाक्षरी बनवा — MPSC, SSC, IBPS व पॅनसाठी.',
     h1: 'स्वाक्षरी (Signature) 10KB ते 20KB रिसाइझर व शैडो क्लीनर',
-    intro: 'कोऱ्या कागदावर सही करून मोबाईलने फोटो काढल्यास कागद करडा किंवा काळपट दिसतो आणि सरकारी पोर्टल सही नाकारतात. आमच्या Magic B&W तंत्रज्ञानाने कागदाची सावली पूर्णपणे पांढरी (#FFFFFF) करून स्वाक्षरी 10KB ते 20KB च्या पक्क्या मर्यादेत तयार करा.',
+    intro: 'कोऱ्या कागदावर सही करून मोबाईलने फोटो काढल्यास कागद करडा किंवा काळपट दिसतो आणि सरकारी पोर्टल सही नाकारतात. B&W कॉन्ट्रास्ट क्लीनअपमुळे कागदाची सावली पूर्णपणे पांढरी (#FFFFFF) होऊन स्वाक्षरी 10KB ते 20KB च्या पक्क्या मर्यादेत तयार होते.',
     privacyNote: 'तुमची सही फक्त तुमच्याच डिव्हाइसच्या ब्राउझरमध्ये स्वच्छ व कॉम्प्रेस केली जाते.',
     specs: [
       { label: 'मान्य KB मर्यादा', value: '10 KB ते 20 KB (मध्यम सुरक्षित लक्ष्य: 15–18 KB)' },
       { label: 'गुणोत्तर (Aspect Ratio)', value: '2:1 आयताकृती फ्रेम (400 × 200 px / 140 × 60 px)' },
       { label: 'कागद व पेन नियम', value: 'ओळी नसलेला पांढरा कागद व काळी किंवा निळी शाई' },
-      { label: 'Magic B&W वैशिष्ट्य', value: 'कागदाचा पिवळसर थर काढून अक्षरे ठळक करणे' },
+      { label: 'B&W कॉन्ट्रास्ट क्लीनअप', value: 'कागदाचा पिवळसर थर काढून अक्षरे ठळक करणे' },
     ],
     useCases: [
       {
@@ -871,7 +734,7 @@ export const MARATHI_PAGES: Record<string, RegionalPageConfig> = {
     steps: [
       'कोऱ्या पांढऱ्या A4 कागदावर नेहमीच्या रनिंग हस्ताक्षरात (संपूर्ण कॅपिटल अक्षरे नकोत) सही करा.',
       'थेट उजेडात सहीचा फोटो काढून वर अपलोड करा.',
-      '“Magic B&W” बटण चालू करून पार्श्वभूमी स्वच्छ पांढरी करा.',
+      '“B&W Contrast Cleanup” बटण चालू करून पार्श्वभूमी स्वच्छ पांढरी करा.',
       'सुमारे 16–18 KB लक्ष्य निवडून JPEG स्वाक्षरी डाउनलोड करा.',
     ],
     troubleshooting: [
@@ -887,7 +750,7 @@ export const MARATHI_PAGES: Record<string, RegionalPageConfig> = {
     faqs: [
       {
         question: 'सहीच्या फोटोवरील पिवळा किंवा करडा रंग कसा घालवायचा?',
-        answer: 'या टूलमधील Magic B&W चालू केल्यावर कागदाचा करडा थर पूर्ण पांढऱ्या रंगात बदलतो आणि सहीचा काळा मजकूर ठळक होतो.',
+        answer: 'या टूलमधील B&W Contrast Cleanup चालू केल्यावर कागदाचा करडा थर पूर्ण पांढऱ्या रंगात बदलतो आणि सहीचा काळा मजकूर ठळक होतो.',
       },
       {
         question: 'सही करताना सर्व अक्षरे कॅपिटल (BLOCK LETTERS) चालतील का?',
@@ -902,7 +765,7 @@ export const MARATHI_PAGES: Record<string, RegionalPageConfig> = {
         answer: 'नाही, कारण कोणतीही फाईल इंटरनेट सर्व्हरवर पाठवलीच जात नाही — संपूर्ण प्रक्रिया ब्राउझरमध्ये लोकल चालते.',
       },
     ],
-    relatedSlugs: ['mpsc-police-bharti-photo-resizer', 'pan-card-photo-resizer', 'pdf-compress-200kb'],
+    relatedSlugs: ['mpsc-police-bharti-photo-resizer', 'satbara-utara-pdf', 'aadhaar-card-print-size'],
   },
 };
 

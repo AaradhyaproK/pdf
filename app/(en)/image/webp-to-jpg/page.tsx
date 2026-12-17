@@ -141,11 +141,11 @@ export default function WebPToJPGPage() {
               WebP to JPG (Active)
             </span>
             <Link
-              href="/image/jpg-to-webp"
+              href="/image/png-to-jpg"
               className="px-4 py-2 rounded-[8px] font-medium text-xs sm:text-sm text-[#474542] hover:text-[#242322] hover:bg-[#f5f4f1] transition-all flex items-center gap-1.5"
             >
               <ArrowRightLeft className="w-3.5 h-3.5" />
-              Switch to JPG to WebP
+              Switch to PNG to JPG
             </Link>
           </div>
           <span className="hidden sm:inline-flex text-xs font-semibold text-[#15803d] bg-[#f0fdf4] px-2.5 py-1 rounded-lg border border-[#bbf7d0]">

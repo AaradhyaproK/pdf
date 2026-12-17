@@ -21,8 +21,6 @@ import {
   ArrowRight,
   ChevronRight,
   Cpu,
-  Smartphone,
-  Download,
   Layers,
 } from 'lucide-react';
 
@@ -44,51 +42,47 @@ function getSidebarTools(slug: string, currentPath: string = '') {
 
   let pool: Array<{ name: string; href: string; desc: string; badge?: string }> = [];
 
-  if (norm.startsWith('image') || norm.includes('photo') || norm.includes('resizer')) {
+  if (norm.startsWith('image') || norm.includes('photo') || norm.includes('resizer') || norm.includes('signature')) {
     pool = [
-      { name: 'Pics to PDF Converter', href: '/image/pics-to-pdf', desc: 'Turn photos & scans into clean PDF', badge: 'Popular' },
-      { name: 'Compress Image to 50KB', href: '/image/compress-to-50kb', desc: 'Target size for portal uploads', badge: '50KB' },
-      { name: 'Compress Image to 20KB', href: '/image/compress-to-20kb', desc: 'Strict signature & photo spec', badge: '20KB' },
-      { name: 'Compress Image to 100KB', href: '/image/compress-to-100kb', desc: 'Shrink photo under 100KB for identity', badge: '100KB' },
-      { name: 'WebP to JPG Converter', href: '/image/webp-to-jpg', desc: 'Convert WebP images with white fill', badge: 'Bulk' },
-      { name: 'JPG to WebP Converter', href: '/image/jpg-to-webp', desc: 'Convert to modern WebP (80% smaller)', badge: 'Web' },
-      { name: 'PNG to JPG Converter', href: '/image/png-to-jpg', desc: 'Lossless quality PNG to JPG conversion', badge: 'Fast' },
-      { name: 'Passport Photo Maker', href: '/image/passport-maker', desc: 'US, UK, Schengen & India specs', badge: 'Presets' },
-      { name: 'AI Background Remover', href: '/image/remove-background', desc: '100% browser-based AI removal', badge: 'AI WASM' },
-      { name: 'Apple HEIC to JPG', href: '/image/convert-heic', desc: 'Convert iPhone HEIC photos to JPG', badge: 'Apple' },
-      { name: 'Image Cropper & Aspect', href: '/image/crop', desc: 'Crop 1:1, 16:9, rotate & flip', badge: 'Crop' },
+      { name: 'Images to PDF', href: '/image/pics-to-pdf', desc: 'Combine photos & scans into one PDF', badge: 'Popular' },
+      { name: 'Compress Image to 50KB', href: '/image/compress-to-50kb', desc: 'Target KB limit for form photos', badge: '50KB' },
+      { name: 'Compress Image to 20KB', href: '/image/compress-to-20kb', desc: 'Strict limit for signatures & thumbnails', badge: '20KB' },
+      { name: 'Signature Resizer (10–20KB)', href: '/tools/signature-resizer-10-to-20kb', desc: 'Crop, clean & hit 10–20KB JPG target', badge: 'Portal' },
+      { name: 'WebP to JPG Converter', href: '/image/webp-to-jpg', desc: 'Convert WebP photos with white fill', badge: 'JPG' },
+      { name: 'PNG to JPG Converter', href: '/image/png-to-jpg', desc: 'Convert transparent PNGs to JPG', badge: 'JPG' },
+      { name: 'Passport Photo Maker', href: '/image/passport-maker', desc: 'India, US, UK & Schengen sheet sizes', badge: 'Print' },
+      { name: 'Background Remover', href: '/image/remove-background', desc: 'Cut out subject backgrounds in browser', badge: 'Local' },
+      { name: 'HEIC to JPG Converter', href: '/image/convert-heic', desc: 'Convert iPhone HEIC photos to JPG', badge: 'iOS' },
+      { name: 'Resize Image Pixels', href: '/image/resize', desc: 'Set exact width, height & aspect ratio', badge: 'Pixels' },
+      { name: 'Crop Image', href: '/image/crop', desc: 'Crop 1:1, 3.5:4.5, rotate & flip', badge: 'Crop' },
     ];
   } else if (norm.startsWith('pdf') || norm.includes('pdf')) {
     pool = [
-      { name: 'Compress PDF Online', href: '/pdf/compress', desc: 'Slash document size up to 80%', badge: 'Popular' },
-      { name: 'Compress PDF to 200KB', href: '/pdf/compress-to-200kb', desc: 'Exam & Sarkari portal target size', badge: 'Popular' },
-      { name: 'Compress PDF to 300KB', href: '/pdf/compress-to-300kb', desc: 'UPSC OTR & State PSC target size', badge: '300KB' },
-      { name: 'Compress PDF to 500KB', href: '/pdf/compress-to-500kb', desc: 'Passport Sewa & court e-filing', badge: '500KB' },
-      { name: 'Merge Multiple PDFs', href: '/pdf/merge', desc: 'Combine multiple documents into one', badge: 'Fast' },
-      { name: 'Edit PDF Online', href: '/pdf/edit', desc: 'Annotate, sign, whiteout & draw', badge: 'Interactive' },
-      { name: 'Split PDF Pages', href: '/pdf/split', desc: 'Extract custom page ranges & sheets', badge: 'Extract' },
-      { name: 'Compress PDF to 100KB', href: '/pdf/compress-to-100kb', desc: 'Target size for strict portals', badge: '100KB' },
-      { name: 'PDF to Word (DOCX)', href: '/pdf/pdf-to-word', desc: 'Convert PDF to editable Word document', badge: 'Popular' },
-      { name: 'Word to PDF Converter', href: '/pdf/word-to-pdf', desc: 'Convert Word DOCX to crisp PDF', badge: 'DOCX' },
-      { name: 'Pics to PDF (JPG to PDF)', href: '/image/pics-to-pdf', desc: 'Convert camera photos to PDF', badge: 'Top Tool' },
-      { name: 'PDF OCR Text Extractor', href: '/pdf/ocr', desc: 'Extract editable text via local AI', badge: 'WASM' },
-      { name: 'PDF Page Numberer', href: '/pdf/page-numbers', desc: 'Add Page X of Y & custom footers', badge: 'New' },
-      { name: 'Password Protect PDF', href: '/pdf/protect', desc: 'Encrypt PDF with client password', badge: 'Secure' },
-      { name: 'Remove PDF Password', href: '/pdf/remove-password', desc: 'Unlock and remove PDF password', badge: 'Unlock' },
+      { name: 'Compress PDF', href: '/pdf/compress', desc: 'Shrink PDF to 100KB, 300KB, 500KB or 1MB', badge: 'Popular' },
+      { name: 'Compress PDF to 200KB', href: '/pdf/compress-to-200kb', desc: 'Target size for exam & portal uploads', badge: '200KB' },
+      { name: 'Compress PDF to 100KB', href: '/pdf/compress-to-100kb', desc: 'Tighter target for strict upload gates', badge: '100KB' },
+      { name: 'Merge PDFs', href: '/pdf/merge', desc: 'Combine multiple PDFs in chosen order', badge: 'Merge' },
+      { name: 'Combine Marksheets', href: '/pdf/combine-marksheets', desc: 'Reorder & align multi-semester PDFs', badge: 'Docs' },
+      { name: 'Edit PDF', href: '/pdf/edit', desc: 'Sign, type text, whiteout & annotate', badge: 'Edit' },
+      { name: 'Split PDF Pages', href: '/pdf/split', desc: 'Extract specific pages or split ranges', badge: 'Split' },
+      { name: 'PDF to Word (DOCX)', href: '/pdf/pdf-to-word', desc: 'Export PDF text & flow into DOCX', badge: 'DOCX' },
+      { name: 'Word to PDF', href: '/pdf/word-to-pdf', desc: 'Convert DOCX documents to clean PDF', badge: 'PDF' },
+      { name: 'PDF to Excel (XLSX)', href: '/pdf/pdf-to-excel', desc: 'Extract tables from PDF statements', badge: 'XLSX' },
+      { name: 'PDF OCR', href: '/pdf/ocr', desc: 'Read text from scanned pages via OCR', badge: 'OCR' },
+      { name: 'Mask Aadhaar PDF', href: '/pdf/mask-aadhaar', desc: 'Blur the first 8 digits before sharing', badge: 'Privacy' },
+      { name: 'Protect PDF', href: '/pdf/protect', desc: 'Encrypt PDF with an open password', badge: 'Lock' },
+      { name: 'Remove PDF Password', href: '/pdf/remove-password', desc: 'Unlock PDFs you already have the password for', badge: 'Unlock' },
     ];
   } else {
     pool = [
-      { name: 'Compress PDF Online', href: '/pdf/compress', desc: 'Slash document size up to 80%', badge: 'Popular' },
-      { name: 'Pics to PDF (Photos to PDF)', href: '/image/pics-to-pdf', desc: 'Convert scans to clean document', badge: 'Top Tool' },
-      { name: 'Electricity Bill Calculator', href: '/utility/electricity-bill-calculator', desc: 'Calculate tariff slab costs', badge: 'Utility' },
-      { name: 'EPF Balance Calculator', href: '/utility/epf-calculator', desc: 'Estimate retirement corpus growth', badge: 'Finance' },
-      { name: 'Age Calculator & Birthday', href: '/utility/age-calculator', desc: 'Exact years, months & days calculation', badge: 'Age' },
-      { name: 'Percentage Calculator', href: '/utility/percentage-calculator', desc: 'Calculate percentage change & marks', badge: 'Math' },
-      { name: 'WhatsApp Direct Chat', href: '/social/whatsapp-direct-chat', desc: 'Chat without saving contact number', badge: 'Social' },
-      { name: 'QR Code Generator', href: '/utility/qr-generator', desc: 'Custom QR codes with colors & logo', badge: 'QR' },
-      { name: 'EMI Loan Calculator', href: '/utility/emi-calculator', desc: 'Calculate monthly home/car loan EMI', badge: 'Finance' },
-      { name: 'Bike Loan EMI Calculator', href: '/utility/bike-emi-calculator', desc: 'Two-wheeler EMI from on-road price', badge: 'Bike' },
-      { name: 'Step-Up SIP Calculator', href: '/utility/step-up-sip-calculator', desc: 'Raise SIP yearly, project the corpus', badge: 'Step-Up' },
+      { name: 'Remove EXIF & Metadata', href: '/utility/metadata-remover', desc: 'Strip GPS coordinates & camera tags', badge: 'EXIF' },
+      { name: 'Invoice Generator', href: '/utility/invoice-generator', desc: 'GST invoices & HRA rent receipts in PDF', badge: 'PDF' },
+      { name: 'Pages to Word', href: '/utility/pages-to-word', desc: 'Convert Apple .pages files to DOCX', badge: 'Mac' },
+      { name: 'Numbers to Excel', href: '/utility/numbers-to-excel', desc: 'Convert Apple .numbers sheets to XLSX', badge: 'Mac' },
+      { name: 'Age Calculator', href: '/utility/age-calculator', desc: 'Check exact exam cut-off age in Y/M/D', badge: 'Exam' },
+      { name: 'Compress PDF to 200KB', href: '/pdf/compress-to-200kb', desc: 'Target size for portal uploads', badge: '200KB' },
+      { name: 'Images to PDF', href: '/image/pics-to-pdf', desc: 'Convert scans into a multi-page PDF', badge: 'PDF' },
+      { name: 'Mask Aadhaar Card', href: '/pdf/mask-aadhaar', desc: 'Redact first 8 Aadhaar digits locally', badge: 'Privacy' },
     ];
   }
 
@@ -147,30 +141,20 @@ export function ToolLayout({
     normSlug.startsWith('/image') ||
     normSlug.startsWith('/tools') ||
     [
-      '/utility/excel-to-numbers',
       '/utility/numbers-to-excel',
-      '/utility/word-to-pages',
       '/utility/pages-to-word',
-      '/utility/markdown-editor',
-      '/utility/base64',
-      '/utility/json-formatter',
+      '/utility/metadata-remover',
     ].includes(normSlug);
 
-  const isCalculator =
-    normSlug.includes('calculator') ||
-    [
-      '/utility/cgpa-to-percentage',
-      '/utility/percentage-calculator',
-      '/utility/number-to-words',
-    ].includes(normSlug);
+  const isCalculator = normSlug.includes('calculator');
 
   const privacyCard =
     profile.mode === 'local' && !isFileTool && isCalculator
       ? {
           title: 'Local Browser Calculations',
           subtitle: 'Compute on your device',
-          desc: 'All calculations, interest schedules, and numeric formulas execute locally inside your browser without storing personal figures on FileZenith servers.',
-          badges: ['Local Compute', 'No Login', 'Instant Results'],
+          desc: 'Date calculations execute locally inside your browser without storing personal dates on FileZenith servers.',
+          badges: ['Local Compute', 'No Login'],
         }
       : {
           title: profile.cardTitle,
@@ -181,20 +165,20 @@ export function ToolLayout({
 
   const sidebarGuides = normSlug.startsWith('/pdf')
     ? [
-        { title: 'How to Compress PDF to 200KB', href: '/blog/how-to-compress-pdf-to-200kb-online' },
-        { title: 'How to Convert Scanned PDF to Word', href: '/blog/how-to-convert-scanned-pdf-to-editable-word' },
-        { title: 'How to Remove Password from PDF', href: '/blog/how-to-remove-password-from-pdf' },
+        { title: 'Aadhaar Print Size Guide (A4 & PVC)', href: '/blog/aadhaar-card-print-size-guide' },
+        { title: 'How to Mask First 8 Aadhaar Digits', href: '/blog/how-to-mask-aadhaar-card-online-offline-protect-privacy' },
+        { title: 'PAN Card Photo & Supporting PDF Specs', href: '/blog/pan-card-photo-and-signature-size-guidelines-2026' },
       ]
     : normSlug.startsWith('/image') || normSlug.startsWith('/tools')
     ? [
-        { title: 'How to Compress Image to 20KB', href: '/blog/how-to-compress-image-to-20kb' },
-        { title: 'How to Resize Signature Online', href: '/blog/how-to-resize-signature-online' },
+        { title: 'Passport Photo Maker Size Guide', href: '/blog/passport-size-photo-maker-guide' },
+        { title: 'SSC Photo & Signature Specifications', href: '/blog/ssc-gd-constable-photo-signature-resizer-guide-2026' },
         { title: 'RRB NTPC Photo & Sign Specs', href: '/blog/rrb-ntpc-photo-signature-guidelines-2026' },
       ]
     : [
-        { title: 'How to Calculate Loan EMI Accurately', href: '/blog/emi-calculator-guide' },
-        { title: 'Calculate Exact Age for Exams', href: '/blog/age-calculator-india' },
-        { title: 'Old vs New Tax Regime Guide (FY 2026-27)', href: '/blog/old-vs-new-tax-regime-calculator-guide' },
+        { title: 'Aadhaar Card Print Size Guide', href: '/blog/aadhaar-card-print-size-guide' },
+        { title: 'Mask Aadhaar for Offline KYC', href: '/blog/how-to-mask-aadhaar-card-online-offline-protect-privacy' },
+        { title: 'IBPS & SBI Photo & Sign Rules', href: '/blog/ibps-sbi-po-photo-signature-guidelines' },
       ];
 
   return (
@@ -346,29 +330,28 @@ export function ToolLayout({
                     </div>
                   </div>
 
-                  {/* 3. PWA App Install Card */}
+                  {/* 3. Data Handling & Architecture Card */}
                   <div className="bg-[#f5f4f1] text-[#242322] p-6 rounded-[14px] space-y-3 border border-[#e6e3dd] flex flex-col justify-between">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <div className="p-1.5 rounded-[8px] bg-white border border-[#e6e3dd] text-[#242322]">
-                            <Smartphone className="w-4 h-4" aria-hidden="true" />
+                            <ShieldCheck className="w-4 h-4" aria-hidden="true" />
                           </div>
                           <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#242322]">
-                            Install FileZenith App
+                            Security &amp; Local Policy
                           </h3>
                         </div>
                         <span className="text-[11px] bg-white text-[#242322] px-2.5 py-0.5 rounded-full font-medium border border-[#e6e3dd]">
-                          Web App
+                          Browser Policy
                         </span>
                       </div>
                       <p className="text-xs text-[#474542] leading-relaxed">
-                        Add FileZenith to your Home Screen for quick standalone access to local browser tools.
+                        Review browser-memory file scope, external CDN model weights, and telemetry rules.
                       </p>
                     </div>
-                    <Link prefetch={false} href="/download-app" className="fz-btn-primary !w-full">
-                      <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>App Install Guide</span>
+                    <Link prefetch={false} href="/data-processing" className="fz-btn-primary !w-full">
+                      <span>Read Data Processing</span>
                     </Link>
                   </div>
                 </div>
@@ -527,28 +510,32 @@ export function ToolLayout({
               </div>
             </div>
 
-            {/* 5. PWA App Card */}
+            {/* 5. Regional Hub Link Card */}
             <div className="bg-white text-[#242322] p-5 rounded-[14px] space-y-3 border border-[#e6e3dd]">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <div className="p-1.5 rounded-[8px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322]">
-                    <Smartphone className="w-3.5 h-3.5" aria-hidden="true" />
+                    <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                   </div>
                   <h2 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#242322]">
-                    Install FileZenith App
+                    Regional &amp; Security Docs
                   </h2>
                 </div>
                 <span className="text-[11px] bg-[#f5f4f1] text-[#242322] px-2 py-0.5 rounded-full font-medium border border-[#e6e3dd]">
-                  Web App
+                  hi / mr
                 </span>
               </div>
               <p className="text-xs text-[#474542] leading-relaxed">
-                Install FileZenith on your desktop or mobile Home Screen for quick access to local browser tools.
+                Exam sizing guides in Hindi and Marathi, plus our tool-by-tool client-side execution policy.
               </p>
-              <Link prefetch={false} href="/download-app" className="fz-btn-primary !w-full">
-                <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>App Install Guide</span>
-              </Link>
+              <div className="flex gap-2">
+                <Link prefetch={false} href="/hi" className="fz-btn-secondary !flex-1 !text-xs !py-2">
+                  <span>हिंदी टूल्स</span>
+                </Link>
+                <Link prefetch={false} href="/mr" className="fz-btn-secondary !flex-1 !text-xs !py-2">
+                  <span>मराठी टूल्स</span>
+                </Link>
+              </div>
             </div>
 
             {/* 6. Sticky Sidebar Ad Unit */}

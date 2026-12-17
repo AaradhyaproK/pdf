@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ShieldCheck, Zap, Cpu, Globe, Star, Lock, Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
+import { ShieldCheck, Zap, Cpu, Globe, Lock, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export function HomepageTrustSection() {
   const trustFeatures = [
@@ -10,34 +10,34 @@ export function HomepageTrustSection() {
       badgeColor: 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]',
       iconBg: 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]',
       accentBorder: 'border-[#e6e3dd]',
-      desc: 'Documents and images are processed directly inside your browser memory via WebAssembly. Files never touch remote servers.',
+      desc: 'Routine PDF and image jobs run in browser memory using JavaScript, Canvas, and WebAssembly instead of cloud upload queues.',
     },
     {
       icon: Zap,
-      title: 'Instant Browser Speed',
-      badge: 'Instant Processing',
+      title: 'Local Execution Speed',
+      badge: 'Zero Upload Wait',
       badgeColor: 'bg-[#fdf2f2] text-[#b8322c] border-[#f5d0ce]',
       iconBg: 'bg-[#fdf2f2] text-[#b8322c] border-[#f5d0ce]',
       accentBorder: 'border-[#e6e3dd]',
-      desc: 'No cloud server queueing or upload bottlenecks. Documents process directly on your device CPU without waiting in server queues.',
+      desc: 'Processing runs directly on your device hardware with zero file-transfer roundtrips—no waiting in remote conversion queues.',
     },
     {
       icon: Cpu,
-      title: 'Browser-Native Technology',
-      badge: 'WebAssembly Engine',
+      title: 'Browser-Native Stack',
+      badge: 'WASM & Canvas',
       badgeColor: 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]',
       iconBg: 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]',
       accentBorder: 'border-[#e6e3dd]',
-      desc: 'Engineered for complete document protection. Processing executes directly on your local hardware without external server bottlenecks.',
+      desc: 'Built on PDF-Lib, PDF.js, Tesseract WASM, and HTML5 Canvas so temporary buffers clear once the browser tab is closed.',
     },
     {
       icon: Globe,
-      title: 'Cross-Platform App',
-      badge: '100% Mobile Ready',
+      title: 'Cross-Platform Web Tools',
+      badge: 'Desktop & Mobile',
       badgeColor: 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]',
       iconBg: 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]',
       accentBorder: 'border-[#e6e3dd]',
-      desc: 'Works seamlessly on iPhone, Android, Mac, Windows, and Linux devices. No app store installation or subscription required.',
+      desc: 'Works in modern Chrome, Safari, Edge, and Firefox across Android, iPhone, Windows, macOS, and Linux without app installs.',
     },
   ];
 
@@ -45,12 +45,12 @@ export function HomepageTrustSection() {
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-8 sm:space-y-10">
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
-        <span className="fz-eyebrow block">Client-Side Security Architecture</span>
+        <span className="fz-eyebrow block">Client-Side Architecture</span>
         <h2 className="fz-display text-3xl sm:text-5xl text-[#242322] leading-[1.1]">
-          Why You Can Trust FileZenith
+          Built for Private Browser Processing
         </h2>
         <p className="text-sm sm:text-base text-[#474542] leading-relaxed">
-          Traditional cloud PDF tools upload your sensitive documents to remote servers. FileZenith processes your files directly on your local device.
+          Standard online converters upload sensitive identity documents to remote servers. FileZenith executes core tools on your own device where supported.
         </p>
         <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
           <Link
@@ -94,7 +94,7 @@ export function HomepageTrustSection() {
 
               <div className="pt-3 border-t border-[#e6e3dd] flex items-center text-xs font-medium text-[#474542] gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" aria-hidden="true" />
-                <span>100% Free &amp; Unlimited</span>
+                <span>Free &bull; No Watermark</span>
               </div>
             </div>
           );
@@ -104,9 +104,9 @@ export function HomepageTrustSection() {
       {/* Crisp Hairline Trust Metrics Bar */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
         <div className="fz-tmet">
-          <span className="fz-display text-2xl sm:text-3xl text-[#242322] block">100+ Tools</span>
+          <span className="fz-display text-2xl sm:text-3xl text-[#242322] block">45 Tools</span>
           <span className="text-xs text-[#474542] font-medium flex items-center justify-center gap-1 mt-1">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" aria-hidden="true" /> PDF, Image &amp; Utility
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" aria-hidden="true" /> PDF, Image &amp; Exam
           </span>
         </div>
 
@@ -118,13 +118,13 @@ export function HomepageTrustSection() {
         </div>
 
         <div className="fz-tmet">
-          <span className="fz-display text-2xl sm:text-3xl text-[#242322] block">100% Free</span>
-          <span className="text-xs text-[#474542] font-medium mt-1 block">No Fees or Watermarks</span>
+          <span className="fz-display text-2xl sm:text-3xl text-[#242322] block">No Login</span>
+          <span className="text-xs text-[#474542] font-medium mt-1 block">No Sign-Up or Watermarks</span>
         </div>
 
         <div className="fz-tmet">
-          <span className="fz-display text-2xl sm:text-3xl text-[#242322] block">Offline Ready</span>
-          <span className="text-xs text-[#474542] font-medium mt-1 block">Mobile PWA Support</span>
+          <span className="fz-display text-2xl sm:text-3xl text-[#242322] block">3 Languages</span>
+          <span className="text-xs text-[#474542] font-medium mt-1 block">English, Hindi &amp; Marathi</span>
         </div>
       </div>
     </section>

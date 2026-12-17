@@ -67,7 +67,6 @@ export const metadata: Metadata = {
     languages: {
       'en-IN': 'https://www.filezenith.com/tools/pan-card-photo-resizer',
       'hi-IN': 'https://www.filezenith.com/hi/pan-card-photo-resizer',
-      'mr-IN': 'https://www.filezenith.com/mr/pan-card-photo-resizer',
       'x-default': 'https://www.filezenith.com/tools/pan-card-photo-resizer',
     },
   },
@@ -113,9 +112,9 @@ const OFFICIAL_FAQS = [
       'Most online photo resizers and smartphone photo editors export images at standard 72 DPI or 96 DPI screen resolution, leaving out the JFIF density markers. Verification checks on NSDL and UTIITSL often inspect the binary JPEG header (APP0 JFIF segment) and reject uploads where XDensity and YDensity are missing or below 300 DPI. FileZenith writes 300 DPI binary JFIF density markers directly into generated JPEG files to match those technical specifications (always review lighting, framing, and the latest portal guidelines before final submission).'
   },
   {
-    question: 'How does the "Magic B&W" signature cleanup work?',
+    question: 'How does the "B&W Cleanup" signature mode work?',
     answer:
-      'When you take a phone photo of a paper signature, ambient room lighting casts grey shadows and creates yellow/beige paper gradients that cause automatic portal rejection. Our Magic B&W tool computes luminance (L = 0.299R + 0.587G + 0.114B) on each pixel, turning paper background into pure #FFFFFF white and ink into crisp solid black, making your signature look professionally scanned on a flatbed scanner.'
+      'Phone photos of a signature on white paper often record room shadows or warm light tints as uneven grey pixels. Switching on B&W Cleanup computes per-pixel luminance (L = 0.299R + 0.587G + 0.114B), pushing background paper pixels cleanly to #FFFFFF white while keeping ballpoint ink solid dark before JPEG compression runs.'
   },
   {
     question: 'What is the file size limit for PAN supporting documents (Aadhaar, Voter ID, Form 49A)?',
@@ -125,12 +124,12 @@ const OFFICIAL_FAQS = [
   {
     question: 'Are my uploaded photo, signature, or Aadhaar documents saved on your servers?',
     answer:
-      'Never. FileZenith operates on a 100% client-side zero-knowledge architecture. All image cropping, rotation, 300 DPI header injection, B&W thresholding, and PDF compression happen entirely inside your web browser using HTML5 Canvas and WebAssembly. Your biometric photos, signatures, and personal documents never leave your device and are never sent to any server or cloud storage.'
+      'Files stay on your device. Image cropping, 90-degree rotation, 300 DPI JFIF header formatting, B&W thresholding, and supporting PDF compression execute locally inside your browser using HTML5 Canvas and WebAssembly.'
   },
   {
     question: 'Can I resize both photo and signature at the same time?',
     answer:
-      'Yes! Use the "Dual Package (Both)" tab to upload both your photo and signature side-by-side. You can position, zoom, and enhance both images simultaneously, and click "Download Complete PAN Package" to get both perfectly calibrated files ready for immediate upload to the PAN portal.'
+      'Use the "Dual Package (Both)" tab to upload both your photo and signature side by side. Adjust framing and contrast across both canvases, then download both files ready for upload.'
   },
   {
     question: 'What are the rules for Minor PAN Card (under 18 years) photo and signature?',
@@ -179,7 +178,7 @@ export default function PanCardPhotoResizerPage() {
       'Exact 213x213 pixels 300 DPI photo resizing for NSDL & UTIITSL',
       'Exact 444x205 pixels 300 DPI signature cropping',
       'Binary JFIF 300 DPI injection ensuring zero portal rejections',
-      'Magic B&W threshold signature cleanup for pure white background',
+      'B&W threshold signature cleanup for pure white background',
       'Strict under 50KB JPEG binary search compression',
       'Supporting documents PDF compressor under 300KB',
       'Dual package 1-click simultaneous photo & signature download',
@@ -248,7 +247,7 @@ export default function PanCardPhotoResizerPage() {
         '@type': 'HowToStep',
         position: 3,
         name: 'Enhance & Clean Background',
-        text: 'For signatures, enable Magic B&W cleanup to eliminate grey shadow gradients and produce pure white paper with crisp black ink.',
+        text: 'For signatures, enable B&W cleanup to reduce grey shadow gradients and produce a white paper backdrop with dark ink.',
       },
       {
         '@type': 'HowToStep',
@@ -299,8 +298,8 @@ export default function PanCardPhotoResizerPage() {
         <div className="space-y-4 text-center sm:text-left">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] text-xs font-semibold bg-white text-[#242322] border border-[#e6e3dd]">
-              <Sparkles className="w-3.5 h-3.5 text-[#c93b35]" />
-              NSDL (Protean) &amp; UTIITSL Approved
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#c93b35]" />
+              NSDL (Protean) &amp; UTIITSL Format
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] text-xs font-semibold bg-white text-[#242322] border border-[#e6e3dd]">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" />
@@ -322,7 +321,7 @@ export default function PanCardPhotoResizerPage() {
           </h1>
 
           <p className="text-sm sm:text-base text-[#474542] max-w-3xl leading-relaxed">
-            Format your photograph to <strong className="text-[#242322]">exact 213 × 213 pixels</strong> (2.5 × 2.5 cm) and signature to <strong className="text-[#242322]">exact 444 × 205 pixels</strong> (4.5 × 2.0 cm) at <strong className="text-[#242322]">300 DPI</strong> strictly under <strong className="text-[#242322]">50 KB</strong>. Built specifically for NSDL e-Gov (Protean Form 49A/49AA) and UTIITSL portals with auto 300 DPI binary injection, magic white signature cleanup, and 300KB supporting document compression.
+            Format your photograph to <strong className="text-[#242322]">213 × 213 pixels</strong> (2.5 × 2.5 cm) and signature to <strong className="text-[#242322]">444 × 205 pixels</strong> (4.5 × 2.0 cm) at <strong className="text-[#242322]">300 DPI</strong> under <strong className="text-[#242322]">50 KB</strong>. Pre-set for NSDL e-Gov (Protean Form 49A/49AA) and UTIITSL portals with JFIF 300 DPI density markers, B&amp;W signature shadow cleanup, and 300KB PDF supporting-document compression.
           </p>
         </div>
 
@@ -530,13 +529,13 @@ export default function PanCardPhotoResizerPage() {
         <section className="bg-[#f5f4f1] border border-[#e6e3dd] rounded-[14px] p-6 sm:p-9 space-y-6">
           <div className="space-y-2">
             <span className="fz-eyebrow block">
-              Technical Deep-Dive
+              DPI &amp; Shadow Notes
             </span>
             <h2 className="fz-display text-xl sm:text-2xl text-[#242322]">
-              Why 90% of Online Tools Fail the NSDL / UTIITSL DPI Check
+              Why Generic Resizers Trigger NSDL / UTIITSL DPI Errors
             </h2>
             <p className="text-sm text-[#474542] leading-relaxed max-w-3xl">
-              Most generic photo compressors and phone editors export images using default screen resolutions (<strong className="text-[#242322]">72 or 96 DPI</strong>) without JFIF density markers. Here is how FileZenith ensures compatibility:
+              Screen-oriented photo compressors export at <strong className="text-[#242322]">72 or 96 DPI</strong> or strip JFIF metadata headers completely. Here is how FileZenith formats PAN files in browser memory:
             </p>
           </div>
 
@@ -545,9 +544,9 @@ export default function PanCardPhotoResizerPage() {
               <div className="w-10 h-10 rounded-[8px] bg-[#242322] flex items-center justify-center text-white font-semibold">
                 01
               </div>
-              <h3 className="font-semibold text-[#242322] text-base">Binary 300 DPI Injection</h3>
+              <h3 className="font-semibold text-[#242322] text-base">Binary 300 DPI JFIF Marker</h3>
               <p className="text-xs text-[#474542] leading-relaxed">
-                When you click Download, our engine parses the raw JPEG byte stream and injects the JFIF APP0 marker with <code className="text-[#242322] bg-[#f5f4f1] px-1 py-0.5 rounded">units = 1</code> (dots per inch) and <code className="text-[#242322] bg-[#f5f4f1] px-1 py-0.5 rounded">XDensity = 300, YDensity = 300</code>. Portal validation scripts read the header and immediately pass the file.
+                On export, FileZenith writes an APP0 JFIF segment setting <code className="text-[#242322] bg-[#f5f4f1] px-1 py-0.5 rounded">units = 1</code> (DPI) and <code className="text-[#242322] bg-[#f5f4f1] px-1 py-0.5 rounded">XDensity = 300, YDensity = 300</code> so dimension/DPI validators see 300 DPI alongside 213×213 px.
               </p>
             </div>
 
@@ -555,9 +554,9 @@ export default function PanCardPhotoResizerPage() {
               <div className="w-10 h-10 rounded-[8px] bg-[#242322] flex items-center justify-center text-white font-semibold">
                 02
               </div>
-              <h3 className="font-semibold text-[#242322] text-base">Magic B&amp;W Shadow Stripper</h3>
+              <h3 className="font-semibold text-[#242322] text-base">B&amp;W Luminance Cleanup</h3>
               <p className="text-xs text-[#474542] leading-relaxed">
-                Mobile phone snapshots of paper signatures inevitably have room lighting shadows and yellow paper tint. Our luminance formula calculates pixel thresholding, replacing ambient grey gradients with pure <code className="text-[#242322] bg-[#f5f4f1] px-1 py-0.5 rounded">#FFFFFF</code> white and ink with crisp black.
+                Phone camera photos of paper signatures catch overhead bulb yellowing and corner shading. Per-pixel thresholding lifts bright paper grain cleanly to <code className="text-[#242322] bg-[#f5f4f1] px-1 py-0.5 rounded">#FFFFFF</code> while preserving dark pen strokes.
               </p>
             </div>
 
@@ -860,7 +859,7 @@ export default function PanCardPhotoResizerPage() {
                 </h3>
               </div>
               <p className="text-xs text-[#474542] leading-relaxed">
-                Explore all 20+ specialized printing, resizing, and encryption tools for cyber cafes.
+                Aadhaar printouts, marksheet compression, and 10–20KB signature resizing for counter work.
               </p>
             </Link>
           </div>

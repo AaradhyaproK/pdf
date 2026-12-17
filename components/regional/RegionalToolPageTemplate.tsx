@@ -58,11 +58,25 @@ const UI_COPY = {
 } as const;
 
 function getExamPresetProps(page: RegionalPageConfig) {
+  if (page.widget === 'mpsc-photo') {
+    return {
+      defaultTargetKB: 42,
+      minKB: 20,
+      maxKB: 50,
+      fixedWidth: 413,
+      fixedHeight: 531,
+      aspectRatio: 3.5 / 4.5,
+      isSignature: false,
+      allowNameDate: false,
+      isJoinerMode: false,
+      portalName: 'MPSC & Maharashtra Police Bharti',
+      slug: 'mpsc-police-bharti-photo-resizer',
+    };
+  }
+
   const key =
     page.widget === 'ssc-photo'
       ? 'ssc-photo-resizer'
-      : page.widget === 'mpsc-photo'
-      ? 'mpsc-photo-resizer'
       : page.widget === 'rrb-photo'
       ? 'rrb-railway-photo-resizer'
       : page.widget === 'signature-10-20kb'

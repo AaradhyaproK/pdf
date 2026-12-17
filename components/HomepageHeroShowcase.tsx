@@ -50,8 +50,8 @@ const SHOWCASE_TABS: ShowcaseTab[] = [
     presets: [
       { label: 'Compress PDF to 100KB', spec: '< 100 KB', href: '/pdf/compress-to-100kb', status: 'Local RAM' },
       { label: 'Compress PDF to 200KB', spec: '< 200 KB', href: '/pdf/compress-to-200kb', status: 'Local RAM' },
-      { label: 'Compress PDF to 300KB', spec: '< 300 KB', href: '/pdf/compress-to-300kb', status: 'Local RAM' },
-      { label: 'Compress PDF to 500KB', spec: '< 500 KB', href: '/pdf/compress-to-500kb', status: 'Local RAM' },
+      { label: 'Custom PDF Compressor (300KB/500KB)', spec: 'Custom KB', href: '/pdf/compress', status: 'Local RAM' },
+      { label: 'Combine Marksheets PDF', spec: '< 500 KB A4', href: '/pdf/combine-marksheets', status: 'Local RAM' },
     ],
   },
   {
@@ -83,8 +83,8 @@ const SHOWCASE_TABS: ShowcaseTab[] = [
       'Keep sensitive bank statements, e-Aadhaar copies, and tax returns off remote servers. Decrypt user-owned files, mask the first 8 Aadhaar digits, or merge pages right in your tab.',
     ctaLabel: 'Unlock User PDF',
     ctaHref: '/pdf/remove-password',
-    secondaryLabel: 'Private File Hub',
-    secondaryHref: '/private-file-tools',
+    secondaryLabel: 'Data Processing Policy',
+    secondaryHref: '/data-processing',
     frameBg: 'bg-[#1d4ed8]',
     iconBgClass: 'text-[#2563eb]',
     presets: [
@@ -117,10 +117,10 @@ const SHOWCASE_TABS: ShowcaseTab[] = [
   {
     id: 'regional',
     eyebrow: 'REGIONAL & CSC SUPPORT',
-    title: 'Hindi, Marathi & Calculators',
-    shortDesc: 'Native हिंदी & मराठी tool hubs plus 7/12 PDF and CSC cyber cafe presets.',
+    title: 'Hindi, Marathi & Utilities',
+    shortDesc: 'Native Hindi & Marathi exam hubs plus HRA rent receipts and iWork converters.',
     longDesc:
-      'Built for applicants and CSC operators across India. Access native guides and compression workflows in Hindi and Marathi alongside GST, SIP, EMI, and salary calculators.',
+      'Built for applicants and CSC operators across India. Use native guides and photo resizers in Hindi and Marathi alongside Aadhaar masking, HRA rent receipts, and Apple iWork converters.',
     ctaLabel: 'हिंदी टूल्स (Hindi Hub)',
     ctaHref: '/hi',
     secondaryLabel: 'मराठी हब (Marathi)',
@@ -130,8 +130,8 @@ const SHOWCASE_TABS: ShowcaseTab[] = [
     presets: [
       { label: 'हिंदी सरकारी टूल्स हब', spec: 'PDF • SSC • PAN', href: '/hi', status: 'Hindi UI' },
       { label: 'मराठी ७/१२ व MPSC हब', spec: 'MPSC • ७/१२ PDF', href: '/mr', status: 'Marathi UI' },
-      { label: 'CSC Cyber Cafe Suite', spec: 'Batch workflows', href: '/csc-cyber-cafe-tools', status: 'Ready' },
-      { label: 'Income Tax & EMI Tools', spec: 'India FY presets', href: '/calculators', status: 'Instant' },
+      { label: 'CSC Cyber Cafe Suite', spec: 'Aadhaar • PAN', href: '/csc-cyber-cafe-tools', status: 'Ready' },
+      { label: 'Invoices & HRA Rent Receipts', spec: 'PDF Export', href: '/utility/invoice-generator', status: 'Local RAM' },
     ],
   },
 ];

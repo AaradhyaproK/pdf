@@ -18,7 +18,6 @@ import {
   Clock,
   Calendar,
   Tag,
-  Sparkles,
   ArrowRight,
   ShieldCheck,
   ChevronRight,
@@ -393,14 +392,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </div>
             )}
 
-            {/* Intro Summary, Author Byline & Tags (Moved Below Hero) */}
+            {/* Author Bio & Specs Note */}
             <div className="bg-white p-5 sm:p-8 rounded-[14px] border border-[#e6e3dd] space-y-5">
               <p className="text-base sm:text-lg text-[#4b5563] leading-relaxed font-medium">
                 {post.description}
               </p>
 
-              {/* Author Byline & Verification Bio */}
               <AuthorBio post={post} />
+
+              <p className="text-xs text-[#5c5955] leading-relaxed">
+                File requirements can change between exam cycles. Always confirm the latest dimensions and kilobyte bounds inside your active notification PDF. Linked FileZenith tools process images and PDFs locally in browser memory.
+              </p>
 
               {post.tags.length > 0 && (
                 <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[#e6e3dd]">
@@ -417,23 +419,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               )}
             </div>
 
-            {/* Author Attribution & Research Context */}
-            <div className="p-4 sm:p-5 rounded-[14px] bg-[#f5f4f1] border border-[#e6e3dd] space-y-2.5">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-[8px] bg-white text-[#242322] border border-[#e6e3dd] flex items-center justify-center shrink-0">
-                  <CheckCircle2 className="w-4 h-4 text-[#15803d]" aria-hidden="true" />
-                </div>
-                <div>
-                  <p className="text-xs sm:text-sm font-semibold text-[#242322]">Written by Aaradhya Pathak</p>
-                  <p className="text-[11px] text-[#4b5563] font-medium">Founder, Snab Innovations · Researched against official portal guidelines</p>
-                </div>
-              </div>
-              <p className="text-xs text-[#4b5563] leading-relaxed font-medium">
-                Dimensions, file size rules, and accepted formats are verified against official portal notices. Tools on FileZenith process files directly inside your browser memory for complete privacy.
-              </p>
-            </div>
-
-            {/* Deferred Below-Hero Leaderboard Ad Slot (Fixed Reserved Height When Active) */}
+            {/* Deferred Below-Hero Leaderboard Ad Slot */}
             <div
               style={{
                 minHeight: ADSENSE_SLOT_IDS['header-leaderboard']
@@ -444,17 +430,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <AdSlot slotType="header-leaderboard" />
             </div>
 
-            {/* Contextual Interactive Tool Callout CTA Card */}
+            {/* Contextual Tool Callout Card */}
             {post.tool && (
               <div className="p-6 sm:p-8 rounded-[14px] bg-[#f5f4f1] border border-[#e6e3dd] flex flex-col sm:flex-row items-center justify-between gap-5">
                 <div className="space-y-2 text-center sm:text-left">
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-white border border-[#e6e3dd] text-[#242322] text-xs font-semibold">
-                    <Sparkles className="w-3.5 h-3.5 text-[#242322]" aria-hidden="true" />
-                    <span>Instant Online Engine</span>
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#15803d]" aria-hidden="true" />
+                    <span>Browser-Local Tool</span>
                   </div>
-                  <h2 className="fz-display text-xl sm:text-2xl text-[#242322]">Use Tool Directly in Browser</h2>
+                  <h2 className="fz-display text-xl sm:text-2xl text-[#242322]">Format Files Directly in Your Browser</h2>
                   <p className="text-xs sm:text-sm text-[#4b5563]">
-                    Your files never leave your browser. 100% free, zero login required.
+                    Pre-configured dimensions and byte targets with no account required.
                   </p>
                 </div>
 
@@ -462,7 +448,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   href={post.tool}
                   className="fz-btn-primary px-6 py-3 text-xs sm:text-sm shrink-0 group"
                 >
-                  <span>Launch Tool Now</span>
+                  <span>Open Matching Tool</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                 </Link>
               </div>

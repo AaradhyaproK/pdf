@@ -61,15 +61,15 @@ export function HomepageCSCBanner() {
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
           <div className="space-y-2.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="fz-eyebrow">CSC VLE &amp; Cyber Cafe Suite</span>
+              <span className="fz-eyebrow">CSC VLE &amp; Cyber Cafe Workflows</span>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[6px] text-[11px] font-medium bg-white text-[#242322] border border-[#e6e3dd]">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#047857]" aria-hidden="true" />
-                100% Private In-Browser
+                Browser-Local Processing
               </span>
             </div>
 
             <h2 className="fz-display text-2xl sm:text-4xl text-[#242322] leading-[1.15]">
-              Fast Daily Toolkit for CSC Centers, Jan Seva Kendras &amp; Cyber Cafes
+              Counter Tools for CSC Centers, Jan Seva Kendras &amp; Cyber Cafes
             </h2>
 
             <p className="text-sm sm:text-base text-[#474542] leading-relaxed">
@@ -86,7 +86,7 @@ export function HomepageCSCBanner() {
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <span className="text-xs text-[#5c5955] font-medium text-right">
-              12+ Pre-Calibrated Sarkari Presets
+              Exam &amp; ID Sizing Presets
             </span>
           </div>
         </div>
@@ -117,15 +117,15 @@ export function HomepageCSCBanner() {
         <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#e6e3dd] text-xs font-medium text-[#474542]">
           <span className="flex items-center gap-1.5">
             <CheckCircle2 className="w-4 h-4 text-[#047857] shrink-0" aria-hidden="true" />
-            <span>Zero Customer Data Stored or Uploaded</span>
+            <span>Zero Customer File Uploads</span>
           </span>
           <span className="flex items-center gap-1.5">
             <CheckCircle2 className="w-4 h-4 text-[#047857] shrink-0" aria-hidden="true" />
-            <span>Instant Local Canvas (No Photoshop Action Needed)</span>
+            <span>Browser Canvas Cropping (No Desktop Software Required)</span>
           </span>
           <span className="flex items-center gap-1.5">
             <CheckCircle2 className="w-4 h-4 text-[#047857] shrink-0" aria-hidden="true" />
-            <span>100% Free for Shop Owners &amp; Students</span>
+            <span>Free for Shop Owners &amp; Students</span>
           </span>
         </div>
       </div>

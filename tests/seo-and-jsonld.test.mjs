@@ -68,10 +68,9 @@ test('lib/tool-processing-modes accurately classifies local, CDN-assisted, and s
   assert.equal(getToolProcessingProfile('/pdf/merge').mode, 'local');
   assert.equal(getToolProcessingProfile('/pdf/ocr').mode, 'local-with-cdn-assets');
   assert.equal(getToolProcessingProfile('/image/remove-background').mode, 'local-with-cdn-assets');
-  assert.equal(getToolProcessingProfile('/utility/text-to-speech').mode, 'local');
+  assert.equal(getToolProcessingProfile('/image/compress-to-50kb').mode, 'local');
+  assert.equal(getToolProcessingProfile('/utility/invoice-generator').mode, 'local');
   assert.equal(getToolProcessingProfile('/tools/html-to-pdf').mode, 'server-assisted');
-  assert.equal(getToolProcessingProfile('/social/youtube-thumbnail-downloader').mode, 'server-assisted');
-  assert.equal(getToolProcessingProfile('/social/youtube-tag-extractor').mode, 'server-assisted');
 });
 
 test('registries contain zero redirected orphan slugs, valid portals, and no self-links', () => {
@@ -109,7 +108,7 @@ test('PWA manifest and sitemap cover canonical hubs and trust routes without bro
   }
 
   const sitemapPaths = extractSitemapPaths(ROOT);
-  for (const required of ['/data-processing', '/private-file-tools', '/sitemap', '/govt-job-tools', '/privacy', '/security', '/hi', '/mr', '/mr/satbara-utara-pdf', '/hi/pdf-compress-200kb']) {
+  for (const required of ['/data-processing', '/pdf-tools', '/image-tools', '/utility-tools', '/sitemap', '/govt-job-tools', '/csc-cyber-cafe-tools', '/privacy', '/security', '/hi', '/mr', '/mr/satbara-utara-pdf', '/hi/pdf-compress-200kb']) {
     assert.ok(sitemapPaths.has(required), `Sitemap is missing required route ${required}`);
   }
   for (const p of sitemapPaths) {
@@ -119,6 +118,9 @@ test('PWA manifest and sitemap cover canonical hubs and trust routes without bro
 
 test('built static site passes full SEO, JSON-LD, canonical, internal-link, and compliance validator', () => {
   const { errors, stats } = validateBuiltSite({ root: ROOT });
-  assert.ok(stats && stats.indexableRoutes >= 165, `Expected >=165 indexable HTML routes, got ${stats?.indexableRoutes}`);
+  assert.ok(
+    stats && stats.indexableRoutes >= 70 && stats.indexableRoutes <= 85,
+    `Expected 70..85 focused indexable HTML routes, got ${stats?.indexableRoutes}`
+  );
   assert.deepEqual(errors, []);
 });

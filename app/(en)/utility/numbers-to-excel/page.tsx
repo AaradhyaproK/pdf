@@ -97,15 +97,15 @@ export default function NumbersToExcelPage() {
       subtitle="Convert Apple Numbers (.numbers) spreadsheets to Microsoft Excel (.xlsx) format directly in your browser. 100% free with zero server uploads."
     >
       <div className="space-y-8">
-        {/* 1-Click Interactive Direction Switcher */}
+        {/* Mode & Sister Tool Banner */}
         <div className="bg-[#f5f4f1] p-1.5 rounded-[12px] flex items-center justify-center max-w-xl mx-auto border border-[#e6e3dd] shadow-2xs">
           <Link
-            href="/utility/excel-to-numbers"
+            href="/pdf/pdf-to-excel"
             className="flex-1 py-2.5 px-3 sm:px-4 rounded-xl text-[#474542] hover:text-[#242322] font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 sm:gap-2 group"
           >
-            <ArrowLeftRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-emerald-600 transition-transform group-hover:rotate-180" />
-            <span className="hidden xs:inline">Excel → Numbers</span>
-            <span className="xs:hidden">Reverse</span>
+            <ArrowLeftRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-emerald-600 transition-transform" />
+            <span className="hidden xs:inline">Also: PDF → Excel</span>
+            <span className="xs:hidden">PDF → XLSX</span>
           </Link>
 
           <div className="flex-1 py-2.5 px-3 sm:px-4 rounded-xl bg-white text-[#b8322c] font-extrabold text-xs sm:text-sm shadow-xs flex items-center justify-center gap-1.5 sm:gap-2">
@@ -191,8 +191,8 @@ export default function NumbersToExcelPage() {
               <Lock className="w-4 h-4" />
             </div>
             <div>
-              <h4 className="text-xs font-black text-[#242322]">Free Forever</h4>
-              <p className="text-[10px] text-[#5c5955] font-medium">No registration required</p>
+              <h4 className="text-xs font-black text-[#242322]">No Login Needed</h4>
+              <p className="text-[10px] text-[#5c5955] font-medium">Direct local export</p>
             </div>
           </div>
         </div>

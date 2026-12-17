@@ -107,7 +107,7 @@ const HTML_TO_PDF_FAQS = [
   {
     question: 'Are my private invoices, company reports, or URL contents saved on any server?',
     answer:
-      'Never. FileZenith operates entirely on 100% client-side zero-knowledge architecture. All code parsing, live rendering, style computation, and PDF compilation take place locally inside your device’s web browser memory. Your documents and sensitive data are never stored, logged, or shared across external databases.'
+      'Raw HTML code pasted into the editor and uploaded .html files render strictly inside your local browser iframe and compile into PDF in device memory. When using "Fetch from URL", the public page URL is requested through FileZenith\'s fetch proxy to avoid CORS blocks; fetched content is not saved permanently.'
   },
   {
     question: 'How do I ensure background colors, table headers, and CSS gradients print in the PDF?',
@@ -159,7 +159,7 @@ export default function HtmlToPdfPage() {
       'Preserve CSS Background Graphics and Gradients',
       'Pre-built Starter Templates for Invoices, Reports, and Resumes',
       'Vector Print Output with Selectable Text & Hyperlinks',
-      'Zero Watermarks & Unlimited Document Conversions'
+      'Free & Without Watermarks'
     ],
     browserRequirements: 'Requires JavaScript. Requires HTML5 Canvas & Iframe support.',
   };
@@ -270,7 +270,7 @@ export default function HtmlToPdfPage() {
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] text-xs font-semibold bg-white text-[#242322] border border-[#e6e3dd]">
               <Sparkles className="w-3.5 h-3.5 text-[#c93b35]" />
-              100% Free &bull; No Watermark
+              No Watermarks &bull; Local HTML Render
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] text-xs font-semibold bg-white text-[#242322] border border-[#e6e3dd]">
               <Globe className="w-3.5 h-3.5 text-[#15803d]" />
@@ -282,7 +282,7 @@ export default function HtmlToPdfPage() {
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] text-xs font-semibold bg-white text-[#242322] border border-[#e6e3dd]">
               <Lock className="w-3.5 h-3.5 text-[#15803d]" />
-              100% In-Browser Private
+              Local HTML Code Engine
             </span>
           </div>
 
@@ -309,7 +309,7 @@ export default function HtmlToPdfPage() {
           <AdSlot slotType="post-download" />
         </div>
 
-        {/* Competitor Comparison Matrix (Why FileZenith is #1) */}
+        {/* Competitor Comparison Matrix */}
         <section className="bg-white rounded-[14px] border border-[#e6e3dd] p-6 sm:p-8 space-y-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
@@ -317,11 +317,11 @@ export default function HtmlToPdfPage() {
                 <Award className="w-5 h-5" />
               </span>
               <h2 className="fz-display text-xl sm:text-2xl text-[#242322]">
-                Why FileZenith Beats Other HTML &amp; URL to PDF Converters
+                Browser HTML Rendering vs Server PDF Queues
               </h2>
             </div>
             <p className="text-sm text-[#474542]">
-              Most online converters upload your confidential financial invoices, customer details, or proprietary code to third-party cloud servers. Here is how FileZenith delivers a superior, private experience:
+              Sending invoices or internal HTML templates to remote conversion servers creates third-party document exposure. Comparing local browser previewing against server-side converters:
             </p>
           </div>
 
@@ -339,7 +339,7 @@ export default function HtmlToPdfPage() {
                   <td className="py-3.5 px-4 font-medium text-[#242322]">Fetch Webpage from URL</td>
                   <td className="py-3.5 px-4 font-semibold text-[#15803d] bg-[#faf9f7]">
                     <Check className="w-4 h-4 inline-block mr-1 text-[#15803d]" />
-                    Instant 1-Click with Live Preview
+                    Preview with Base URL Resolution
                   </td>
                   <td className="py-3.5 px-4 text-[#5c5955]">
                     Often blocked by paywalls or captcha
@@ -349,7 +349,7 @@ export default function HtmlToPdfPage() {
                   <td className="py-3.5 px-4 font-medium text-[#242322]">Confidentiality &amp; Privacy</td>
                   <td className="py-3.5 px-4 font-semibold text-[#15803d] bg-[#faf9f7]">
                     <Check className="w-4 h-4 inline-block mr-1 text-[#15803d]" />
-                    100% In-Browser (Zero server storage)
+                    No Document Storage (URL Fetch Proxy Noted)
                   </td>
                   <td className="py-3.5 px-4 text-[#5c5955]">
                     <XIcon className="w-4 h-4 inline-block mr-1 text-[#b8322c]" />
@@ -360,7 +360,7 @@ export default function HtmlToPdfPage() {
                   <td className="py-3.5 px-4 font-medium text-[#242322]">Live Real-Time Preview</td>
                   <td className="py-3.5 px-4 font-semibold text-[#15803d] bg-[#faf9f7]">
                     <Check className="w-4 h-4 inline-block mr-1 text-[#15803d]" />
-                    Instant split-screen paper sheet mockup
+                    Side-by-Side Live Sheet Preview
                   </td>
                   <td className="py-3.5 px-4 text-[#5c5955]">
                     <XIcon className="w-4 h-4 inline-block mr-1 text-[#b8322c]" />
@@ -402,7 +402,7 @@ export default function HtmlToPdfPage() {
                   <td className="py-3.5 px-4 font-medium text-[#242322]">File Limits &amp; Watermarks</td>
                   <td className="py-3.5 px-4 font-semibold text-[#15803d] bg-[#faf9f7]">
                     <Check className="w-4 h-4 inline-block mr-1 text-[#15803d]" />
-                    Zero Watermarks &amp; 100% Free Forever
+                    No Watermarks or Mandatory Account
                   </td>
                   <td className="py-3.5 px-4 text-[#5c5955]">
                     Paid paywalls, daily conversion caps
@@ -578,9 +578,9 @@ tfoot {
               <div className="w-8 h-8 rounded-[8px] bg-[#242322] text-white font-semibold flex items-center justify-center text-sm">
                 3
               </div>
-              <h3 className="font-semibold text-[#242322] text-base">Export Instant or Vector PDF</h3>
+              <h3 className="font-semibold text-[#242322] text-base">Export Direct or Vector PDF</h3>
               <p className="text-xs sm:text-sm text-[#474542] leading-relaxed">
-                Click <strong>Download PDF</strong> for an instant direct file download, or click <strong>Vector Print</strong> for 100% crisp vector fonts, selectable text, and clickable links.
+                Click <strong>Download PDF</strong> for a direct file save, or choose <strong>Vector Print</strong> for crisp selectable text and clickable hyperlinks.
               </p>
             </div>
           </div>
@@ -618,71 +618,17 @@ tfoot {
           </div>
         </section>
 
-        {/* High-Traffic Search Keywords & Supported Queries Matrix (Goldmine SEO) */}
-        <section className="bg-white rounded-[14px] border border-[#e6e3dd] p-6 sm:p-8 space-y-4">
-          <div className="flex items-center gap-2 border-b border-[#e6e3dd] pb-3">
-            <Sparkles className="w-5 h-5 text-[#c93b35]" />
-            <h2 className="fz-display text-base sm:text-lg text-[#242322]">
-              High Search Intent Queries &bull; HTML &amp; Webpage PDF Conversion
-            </h2>
-          </div>
-
-          <p className="text-xs sm:text-sm text-[#474542] leading-relaxed font-medium">
-            FileZenith’s in-browser conversion engine is calibrated for high-performance developer workflows, invoice printing, and public web article archiving:
-          </p>
-
-          <div className="flex flex-wrap gap-1.5 pt-1">
-            {[
-              'url to pdf converter',
-              'convert url to pdf online free',
-              'webpage to pdf converter',
-              'website to pdf converter free',
-              'save webpage as pdf a4',
-              'convert link to pdf',
-              'web link to pdf converter',
-              'html to pdf converter',
-              'convert html to pdf online free',
-              'html code to pdf',
-              'save html as pdf without watermark',
-              'raw html to pdf with css',
-              'convert html file to pdf',
-              'url to pdf a4 size',
-              'fetch url to pdf online',
-              'website link to pdf converter no watermark',
-              'invoice html to pdf free',
-              'convert htm to pdf free online',
-              'html to pdf with background graphics',
-              'export html table to pdf',
-              'html to pdf multi page breaks',
-              'convert article url to pdf',
-              'free html to pdf without signup',
-              'html to pdf vector text',
-              'developer html to pdf tool',
-              'html resume to pdf converter',
-              'html receipt to pdf free',
-              'best url to pdf converter online 2026'
-            ].map((kw, i) => (
-              <span
-                key={i}
-                className="px-2.5 py-1 rounded-full bg-[#f5f4f1] border border-[#e6e3dd] text-[10px] font-medium text-[#474542]"
-              >
-                {kw}
-              </span>
-            ))}
-          </div>
-        </section>
-
         {/* Related Document & PDF Tools Hub */}
         <section className="bg-white rounded-[14px] border border-[#e6e3dd] p-6 sm:p-8 space-y-6">
           <div className="space-y-1">
             <span className="fz-eyebrow block">
-              Productivity &amp; Document Suite
+              Related Document Tools
             </span>
             <h2 className="fz-display text-xl sm:text-2xl text-[#242322]">
-              Explore More Fast In-Browser File Tools
+              Related PDF &amp; Signature Workflows
             </h2>
             <p className="text-sm text-[#474542]">
-              Every tool on FileZenith operates 100% inside your browser memory for uncompromising privacy and speed:
+              Pair generated PDFs with in-browser signature placement, merging, or target-KB compression:
             </p>
           </div>
 

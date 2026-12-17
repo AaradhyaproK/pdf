@@ -113,7 +113,7 @@ const SIGNATURE_FAQS = [
   {
     question: 'Can I generate a signature for government job portals (SSC, UPSC, IBPS, PAN Card)?',
     answer:
-      'Yes! FileZenith is the only signature maker with built-in official portal presets. After drawing or typing your signature, click "Download 10–20KB JPEG" to get an exact 140 × 60 px file sized strictly between 10 KB and 20 KB on pure white background for SSC/UPSC, or click "Download PAN Signature" for an exact 444 × 205 px, 300 DPI embedded JPEG for NSDL/UTIITSL.'
+      'After drawing or typing a signature, choose "Download 10–20KB JPEG" for standard 140 × 60 px exam portal files between 10 KB and 20 KB on solid white, or select "Download PAN Signature" for a 444 × 205 px, 300 DPI JFIF JPEG suited to NSDL and UTIITSL Form 49A.'
   },
   {
     question: 'How does the "Type Signature" mode work?',
@@ -123,7 +123,7 @@ const SIGNATURE_FAQS = [
   {
     question: 'Are my signatures or personal name uploaded or saved on any server?',
     answer:
-      'Never. FileZenith operates entirely on 100% client-side zero-knowledge architecture. All canvas rendering, stroke recording, Bezier smoothing, and image file conversions occur inside your web browser memory. Your signature data is never transmitted over the internet or saved to any cloud database, guaranteeing complete privacy and identity protection.'
+      'Signatures stay in local browser RAM. Canvas stroke capture, curve smoothing, and PNG/SVG/JPEG exports execute on your device without transmitting drawn artwork or names to FileZenith servers.'
   },
   {
     question: 'How do I copy my signature directly into an email or Google Doc?',
@@ -152,7 +152,7 @@ export default function OnlineSignatureMakerPage() {
       'Draw smooth digital signature with finger, stylus, or mouse',
       'Smooth Bezier curve ink interpolation',
       'Type to signature with 8+ authentic cursive handwriting fonts',
-      'Clean paper signature shadows with Magic B&W threshold',
+      'Clean paper signature shadows with B&W threshold',
       'Download transparent PNG for Word, PDFs, and invoices',
       'Download Sarkari / SSC / UPSC 10-20KB JPEG preset (140x60 px)',
       'Download PAN Card NSDL/UTIITSL 444x205 px 300 DPI JPEG',
@@ -269,7 +269,7 @@ export default function OnlineSignatureMakerPage() {
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] text-xs font-semibold bg-white text-[#242322] border border-[#e6e3dd]">
               <Sparkles className="w-3.5 h-3.5 text-[#c93b35]" />
-              100% Free &bull; No Watermark
+              No Account &bull; No Watermark
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] text-xs font-semibold bg-white text-[#242322] border border-[#e6e3dd]">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" />
@@ -291,7 +291,7 @@ export default function OnlineSignatureMakerPage() {
           </h1>
 
           <p className="text-sm sm:text-base text-[#474542] max-w-3xl leading-relaxed">
-            Draw smooth handwritten signatures with your mouse, stylus, or touchscreen using <strong className="text-[#242322]">4 authentic pen styles (Fountain, Ballpoint, Calligraphy, Marker)</strong>, or type your name to generate cursive calligraphy. Export in 1 click as a <strong className="text-[#242322]">transparent PNG</strong> (for Word &amp; PDFs), <strong className="text-[#242322]">high-res vector SVG</strong>, or <strong className="text-[#242322]">10–20KB govt exam JPEG</strong> (for SSC, UPSC, and PAN Card). Completely private, instant, and free forever.
+            Draw handwritten signatures with mouse, trackpad, stylus, or touchscreen using <strong className="text-[#242322]">4 pen presets (Fountain, Ballpoint, Calligraphy, Marker)</strong>, or generate cursive signatures from typed text. Export as a <strong className="text-[#242322]">transparent PNG</strong>, <strong className="text-[#242322]">vector SVG</strong>, or <strong className="text-[#242322]">10–20KB JPEG</strong> for SSC, UPSC, and PAN forms directly in your browser.
           </p>
         </div>
 
@@ -410,7 +410,7 @@ export default function OnlineSignatureMakerPage() {
             </div>
             <h3 className="font-semibold text-[#242322] text-sm">Govt Recruitment Applications</h3>
             <p className="text-xs text-[#474542] leading-relaxed">
-              Instantly create a crisp signature sized strictly between 10 KB and 20 KB for SSC CGL, CHSL, UPSC OTR, and IBPS exams.
+              Generate crisp white-paper JPEG signatures sized strictly between 10 KB and 20 KB for SSC, UPSC OTR, and IBPS forms.
             </p>
           </div>
 

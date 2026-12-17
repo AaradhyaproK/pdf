@@ -17,23 +17,23 @@ import {
 const HOMEPAGE_FAQS = [
   {
     q: 'How is FileZenith different from online tools like iLovePDF or Smallpdf?',
-    a: 'Unlike traditional cloud tools like iLovePDF or Smallpdf that require uploading your private documents to remote cloud servers, your PDF is processed directly in your browser, helping keep your document processing private. Your confidential files never touch external servers or leave your device.',
+    a: 'Traditional cloud tools upload documents to remote processing clusters. FileZenith executes core PDF, image, and utility routines inside your local browser memory via JavaScript, HTML5 Canvas, and WebAssembly (except URL fetching inside HTML-to-PDF and one-time static model weights fetched from CDNs).',
   },
   {
-    q: 'Is FileZenith really 100% free with no hidden fees or subscriptions?',
-    a: "Yes! FileZenith is 100% free forever. You don't need to register an account, enter a credit card, or pay any subscription fees to access all 100+ PDF, image, and utility tools with unlimited file sizes.",
+    q: 'Is there any account signup, watermark, or daily file cap?',
+    a: 'Tools are free to use without registration, per-file quotas, or output watermarks across PDF, image, exam-photo, and utility workflows.',
   },
   {
-    q: 'Can I compress PDF files under 200KB for government job portals and college admissions?',
-    a: 'Absolutely! Our specialized PDF compression tool allows students and job applicants to shrink PDF documents under 200KB or 50KB to meet strict portal requirements for government applications, passport forms, and college admissions.',
+    q: 'Can I compress PDF files under 100KB or 200KB for exam and college portals?',
+    a: 'FileZenith includes dedicated 100KB and 200KB presets (/pdf/compress-to-100kb and /pdf/compress-to-200kb) as well as custom kilobyte targeting inside /pdf/compress.',
   },
   {
     q: 'Are my uploaded files or documents saved on any server?',
-    a: 'No. Core PDF, image, and utility tools process files directly inside your browser where supported, with zero file uploads to FileZenith storage servers. Certain URL-fetch or third-party AI model helpers are documented separately on our Privacy and Data Processing pages.',
+    a: 'Core PDF, image, and utility tools process files directly inside your browser where supported, with zero file uploads to FileZenith storage servers. Certain URL-fetch or third-party AI model helpers are documented separately on our Privacy and Data Processing pages.',
   },
   {
     q: 'Does FileZenith work on mobile devices and tablets?',
-    a: 'Yes! FileZenith is fully responsive and optimized for Android phones, iPhones, iPads, MacBooks, Windows PCs, and Linux devices using any modern web browser.',
+    a: 'The interface runs in modern Android Chrome, iPhone Safari, Edge, and Firefox browsers alongside desktop systems—note that very large multi-hundred-page scan PDFs can still run into device RAM caps on mid-range phones.',
   },
 ];
 
@@ -69,8 +69,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'FileZenith — 100% Free Online PDF, Image & Utility Studio',
-    description: 'All-in-one private online file studio. 100+ tools. Zero server upload.',
+    title: 'FileZenith — Browser PDF, Image & Exam Photo Tools',
+    description: 'Browser-local PDF, image compression, exam photo resizers, and document utilities.',
     images: ['https://www.filezenith.com/filezenith-og.png'],
   },
 };
@@ -158,7 +158,7 @@ export default function HomePage() {
           <div className="pt-1 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] font-medium text-[#5c5955]">
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-[#242322]" aria-hidden="true" />
-              100% Free &amp; Unlimited
+              Free &bull; No Watermark
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Lock className="w-4 h-4 text-[#242322]" aria-hidden="true" />

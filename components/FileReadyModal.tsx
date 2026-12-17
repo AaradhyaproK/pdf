@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import confetti from 'canvas-confetti';
 import {
   Download,
   Share2,
@@ -50,18 +49,6 @@ export function FileReadyModal({
       const originalOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
 
-      // 2. Refined celebration confetti burst
-      try {
-        confetti({
-          particleCount: 60,
-          spread: 60,
-          origin: { y: 0.6 },
-          colors: ['#4f46e5', '#10b981', '#f59e0b', '#3b82f6'],
-        });
-      } catch (e) {
-        // Fallback if canvas context fails
-      }
-
       return () => {
         document.body.style.overflow = originalOverflow;
       };
@@ -83,7 +70,7 @@ export function FileReadyModal({
 
   const handleShareWhatsApp = () => {
     const currentToolUrl = typeof window !== 'undefined' ? window.location.href : 'https://www.filezenith.com';
-    const text = `Hey! I just formatted my ${fileType.toUpperCase()} safely on FileZenith in 2 seconds (100% private, no server upload). Try this free tool: ${currentToolUrl}`;
+    const text = `FileZenith browser tool link (${fileType.toUpperCase()}): ${currentToolUrl}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
   };
 
@@ -106,8 +93,8 @@ export function FileReadyModal({
         <div className="flex items-center justify-between px-6 pt-5 pb-3">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f5f4f1] border border-[#e6e3dd] text-[#15803d] text-[11px] font-semibold">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#15803d] animate-pulse" />
-              100% Processed Offline
+              <ShieldCheck className="w-3.5 h-3.5 text-[#15803d]" />
+              Processed in Browser
             </span>
           </div>
 
@@ -181,33 +168,30 @@ export function FileReadyModal({
                   {fileName}
                 </p>
                 <p className="text-[10px] text-[#5c5955]">
-                  {fileSizeKb ? `${fileSizeKb} KB • ` : ''}Verified &amp; Flattened
+                  {fileSizeKb ? `${fileSizeKb} KB • ` : ''}Ready to save
                 </p>
               </div>
             </div>
 
             <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-semibold text-[#15803d] bg-[#f5f4f1] border border-[#e6e3dd] px-2 py-0.5 rounded-full">
               <ShieldCheck className="w-3 h-3 text-[#15803d]" />
-              0 Bytes Uploaded
+              Local RAM
             </span>
           </div>
 
-          {/* Clean Gratitude / Trust Note */}
           <div className="px-3.5 py-2.5 rounded-[10px] bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] text-[#474542] flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-[#242322] shrink-0" />
             <p className="leading-tight">
-              <strong className="text-[#242322]">Thank you for using FileZenith.</strong> Free, unlimited document tools engineered with uncompromising privacy.
+              <strong className="text-[#242322]">Processed locally in browser memory.</strong> Closing this tab releases temporary buffers.
             </p>
           </div>
 
-          {/* Primary Action Buttons */}
           <div className="space-y-2 pt-1">
-            {/* Download CTA — Clean Label That Never Wraps Awkwardly */}
             <button
               onClick={() => {
                 if (downloadUrl) {
                   triggerBrowserDownload(downloadUrl, fileName);
-                  toast.success('Download started! Thank you for using FileZenith.');
+                  toast.success('Download started.');
                 }
               }}
               className="fz-btn-primary w-full py-3.5 px-4 text-sm cursor-pointer"
@@ -216,14 +200,12 @@ export function FileReadyModal({
               <span>Download {ext} File</span>
             </button>
 
-            {/* High-Impact WhatsApp Viral Share Button */}
             <button
               onClick={handleShareWhatsApp}
               className="w-full py-2.5 px-4 rounded-[6px] bg-[#15803d] hover:bg-[#166534] active:scale-[0.99] text-white font-semibold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Share2 className="w-3.5 h-3.5 text-white" />
-              <span>Share with Friends on WhatsApp</span>
-              <span className="ml-auto text-[10px] bg-white/15 px-2 py-0.5 rounded-full font-semibold">1-Click</span>
+              <span>Share Tool Link on WhatsApp</span>
             </button>
 
             {/* Copy Link Utility */}

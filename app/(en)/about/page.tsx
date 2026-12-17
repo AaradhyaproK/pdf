@@ -242,29 +242,26 @@ export default function AboutPage() {
         </h2>
         <div className="space-y-3 text-xs sm:text-sm text-[#474542] leading-relaxed">
           <p>
-            Our examination presets (such as RRB Photo Resizer, SSC Photo Resizer, UPSC, and IBPS guidelines) are manually cross-referenced against official recruitment gazette notifications published by the government boards.
-          </p>
-          <p>
-            When state electricity boards update their tariff slabs or tax authorities update income tax rebate rules, our team updates the underlying calculation formulas to ensure zero discrepancies for users.
+            Our examination presets (such as RRB Photo Resizer, SSC Photo Resizer, UPSC, and IBPS guidelines) are cross-referenced against official recruitment notifications published by the exam boards. Because boards can revise rules between exam cycles, each preset page links back to the official portal and notes the need to double-check current notice criteria before upload.
           </p>
         </div>
       </section>
 
-      {/* How FileZenith Is Funded (Transparency & Ethics) */}
+      {/* How FileZenith Is Funded */}
       <section className="p-6 sm:p-10 rounded-[14px] bg-[#f5f4f1] border border-[#e6e3dd] space-y-3">
         <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[#242322]">
           <ShieldCheck className="w-4 h-4 text-[#15803d]" />
-          <span>Funding &amp; Sustainability Model</span>
+          <span>Funding &amp; Advertising Disclosure</span>
         </div>
         <h2 className="fz-display text-xl sm:text-2xl text-[#242322]">
-          How FileZenith Is Funded
+          How FileZenith Stays Free to Use
         </h2>
         <div className="space-y-3 text-xs sm:text-sm text-[#474542] leading-relaxed">
           <p>
-            FileZenith is 100% free for all students, job applicants, and professionals. We do not charge subscription fees, sell user data, or hide essential features behind credit-card paywalls.
+            FileZenith does not require accounts, paid plans, or per-file purchases, and we do not sell user data or place watermarks on exported documents.
           </p>
           <p>
-            To sustainably cover our domain registration, edge hosting, and continuous software development costs, we display non-intrusive contextual advertisements served through Google AdSense. This advertising model allows us to keep all document tools, examination photo resizers, and conversion utilities accessible to everyone without cost.
+            To cover domain registration, Cloudflare Workers hosting, and ongoing maintenance, we display contextual advertisements served via Google AdSense. Advertising revenue keeps every converter and exam photo tool open without paywalls.
           </p>
         </div>
       </section>

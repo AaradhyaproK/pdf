@@ -3,7 +3,6 @@ import {
   ShieldCheck,
   Mail,
   ExternalLink,
-  Smartphone,
   ChevronDown,
   FileText,
   Image as ImageIcon,
@@ -29,9 +28,6 @@ const FOOTER_COLUMNS: FooterColumn[] = [
       { href: '/pdf/compress', label: 'Compress PDF (Auto)' },
       { href: '/pdf/compress-to-100kb', label: 'Compress PDF to 100KB' },
       { href: '/pdf/compress-to-200kb', label: 'Compress PDF to 200KB' },
-      { href: '/pdf/compress-to-300kb', label: 'Compress PDF to 300KB' },
-      { href: '/pdf/compress-to-500kb', label: 'Compress PDF to 500KB' },
-      { href: '/pdf/compress-to-1mb', label: 'Compress PDF to 1MB' },
       { href: '/pdf/merge', label: 'Merge PDF' },
       { href: '/pdf/split', label: 'Split PDF' },
       { href: '/pdf/edit', label: 'Edit PDF Online' },
@@ -52,25 +48,21 @@ const FOOTER_COLUMNS: FooterColumn[] = [
       { href: '/image/compress', label: 'Compress Image (Target KB)' },
       { href: '/image/compress-to-20kb', label: 'Compress Image to 20KB' },
       { href: '/image/compress-to-50kb', label: 'Compress Image to 50KB' },
-      { href: '/image/compress-to-100kb', label: 'Compress Image to 100KB' },
       { href: '/image/passport-maker', label: 'Passport Photo Maker' },
       { href: '/image/convert-heic', label: 'Apple HEIC to JPG' },
       { href: '/image/webp-to-jpg', label: 'WebP to JPG Converter' },
       { href: '/image/png-to-jpg', label: 'PNG to JPG Converter' },
-      { href: '/image/jpg-to-png', label: 'JPG to PNG Converter' },
-      { href: '/image/remove-background', label: 'AI Background Remover' },
+      { href: '/image/remove-background', label: 'Background Remover' },
     ],
   },
   {
     id: 'csc',
-    title: 'Govt & Utility Hubs',
+    title: 'Govt & Document Tools',
     accentClass: 'text-amber-700',
     links: [
       { href: '/govt-job-tools', label: 'Government Exam Tools →' },
       { href: '/csc-cyber-cafe-tools', label: 'CSC & Cyber Cafe Hub →' },
-      { href: '/private-file-tools', label: 'Private File Tools Hub' },
-      { href: '/utility-tools', label: 'Utility & Calculator Hub' },
-      { href: '/calculators', label: 'Finance & Tax Calculators' },
+      { href: '/utility-tools', label: 'Document & Office Utilities' },
       { href: '/hi', label: 'हिंदी टूल्स (Hindi Hub)' },
       { href: '/mr', label: 'मराठी टूल्स (Marathi Hub)' },
       { href: '/tools/aadhaar-card-print', label: 'Aadhaar Card Print' },
@@ -94,11 +86,8 @@ const FOOTER_COLUMNS: FooterColumn[] = [
       { href: '/security', label: 'Security Architecture' },
       { href: '/data-processing', label: 'Data Processing Disclosure' },
       { href: '/terms', label: 'Terms of Service' },
-      { href: '/editorial-policy', label: 'Editorial Policy' },
-      { href: '/affiliate-disclosure', label: 'Affiliate Disclosure' },
       { href: '/sitemap', label: 'HTML Sitemap & Directory' },
-      { href: '/blog', label: 'Guides & Exam Tutorials' },
-      { href: '/download-app', label: 'Install Web App (PWA)' },
+      { href: '/blog', label: 'Exam & ID Sizing Guides' },
       { href: 'https://www.snab.co.in', label: 'Snab Innovations Studio', external: true },
     ],
   },
@@ -195,30 +184,6 @@ export function Footer() {
           ))}
         </div>
 
-        {/* Download Web App Promo Card (Elevated Warm Charcoal #292826) */}
-        <div className="p-5 sm:p-6 rounded-xl bg-[#292826] border border-[#353431] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3 text-center sm:text-left">
-            <div className="p-2.5 rounded-lg bg-[#353431] text-white shrink-0 hidden sm:block">
-              <Smartphone className="w-5 h-5" aria-hidden="true" />
-            </div>
-            <div>
-              <h2 className="text-sm sm:text-base font-semibold text-white">
-                Install FileZenith Web App (PWA)
-              </h2>
-              <p className="text-xs text-[#d6d3ce]">
-                Launch local PDF, image, and utility tools in a fast Home Screen window without cloud upload queues.
-              </p>
-            </div>
-          </div>
-          <Link
-            prefetch={false}
-            href="/download-app"
-            className="w-full sm:w-auto px-5 py-2.5 min-h-[40px] inline-flex items-center justify-center bg-white hover:bg-[#faf9f7] text-[#242322] rounded-[6px] font-medium text-xs sm:text-sm transition-colors text-center shrink-0 cursor-pointer"
-          >
-            View App Install Guide
-          </Link>
-        </div>
-
         {/* Footer Bottom Legal & Copyright Bar */}
         <div className="pt-6 border-t border-[#353431] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#d6d3ce]">
           <p className="text-center sm:text-left">
@@ -245,10 +210,6 @@ export function Footer() {
             <Link prefetch={false} href="/data-processing">Data Processing</Link>
             <span aria-hidden="true">•</span>
             <Link prefetch={false} href="/terms">Terms</Link>
-            <span aria-hidden="true">•</span>
-            <Link prefetch={false} href="/editorial-policy">Editorial Policy</Link>
-            <span aria-hidden="true">•</span>
-            <Link prefetch={false} href="/affiliate-disclosure">Affiliate Disclosure</Link>
             <span aria-hidden="true">•</span>
             <Link prefetch={false} href="/sitemap">HTML Sitemap</Link>
             <span aria-hidden="true">•</span>

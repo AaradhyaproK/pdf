@@ -122,12 +122,10 @@ export default function DataProcessingPage() {
                 </td>
                 <td className="p-3 sm:p-4 align-top">
                   <Link href="/tools/html-to-pdf" className="text-[#242322] font-semibold underline underline-offset-4">/tools/html-to-pdf</Link> (&quot;Fetch URL&quot; mode),{' '}
-                  <Link href="/social/youtube-thumbnail-downloader" className="text-[#242322] font-semibold underline underline-offset-4">/social/youtube-thumbnail-downloader</Link>,{' '}
-                  <Link href="/social/youtube-tag-extractor" className="text-[#242322] font-semibold underline underline-offset-4">/social/youtube-tag-extractor</Link>,{' '}
                   <Link href="/contact" className="text-[#242322] font-semibold underline underline-offset-4">/contact</Link>
                 </td>
                 <td className="p-3 sm:p-4 align-top">
-                  Browser security (CORS) prevents directly reading remote websites. Entering a live URL in HTML-to-PDF sends only that URL to <code>POST /api/fetch-url</code> (raw HTML code/file input stays local). YouTube tools query <code>youtube.com/oembed</code>, <code>noembed.com</code>, or proxy image downloads via <code>GET /api/download-image</code>. Contact messages submit to <code>POST /api/contact</code>.
+                  Browser security (CORS) prevents directly reading remote websites. Entering a live URL in HTML-to-PDF sends only that URL to <code>POST /api/fetch-url</code> (raw HTML code/file input stays local). Contact messages submit to <code>POST /api/contact</code>.
                 </td>
               </tr>
             </tbody>
@@ -173,7 +171,7 @@ export default function DataProcessingPage() {
         <ul className="space-y-1.5 text-xs sm:text-sm text-[#474542] list-disc pl-5">
           <li><strong className="text-[#242322]">Google Analytics (GA4):</strong> Configured with IP anonymization, Google Signals disabled, and ad-data redaction. Event tracking records only non-document operational events (tool slug, preset name, broad input/output file size buckets, generic status, or error category) — never filenames, extracted PDF text, or document content.</li>
           <li><strong className="text-[#242322]">Google AdSense:</strong> Loaded asynchronously for supported pages after consent/idle rules; manages advertising cookies subject to your choices in <Link href="/privacy" className="text-[#242322] font-semibold underline underline-offset-4">Privacy Policy</Link>.</li>
-          <li><strong className="text-[#242322]">Third-Party Assets &amp; Widgets:</strong> QR code previews on the install page fetch from <code>api.qrserver.com</code>, showcase badges on trust/landing pages load from <code>api.producthunt.com</code>, and optional Cloudflare Web Analytics loads from <code>static.cloudflareinsights.com</code> when configured.</li>
+          <li><strong className="text-[#242322]">Third-Party Assets &amp; Widgets:</strong> Optional badge previews load from <code>api.producthunt.com</code>, and optional Cloudflare Web Analytics loads from <code>static.cloudflareinsights.com</code> when configured.</li>
         </ul>
       </section>
 
@@ -186,8 +184,9 @@ export default function DataProcessingPage() {
           FileZenith provides free browser tools designed for privacy-sensitive workflows, without formal third-party compliance audits, BAAs, or regulatory certifications (such as HIPAA or SOC 2 attestations). Review our{' '}
           <Link href="/privacy" className="font-semibold text-[#242322] underline underline-offset-4">Privacy Policy</Link>,{' '}
           <Link href="/security" className="font-semibold text-[#242322] underline underline-offset-4">Security Architecture</Link>, and{' '}
-          <Link href="/terms" className="font-semibold text-[#242322] underline underline-offset-4">Terms of Service</Link>, or explore purely{' '}
-          <Link href="/private-file-tools" className="font-semibold text-[#242322] underline underline-offset-4">Local Private File Tools</Link>.
+          <Link href="/terms" className="font-semibold text-[#242322] underline underline-offset-4">Terms of Service</Link>, or browse our{' '}
+          <Link href="/pdf-tools" className="font-semibold text-[#242322] underline underline-offset-4">PDF Tools</Link> and{' '}
+          <Link href="/image-tools" className="font-semibold text-[#242322] underline underline-offset-4">Image Tools</Link>.
         </p>
       </section>
     </main>

@@ -8,7 +8,6 @@ import { AdSlot } from '@/components/AdSlot';
 import {
   ChevronRight,
   ShieldCheck,
-  Sparkles,
   FileCheck,
   HelpCircle,
   AlertTriangle,
@@ -19,9 +18,9 @@ import {
   Table,
   ExternalLink,
   Info,
-  Check,
-  X as XIcon,
   BookOpen,
+  Sliders,
+  FileText,
 } from 'lucide-react';
 import { TOOL_DEEP_DIVES } from '@/lib/tool-deep-dives';
 import { getRegionalAlternates } from '@/lib/regional-pages';
@@ -33,23 +32,8 @@ interface PageProps {
 export const dynamic = 'force-static';
 export const dynamicParams = false;
 
-const CONSOLIDATED_PRESET_SLUGS = new Set([
-  'aadhaar-card-print',
-  'pan-card-photo-resizer',
-  'online-signature-maker',
-  'railway-rrb-photo-resizer',
-  'ibps-photo-resizer',
-  'sbi-po-photo-resizer',
-  'ssc-cgl-photo-signature-resizer',
-  'upsc-otr-photo-resizer',
-  'jee-photo-resizer',
-  'cuet-photo-resizer',
-]);
-
 export async function generateStaticParams() {
-  return Object.keys(PRESET_REGISTRY)
-    .filter((slug) => !CONSOLIDATED_PRESET_SLUGS.has(slug))
-    .map((slug) => ({ slug }));
+  return Object.keys(PRESET_REGISTRY).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -301,9 +285,9 @@ export default async function ToolPresetPage({ params }: PageProps) {
             {/* How to Use Step-by-Step */}
             <section className="bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] space-y-4">
               <div className="flex items-center gap-2 border-b border-[#e6e3dd] pb-3">
-                <Sparkles className="w-5 h-5 text-[#242322]" aria-hidden="true" />
+                <Sliders className="w-5 h-5 text-[#242322]" aria-hidden="true" />
                 <h2 className="fz-display text-lg sm:text-xl text-[#242322]">
-                  How to Use {preset.portalName} Resizer Online
+                  How to Resize &amp; Export ({preset.portalName})
                 </h2>
               </div>
               <ol className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
@@ -323,7 +307,7 @@ export default async function ToolPresetPage({ params }: PageProps) {
               <div className="flex items-center gap-2 border-b border-[#e6e3dd] pb-3">
                 <FileCheck className="w-5 h-5 text-[#242322]" aria-hidden="true" />
                 <h2 className="fz-display text-lg sm:text-xl text-[#242322]">
-                  Official Requirements: {preset.portalName}
+                  Format Requirements: {preset.portalName}
                 </h2>
               </div>
               <p className="text-sm text-[#474542] leading-relaxed">
@@ -339,14 +323,14 @@ export default async function ToolPresetPage({ params }: PageProps) {
                 ))}
               </ul>
 
-              {/* Official Verification Disclaimer */}
+              {/* Portal Check Disclaimer */}
               <div className="p-4 rounded-[12px] bg-[#f5f4f1] border border-[#e6e3dd] text-[#242322] space-y-1 text-xs">
                 <div className="flex items-center gap-1.5 font-semibold">
                   <AlertTriangle className="w-4 h-4 text-[#b45309] shrink-0" aria-hidden="true" />
-                  <span className="font-mono uppercase text-[11px] tracking-wider">Official Verification Disclaimer</span>
+                  <span className="font-mono uppercase text-[11px] tracking-wider">Portal Spec Note</span>
                 </div>
                 <p className="text-[#474542]">
-                  File requirements can change. Confirm the latest dimensions, format and size limits on the official application portal before uploading. Preset notes checked: <strong className="font-semibold text-[#242322]">{preset.lastVerifiedDate}</strong>.
+                  File requirements can change. Confirm the latest dimensions, format and size limits on the official application portal before uploading. Preset notes: <strong className="font-semibold text-[#242322]">{preset.lastVerifiedDate}</strong>.
                 </p>
               </div>
             </section>
@@ -357,7 +341,7 @@ export default async function ToolPresetPage({ params }: PageProps) {
                 <div className="flex items-center gap-2 border-b border-[#e6e3dd] pb-3">
                   <Lightbulb className="w-5 h-5 text-[#242322]" aria-hidden="true" />
                   <h2 className="fz-display text-lg sm:text-xl text-[#242322]">
-                    Pro Tips to Prevent Form Rejection
+                    Common Checks Before Uploading
                   </h2>
                 </div>
                 <ul className="space-y-2.5 text-sm text-[#474542]">
@@ -439,8 +423,8 @@ export default async function ToolPresetPage({ params }: PageProps) {
                         </span>
                         <span className="leading-snug">{item.question}</span>
                       </div>
-                      <span className="p-1.5 rounded-full bg-[#f5f4f1] group-open:bg-[#242322] group-open:text-white text-[#242322] text-xs font-semibold group-open:rotate-180 transition-transform shrink-0">
-                        ▼
+                      <span className="p-1.5 rounded-full bg-[#f5f4f1] group-open:bg-[#242322] group-open:text-white text-[#242322] transition-colors shrink-0">
+                        <ChevronRight className="w-3.5 h-3.5 group-open:rotate-90 transition-transform" aria-hidden="true" />
                       </span>
                     </summary>
                     <div className="text-sm text-[#474542] leading-relaxed mt-3 pt-3 border-t border-[#e6e3dd]">
@@ -454,9 +438,9 @@ export default async function ToolPresetPage({ params }: PageProps) {
             {/* Preset-Specific Overview & Workflow Context */}
             <section className="bg-white p-6 sm:p-8 rounded-[14px] border border-[#e6e3dd] space-y-4">
               <div className="flex items-center gap-2 border-b border-[#e6e3dd] pb-3">
-                <Sparkles className="w-5 h-5 text-[#242322]" aria-hidden="true" />
+                <FileText className="w-5 h-5 text-[#242322]" aria-hidden="true" />
                 <h2 className="fz-display text-lg sm:text-xl text-[#242322]">
-                  Why {preset.portalName} Files Require Precise Calibration
+                  {preset.portalName} Format &amp; Sizing Notes
                 </h2>
               </div>
               <p className="text-sm text-[#474542] leading-relaxed">
@@ -558,7 +542,7 @@ export default async function ToolPresetPage({ params }: PageProps) {
             {/* Official Exam Portal Citations Card */}
             <div className="bg-white p-6 rounded-[14px] border border-[#e6e3dd] space-y-3">
               <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#242322]">
-                Official Portal Verification
+                Portal Reference Links
               </h3>
               {preset.officialPortals && preset.officialPortals.length > 0 ? (
                 <div className="space-y-2 text-xs font-medium">

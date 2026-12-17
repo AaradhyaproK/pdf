@@ -403,120 +403,96 @@ export function CategoryHubPage({
     description: category.metaDescription,
   };
 
-  // Curated category guides and blog posts
+  // Curated category guides
   const categoryArticles = useMemo(() => {
     if (category.slug === 'pdf-tools' || category.slug === 'pdf') {
       return [
         {
-          title: 'How to Compress PDF to 200KB Online Free',
-          desc: 'Step-by-step instructions to compress PDFs for government and university portals without losing text sharpness.',
-          url: '/blog/how-to-compress-pdf-to-200kb-online',
-          tag: 'Portal Guide',
-          readTime: '5 min read',
+          title: 'Aadhaar Card Print Size Guide (85.6 × 54 mm PVC & A4)',
+          desc: 'ISO CR80 millimeter dimensions, e-Aadhaar password rules, and 100% browser print scaling.',
+          url: '/blog/aadhaar-card-print-size-guide',
+          tag: 'Print Specs',
+          readTime: '7 min read',
         },
         {
-          title: 'How to Compress PDF to 100KB Without Losing Quality',
-          desc: 'Target 100KB for sarkari recruitment forms, SSC, UPSC, and marksheet uploads.',
-          url: '/blog/how-to-compress-pdf-to-100kb-without-losing-quality',
-          tag: 'Govt Forms',
-          readTime: '4 min read',
-        },
-        {
-          title: 'How to Convert Scanned PDF to Editable Word DOCX',
-          desc: 'Convert scanned PDF documents into editable Word .docx files with client-side OCR.',
-          url: '/blog/how-to-convert-scanned-pdf-to-editable-word',
-          tag: 'OCR Tutorial',
+          title: 'How to Mask First 8 Digits of Aadhaar Before Sharing KYC',
+          desc: 'Hide the first 8 digits (XXXX-XXXX-1234) offline before printing copies for verification.',
+          url: '/blog/how-to-mask-aadhaar-card-online-offline-protect-privacy',
+          tag: 'KYC Privacy',
           readTime: '6 min read',
         },
         {
-          title: 'How to Remove Password from PDF Permanently',
-          desc: 'Unlock encrypted bank statements, salary slips, and e-Aadhaar PDFs safely on your device.',
-          url: '/blog/how-to-remove-password-from-pdf',
-          tag: 'Security Guide',
-          readTime: '5 min read',
+          title: 'PAN Card Photo, Signature & Supporting PDF Upload Guide',
+          desc: 'NSDL and UTIITSL 300KB combined PDF rules plus 213×213 px JPEG specs.',
+          url: '/blog/pan-card-photo-and-signature-size-guidelines-2026',
+          tag: 'PAN Form',
+          readTime: '6 min read',
+        },
+        {
+          title: 'SSC Photo & Signature Specifications (20–50KB & 10–20KB)',
+          desc: 'Matching dimensions, background rules, and upload validation across SSC notices.',
+          url: '/blog/ssc-gd-constable-photo-signature-resizer-guide-2026',
+          tag: 'Exam Specs',
+          readTime: '7 min read',
         },
       ];
     } else if (category.slug === 'image-tools' || category.slug === 'image') {
       return [
         {
-          title: 'The Ultimate Passport Size Photo Maker Guide',
-          desc: 'Official 2x2" and 3.5x4.5cm specs, white background rules, and form criteria for jobs and visas.',
+          title: 'Passport Size Photo Dimensions & Print Grid Guide',
+          desc: 'Official 2x2" and 3.5x4.5 cm dimensions, eye-height positioning, and 4x6" grids.',
           url: '/blog/passport-size-photo-maker-guide',
           tag: 'Biometric Specs',
           readTime: '6 min read',
         },
         {
-          title: 'How to Remove Background from Image Free in HD',
-          desc: 'In-browser AI neural segmentation with transparent PNG exports and zero watermarks.',
-          url: '/blog/how-to-remove-background-from-image-free',
-          tag: 'AI Cutout',
-          readTime: '5 min read',
+          title: 'PAN Card Photo (213×213 px) & Signature Guidelines',
+          desc: 'Why NSDL and UTIITSL check JFIF 300 DPI headers alongside under-50KB file weights.',
+          url: '/blog/pan-card-photo-and-signature-size-guidelines-2026',
+          tag: 'PAN Specs',
+          readTime: '6 min read',
         },
         {
-          title: 'How to Compress Image to Under 20KB for Portals',
-          desc: 'Keep signatures and applicant photos sharp under strict online application upload ceilings.',
-          url: '/blog/how-to-compress-image-to-20kb',
+          title: 'SSC Photo & Signature Upload Guidelines',
+          desc: 'Keeping 3.5×4.5 cm portraits between 20KB–50KB and cleaning paper signatures under 20KB.',
+          url: '/blog/ssc-gd-constable-photo-signature-resizer-guide-2026',
           tag: 'Exam Forms',
-          readTime: '4 min read',
+          readTime: '7 min read',
         },
         {
-          title: 'How to Convert Apple HEIC to JPG Free',
-          desc: 'Open and convert iPhone HEIC camera photos to standard JPG format for Windows and Android.',
-          url: '/blog/how-to-convert-heic-to-jpg-free',
-          tag: 'iOS Photo',
-          readTime: '4 min read',
-        },
-      ];
-    } else if (category.slug === 'social' || category.slug === 'social-tools') {
-      return [
-        {
-          title: 'How to Message on WhatsApp Without Saving Number',
-          desc: 'Launch direct WhatsApp conversations instantly without cluttering your phone contacts.',
-          url: '/social/whatsapp-direct-chat',
-          tag: 'WhatsApp Tip',
-          readTime: '3 min read',
-        },
-        {
-          title: 'How to Download 1080p Full HD YouTube Thumbnails',
-          desc: 'Extract highest resolution YouTube video cover images directly with zero app installs.',
-          url: '/social/youtube-thumbnail-downloader',
-          tag: 'Creator Guide',
-          readTime: '4 min read',
-        },
-        {
-          title: 'How to Find Viral SEO Tags from Competitor YouTube Videos',
-          desc: 'Extract hidden ranking keywords and search tags to optimize video descriptions and CTR.',
-          url: '/social/youtube-tag-extractor',
-          tag: 'Video SEO',
-          readTime: '5 min read',
+          title: 'IBPS & SBI PO Photo, Signature & Declaration Specs',
+          desc: '200×230 px portrait, 10–20KB signature, 240×240 px thumb, and handwritten declaration limits.',
+          url: '/blog/ibps-sbi-po-photo-signature-guidelines',
+          tag: 'Banking Exam',
+          readTime: '6 min read',
         },
       ];
     } else if (category.slug.includes('csc') || category.slug.includes('cafe')) {
       return [
         {
-          title: 'PAN Card Photo & Signature Size Guidelines 2026-27',
-          desc: 'Official NSDL & UTIITSL 213x213 px photo, 300 DPI, and 10KB–20KB signature guidelines.',
+          title: 'PAN Card Photo & Signature Size Guidelines',
+          desc: 'Official NSDL & UTIITSL 213×213 px photo, 300 DPI, and 444×205 px signature limits.',
           url: '/blog/pan-card-photo-and-signature-size-guidelines-2026',
           tag: 'PAN Card',
-          readTime: '5 min read',
-        },
-        {
-          title: 'HRA Rent Receipt Format & Income Tax Exemption Guide',
-          desc: 'Section 10(13A) rules, revenue stamp guidelines, and instant print-ready receipts for customers.',
-          url: '/blog/hra-rent-receipt-format-income-tax-exemption-guide',
-          tag: 'Rent & Billing',
           readTime: '6 min read',
         },
         {
-          title: 'How to Compress PDF to 200KB Online Free',
-          desc: 'Step-by-step instructions to compress PDFs for government and university portals without losing text sharpness.',
-          url: '/blog/how-to-compress-pdf-to-200kb-online',
-          tag: 'Marksheet PDF',
-          readTime: '5 min read',
+          title: 'Aadhaar Card Print Size Guide (PVC & A4)',
+          desc: 'ISO 85.60 × 53.98 mm sizing, Chrome 100% scale fix, and 65×95 mm pouch fit.',
+          url: '/blog/aadhaar-card-print-size-guide',
+          tag: 'Aadhaar Print',
+          readTime: '7 min read',
         },
         {
-          title: 'The Ultimate Passport Size Photo Maker Guide',
-          desc: 'Official 3.5x4.5cm specs, white background rules, and print sheet grids for customer photos.',
+          title: 'How to Mask First 8 Aadhaar Digits for Offline KYC',
+          desc: 'Keep customer Aadhaar copies safe with masked digits before verification printing.',
+          url: '/blog/how-to-mask-aadhaar-card-online-offline-protect-privacy',
+          tag: 'KYC Safety',
+          readTime: '6 min read',
+        },
+        {
+          title: 'Passport Size Photo Maker Guide',
+          desc: 'Standard 3.5×4.5 cm and 2×2" photo specs with multi-up print sheet layouts.',
           url: '/blog/passport-size-photo-maker-guide',
           tag: 'Passport Photo',
           readTime: '6 min read',
@@ -525,32 +501,32 @@ export function CategoryHubPage({
     } else {
       return [
         {
-          title: 'How to Calculate Home & Car Loan EMI Accurately',
-          desc: 'Principal reduction, interest amortizations, and early payoff strategies explained.',
-          url: '/blog/emi-calculator-guide',
-          tag: 'Finance Guide',
-          readTime: '4 min read',
+          title: 'SSC Photo & Signature Formatting Guide',
+          desc: 'Exact 20–50KB photo rules, live webcam notes, and 10–20KB signature cleanup.',
+          url: '/blog/ssc-gd-constable-photo-signature-resizer-guide-2026',
+          tag: 'SSC Exams',
+          readTime: '7 min read',
         },
         {
-          title: 'Calculate Exact Age for Competitive Exam Eligibility',
-          desc: 'Check age cut-off dates for civil services, SSC, and state recruitment portals.',
-          url: '/blog/age-calculator-india',
-          tag: 'Govt Exams',
-          readTime: '4 min read',
+          title: 'RRB NTPC & Group D Photo & Signature Guidelines',
+          desc: 'Avoid 30KB lower-bound rejection errors across Indian Railways CEN recruitment forms.',
+          url: '/blog/rrb-ntpc-photo-signature-guidelines-2026',
+          tag: 'Railways',
+          readTime: '7 min read',
         },
         {
-          title: 'Old vs New Tax Regime Comparison FY 2026-27',
-          desc: 'Calculate tax deductions, exemptions, and find your optimal tax regime saving.',
-          url: '/blog/old-vs-new-tax-regime-calculator-guide',
-          tag: 'Tax Guide',
-          readTime: '5 min read',
+          title: 'IBPS & SBI Banking Exam Document Sizing',
+          desc: '200×230 px photos, 10–20KB signatures, left thumb prints, and handwritten declarations.',
+          url: '/blog/ibps-sbi-po-photo-signature-guidelines',
+          tag: 'Banking',
+          readTime: '6 min read',
         },
         {
-          title: 'How to Calculate Electricity Bill from Meter Readings',
-          desc: 'Understand state tariff slabs, fixed charges, and government power subsidies.',
-          url: '/blog/how-to-calculate-electricity-bill-from-meter-reading',
-          tag: 'Bill Guide',
-          readTime: '4 min read',
+          title: 'NTA JEE Main & CUET Photo Requirements',
+          desc: '80% face coverage framing, visible ears, white background, and 4–30KB signatures.',
+          url: '/blog/jee-main-cuet-photo-signature-requirements',
+          tag: 'NTA Exams',
+          readTime: '6 min read',
         },
       ];
     }
@@ -638,11 +614,11 @@ export function CategoryHubPage({
             </span>
             <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f5f4f1] border border-[#e6e3dd]">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" aria-hidden="true" />
-              100% Free • Unlimited Usage
+              No Account or Watermark
             </span>
             <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#e6e3dd]">
               <ShieldCheck className="w-3.5 h-3.5 text-[#242322]" aria-hidden="true" />
-              Private In-Browser Processing
+              Browser-Local Processing
             </span>
           </div>
 
@@ -658,19 +634,11 @@ export function CategoryHubPage({
           <div className="pt-1 flex flex-wrap items-center justify-center gap-3 text-xs font-medium text-[#5c5955]">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#e6e3dd]">
               <Lock className="w-3.5 h-3.5 text-[#242322]" aria-hidden="true" />
-              100% On-Device
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#e6e3dd]">
-              <Zap className="w-3.5 h-3.5 text-[#242322]" aria-hidden="true" />
-              Instant Speed
+              On-Device Memory
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#e6e3dd]">
               <Cpu className="w-3.5 h-3.5 text-[#242322]" aria-hidden="true" />
-              No Size Caps
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#e6e3dd]">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" aria-hidden="true" />
-              Free Forever
+              HTML5 Canvas &amp; WASM
             </span>
           </div>
         </div>
@@ -849,7 +817,7 @@ export function CategoryHubPage({
                             </span>
                           ) : (
                             <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium border shrink-0 bg-[#faf9f7] text-[#5c5955] border-[#e6e3dd]">
-                              Free
+                              Browser Tool
                             </span>
                           )}
                         </div>

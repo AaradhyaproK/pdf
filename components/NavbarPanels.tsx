@@ -12,7 +12,6 @@ import {
   X,
   ArrowLeft,
   CornerDownLeft,
-  Share2,
   Printer,
   BookOpen,
 } from 'lucide-react';
@@ -20,7 +19,6 @@ import {
 function getNavToolIcon(category: NavToolItem['category']) {
   if (category === 'pdf') return FileText;
   if (category === 'image') return ImageIcon;
-  if (category === 'social') return Share2;
   return Wrench;
 }
 
@@ -34,19 +32,16 @@ const ALL_SEARCHABLE_TOOLS = TOOLS_NAV_LIST.map((tool) => ({
   category: tool.category,
   catLabel:
     tool.category === 'pdf'
-      ? 'PDF Studio'
+      ? 'PDF Tools'
       : tool.category === 'image'
-      ? 'Image Studio'
-      : tool.category === 'social'
-      ? 'Social Studio'
-      : 'Daily Utility',
+      ? 'Image & Exam'
+      : 'Utility Tools',
   keywords: tool.keywords || [],
 }));
 
 const PDF_TOOLS = ALL_SEARCHABLE_TOOLS.filter((t) => t.category === 'pdf');
 const IMAGE_TOOLS = ALL_SEARCHABLE_TOOLS.filter((t) => t.category === 'image');
 const UTILITY_TOOLS = ALL_SEARCHABLE_TOOLS.filter((t) => t.category === 'utility');
-const SOCIAL_TOOLS = ALL_SEARCHABLE_TOOLS.filter((t) => t.category === 'social');
 
 const UNIQUE_TOOL_COUNT = ALL_SEARCHABLE_TOOLS.filter(
   (tool, index, self) => index === self.findIndex((t) => t.slug === tool.slug)
@@ -56,7 +51,7 @@ export function NavbarDropdownPanel({
   activeDropdown,
   closeAllNavbars,
 }: {
-  activeDropdown: 'pdf' | 'image' | 'utility' | 'social';
+  activeDropdown: 'pdf' | 'image' | 'utility';
   closeAllNavbars: () => void;
 }) {
   if (activeDropdown === 'pdf') {
@@ -113,31 +108,21 @@ export function NavbarDropdownPanel({
     activeDropdown === 'image'
       ? {
           href: '/image-tools',
-          label: 'Image Studio Hub →',
+          label: 'Image & Exam Tools Hub →',
           Icon: ImageIcon,
-          badgeText: `${IMAGE_TOOLS.length} Tools • Fast Canvas AI`,
+          badgeText: `${IMAGE_TOOLS.length} Tools • HTML5 Canvas`,
           badgeClass: 'bg-[#f5f4f1] text-[#474542] border-[#e6e3dd]',
           widthClass: 'w-[780px]',
           tools: IMAGE_TOOLS,
         }
-      : activeDropdown === 'utility'
-      ? {
-          href: '/utility-tools',
-          label: 'Daily Utility Studio Hub →',
-          Icon: Wrench,
-          badgeText: `${UTILITY_TOOLS.length} Calculators & Tools`,
-          badgeClass: 'bg-[#f5f4f1] text-[#474542] border-[#e6e3dd]',
-          widthClass: 'w-[880px]',
-          tools: UTILITY_TOOLS,
-        }
       : {
-          href: '/image-tools',
-          label: 'Social & Creator Helpers →',
-          Icon: Share2,
-          badgeText: 'YouTube & WhatsApp Tools',
+          href: '/utility-tools',
+          label: 'Document Utilities Hub →',
+          Icon: Wrench,
+          badgeText: `${UTILITY_TOOLS.length} Utilities`,
           badgeClass: 'bg-[#f5f4f1] text-[#474542] border-[#e6e3dd]',
           widthClass: 'w-[760px]',
-          tools: SOCIAL_TOOLS,
+          tools: UTILITY_TOOLS,
         };
 
   const HeaderIcon = config.Icon;
@@ -207,7 +192,7 @@ export function NavbarMobileMenuPanel({
           <img src="/filezenith-logo.png" alt="FileZenith Logo" width={24} height={24} decoding="async" className="w-6 h-6 object-contain" />
           <div>
             <p className="text-xs font-mono font-semibold text-[#242322] uppercase tracking-wider leading-none">Navigation Menu</p>
-            <p className="text-[10px] text-[#5c5955] font-medium mt-0.5">Browse 100+ tools across 4 studios</p>
+            <p className="text-[10px] text-[#5c5955] font-medium mt-0.5">Browse {UNIQUE_TOOL_COUNT} browser tools</p>
           </div>
         </div>
         <button
@@ -275,8 +260,8 @@ export function NavbarMobileMenuPanel({
                 <Wrench className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-xs font-semibold text-[#242322]">Daily Utilities</h4>
-                <p className="text-[11px] text-[#5c5955]">Bills, EMI, Age, QR &amp; Converters</p>
+                <h4 className="text-xs font-semibold text-[#242322]">Document Utilities</h4>
+                <p className="text-[11px] text-[#5c5955]">Metadata, iWork, Invoices &amp; Age</p>
               </div>
             </Link>
             <Link prefetch={false} href="/utility-tools" onClick={closeAllNavbars} className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd] hover:bg-[#242322] hover:text-white transition-colors">
@@ -285,30 +270,6 @@ export function NavbarMobileMenuPanel({
           </div>
           <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-[#e6e3dd]">
             {UTILITY_TOOLS.slice(0, 6).map((tool) => (
-              <Link prefetch={false} key={tool.id} href={tool.slug} onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">
-                {tool.name}
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        <div className="p-4 rounded-[14px] bg-white border border-[#e6e3dd] space-y-2.5">
-          <div className="flex items-center justify-between">
-            <Link prefetch={false} href="/image-tools" onClick={closeAllNavbars} className="flex items-center gap-2 group cursor-pointer">
-              <div className="p-2 rounded-[8px] bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd]">
-                <Share2 className="w-4 h-4" />
-              </div>
-              <div>
-                <h4 className="text-xs font-semibold text-[#242322]">Creator &amp; WhatsApp Helpers</h4>
-                <p className="text-[11px] text-[#5c5955]">WhatsApp direct, YouTube covers</p>
-              </div>
-            </Link>
-            <Link prefetch={false} href="/image-tools" onClick={closeAllNavbars} className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd] hover:bg-[#242322] hover:text-white transition-colors">
-              Open Hub →
-            </Link>
-          </div>
-          <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-[#e6e3dd]">
-            {SOCIAL_TOOLS.map((tool) => (
               <Link prefetch={false} key={tool.id} href={tool.slug} onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">
                 {tool.name}
               </Link>
@@ -338,7 +299,7 @@ export function NavbarMobileMenuPanel({
             <Link prefetch={false} href="/tools/rrb-railway-photo-resizer" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">Railway RRB Resizer</Link>
             <Link prefetch={false} href="/pdf/combine-marksheets" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">Marksheets &lt;500KB</Link>
             <Link prefetch={false} href="/tools/signature-resizer-10-to-20kb" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">Signature 10-20KB</Link>
-            <Link prefetch={false} href="/private-file-tools" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">Private File Hub</Link>
+            <Link prefetch={false} href="/security" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">Security &amp; Privacy</Link>
             <Link prefetch={false} href="/csc-cyber-cafe-tools" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">CSC Center Hub</Link>
           </div>
         </div>
@@ -350,8 +311,8 @@ export function NavbarMobileMenuPanel({
                 <BookOpen className="w-4 h-4" aria-hidden="true" />
               </div>
               <div>
-                <h4 className="text-xs font-semibold text-[#242322]">Guides &amp; Tutorials</h4>
-                <p className="text-[11px] text-[#5c5955]">45+ step-by-step exam &amp; file guides</p>
+                <h4 className="text-xs font-semibold text-[#242322]">Guides &amp; Portal Specs</h4>
+                <p className="text-[11px] text-[#5c5955]">Exam photo, PAN, and Aadhaar docs</p>
               </div>
             </Link>
             <Link prefetch={false} href="/blog" onClick={closeAllNavbars} className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#f5f4f1] text-[#242322] border border-[#e6e3dd] hover:bg-[#242322] hover:text-white transition-colors">
@@ -359,8 +320,8 @@ export function NavbarMobileMenuPanel({
             </Link>
           </div>
           <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-[#e6e3dd]">
-            <Link prefetch={false} href="/blog/how-to-compress-image-to-20kb" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">Compress Image to 20KB</Link>
-            <Link prefetch={false} href="/blog/how-to-compress-pdf-to-200kb-online" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">Compress PDF to 200KB</Link>
+            <Link prefetch={false} href="/blog/pan-card-photo-and-signature-size-guidelines-2026" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">PAN Photo &amp; Sign Rules</Link>
+            <Link prefetch={false} href="/blog/aadhaar-card-print-size-guide" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">Aadhaar Print Size</Link>
             <Link prefetch={false} href="/blog/passport-size-photo-maker-guide" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">Passport Photo Specs</Link>
             <Link prefetch={false} href="/blog/rrb-ntpc-photo-signature-guidelines-2026" onClick={closeAllNavbars} className="p-2 rounded-[8px] bg-[#faf9f7] hover:bg-[#f5f4f1] border border-[#e6e3dd] text-[11px] font-medium text-[#242322] truncate block transition-colors">RRB NTPC Photo Guide</Link>
           </div>
@@ -383,7 +344,7 @@ export function NavbarSearchPanel({
   onClose: () => void;
   onSelectTool: (slug: string) => void;
 }) {
-  const [selectedCategory, setSelectedCategory] = useState<'all' | 'pdf' | 'image' | 'utility' | 'social'>('all');
+  const [selectedCategory, setSelectedCategory] = useState<'all' | 'pdf' | 'image' | 'utility'>('all');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const isDraggingRef = useRef(false);
@@ -442,9 +403,8 @@ export function NavbarSearchPanel({
   const tabs = [
     { id: 'all', label: mode === 'mobile' ? 'All' : 'All Tools', count: UNIQUE_TOOL_COUNT },
     { id: 'pdf', label: 'PDF Studio', count: PDF_TOOLS.length },
-    { id: 'image', label: 'Image Studio', count: IMAGE_TOOLS.length },
+    { id: 'image', label: 'Image & Exam', count: IMAGE_TOOLS.length },
     { id: 'utility', label: 'Utilities', count: UTILITY_TOOLS.length },
-    { id: 'social', label: 'Social Tools', count: SOCIAL_TOOLS.length },
   ];
 
   if (mode === 'mobile') {

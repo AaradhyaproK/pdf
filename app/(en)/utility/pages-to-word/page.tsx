@@ -96,15 +96,15 @@ export default function PagesToWordPage() {
       subtitle="Convert Apple Pages (.pages) documents to editable Microsoft Word (.docx) format directly in your browser. 100% free with zero server uploads."
     >
       <div className="space-y-8">
-        {/* 1-Click Interactive Direction Switcher */}
+        {/* Mode & Sister Tool Banner */}
         <div className="bg-[#f5f4f1] p-1.5 rounded-[12px] flex items-center justify-center max-w-xl mx-auto border border-[#e6e3dd] shadow-2xs">
           <Link
-            href="/utility/word-to-pages"
+            href="/pdf/word-to-pdf"
             className="flex-1 py-2.5 px-3 sm:px-4 rounded-xl text-[#474542] hover:text-[#242322] font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 sm:gap-2 group"
           >
-            <ArrowLeftRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#b8322c] transition-transform group-hover:rotate-180" />
-            <span className="hidden xs:inline">Word → Pages</span>
-            <span className="xs:hidden">Reverse</span>
+            <ArrowLeftRight className="w-3.5 h-3.5 text-[#5c5955] group-hover:text-[#b8322c] transition-transform" />
+            <span className="hidden xs:inline">Also: Word → PDF</span>
+            <span className="xs:hidden">DOCX → PDF</span>
           </Link>
 
           <div className="flex-1 py-2.5 px-3 sm:px-4 rounded-xl bg-white text-[#b8322c] font-extrabold text-xs sm:text-sm shadow-xs flex items-center justify-center gap-1.5 sm:gap-2">
@@ -190,7 +190,7 @@ export default function PagesToWordPage() {
               <Lock className="w-4 h-4" />
             </div>
             <div>
-              <h4 className="text-xs font-black text-[#242322]">Free Forever</h4>
+              <h4 className="text-xs font-black text-[#242322]">No Login Needed</h4>
               <p className="text-[10px] text-[#5c5955] font-medium">Zero watermarks or signup</p>
             </div>
           </div>

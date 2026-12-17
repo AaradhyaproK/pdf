@@ -1,152 +1,108 @@
 ---
-title: "Aadhaar Card Size in CM, Inches & 300 DPI Official UIDAI Dimensions Guide"
+title: "Aadhaar Card Print Size in CM, Inches & 300 DPI (e-Aadhaar Crop Guide)"
 metaTitle: "Aadhaar Card Print Size (CM, Inches & 300 DPI)"
-description: "Official Aadhaar card print dimensions (8.56 x 5.4 cm, 3.37 x 2.125 in, 300 DPI), pouch sizes, and steps to crop e-Aadhaar PDFs for A4 sheets."
+description: "Official Aadhaar card print dimensions (8.56 x 5.40 cm, 3.37 x 2.125 in, 300 DPI), e-Aadhaar PDF password rule, and printer scaling checks."
 date: "2026-09-15"
-tags: ["Aadhaar Card Dimensions", "Aadhaar Card Size in CM", "Aadhaar Card Size in Inch", "UIDAI Card Specifications", "PVC Lamination Size", "e-Aadhaar Password"]
+tags: ["Aadhaar Card Dimensions", "CR80 Print Size", "e-Aadhaar Password", "300 DPI"]
 tool: "/tools/aadhaar-card-print"
 image: "/blog/aadhaar-card-print.webp"
 ---
 
-Whether you are reporting to an all-India competitive exam hall (**NEET UG, UPSC Prelims, SSC CGL, IBPS, NDA**), verifying your identity at an airport boarding gate, or completing biometric KYC at a bank, having a crisp, correctly dimensioned physical Aadhaar card is an absolute necessity.
+Printing a downloaded **e-Aadhaar PDF** directly from Chrome or Preview usually shrinks the card inside an awkward half-page instruction sheet or distorts the proportions when dragged inside Microsoft Word. That causes issues with exam center QR code scanners and standard 86 x 54 mm lamination pouches.
 
-Yet, thousands of citizens and students face frantic rejections every month because of simple printing blunders:
-
-> *"Candidates presenting full A4 sheet printouts without cut-outs, distorted aspect ratios, or illegible QR codes will not be permitted into the examination hall under standard biometric verification protocols."*
-
-When you download your official **e-Aadhaar PDF** from the UIDAI portal, it comes as a long, multi-page document loaded with guidelines, masking disclaimers, and a password-locked wrapper. If you simply click "Print" in a standard PDF viewer, your printer scales it to a massive, awkward half-page paper that doesn't fit into any wallet, or stretches the photo until the biometric barcode becomes completely unreadable by handheld scanners.
-
-In this authoritative guide, we break down the **exact official dimensions for both wallet-sized PVC cards and A4 paper sheets**, decode the **e-Aadhaar PDF password formula**, and demonstrate how to crop, align, and print your front and back card perfectly in under 10 seconds using our free in-browser tool.
+Below are the exact **ISO/IEC 7810 ID-1 (CR80)** dimensions used for Aadhaar cut-outs, the UIDAI password formula, and printer scale rules to avoid undersized cards.
 
 ---
 
-![Aadhaar Card Print Size Guide](/blog/aadhaar-card-print.webp)
+## Standard Aadhaar Card Dimensions (CR80 Format)
 
----
+Physical Aadhaar cards follow the **ISO/IEC 7810 ID-1 (CR80)** format shared by bank debit cards and driving licenses:
 
-## Official Aadhaar Card Dimensions: The ISO/IEC 7810 Standard
-
-The physical card portion of an official Aadhaar document strictly adheres to the international **ISO/IEC 7810 ID-1 standard** (also known as the **CR80 standard**). This is the exact same standardized physical footprint used worldwide for credit cards, debit cards, and national driving licenses.
-
-If you are setting up your photo printer or cutting laminated paper, here is the universal dimension specification matrix:
-
-| Unit of Measurement | Card Width | Card Height | Corner Radius | Recommended Resolution |
+| Measurement Unit | Card Width | Card Height | Corner Radius | Recommended Print Density |
 | :--- | :--- | :--- | :--- | :--- |
-| **Millimeters (mm)** | **85.60 mm** | **53.98 mm** | 3.18 mm | 300 DPI minimum |
-| **Centimeters (cm)** | **8.56 cm** | **5.40 cm** | 0.32 cm | 300 DPI minimum |
-| **Inches (in)** | **3.370 inches** | **2.125 inches** | 0.125 inches | 300 DPI minimum |
-| **Pixels (@ 300 DPI)** | **1011 pixels** | **638 pixels** | 38 pixels | High-Definition Printing |
-| **Pixels (@ 600 DPI)** | **2022 pixels** | **1276 pixels** | 76 pixels | Commercial Thermal Dye Sublimation |
+| **Millimeters (mm)** | **85.60 mm** | **53.98 mm** | 3.18 mm | 300 DPI |
+| **Centimeters (cm)** | **8.56 cm** | **5.40 cm** | 0.32 cm | 300 DPI |
+| **Inches (in)** | **3.370 in** | **2.125 in** | 0.125 in | 300 DPI |
+| **Pixels (@ 300 DPI)** | **1011 px** | **638 px** | 38 px | Standard Inkjet / Laser Photo Paper |
+| **Pixels (@ 600 DPI)** | **2022 px** | **1276 px** | 76 px | Thermal PVC Card Printers |
 
-> **Crucial Rule:** The width-to-height aspect ratio is approximately **1.586 : 1**. Never crop or scale the front and back portions independently using arbitrary drag handles, as doing so alters facial proportions and invalidates document security inspection.
+Keep the width-to-height aspect ratio locked near **1.586 : 1**. Stretching only one edge alters the UIDAI secure QR code geometry so handheld scanners fail to decode it.
 
 ---
 
-## The e-Aadhaar PDF Password Formula Explained
+## e-Aadhaar PDF Password Formula
 
-Before you can view, crop, or print a downloaded e-Aadhaar file, you must unlock the encrypted PDF document. The Unique Identification Authority of India (UIDAI) protects every electronic Aadhaar file with an automated 8-character password.
+Every downloaded e-Aadhaar PDF is locked with an **8-character case-sensitive password**:
 
-The universal unlocking formula is:
-**[First 4 Letters of Your Name in CAPITAL] + [4-Digit Year of Birth]**
+**First 4 characters of your name in UPPERCASE (as printed on the card) + 4-digit Year of Birth (YYYY).**
 
-Here are real examples illustrating edge cases:
-
-| Candidate Name on Aadhaar | Year of Birth | Correct PDF Password | Special Rule Applied |
+| Name on Aadhaar | Year of Birth | Opening Password | Edge-Case Detail |
 | :--- | :--- | :--- | :--- |
-| **Rahul Sharma** | 1998 | `RAHU1998` | Standard first 4 characters |
-| **P. Suresh** | 2001 | `P.SU2001` | Period (.) counts as a valid character |
-| **Ria Sen** | 1995 | `RIA 1995` | Space counts if name is only 3 letters |
-| **MD ALAM** | 2003 | `MD A2003` | First 4 characters including space |
-| **KUMAR** | 1992 | `KUMA1992` | Single name uses first 4 letters |
-| **ANIL** | 2000 | `ANIL2000` | Exact 4-letter name + Year |
-
-If your PDF tool fails to unlock, verify that your keyboard **Caps Lock** is enabled, as UIDAI passwords are strictly case-sensitive.
+| Rahul Sharma | 1998 | `RAHU1998` | Standard first four letters |
+| P. Suresh | 2001 | `P.SU2001` | Periods count as characters |
+| Ria Sen | 1995 | `RIA 1995` | Space counts if first name has 3 letters |
+| MD ALAM | 2003 | `MD A2003` | Spaces in initials count within first 4 positions |
+| Anil | 2000 | `ANIL2000` | Exact four-letter name + birth year |
 
 ---
 
-## A4 Sheet Printing vs. PVC Plastic Cards: Complete Comparison
+## A4 Photo Paper vs PVC Card Printing
 
-Depending on whether you need a temporary printout for an upcoming exam or a durable wallet card for daily travel, choose the right media configuration:
-
-| Feature / Metric | A4 Photo Paper (Home / Cyber Café) | Thermal Transfer PVC Card (CSC / Shop) | Official UIDAI PVC Card |
+| Print Option | Paper / Stock | Typical Use | Notes |
 | :--- | :--- | :--- | :--- |
-| **Base Material** | 180–250 GSM Glossy / Matte Paper | Polyvinyl Chloride (PVC Plastic) | High-Grade Synthetic Polycarbonate |
-| **Protective Layer** | 125–250 Micron Thermal Lamination | Built-in Scratch Resistant Coating | Laser-engraved security hologram |
-| **Printer Type** | Standard Color Inkjet (Epson, Canon, HP) | Thermal Dye Sublimation (Evolis, Zebra) | UIDAI National Security Press |
-| **Cost** | ₹10 to ₹20 per print | ₹50 to ₹100 per card | ₹50 (Ordered online via UIDAI) |
-| **Turnaround Time** | **Instant (2 minutes)** | **Instant (5 minutes)** | 7 to 15 business days by Post |
-| **Acceptance** | 100% Accepted across all Indian exams | 100% Accepted for Travel & KYC | 100% Accepted Official Specimen |
-| **Best Used For** | Urgent exam reporting & admission forms | Daily wallet carrying & vehicle checks | Permanent backup document |
+| **A4 Photo Paper + Lamination** | 180–250 GSM glossy/matte + 125–250 micron pouch | Quick exam center ID or fold-and-laminate card | Use Actual Size (100%) print scaling so cutout fits standard pouches |
+| **Local PVC Thermal Print** | Blank CR80 PVC card | Wallet daily carry | Note that non-official PVC prints lack UIDAI hologram & ghost image security marks |
+| **Official UIDAI PVC Card** | Order via `myaadhaar.uidai.gov.in` | Durable long-term wallet ID | Fee ₹50 via India Post Speed Post; arrives directly from UIDAI |
+
+Under **UIDAI public circulars** and the Aadhaar Act, an e-Aadhaar printout showing the legible QR code and issue dates carries the same legal validity as a physical PVC card for KYC and exam verification.
 
 ---
 
-## How to Crop & Print Front and Back Using FileZenith
+## Formatting e-Aadhaar Front & Back Without Distorting Pixels
 
-Manually aligning the front and back halves in software like Photoshop or MS Word requires manual ruler measurements and margin calculations. Using the [FileZenith Aadhaar Card Print Tool](/tools/aadhaar-card-print), you can format both sides automatically in your web browser with 100% client-side security:
+Using the [Aadhaar Card Print Tool](/tools/aadhaar-card-print) in Chrome, Edge, or Safari:
 
-1. Open the [FileZenith Aadhaar Card Print Tool](/tools/aadhaar-card-print).
-2. Upload your downloaded **e-Aadhaar PDF** or an image scan of your card.
-3. If password-protected, enter your 8-character unlock code (`NAME1998`). Processing happens entirely in your device's browser memory—**your Aadhaar data is never uploaded to any external server**.
-4. Choose your desired output layout:
-   - **A4 Sheet (Side-by-Side):** Places the front and back cards side-by-side with a convenient center-fold dashed guide line for easy thermal lamination.
-   - **PVC Card (Exact 85.6 × 54 mm):** Generates single-side high-resolution PNG/PDF sheets ready for direct feeding into plastic card tray printers.
-5. Click **Generate Print Ready Layout** and preview the crisp 300 DPI preview.
-6. Hit **Print** or download the consolidated PDF file.
+1. Select your e-Aadhaar PDF or scan image (files stay in browser RAM and are not sent to any server).
+2. Enter your 8-character password if locked so PDF.js renders pages at 300 DPI locally.
+3. Align front and back panels onto either a **Side-by-Side A4 Sheet** (with center fold line) or exact **85.6 x 54 mm** cards.
+4. Before clicking Print in Chrome/Windows, change **Scale** from `"Fit to printable area"` to **`100%` / `Actual Size`**. Leaving Fit-to-Page enabled shrinks card dimensions by roughly 4–6%, causing QR scan difficulties and loose lamination borders.
 
----
+If you only need a redacted copy for hotel check-in or non-statutory KYC, use [Mask Aadhaar Card](/pdf/mask-aadhaar) to obscure the first 8 digits before printing.
 
-## 5 Critical Printing Pitfalls That Cause Verification Rejections
-
-1. **Ignoring the Aspect Ratio (The "Stretched Face" Error):** Many cyber cafés paste card images into Word documents and pull corner handles, distorting facial geometry. Exam invigilators will reject distorted photo ID proof immediately.
-2. **Low-Resolution QR Code Printing:** UIDAI's tamper-proof QR code contains encrypted demographic data and biometric hashes. If printed below 300 DPI, handheld QR barcode scanners used by airline CISF guards and exam centers will fail to decode the code.
-3. **Black and White Printing on Normal 70 GSM Copier Paper:** While legally valid for basic xerox submissions, fragile, low-grade paper easily smudges when handled in humid exam rooms. Always use at least 180 GSM photo paper or get it laminated.
-4. **Cropping Out the Date of Birth (DOB) or Gender:** Ensure the bottom demographic strip containing your full Date of Birth (`DD/MM/YYYY`) and Gender is fully captured. An Aadhaar showing only Year of Birth (`YYYY`) is rejected by UPSC and Passport Seva Kendras.
-5. **Over-Laminating with Cheap Pouch Film:** Low-quality lamination pouches create air bubbles over the barcode. Always ensure the thermal laminator is pre-heated to 110°C–120°C for crystal-clear bonding.
+> Note: Portal, printing, and document acceptance rules can change. Confirm current ID card instructions with your exam or verification authority before attending.
 
 ---
 
-## Real-World Case Study: Avoiding Exam Center Rejection at NEET UG
+## Common Printing Issues That Cause QR Failures
 
-**Candidate:** Ananya Deshmukh, NEET UG Aspirant (Pune, Maharashtra)  
-**Challenge:** Ananya needed an original photo ID card for reporting at the NEET examination center. Her original childhood Aadhaar card had an outdated toddler photo, so she updated her biometric photo online and downloaded the new e-Aadhaar PDF.  
-**The Mistake:** Her local cyber café printed the full e-Aadhaar PDF page on thin regular bond paper without cropping, leaving the top half of instructions visible and the card portion awkwardly folded. When she showed it to a prep teacher, she was warned that exam invigilators at NTA centers strictly require either the original PVC card or a clean, wallet-sized laminated card showing crisp front-and-back alignment.
-
-**The Solution:**
-1. Ananya accessed [FileZenith Aadhaar Card Print Tool](/tools/aadhaar-card-print) on her smartphone.
-2. She unlocked the e-Aadhaar file using her password and selected the **A4 Sheet Lamination Layout**.
-3. The tool automatically extracted the front demographic card and back address card, aligning them side-by-side with official 85.6 × 54 mm proportions.
-4. She printed the sheet on 210 GSM glossy photo paper at a nearby store and sealed it with a 150-micron lamination pouch.
-5. Center invigilators verified her QR code within 3 seconds using the NTA handheld biometric reader without any questioning.
+1. **Printing at 72–96 DPI from screenshots:** Low-resolution screenshots smear the dense dots inside UIDAI's digitally signed QR code. Always extract straight from the PDF at 300 DPI.
+2. **Slicing off bottom demographic text:** Keep the full **Date of Birth (DD/MM/YYYY)**, **Gender**, and bottom address margins intact; Aadhaar slips showing only birth year can trigger DOB verification objections.
+3. **Thermal lamination air bubbles over QR:** Pre-heat the pouch laminator cleanly (`110°C–120°C` depending on pouch micron rating) so plastic does not haze over the dark modules.
 
 ---
 
-## Frequently Asked Questions (FAQ)
+## Frequently Asked Questions
 
 ### What is the exact print size of an Aadhaar card in cm and mm?
-The standard print size of an Aadhaar card is **85.60 mm in width by 53.98 mm in height** (or **8.56 cm × 5.40 cm**). This follows the international ISO/IEC 7810 ID-1 credit-card standard.
+Standard wallet-sized Aadhaar cut-outs follow ISO/IEC 7810 ID-1 (CR80): **85.60 mm x 53.98 mm** (**8.56 cm x 5.40 cm**, or **3.37 x 2.125 inches**).
 
-### What is the default password to open an e-Aadhaar PDF file?
-The password to open an e-Aadhaar PDF file is an 8-character combination: the **first 4 letters of your name in CAPITAL letters**, followed immediately by your **4-digit birth year** (for example, `ANIK1999`).
+### What is the default password to unlock a downloaded e-Aadhaar PDF?
+The password is **8 characters**: the first 4 characters of your name in **CAPITAL** letters (including dots or spaces if within the first 4 positions) followed by your **4-digit birth year** (e.g., `RAHU1998`).
 
-### Can I print my e-Aadhaar on normal A4 paper and laminate it?
-Yes! A color printout of your e-Aadhaar on heavy photo paper (180–250 GSM) sealed with a thermal lamination pouch has the same legal validity as an official plastic PVC card, as confirmed by UIDAI circulars.
+### Why did my printed Aadhaar cut-out come out smaller than a debit card?
+Most desktop browsers default print scale to `"Fit to printable area"` (`~94–96%`). Switch the print dialog scale setting to **`Actual Size` (`100%`)** before printing onto A4 paper.
 
-### Is e-Aadhaar valid for government exams and flight boarding?
-Yes, under Section 4(3) of the Aadhaar Act, a downloaded electronic Aadhaar (e-Aadhaar) carries equal legal validity as the physical printed Aadhaar issued by UIDAI for all government recruitment exams, airports, and bank verifications.
+### Can I crop and unlock e-Aadhaar safely inside a browser?
+When using [Aadhaar Card Print](/tools/aadhaar-card-print), decryption and 300 DPI canvas rendering occur strictly inside browser memory without transmitting your Aadhaar PDF or password to remote servers.
 
-### Is it safe to crop and print Aadhaar using FileZenith?
-Yes, 100%. FileZenith uses client-side WebAssembly and HTML5 Canvas technology. All PDF decryption, image cropping, and layout rendering happen strictly inside your local device's memory. Your Aadhaar number and personal details are never transmitted over the internet or saved to any database.
-
----
-
-## Related Identity & Exam Application Tools
-
-- [Aadhaar Card Print Tool](/tools/aadhaar-card-print) — Auto-crop front & back e-Aadhaar to exact 85.6 × 54 mm dimensions.
-- [Passport Size Photo Maker](/image/passport-maker) — Create official 3.5 × 4.5 cm passport photos with custom background colors.
-- [SSC Photo Resizer](/tools/ssc-photo-resizer) — Resize candidate photo to 20–50KB with verified Name and Date stamping.
-- [Signature Resizer 10 to 20KB](/tools/signature-resizer-10-to-20kb) — Clean and resize candidate signatures for online exam portals.
-- [Age Calculator India](/utility/age-calculator) — Calculate exact age for competitive exam cut-offs down to days and hours.
+### Is a printed e-Aadhaar on laminated A4 paper valid for exams and airports?
+UIDAI notifications confirm downloaded e-Aadhaar carry the same statutory validity as physical Aadhaar letters/cards, provided the demographic text, photograph, and QR code print cleanly without distortion.
 
 ---
 
-> **Legal Disclaimer:** FileZenith is an independent educational platform and is NOT affiliated with, authorized, or endorsed by the Unique Identification Authority of India (UIDAI) or the Government of India. This guide is published for educational paper formatting and document sizing purposes only. Official Aadhaar PVC cards must be ordered directly through UIDAI at [myaadhaar.uidai.gov.in](https://myaadhaar.uidai.gov.in/).
+## Related Tools
+
+- [Aadhaar Card Print Tool](/tools/aadhaar-card-print) — Crop e-Aadhaar front/back onto exact CR80 / A4 sheets.
+- [Mask Aadhaar PDF](/pdf/mask-aadhaar) — Redact the first 8 digits (`XXXX-XXXX-1234`) cleanly for KYC.
+- [Remove PDF Password](/pdf/remove-password) — Save an unlocked PDF copy when you know the open password.
+- [Passport Photo Maker](/image/passport-maker) — Create 35x45mm and 2x2-inch ID photos with print sheets.

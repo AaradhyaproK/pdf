@@ -3,350 +3,219 @@ import type { ToolDeepDive } from './tool-deep-dives';
 export const HUB_AND_PRESET_DEEP_DIVES: Record<string, ToolDeepDive> = {
   '/pdf-tools': {
     slug: '/pdf-tools',
-    badge: 'Browser PDF Architecture',
-    heading: 'Working with PDFs Locally: Compression, Merging, OCR & Redaction Standards',
-    subheading: 'How client-side PDF object graphs, font subsetting, and raster optimization prepare documents for official Indian and global portals.',
+    badge: 'Browser PDF Pipeline',
+    heading: 'Managing PDF Compression, Merging, OCR, and Password Security in Browser Memory',
+    subheading: 'How client-side PDF object graphs, raster downsampling, and UIDAI masking behave across real-world documents.',
     sections: [
       {
-        title: '1. Target-Size Compression Without Unreadable Vector Text',
+        title: 'Keeping Text Readable Under 100KB and 200KB Limits',
         paragraphs: [
-          'Academic admissions, university portals, and Indian recruitment boards routinely reject multi-page mark-sheet PDFs that exceed 100KB, 200KB, 300KB, or 500KB limits. Naive PDF compressors flatten vector text into low-DPI bitmaps, which blurs roll numbers and stamps.',
-          'FileZenith distinguishes between vector glyph streams and embedded raster scans inside pdf-lib and PDF.js pipelines. You can tune output byte size selectively for strict portals—such as /pdf/compress-to-100kb for scholarship uploads or /pdf/compress-to-300kb for UPSC and court filings—while preserving crisp vector clarity wherever fonts exist.'
+          'Indian admission, scholarship, and recruitment forms often enforce 100KB or 200KB caps on multi-page scans. Re-encoding a digital PDF as low-resolution JPEGs turns crisp roll numbers blurry; instead, /pdf/compress-to-100kb and /pdf/compress-to-200kb strip redundant object metadata and adjust embedded raster image DPI first.',
+          'When merging separate Class 10, Class 12, and degree files, /pdf/combine-marksheets normalizes page dimensions to A4 so mixed portrait and mobile scans print and upload cleanly under 500KB.',
         ],
         bullets: [
-          'Strict byte ceilings: 100KB, 200KB, 300KB, 500KB, and 1MB workflows inside browser memory.',
-          'Document bundling: Merge Class 10, Class 12, and degree PDFs via /pdf/combine-marksheets before shrinking.'
-        ]
+          'Need 300KB, 500KB, or 1MB caps? Enter your target KB directly inside /pdf/compress.',
+          'Large scan-heavy PDFs above 80–100MB may run slowly on low-RAM mobile browsers.',
+        ],
       },
       {
-        title: '2. Security, Redaction, and Aadhaar KYC Safety',
+        title: 'e-Aadhaar Unlocking and 8-Digit Masking',
         paragraphs: [
-          'Financial statements, income proofs, and e-Aadhaar PDFs contain sensitive taxpayer IDs, QR barcodes, and account balances that should not be uploaded to public SaaS servers. Masking the first 8 digits of an Aadhaar card or removing a known e-Aadhaar owner password happens inside active tab memory.',
-          'For permanent visual sanitization before sharing legal exhibits, /pdf/redact rasterizes and flattens covered regions rather than simply placing reversible vector rectangles above hidden text.'
+          'Downloaded UIDAI e-Aadhaar PDFs and bank statements arrive locked with owner passwords (such as 4 uppercase name letters + birth year). /pdf/remove-password decrypts the document locally inside PDF.js/pdf-lib once you enter your password and saves an unlocked copy.',
+          'Before handing identity photocopies to hotels, SIM counters, or private verification desks, /pdf/mask-aadhaar masks the first 8 digits (XXXX-XXXX-1234) without uploading the Aadhaar number externally.',
         ],
         bullets: [
-          'UIDAI-style masking via /pdf/mask-aadhaar keeps the final 4 digits visible for offline hotel or bank verification.',
-          'User-owned password removal (/pdf/remove-password) and 128-bit RC4 protection (/pdf/protect) execute directly on your device.'
-        ]
-      }
+          'Only URL-to-PDF mode inside /tools/html-to-pdf contacts a server proxy to fetch public HTML.',
+        ],
+      },
     ],
     faqs: [
       {
-        question: 'Which FileZenith PDF size preset suits college marksheets vs govt forms?',
-        answer: 'Use 100KB or 200KB presets for scholarship and recruitment certificate slots, 300KB for UPSC or judicial filings, and 500KB for merged multi-year marksheet bundles.'
+        question: 'Which FileZenith tool handles 300KB, 500KB, or 1MB PDF limits?',
+        answer: 'Use /pdf/compress and specify any custom kilobyte limit. Dedicated presets exist at /pdf/compress-to-100kb and /pdf/compress-to-200kb for strict admission and job-form ceilings.',
       },
       {
-        question: 'Does editing or unlocking a PDF upload files to remote servers?',
-        answer: 'No. Core PDF compression, merging, splitting, redaction, Aadhaar masking, encryption, and password unlocking run inside local browser memory. See our Data Processing page for exceptions like URL-to-PDF fetch.'
-      }
-    ]
+        question: 'Are unlocked bank statements or masked Aadhaar PDFs stored anywhere?',
+        answer: 'No. PDF decryption, Aadhaar masking, merging, splitting, and table extraction run in browser memory and clear when you close the tab.',
+      },
+    ],
   },
 
   '/image-tools': {
     slug: '/image-tools',
-    badge: 'HTML5 Canvas & Codec Pipeline',
-    heading: 'Raster Conversion, Byte-Exact JPEG Scaling & Background Cutouts',
-    subheading: 'Managing progressive JPEG quantization, HEIC iPhone decoding, PNG alpha compositing, and 300 DPI biometric crops locally.',
+    badge: 'HTML5 Canvas & Image Codecs',
+    heading: 'Exact-KB JPEG Compression, HEIC Decoding, and Passport Print Layouts',
+    subheading: 'Why binary-search JPEG quantization, white alpha compositing, and 300 DPI crop math prevent upload errors.',
     sections: [
       {
-        title: '1. Exact-KB Compression for Strict Upload Validators',
+        title: 'Hitting Exact Kilobyte Bounds Without Trial and Error',
         paragraphs: [
-          'Standard export menus adjust an abstract quality percentage (0–100%), leaving applicants guessing whether a portrait hits 48KB or 54KB. Recruitment and PAN portals reject uploads if a JPEG misses the target kilobyte bracket by a single KB.',
-          'FileZenith executes an iterative binary search over Canvas JPEG quality factors—paired with optional max-dimension scaling—so files converge cleanly below 20KB, 50KB, or 100KB without over-degrading facial contrast.'
+          'A single percentage quality slider forces applicants to export multiple drafts to fall below 20KB or 50KB. FileZenith compresses JPEGs inside HTML5 Canvas using iterative quality search and conditional dimension scaling so output weights sit safely inside tight form brackets.',
+          'For mobile files saved as iPhone HEIC or browser WebP, /image/convert-heic and /image/webp-to-jpg decode pixels locally and export plain sRGB JPEGs—flattening any transparent PNG regions onto #FFFFFF white so signatures do not invert to black.',
         ],
         bullets: [
-          'Instant conversion between Apple HEIC, WebP, SVG, PNG (transparent alpha preserved or white-backed), and JPEG.',
-          'Batch photo compilation straight into downloadable PDFs with /image/pics-to-pdf.'
-        ]
+          'Convert multi-photo certificate sets cleanly into an A4 PDF via /image/pics-to-pdf.',
+        ],
       },
       {
-        title: '2. Biometric Print Sheets & Local Neural Cutouts',
+        title: 'Passport Framing and Browser Background Removal',
         paragraphs: [
-          'International visa portals and Indian passport counters require precise head-height fractions, eye levels, and solid white or off-white backgrounds. Both our Passport Photo Maker and Visa Photo Maker output ready-to-print 4×6-inch sheets alongside digital upload files.',
-          'For clean portrait or product isolation, /image/remove-background downloads its segmentation weights cleanly into browser cache and runs inference on your device without server-side image storage.'
+          'Official passport applications require consistent eye-level alignment and clean light backdrops. /image/passport-maker supports standard 3.5×4.5 cm (413×531 px at 300 DPI) and 2×2 inch (600×600 px) layouts, plus 4×6-inch print grids for photo lab printing.',
+          'For removing cluttered home walls, /image/remove-background downloads open segmentation weights into your browser cache on first run and executes the cutout locally.',
         ],
         bullets: [
-          'Includes presets for US DS-160 (2×2 in), Schengen/India (3.5×4.5 cm), and PAN 213×213 px @ 300 DPI.',
-          'Supports quick social artwork inspection via /social/youtube-thumbnail-downloader and color sampling.'
-        ]
-      }
+          'Initial ONNX weight download (~40MB) runs once per browser cache and stays offline afterward.',
+        ],
+      },
     ],
     faqs: [
       {
-        question: 'Why does PNG turn black or become larger than expected when converted to JPG?',
-        answer: 'JPEG does not support transparent alpha channels. Our converter automatically paints transparent PNG pixels onto a clean white backdrop so signatures and portraits do not turn black.'
+        question: 'Why does PNG turn black or grow large when saved as JPEG in some apps?',
+        answer: 'JPEG does not store transparency. FileZenith paints transparent areas onto solid white (#FFFFFF) before JPEG encoding so signatures and cutouts export cleanly.',
       },
       {
-        question: 'Can Windows PCs convert iPhone HEIC images without installing codecs?',
-        answer: 'Yes. Drop .heic or .heif shots into /image/convert-heic to decode and export universal JPGs directly in Chrome, Edge, or Firefox.'
-      }
-    ]
+        question: 'Can Windows PCs convert iPhone HEIC shots without installing Microsoft Store codecs?',
+        answer: 'Drop .heic or .heif images into /image/convert-heic to decode and export standard JPGs in Chrome, Edge, or Firefox.',
+      },
+    ],
   },
 
   '/utility-tools': {
-    slug: '/utility-tools',
-    badge: 'Productivity & Developer Toolkit',
-    heading: 'Cross-Platform Office Parsing, Financial Math & Client-Side Security Utilities',
-    subheading: 'Translating Apple iWork XML/protobuf packages, computing Indian payroll/loan math, scrubbing EXIF metadata, and encoding text offline.',
+    slug: 'utility-tools',
+    badge: 'Privacy & Office Interoperability',
+    heading: 'Metadata Scrubbing, Apple iWork Parsing, HRA Rent Receipts, and Exam Age Cutoffs',
+    subheading: 'Practical utilities covering EXIF stripping, .pages/.numbers unpacking, payroll rent documentation, and leap-year date math.',
     sections: [
       {
-        title: '1. Apple iWork (.pages, .numbers, .key) Document Interoperability',
+        title: 'Removing EXIF GPS Tags and Converting Apple iWork Archives',
         paragraphs: [
-          'Teams switching between macOS/iOS and Windows frequently hit blocked attachments saved as Apple Pages (.pages), Numbers (.numbers), or Keynote (.key). Most web converters upload those proprietary archives to cloud clusters.',
-          'FileZenith unpacks the ZIP container and embedded index/QuickLook streams inside browser memory, extracting text hierarchy, tables, and worksheets into standard DOCX, XLSX, or PDF files.'
+          'Mobile photos carry latitude, longitude, lens serial details, and shoot timestamps, while exported PDFs hold author usernames and editor versions. /utility/metadata-remover strips those fields in browser memory before you upload documents to public sites.',
+          'When colleagues share macOS files on Windows, /utility/pages-to-word and /utility/numbers-to-excel unpack the zipped .pages and .numbers document containers locally to export standard Word DOCX and Excel XLSX spreadsheets.',
         ],
         bullets: [
-          'Convert in both directions: /utility/pages-to-word, /utility/word-to-pages, /utility/numbers-to-excel, and /utility/excel-to-numbers.',
-          'Generate clean print-ready PDFs or slide extracts from Apple Keynote via /utility/keynote-to-powerpoint.'
-        ]
+          'Supports encrypted iWork detection (password-protected Apple files must be unlocked in Pages/Numbers first).',
+        ],
       },
       {
-        title: '2. Offline Metadata Scrubbing, Cryptography & Developer Inspection',
+        title: 'HRA Section 10(13A) Rent Receipts and Notification Cutoff Dates',
         paragraphs: [
-          'Smartphone photographs embed GPS coordinates, camera serial details, and timestamps, while PDFs store author usernames and software revisions. /utility/metadata-remover strips those hidden EXIF and document properties before public uploads.',
-          'Software engineers can also verify installer integrity using Web Crypto SHA-256 checksums (/utility/hash-generator), beautify JSON (/utility/json-formatter), and generate static QR codes without leaking internal tokens.'
+          'Salaried employees claiming House Rent Allowance exemption during year-end investment proof can format monthly or quarterly rent receipts inside /utility/invoice-generator with landlord PAN fields (mandatory above ₹1,00,000 annual rent per Income Tax rules) and revenue-stamp boxes.',
+          'Candidates checking recruitment age limits against calendar cutoffs can compute exact years, months, and days in /utility/age-calculator.',
         ],
         bullets: [
-          'Password generation runs locally via window.crypto.getRandomValues() with zero server persistence.',
-          'All text counters, typing WPM tests, Base64, and URL encoders work offline once loaded.'
-        ]
-      }
+          'All utility math and PDF generation execute locally inside browser memory.',
+        ],
+      },
     ],
     faqs: [
       {
-        question: 'Can I convert Apple .pages or .numbers files on a Windows PC without iCloud?',
-        answer: 'Yes. Select your .pages or .numbers file in our converters to extract content directly in any Windows or Android browser.'
+        question: 'Does /utility/pages-to-word preserve complex floating Apple layouts?',
+        answer: 'Text hierarchy, headings, paragraphs, and tables convert cleanly to DOCX, while multi-column magazine text boxes from Apple Pages simplify into linear sections.',
       },
       {
-        question: 'Are generated QR codes or cryptographically generated passwords stored on FileZenith?',
-        answer: 'Never. Static QR codes are generated purely in browser Canvas/SVG, and random passwords stay strictly in local memory.'
-      }
-    ]
-  },
-
-  '/calculators': {
-    slug: '/calculators',
-    badge: 'Indian Finance & Academic Formulas',
-    heading: 'Transparent Formulas for Tax Regimes, Loans, EPF, State Electricity & CGPA',
-    subheading: 'Standardized financial compounding, Indian income-tax slab comparisons, state DISCOM domestic tariff estimations, and university grade scales.',
-    sections: [
-      {
-        title: '1. Indian Income Tax, Take-Home CTC & Retirement Compounding',
-        paragraphs: [
-          'Comparing salaried take-home pay requires separating employer statutory deductions from gross allowances. Our Old vs New Regime Tax Calculator reflects AY 2027-28 slab structures, standard deduction, and rebate cliffs, while /utility/salary-calculator breaks out monthly EPF, Professional Tax, and estimated TDS.',
-          'Long-term wealth tools—including 8.25% EPFO compounding (/utility/epf-calculator), regular SIP (/utility/sip-calculator), and annual Step-Up SIP—illustrate compound growth transparently.'
-        ],
-        bullets: [
-          'Amortization breakdowns for home/car EMI (/utility/emi-calculator) and two-wheeler down-payment math (/utility/bike-emi-calculator).',
-          'Instant CGST/SGST inclusive and exclusive billing math via /utility/gst-calculator.'
-        ]
+        question: 'When is a landlord PAN required on an HRA rent receipt?',
+        answer: 'Under Indian Income Tax rules, employees paying more than ₹1,00,000 in annual rent (~₹8,333/month) must submit landlord PAN details along with receipts to their employer.',
       },
-      {
-        title: '2. Academic Eligibility, Marks Conversion & Utility Tariff Math',
-        paragraphs: [
-          'Government notifications check applicant age down to exact years, months, and days on fixed cut-off dates. Our Age Calculator computes exact cut-off age for SSC, UPSC, and defence notifications alongside birthday milestones.',
-          'Students can convert CBSE (× 9.5) and university CGPA/SGPA grades into percentages, and households can verify slab-wise DISCOM power bills from monthly meter unit readings.'
-        ],
-        bullets: [
-          'Covers state electricity presets including Maharashtra (MSEDCL), Delhi (BSES), UP (UPPCL), and Karnataka (BESCOM).',
-          'Outputs numbers in Indian Lakhs/Crores or international words for cheque writing.'
-        ]
-      }
     ],
-    faqs: [
-      {
-        question: 'Are statutory tax, EPF, and state power slab outputs exact bills?',
-        answer: 'Our calculators apply documented slab formulas for estimation and planning. Always verify exact surcharge/cess items against your official Form 16, EPFO passbook, or DISCOM bill.'
-      },
-      {
-        question: 'Can I calculate my age against an exam cut-off date in the future or past?',
-        answer: 'Yes. Adjust the target reference date in /utility/age-calculator to match any UPSC, SSC, or state PSC cutoff date.'
-      }
-    ]
   },
 
   '/govt-job-tools': {
-    slug: '/govt-job-tools',
-    badge: 'Recruitment & Exam Sizing Guide',
-    heading: 'Preparing Photos, Signatures & Certificate PDFs for Indian Competitive Exams',
-    subheading: 'Practical sizing checks for SSC, UPSC OTR, IBPS/SBI banking, Railway RRB, NTA NEET/JEE/CUET, BPSC, and Maharashtra MPSC forms.',
+    slug: 'govt-job-tools',
+    badge: 'Recruitment Upload Rules',
+    heading: 'Passing Automated Photo, Signature, and Certificate Validators on Indian Portals',
+    subheading: 'Understanding minimum/maximum kilobyte walls, square vs 3.5×4.5 ratios, EXIF orientation, and live-capture rules.',
     sections: [
       {
-        title: '1. Avoiding Automatic Portal Rejections (Pixels, Aspect Ratio & Byte Brackets)',
+        title: 'Why Phone Photos Fail Automated Dimension & Byte Checks',
         paragraphs: [
-          'Central agencies (SSC, UPSC, IBPS, NTA, RRB) run automated validation scripts during online registration. Uploading a square photo into a 3.5×4.5 cm slot stretches facial landmarks, while a 9KB signature or 52KB photo fails strict server min/max checks.',
-          'Each preset on FileZenith locks the exact target aspect ratio—such as 350×350 square for UPSC OTR or 200×230 px for IBPS PO/Clerk—and compresses toward a safe middle kilobyte target.'
+          'SSC, UPSC OTR, IBPS, Railway RRB, and NTA portals inspect uploaded images before letting a form submit. Camera photos commonly trigger errors because smartphones save 4:3 or 16:9 pixels with an EXIF rotation tag, and overly compressed thumbnails fall below 10KB or 30KB minimums.',
+          'Re-drawing images through HTML5 Canvas bakes upright orientation into raw pixels, locks portal proportions (1:1 for UPSC OTR, 200×230 for IBPS/SBI, 3.5×4.5 for SSC/NTA), and hits the safe middle of each kilobyte window.',
         ],
         bullets: [
-          'Separate signature presets clean grey notebook shadows cleanly into 10KB–20KB JPEGs.',
-          'Dedicated NTA presets handle both 3.5×4.5cm portraits and 4×6-inch NEET postcard layouts.'
-        ]
+          'RRB Railway notices enforce a 30KB lower limit—compressing to 22KB triggers rejection.',
+          'Running-hand dark ink signatures on plain white paper prevent OCR rejection.',
+        ],
       },
       {
-        title: '2. Mandatory Name/Date Banners & Aadhaar KYC Protection',
+        title: 'Name/Date Footers, Age Cutoffs, and Regional Portals',
         paragraphs: [
-          'Several notifications stipulate printing the candidate name and Date of Photograph (DOP) across a clean bottom white strip on the portrait, or bundling passport portrait + signature into one vertical file.',
-          'When submitting identity documents for exam verification or scholarships, mask the first 8 digits of e-Aadhaar offline via /pdf/mask-aadhaar and shrink multi-page certificates under 200KB–300KB locally.'
+          'Notifications specify when a candidate Name and Date of Photo (DOP) bar should sit at the base of the image versus when live webcam capture applies. Read your active notification PDF carefully before stamping text.',
+          'Regional instructions and exam workflows are also available in Hindi (/hi) and Marathi (/mr, including MPSC and Police Bharti).',
         ],
         bullets: [
-          'Regional portals: use /hi for Hindi instructions or /mr for MPSC & Maharashtra Police Bharti.'
-        ]
-      }
+          'Use /pdf/mask-aadhaar to conceal the first 8 digits when submitting offline ID copies.',
+        ],
+      },
     ],
     faqs: [
       {
-        question: 'Do govt exam portals allow PNG or WebP uploads instead of JPG?',
-        answer: 'Most Indian recruitment portals strictly demand .jpg or .jpeg images. FileZenith automatically converts phone PNG, WebP, or HEIC shots into clean .jpg exports.'
+        question: 'Can I upload a renamed PNG or WebP saved with a .jpg filename?',
+        answer: 'No. Portal scripts read internal file magic headers, not just the file extension. Always re-encode into real JPEG pixels before uploading.',
       },
       {
-        question: 'How old can a candidate passport photograph be on UPSC or SSC forms?',
-        answer: 'Most notices require a photograph captured within the past 3 months (or 10 days for UPSC) against a plain light background. Always verify the live exam bulletin before uploading.'
-      }
-    ]
+        question: 'How old should an uploaded exam photograph be?',
+        answer: 'Most recruitment notifications ask for photos clicked within the last 3 months (or within 10 days for recent UPSC Civil Services notices). Check your active brochure.',
+      },
+    ],
   },
 
   '/csc-cyber-cafe-tools': {
-    slug: '/csc-cyber-cafe-tools',
-    badge: 'VLE & Cyber Cafe Productivity',
-    heading: 'No-Photoshop Counter Workstation for CSC VLEs, Setu & Jan Seva Kendras',
-    subheading: 'One-click e-Aadhaar A4/PVC layout cropping, PAN 213×213 photo & signature prep, password unlocking, and 500KB marksheet bundling.',
+    slug: 'csc-cyber-cafe-tools',
+    badge: 'Counter Workflow Notes',
+    heading: 'Practical Browser Workflows for CSC VLEs, Setu Offices, and Cyber Cafes',
+    subheading: 'Standard ISO card scale settings, PAN 300 DPI rules, white-paper signature recovery, and 500KB certificate bundles.',
     sections: [
       {
-        title: '1. Instant PVC & A4 Print Layouts Without Complex Desktop Actions',
+        title: 'Actual Size Print Scaling for e-Aadhaar & PVC Cards',
         paragraphs: [
-          'Common Service Centres (CSCs), Maharashtra Setu Kendras, and cyber cafes spend minutes manually cropping password-protected e-Aadhaar PDFs or adjusting image PPI inside Photoshop for customer PAN applications.',
-          'With FileZenith, operators unlock user-supplied e-Aadhaar/bank PDFs in browser memory, crop front and back strictly to ISO 85.6×54 mm PVC card or multi-card A4 print sheets (/tools/aadhaar-card-print), and align NSDL/UTIITSL Form 49A 213×213 px @ 300 DPI photos in seconds.'
+          'Printer drivers default to "Fit to Page" or "Shrink Oversized Pages", reducing printed Aadhaar dimensions by 4–6% so cards rattle inside standard 65×95 mm lamination pouches. In /tools/aadhaar-card-print, keep your browser print dialog strictly at 100% Scale (Actual Size) for accurate ISO/IEC 7810 ID-1 (85.60 × 53.98 mm) sizing.',
+          'When customers email password-locked e-Aadhaar PDFs or bank statements, decrypt them directly in browser memory rather than saving third-party desktop executables.',
         ],
         bullets: [
-          'Fast customer photo/signature joining (/tools/photo-signature-joiner) for university and scholarship portals.',
-          'Client-side luminance cleanup removes mobile-camera paper shadows from walk-in signatures.'
-        ]
+          'For NSDL/UTIITSL PAN applications, crop portraits to 213×213 px @ 300 DPI under 50KB.',
+          'Combine 10th, 12th, and domicile scans onto clean A4 sheets under 500KB via /pdf/combine-marksheets.',
+        ],
       },
       {
-        title: '2. Zero Customer Data Exposure on Shared Counter PCs',
+        title: 'Cleaning Mobile Camera Signature Photos',
         paragraphs: [
-          'Handling customer Aadhaar cards, PAN scans, caste certificates, and bank statements requires strict hygiene—cloud conversion sites save customer uploads on unknown servers and burn slow shop bandwidth.',
-          'Because core PDF unlocking, merging, marksheet compression (/pdf/combine-marksheets), and Aadhaar masking execute directly inside local browser RAM on your shop computer, closing the customer tab immediately releases document memory buffers.'
+          'Walk-in applicants frequently send WhatsApp photos of signatures taken under yellow tubelights. Enabling B&W Cleanup inside /tools/signature-resizer-10-to-20kb pushes shaded grey paper pixels to solid #FFFFFF white while keeping ballpoint strokes legible inside 10–20KB.',
         ],
         bullets: [
-          'Dedicated Hindi (/hi) and Marathi (/mr) operator tools available directly on mobile and counter PCs.'
-        ]
-      }
+          'Close customer tabs and clear the local Downloads folder after handing over printouts on shared counter PCs.',
+        ],
+      },
     ],
     faqs: [
       {
-        question: 'What exact dimensions does NSDL / UTIITSL PAN Form 49A accept?',
-        answer: 'Standard PAN photo specifications expect 213 × 213 px (2.5 × 2.5 cm) at 300 DPI under 50KB JPEG, paired with a 444 × 205 px signature scan under 60KB.'
+        question: 'What exact photo and signature specs do NSDL (Protean) and UTIITSL expect?',
+        answer: 'PAN Form 49A requires a 213 × 213 px (2.5 × 2.5 cm at 300 DPI) color JPEG under 50KB, paired with a signature scan around 444 × 205 px (600 DPI 4.5 × 2 cm) under 60KB.',
       },
       {
-        question: 'Can I batch merge customer 10th, 12th, and domicile scans under 500KB?',
-        answer: 'Yes. Drop all certificate PDFs or phone photos into /pdf/combine-marksheets to merge onto clean A4 pages and compress under 500KB locally.'
-      }
-    ]
-  },
-
-  '/tools/bpsc-photo-resizer': {
-    slug: '/tools/bpsc-photo-resizer',
-    badge: 'Bihar PSC OTR & TRE Standards',
-    heading: 'Preparing BPSC Photograph (250×250 px) & Separate Hindi/English Signatures',
-    subheading: 'How Bihar Public Service Commission validates candidate photos, live captures, Hindi Devanagari signatures, and 100KB certificate PDFs.',
-    sections: [
-      {
-        title: '1. Understanding BPSC Photograph & Dual Signature Validation',
-        paragraphs: [
-          'The onlinebpsc.bihar.gov.in portal uses separate file checks compared to central SSC forms. For BPSC TRE teacher recruitment and CCE Combined Competitive forms, uploaded photographs expect a square 250 × 250 pixel JPEG weighed between 20KB and 50KB, rather than tall 3.5×4.5 cm vertical frames.',
-          'In addition, candidates must prepare two cleanly cropped signatures—one written in English and one written in Hindi—typically within 10KB–20KB (220×100 px) on plain white paper.'
-        ],
-        bullets: [
-          'Avoid red or purple pen ink; use solid black or dark blue ballpoint pen for scanning.',
-          'Crop tight white borders around both Hindi Matra strokes and English loops before compressing.'
-        ]
-      }
+        question: 'Why does the e-Aadhaar cutout shrink slightly when printed from Chrome?',
+        answer: 'In Chrome print settings, open More Settings and change Scale from Default or Fit to printable area to Custom 100 (or Actual Size).',
+      },
     ],
-    faqs: []
-  },
-
-  '/tools/mpsc-photo-resizer': {
-    slug: '/tools/mpsc-photo-resizer',
-    badge: 'Maharashtra MPSC Profile Guide',
-    heading: 'MPSC Online Profile Registration: 3.5×4.5 cm Photo, Signature & Certificate Rules',
-    subheading: 'Aligning 413×531 px JPEG dimensions, aspect ratios, and certificate PDFs for Rajyaseva, Combine PSI-STI-ASO, and Maharashtra Setu uploads.',
-    sections: [
-      {
-        title: '1. MPSC 300 DPI Pixel Conversion & EXIF Orientation Fixes',
-        paragraphs: [
-          'When candidates take a portrait on an Android phone and shrink it under 50KB in generic apps, the phone embeds a 90-degree EXIF orientation tag rather than rotating raw pixels. Legacy portal validators strip EXIF metadata, turning the photo sideways.',
-          'Our HTML5 Canvas pipeline bakes upright pixel orientation directly into a 413 × 531 px (3.5 cm × 4.5 cm) JPEG between 20KB and 50KB—ready for MPSC profile creation without distortion.'
-        ],
-        bullets: [
-          'Also works cleanly in Marathi via our dedicated /mr/mpsc-police-bharti-photo-resizer workflow.',
-          'Keep caste validity, non-creamy layer (NCL), and MS-CIT PDFs under portal size limits with Compress PDF.'
-        ]
-      }
-    ],
-    faqs: []
-  },
-
-  '/tools/photo-signature-joiner': {
-    slug: '/tools/photo-signature-joiner',
-    badge: 'Single-File Vertical Composite',
-    heading: 'How Single-Upload Photo & Signature Stitching Prevents Portal Clipping',
-    subheading: 'Vertical aspect normalization, luminance-matched white padding, and unified 50KB byte allocation for single-slot registration boxes.',
-    sections: [
-      {
-        title: '1. Balancing Portrait Sharpness and Signature Legibility Inside 50KB',
-        paragraphs: [
-          'Combining two separate images into one file under 50KB creates a subtle compression trade-off: noisy paper backgrounds inside the bottom signature box consume valuable JPEG quantization budget, forcing heavier artifacts onto the candidate face above.',
-          'Cleaning grey shadows out of your signature first via Magic B&W ensures solid white #FFFFFF pixels compress down to just a few kilobytes, preserving nearly the full 50KB budget for facial clarity.'
-        ],
-        bullets: [
-          'Maintains clean uniform padding around both elements with zero seam artifacts.',
-          'Outputs standard sRGB JPEG stripped of phone GPS and camera EXIF headers.'
-        ]
-      }
-    ],
-    faqs: []
-  },
-
-  '/tools/clean-black-white-signature': {
-    slug: '/tools/clean-black-white-signature',
-    badge: 'Luminance Thresholding Engine',
-    heading: 'Why Smartphone Photos of Signatures Fail Verification & How Thresholding Fixes Them',
-    subheading: 'Converting warm yellow lighting, desk shadows, and ruled notebook backgrounds into scanner-clean black strokes on pure #FFFFFF paper.',
-    sections: [
-      {
-        title: '1. Eliminating Uneven Lighting Gradients Inside HTML5 Canvas',
-        paragraphs: [
-          'Recruitment portals display signatures inside small rectangular panels on admit cards and biometric attendance sheets. Phone cameras compensate for indoor lighting with warm yellow balance and flash falloff, turning white paper light grey (#D4D0C8).',
-          'Using standard Rec.601 relative luminance conversion (L = 0.299R + 0.587G + 0.114B) paired with tunable contrast cutoff, FileZenith forces ambient paper pixels purely white while deepening ballpoint or gel ink contrast—even before compressing below 20KB.'
-        ],
-        bullets: [
-          'Photograph unruled white A4 paper under bright indirect window or overhead room light.',
-          'Use Magic B&W alongside Signature Resizer 10–20KB to guarantee zero portal optical-scan errors.'
-        ]
-      }
-    ],
-    faqs: []
   },
 
   '/tools/jee-cuet-photo-resizer': {
     slug: '/tools/jee-cuet-photo-resizer',
-    badge: 'NTA Testing Portal Specs',
-    heading: 'Navigating NTA JEE Main & CUET UG/PG Photograph, Face-Coverage & DOP Rules',
-    subheading: 'Preparing 80% unmasked facial framing, signature bounds (4–30KB), and 300KB category certificate PDFs for National Testing Agency portals.',
+    badge: 'NTA Framing Rules',
+    heading: 'Meeting NTA 80% Face Coverage and Signature Guidelines for JEE & CUET',
+    subheading: 'Why spectacles glare, beauty smoothing filters, and low-contrast signatures trigger hall-ticket scrutiny.',
     sections: [
       {
-        title: '1. NTA Facial Coverage vs Live Identity Verification',
+        title: 'Face Visibility vs Live Centre Matching',
         paragraphs: [
-          'National Testing Agency information bulletins place strong weight on clear 80% unmasked face visibility without spectacles glare, caps, or ornate frames. Because test-centre biometric verification matches hall tickets against Aadhaar/live photos, avoid studio beautification filters.',
-          'Our 10KB–200KB preset targets crisp 80–120KB JPEGs at 3.5×4.5 cm framing, plus lets you toggle the optional Name & Date of Photograph footer if requested by your session notice.'
+          'National Testing Agency bulletins emphasize 80% unmasked face framing against a pure white wall with both ears clearly visible. Because test centres cross-check hall tickets against live captures and DigiLocker records, avoid heavy smartphone beautification filters that soften skin texture or eyes.',
+          'Targeting 80–120 KB cleanly inside NTA’s 10KB–200KB cap avoids excessive JPEG blocking on hairline and spectacle edges while keeping uploads fast on mobile networks.',
         ],
         bullets: [
-          'Signatures for JEE Main and CUET must remain cleanly inside 4KB–30KB on unruled white paper.',
-          'Pair with /pdf/compress-to-300kb if uploading EWS, OBC-NCL, or PwD PDF certificates.'
-        ]
-      }
+          'Keep running-hand black ink signatures between 4KB and 30KB on unruled white paper.',
+          'Compress EWS, OBC-NCL, or PwD certificate PDFs under 300KB using /pdf/compress.',
+        ],
+      },
     ],
-    faqs: []
-  }
+    faqs: [],
+  },
 };

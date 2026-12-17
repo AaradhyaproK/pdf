@@ -1,132 +1,77 @@
 import Link from 'next/link';
 import {
-  BookOpen,
   ArrowRight,
   GraduationCap,
   FileText,
-  Image as ImageIcon,
-  Calculator,
-  Sparkles,
-  Calendar,
-  Clock,
   CheckCircle2,
 } from 'lucide-react';
 
-interface GuideItem {
-  slug: string;
-  title: string;
-  desc?: string;
-  readTime: string;
-}
-
 const FEATURED_GUIDES = [
   {
+    slug: 'aadhaar-card-print-size-guide',
+    title: 'Aadhaar Card PVC & Paper Print Size Guide (85.6 × 54 mm)',
+    desc: 'Exact CR80 card dimensions, 100% browser scale settings, and lamination pouch sizes for e-Aadhaar printouts.',
+    category: 'Identity Print',
+    readTime: '7 min read',
+    image: '/blog/aadhaar-card-print-guide.webp',
+    badge: 'Print Specs',
+    updatedDate: 'Portal Reference',
+  },
+  {
+    slug: 'pan-card-photo-and-signature-size-guidelines-2026',
+    title: 'PAN Card Photo & Signature Size Guidelines (NSDL & UTIITSL)',
+    desc: 'Exact 213×213 px @ 300 DPI photo specs, 444×205 px signature limits, and PDF upload requirements under 300KB.',
+    category: 'PAN Card',
+    readTime: '6 min read',
+    image: '/blog/pan-card-guide.webp',
+    badge: '213×213 px',
+    updatedDate: 'Portal Reference',
+  },
+  {
     slug: 'ssc-gd-constable-photo-signature-resizer-guide-2026',
-    title: 'SSC GD Constable & CGL Photo & Signature Rules (2026-27)',
-    desc: 'Live webcam capture rules, exact 20KB–50KB photo formatting with DOP date stamps, and signature specifications.',
+    title: 'SSC GD, CGL & CHSL Photo and Signature Guidelines',
+    desc: 'Live webcam capture notes vs uploaded 3.5×4.5 cm (20–50KB) photos and 10–20KB white-paper signature rules.',
     category: 'Govt Exams',
     readTime: '7 min read',
     image: '/blog/ssc-gd-constable-photo-guide.webp',
-    badge: 'Exam Portal Standards',
-    updatedDate: 'Updated Oct 2026',
+    badge: 'SSC Specs',
+    updatedDate: 'Portal Reference',
   },
   {
-    slug: 'how-to-compress-pdf-to-200kb-online',
-    title: 'How to Compress PDF to 200KB Without Blurry Text',
-    desc: 'Complete walkthrough to shrink PDFs below 200KB for government job portals, scholarship forms, and admissions.',
-    category: 'PDF Mastery',
+    slug: 'passport-size-photo-maker-guide',
+    title: 'Passport Photo Dimensions & Print Grid Guide (India, US, Schengen)',
+    desc: 'Standard 3.5×4.5 cm vs 2×2 inch (600×600 px) cropping rules and 4×6" sheet printing.',
+    category: 'Passport Specs',
     readTime: '6 min read',
-    image: '/blog/pdf-to-200kb.webp',
-    badge: 'Document Optimization',
-    updatedDate: 'Updated Sep 2026',
-  },
-  {
-    slug: 'how-to-convert-heic-to-jpg-free',
-    title: 'Convert iPhone HEIC Photos to JPG Online Free',
-    desc: 'Batch convert Apple HEIC camera photos to standard JPG format in seconds without uploading to cloud servers.',
-    category: 'Image Conversion',
-    readTime: '5 min read',
-    image: '/blog/heic-to-jpg.webp',
-    badge: 'Privacy Converter',
-    updatedDate: 'Updated Sep 2026',
-  },
-  {
-    slug: 'old-vs-new-tax-regime-calculator-guide',
-    title: 'Old vs New Tax Regime: Complete Slabs & Calculator (FY 2026-27)',
-    desc: 'Compare ₹ 75,000 standard deduction, Section 87A rebate, tax slabs, and break-even deduction targets for AY 2027-28.',
-    category: 'Tax & Finance',
-    readTime: '8 min read',
-    image: '/blog/income-tax-calculator.webp',
-    badge: 'Financial Planning',
-    updatedDate: 'Updated Sep 2026',
+    image: '/blog/passport-maker.webp',
+    badge: '300 DPI',
+    updatedDate: 'Portal Reference',
   },
 ];
 
 const KNOWLEDGE_CLUSTERS = [
   {
-    id: 'govt',
-    title: 'Govt Exam & Identity Portal Specs',
-    description: 'Official photo, signature, and document size criteria for central and state recruitment portals.',
+    id: 'exams',
+    title: 'Government Exam Photo & Signature Guides',
+    description: 'Dimensions, minimum/maximum kilobyte ceilings, and common rejection causes for SSC, Railways, banking, and NTA forms.',
     icon: GraduationCap,
-    badgeColor: 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]',
-    iconBg: 'bg-[#f5f4f1] text-[#242322]',
     guides: [
-      { slug: 'ssc-gd-constable-photo-signature-resizer-guide-2026', title: 'SSC GD Constable & CGL Photo/Signature Rules 2026-27', readTime: '7 min' },
-      { slug: 'pan-card-photo-and-signature-size-guidelines-2026', title: 'PAN Card Photo & Signature Size Rules (213x213 px 300 DPI)', readTime: '6 min' },
-      { slug: 'upsc-photo-size-requirements', title: 'UPSC Civil Services & OTR Photo & Signature Requirements', readTime: '4 min' },
-      { slug: 'ibps-sbi-po-photo-signature-guidelines', title: 'IBPS & SBI PO / Clerk Photo, Signature & Declaration', readTime: '6 min' },
-      { slug: 'rrb-ntpc-photo-signature-guidelines-2026', title: 'RRB NTPC & Group D Photo, Signature & Travel Pass Size', readTime: '7 min' },
-      { slug: 'aadhaar-card-print-size-guide', title: 'Aadhaar Card PVC & Paper Print Size Guide (DPI & CM)', readTime: '7 min' },
-      { slug: 'how-to-mask-aadhaar-card-online-offline-protect-privacy', title: 'How to Mask Aadhaar Card Online (Hide First 8 Digits for KYC)', readTime: '6 min' },
+      { slug: 'ssc-gd-constable-photo-signature-resizer-guide-2026', title: 'SSC GD Constable & CGL Photo / Signature Requirements', readTime: '7 min' },
+      { slug: 'rrb-ntpc-photo-signature-guidelines-2026', title: 'RRB NTPC, ALP & Group D Photo, Signature & 30KB Floor Rules', readTime: '7 min' },
+      { slug: 'ibps-sbi-po-photo-signature-guidelines', title: 'IBPS & SBI PO/Clerk Photo, Signature & Handwritten Declaration', readTime: '6 min' },
+      { slug: 'jee-main-cuet-photo-signature-requirements', title: 'NTA JEE Main & CUET Photo (80% Face Coverage) & Signature Specs', readTime: '6 min' },
     ],
   },
   {
-    id: 'pdf',
-    title: 'PDF Document Optimization & Editing',
-    description: 'Master in-browser PDF compression, document merging, password removal, and OCR conversions.',
+    id: 'identity',
+    title: 'Aadhaar, PAN Card & Passport Print Guides',
+    description: 'Physical millimeter dimensions, e-Aadhaar masking for offline KYC, and NSDL/UTIITSL JPEG DPI rules.',
     icon: FileText,
-    badgeColor: 'bg-[#fdf2f2] text-[#b8322c] border-[#f5d0ce]',
-    iconBg: 'bg-[#fdf2f2] text-[#b8322c]',
     guides: [
-      { slug: 'how-to-compress-pdf-to-200kb-online', title: 'How to Compress PDF to 200KB Online (Without Blurry Text)', readTime: '6 min' },
-      { slug: 'how-to-compress-pdf-to-100kb-without-losing-quality', title: 'Compress PDF to 100KB Without Quality or Text Blur', readTime: '5 min' },
-      { slug: 'how-to-combine-10th-and-12th-marksheets-into-one-pdf-under-500kb', title: 'Combine 10th & 12th Marksheets into Single PDF (<500KB)', readTime: '6 min' },
-      { slug: 'how-to-merge-pdf-files-free', title: 'How to Merge Multiple PDF Files into One Document Free', readTime: '3 min' },
-      { slug: 'how-to-remove-password-from-pdf', title: 'How to Remove Password from Bank Statements & Payslips', readTime: '5 min' },
-      { slug: 'how-to-convert-pdf-to-excel-spreadsheet-free', title: 'Convert PDF Tables to Excel (.xlsx) Spreadsheet Free', readTime: '5 min' },
-      { slug: 'how-to-convert-scanned-pdf-to-editable-word', title: 'Convert Scanned PDF to Editable Word (Preserve Layout)', readTime: '5 min' },
-    ],
-  },
-  {
-    id: 'image',
-    title: 'Image Compression & Conversion',
-    description: 'Learn binary-search compression, modern format conversions (WebP, HEIC), and background erasing.',
-    icon: ImageIcon,
-    badgeColor: 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]',
-    iconBg: 'bg-[#f5f4f1] text-[#242322]',
-    guides: [
-      { slug: 'how-to-compress-image-to-20kb', title: 'How to Compress Image to 20KB for Signature & Photo Uploads', readTime: '5 min' },
-      { slug: 'how-to-compress-image-to-50kb', title: 'How to Compress Image to 50KB Without Losing Face Clarity', readTime: '5 min' },
-      { slug: 'how-to-convert-heic-to-jpg-free', title: 'Convert iPhone HEIC Photos to JPG Online Free (Batch)', readTime: '5 min' },
-      { slug: 'how-to-convert-webp-to-jpg-online-free', title: 'Convert WebP to JPG Online Free (Lossless Quality)', readTime: '5 min' },
-      { slug: 'how-to-remove-background-from-image-free', title: 'Remove Background from Image Free in HD (No Watermark)', readTime: '5 min' },
+      { slug: 'aadhaar-card-print-size-guide', title: 'Aadhaar Card Print Size Guide (85.6 × 53.98 mm PVC & A4)', readTime: '7 min' },
+      { slug: 'how-to-mask-aadhaar-card-online-offline-protect-privacy', title: 'How to Mask First 8 Digits of Aadhaar Before Offline KYC Sharing', readTime: '6 min' },
+      { slug: 'pan-card-photo-and-signature-size-guidelines-2026', title: 'PAN Card Photo (213×213 px) & Signature Guidelines', readTime: '6 min' },
       { slug: 'passport-size-photo-maker-guide', title: 'Passport Size Photo Maker Guide: US Visa, Schengen & India', readTime: '6 min' },
-    ],
-  },
-  {
-    id: 'finance',
-    title: 'Financial & Everyday Calculators',
-    description: 'In-depth calculation formulas and guides for tax planning, loan interest, salary breakups, and tariffs.',
-    icon: Calculator,
-    badgeColor: 'bg-[#f5f4f1] text-[#242322] border-[#e6e3dd]',
-    iconBg: 'bg-[#f5f4f1] text-[#242322]',
-    guides: [
-      { slug: 'old-vs-new-tax-regime-calculator-guide', title: 'Old vs New Tax Regime: Which Is Better for FY 2026-27?', readTime: '8 min' },
-      { slug: 'hra-rent-receipt-format-income-tax-exemption-guide', title: 'HRA Rent Receipt Format & Tax Exemption Guide (Sec 10(13A))', readTime: '7 min' },
-      { slug: 'ctc-to-in-hand-salary-calculator-guide', title: 'CTC to In-Hand Salary Calculator Guide (PF, Gratuity, Tax)', readTime: '7 min' },
-      { slug: 'how-to-calculate-electricity-bill-from-meter-reading', title: 'How to Calculate Electricity Bill from Meter Reading (Units & Slabs)', readTime: '7 min' },
-      { slug: 'how-to-calculate-sip-returns-wealth-guide', title: 'How to Calculate SIP Returns (Mutual Fund Wealth Guide)', readTime: '6 min' },
-      { slug: 'cgpa-to-percentage-conversion-guide', title: 'CGPA to Percentage Conversion Guide (CBSE, AICTE & Mumbai Univ)', readTime: '6 min' },
     ],
   },
 ];
@@ -136,36 +81,31 @@ const TOTAL_GUIDES_COUNT = KNOWLEDGE_CLUSTERS.reduce((acc, c) => acc + c.guides.
 export function HomepageKnowledgeHub() {
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-10">
-      {/* 1. Header with Editorial Authority Signals */}
       <div className="space-y-8">
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 border-b border-[#e6e3dd] pb-6">
           <div className="space-y-2.5">
-            <span className="fz-eyebrow block">Editorial Knowledge Base &amp; Manuals</span>
+            <span className="fz-eyebrow block">Portal Documentation &amp; Specs</span>
             <h2 className="fz-display text-2xl sm:text-4xl text-[#242322] leading-[1.15]">
-              In-Depth Guides, Exam Specs &amp; Tutorials
+              Exam Photo, Aadhaar &amp; PAN Guides
             </h2>
             <p className="text-sm sm:text-base text-[#474542] max-w-2xl leading-relaxed">
-              Every tool on FileZenith is backed by step-by-step guides researched against official portal notifications, document standards, and clear formulas.
+              Practical formatting notes covering exact pixel dimensions, kilobyte boundaries, print scaling, and portal rejection fixes.
             </p>
           </div>
 
-          <Link
-            href="/blog"
-            className="fz-btn-primary shrink-0"
-          >
-            <span>Explore All {TOTAL_GUIDES_COUNT} Guides</span>
+          <Link href="/blog" className="fz-btn-primary shrink-0">
+            <span>View All {TOTAL_GUIDES_COUNT} Guides</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
 
-        {/* 2. Top 4 Featured Cornerstone Guides */}
         <div>
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-xs font-mono uppercase tracking-[0.06em] text-[#5c5955]">
-              Featured In-Depth Walkthroughs
+              Featured Guides
             </h3>
             <span className="text-xs font-medium text-[#5c5955]">
-              {TOTAL_GUIDES_COUNT} Comprehensive Articles Available
+              {TOTAL_GUIDES_COUNT} Focused Guides Available
             </span>
           </div>
 
@@ -201,11 +141,7 @@ export function HomepageKnowledgeHub() {
                     </h4>
 
                     <p className="text-xs text-[#474542] leading-relaxed line-clamp-2">
-                      {typeof post.desc === 'string' && post.desc.includes('₹')
-                        ? post.desc.split('₹').map((part, idx, arr) =>
-                            idx < arr.length - 1 ? <span key={idx}>{part}<span className="inr-sym">₹</span></span> : part
-                          )
-                        : post.desc}
+                      {post.desc}
                     </p>
                   </div>
 
@@ -224,24 +160,23 @@ export function HomepageKnowledgeHub() {
           </div>
         </div>
 
-        {/* 3. Comprehensive 4-Category Directory */}
         <div className="pt-4 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h3 className="fz-display text-lg sm:text-xl text-[#242322]">
-                Browse Complete Guides Library by Domain
+                Browse All Guides by Topic
               </h3>
               <p className="text-xs sm:text-sm text-[#474542]">
-                Direct access to all {TOTAL_GUIDES_COUNT} specialized articles, regulatory specifications, and technical manuals.
+                Direct access to all {TOTAL_GUIDES_COUNT} specification guides across competitive exams and identity printing.
               </p>
             </div>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-white text-[#242322] border border-[#e6e3dd] text-xs font-medium w-fit">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" aria-hidden="true" />
-              100% Free • Primary Sources Cited
+              Verify Latest Official Notice Before Upload
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {KNOWLEDGE_CLUSTERS.map((cluster) => {
               const Icon = cluster.icon;
               return (
@@ -276,7 +211,7 @@ export function HomepageKnowledgeHub() {
                       href="/blog"
                       className="text-xs font-semibold text-[#242322] hover:underline flex items-center justify-between"
                     >
-                      <span>Explore this cluster</span>
+                      <span>Open Guides Index</span>
                       <span>→</span>
                     </Link>
                   </div>

@@ -78,7 +78,6 @@ export default function HtmlSitemapPage() {
   const pdfTools = tools.filter((t) => t.category === 'pdf');
   const imageTools = tools.filter((t) => t.category === 'image' && !t.slug.startsWith('/tools/'));
   const utilityTools = tools.filter((t) => t.category === 'utility');
-  const socialTools = tools.filter((t) => t.category === 'social');
   const examTools = Object.keys(PRESET_REGISTRY)
     .filter((k) => !CONSOLIDATED_PRESET_SLUGS.has(k))
     .map((k) => ({
@@ -90,19 +89,15 @@ export default function HtmlSitemapPage() {
     { href: '/tools/aadhaar-card-print', label: 'Aadhaar Card Print Layout Maker (A4 & PVC)' },
     { href: '/tools/online-signature-maker', label: 'Online Signature Maker (Draw & Type)' },
     { href: '/tools/html-to-pdf', label: 'HTML & URL to PDF Converter' },
-    { href: '/studio', label: 'All-in-One Studio Workspace' },
   ];
 
   const trustPages = [
-    { href: '/about', label: 'About FileZenith & Team' },
+    { href: '/about', label: 'About FileZenith & Editorial Standards' },
     { href: '/contact', label: 'Contact & Support' },
-    { href: '/privacy', label: 'Privacy Policy' },
+    { href: '/privacy', label: 'Privacy & Ad Disclosure' },
     { href: '/security', label: 'Security Architecture' },
     { href: '/data-processing', label: 'Data Processing Transparency' },
     { href: '/terms', label: 'Terms of Service' },
-    { href: '/editorial-policy', label: 'Editorial Policy' },
-    { href: '/affiliate-disclosure', label: 'Affiliate Disclosure' },
-    { href: '/download-app', label: 'Install Web App (PWA)' },
   ];
 
   const posts = getAllPostSummaries();
@@ -166,8 +161,7 @@ export default function HtmlSitemapPage() {
       {renderGroup('Exam & Portal Photo Resizers', examTools)}
       {renderGroup('PDF Tools', pdfTools.map((t) => ({ href: t.slug, label: t.title })))}
       {renderGroup('Image Tools', imageTools.map((t) => ({ href: t.slug, label: t.title })))}
-      {renderGroup('Utility Tools & Calculators', utilityTools.map((t) => ({ href: t.slug, label: t.title })))}
-      {renderGroup('Social & Creator Tools', socialTools.map((t) => ({ href: t.slug, label: t.title })))}
+      {renderGroup('Document, Office & Student Utilities', utilityTools.map((t) => ({ href: t.slug, label: t.title })))}
       {renderGroup('Regional Tools: हिंदी (Hindi) & मराठी (Marathi)', [
         { href: '/hi', label: 'हिंदी सरकारी व PDF टूल्स हब (Hindi Hub)' },
         ...Object.values(HINDI_PAGES).map((p) => ({ href: p.path, label: p.name })),
