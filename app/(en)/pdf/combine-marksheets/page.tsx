@@ -10,6 +10,8 @@ import { toast } from 'sonner';
 import { Trash2, ArrowUp, ArrowDown, RefreshCw, CheckCircle2 } from 'lucide-react';
 
 import { FileReadyModal } from '@/components/FileReadyModal';
+import { trackToolResult } from '@/lib/tool-analytics';
+import { isUnderUploadLimit } from '@/lib/upload-size.mjs';
 
 interface MarksheetItem {
   id: string;
@@ -28,12 +30,14 @@ const DEFAULT_LABELS = [
 
 export default function CombineMarksheetsPage() {
   const [items, setItems] = useState<MarksheetItem[]>([]);
-  const [targetSizeKb, setTargetSizeKb] = useState<number>(500); // 300, 500, or 1024
+  const [targetSizeKb, setTargetSizeKb] = useState<number>(500); // 300, 500, or 1000 decimal KB
   const [isProcessing, setIsProcessing] = useState(false);
   const [progressMsg, setProgressMsg] = useState('');
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
   useReleaseUrl(downloadUrl);
-  const [outputSizeKb, setOutputSizeKb] = useState<number | null>(null);
+  const [outputBytes, setOutputBytes] = useState<number | null>(null);
+  const underLimit = outputBytes !== null && isUnderUploadLimit(outputBytes, targetSizeKb);
+  const outputName = underLimit ? `Combined_Marksheet_${targetSizeKb}KB.pdf` : 'Combined_Marksheet_Over_Limit.pdf';
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [firstPagePreview, setFirstPagePreview] = useState<string | null>(null);
 
@@ -179,11 +183,9 @@ export default function CombineMarksheetsPage() {
         }
 
         const bytes = await mergedPdf.save();
-        const sizeKb = Math.round(bytes.length / 1024);
-
-        if (sizeKb <= targetSizeKb || quality <= 0.4) {
+        if (isUnderUploadLimit(bytes.length, targetSizeKb) || quality <= 0.4) {
           finalBytes = bytes;
-          setOutputSizeKb(sizeKb);
+          setOutputBytes(bytes.length);
           break;
         }
 
@@ -201,10 +203,11 @@ export default function CombineMarksheetsPage() {
       if (allPageImages.length > 0) {
         setFirstPagePreview(allPageImages[0].dataUrl);
       }
-      setIsModalOpen(true);
-      toast.success(
-        `Merged into 1 clean PDF (${Math.round(finalBytes.length / 1024)} KB)! Strictly under ${targetSizeKb} KB.`
-      );
+      const fits = isUnderUploadLimit(finalBytes.length, targetSizeKb);
+      setIsModalOpen(fits);
+      if (fits) toast.success(`Merged PDF is under ${targetSizeKb} KB.`);
+      else toast.warning(`The PDF is ${finalBytes.length.toLocaleString()} bytes and did not meet the ${targetSizeKb} KB limit.`);
+      trackToolResult('combine_marksheets', fits ? 'success' : 'over_limit');
     } catch (err) {
       console.error(err);
       toast.error('Failed to merge marksheets. Please check your files.');
@@ -236,7 +239,7 @@ export default function CombineMarksheetsPage() {
                   {[
                     { kb: 300, label: 'Strictly Under 300 KB', desc: 'For strict single-file upload limits' },
                     { kb: 500, label: 'Strictly Under 500 KB (Recommended)', desc: 'Standard balance for readable text scans' },
-                    { kb: 1024, label: 'Strictly Under 1 MB', desc: 'For multi-page graduate transcripts' },
+                    { kb: 1000, label: 'Strictly Under 1 MB', desc: 'For multi-page graduate transcripts' },
                   ].map((target) => (
                     <button
                       key={target.kb}
@@ -337,17 +340,17 @@ export default function CombineMarksheetsPage() {
 
               {/* Download Ready Banner */}
               {downloadUrl && (
-                <div className="p-4 rounded-[12px] bg-[#f0fdf4] border border-[#bbf7d0] flex items-center justify-between gap-3 animate-in fade-in">
+                <div className={`p-4 rounded-[12px] border flex flex-wrap items-center justify-between gap-3 animate-in fade-in ${underLimit ? 'bg-green-50 border-green-200' : 'bg-amber-50 border-amber-200'}`}>
                   <div>
-                    <div className="text-xs font-black text-[#15803d] flex items-center gap-1.5">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                      <span>Single Combined Marksheet PDF Ready! ({outputSizeKb} KB)</span>
+                    <div className={`text-xs font-black flex items-center gap-1.5 ${underLimit ? 'text-green-800' : 'text-amber-900'}`}>
+                      {underLimit && <CheckCircle2 className="w-4 h-4 text-emerald-600" />}
+                      <span>{underLimit ? 'Combined PDF ready' : 'Best effort: not under the limit'} ({outputBytes?.toLocaleString()} bytes)</span>
                     </div>
-                    <div className="text-[11px] text-[#15803d]">
-                      Strictly under {targetSizeKb} KB limit. Text is sharp and portal-verified.
+                    <div className={underLimit ? "text-[11px] text-green-800" : "text-[11px] text-amber-900"}>
+                      {underLimit ? `Under ${targetSizeKb} KB. Check legibility before submitting.` : `Over or at your ${targetSizeKb} KB limit. Do not submit as-is to a strict portal.`}
                     </div>
                   </div>
-                  <DownloadActions source={downloadUrl} fileName={`Combined_Marksheet_${targetSizeKb}KB.pdf`} />
+                  <DownloadActions source={downloadUrl} fileName={outputName} label={underLimit ? 'Download PDF' : 'Download best effort'} />
                 </div>
               )}
             </div>
@@ -358,12 +361,12 @@ export default function CombineMarksheetsPage() {
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
           downloadUrl={downloadUrl}
-          fileName={`Combined_Marksheet_${targetSizeKb}KB.pdf`}
-          fileSizeKb={outputSizeKb}
+          fileName={outputName}
+          fileSizeKb={outputBytes === null ? null : outputBytes / 1000}
           previewUrl={firstPagePreview}
           fileType="pdf"
           title="Your Combined Marksheet is Ready"
-          subtitle={`All documents unified into standardized ISO A4 pages, strictly under ${targetSizeKb} KB limit.`}
+          subtitle={`Combined A4 PDF under ${targetSizeKb} KB. Check small text before submitting.`}
           onReset={() => {
             setItems([]);
             setDownloadUrl(null);

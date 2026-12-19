@@ -136,6 +136,8 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
           { name: 'Compress Image (Custom KB)', slug: '/image/compress', description: 'Compress JPG, PNG, or WebP with live KB feedback and GPS removal.', iconName: 'Sliders' },
           { name: 'HEIC to JPG Converter', slug: '/image/convert-heic', description: 'Convert iPhone HEIC and HEIF files to JPG.', isPopular: true, badge: 'iOS HEIC', iconName: 'Smartphone' },
           { name: 'WebP to JPG Converter', slug: '/image/webp-to-jpg', description: 'Convert .webp images onto solid white #ffffff baseline JPG files.', iconName: 'FileImage' },
+          { name: 'JPG to PNG Converter', slug: '/image/jpg-to-png', description: 'Convert JPEG photos to PNG locally in your browser.', iconName: 'FileImage' },
+          { name: 'JPG to WebP Converter', slug: '/image/jpg-to-webp', description: 'Convert JPEG photos to WebP locally in your browser.', iconName: 'FileImage' },
           { name: 'PNG to JPG Converter', slug: '/image/png-to-jpg', description: 'Flatten transparent PNG scans onto white JPGs to cut file weight.', iconName: 'FileImage' },
         ],
       },

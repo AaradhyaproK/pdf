@@ -391,6 +391,7 @@ export default function CompressPDFPage() {
                       </label>
                       <div className="flex flex-wrap items-center gap-1.5">
                         {[
+                          { val: 50, unit: 'KB' },
                           { val: 100, unit: 'KB' },
                           { val: 200, unit: 'KB' },
                           { val: 500, unit: 'KB' },

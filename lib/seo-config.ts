@@ -21,7 +21,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     title: 'Compress PDF Online Without Uploading',
     metaTitle: 'Compress PDF to Target KB Size Online',
     description:
-      'Reduce PDF file size in your browser for 100KB, 200KB, 300KB, 500KB, or 1MB upload limits without sending documents to remote servers.',
+      'Reduce PDF file size in your browser for exact upload targets, including 50 KB, 100 KB, and 500 KB, without uploading files.',
     keywords: [
       'compress pdf online',
       'reduce pdf size',
@@ -39,6 +39,10 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
       {
         question: "How do I compress a PDF to a specific size in KB or MB?",
         answer: "Choose the target size option, enter the limit and select KB or MB. For a 500 KB limit, try 480 KB first. Check the downloaded size and read the smallest text before submitting it.",
+      },
+      {
+        question: "How can I compress a PDF to 50 KB?",
+        answer: "Choose Target File Size, then select the 50 KB quick target. For a strict under-50-KB limit, aim slightly lower and verify the downloaded file is below 50,000 bytes. A multi-page scan may not reach that size while staying readable.",
       },
       {
         question: "Which PDF compression setting should I use for email?",
@@ -301,13 +305,13 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     title: 'Merge Academic Transcripts into One A4 PDF',
     metaTitle: 'Combine Marksheets & Transcripts in One PDF',
     description:
-      'Combine semester transcripts, diplomas, and camera scans into one uniform A4 PDF sized under 500KB for university admission portals.',
+      'Combine transcripts and scans into an A4 PDF. Aim for a 300 KB, 500 KB or 1 MB limit and see whether the result fits.',
     keywords: ['combine transcripts into one pdf', 'merge semester marksheets pdf', 'university pdf merger'],
     category: 'pdf',
     howToSteps: [
       { title: 'Upload transcript files', text: 'Add semester PDFs or smartphone photos together.' },
       { title: 'Order chronologically', text: 'Place diplomas and semester sheets in application sequence.' },
-      { title: 'Normalize & export', text: 'Align page widths to A4 portrait and compress under 500KB or 1MB if needed.' },
+      { title: 'Normalize & export', text: 'Fit pages to A4 portrait, pick your upload limit and verify the final size.' },
     ],
     faqs: [
       {
@@ -321,7 +325,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
       },
       {
         question: "How do I merge marksheets under 500 KB without losing small grades?",
-        answer: "Choose the 500 KB target and inspect the smallest grade columns and registration numbers. Clean, straight scans need fewer pixels to show the same text. If any grade is unreadable, rescan that page.",
+        answer: "Choose the 500 KB target and inspect the smallest grade columns and registration numbers. Clean, straight scans need fewer pixels to show the same text. If the result is over the limit or any grade is unreadable, try cleaner cropped scans. Not all documents can fit at a readable quality.",
       },
       {
         question: "Can I include both sides of a marksheet?",
@@ -1069,6 +1073,78 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
         answer: "Select multiple files together. Check one product against the chosen background and quality before processing the rest. For large catalogs, use smaller groups to limit browser memory use.",
       },
     ],
+  },
+
+  '/image/jpg-to-png': {
+    "slug": "/image/jpg-to-png",
+    "title": "Convert JPG Images to PNG",
+    "metaTitle": "JPG to PNG Converter Online",
+    "description": "Convert JPG or JPEG photos to PNG in your browser. Pixel dimensions are preserved; the PNG won’t recover detail already lost in the JPG.",
+    "keywords": [
+      "jpg to png",
+      "jpeg to png converter"
+    ],
+    "category": "image",
+    "howToSteps": [
+      {
+        "title": "Add JPG photos",
+        "text": "Choose JPEG images from your device."
+      },
+      {
+        "title": "Convert to PNG",
+        "text": "Convert the images without changing their pixel dimensions."
+      },
+      {
+        "title": "Download results",
+        "text": "Save each PNG image or download the batch as a ZIP."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does converting JPG to PNG change image size?",
+        "answer": "Pixel dimensions stay the same. File size can change. PNG is useful when a site requires it, but photos often become larger than the original JPEG."
+      },
+      {
+        "question": "Will converting a JPG to PNG make its background transparent?",
+        "answer": "No. Converting a JPG keeps the pixels it already contains. A transparent background requires a separate editing step."
+      }
+    ]
+  },
+
+  '/image/jpg-to-webp': {
+    "slug": "/image/jpg-to-webp",
+    "title": "Convert JPG Images to WebP",
+    "metaTitle": "JPG to WebP Converter Online",
+    "description": "Convert JPG or JPEG photos to WebP in your browser. Adjust quality, compare output sizes, and download one image or a batch.",
+    "keywords": [
+      "jpg to webp",
+      "jpeg to webp converter"
+    ],
+    "category": "image",
+    "howToSteps": [
+      {
+        "title": "Add JPG photos",
+        "text": "Choose JPEG images from your device."
+      },
+      {
+        "title": "Convert to WebP",
+        "text": "Set quality and convert the selected images."
+      },
+      {
+        "title": "Download results",
+        "text": "Save each WebP image or download the batch as a ZIP."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does converting JPG to WebP change image size?",
+        "answer": "Pixel dimensions stay the same. File size can change. Lower quality can reduce size at the cost of detail. Compare the download with the original before replacing it."
+      },
+      {
+        "question": "What WebP quality should I start with?",
+        "answer": "Start with the default quality, then compare size and fine detail with the original. Lower the slider only if the saved image still looks right."
+      }
+    ]
   },
 
   '/image/png-to-jpg': {

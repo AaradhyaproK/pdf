@@ -2,7 +2,6 @@ import type { NextConfig } from "next";
 
 const PRUNED_BLOG_REDIRECTS: Array<{ source: string; destination: string }> = [
   { source: 'age-calculator-india', destination: '/utility/age-calculator' },
-  { source: 'cgpa-to-percentage-conversion-guide', destination: '/pdf/combine-marksheets' },
   { source: 'compress-pdf-without-losing-quality', destination: '/pdf/compress' },
   { source: 'how-to-combine-10th-and-12th-marksheets-into-one-pdf-under-500kb', destination: '/pdf/combine-marksheets' },
   { source: 'how-to-compress-image-to-100kb', destination: '/image/compress' },
@@ -108,13 +107,14 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/:all*(svg|jpg|jpeg|png|webp|avif|ico|gif|woff|woff2|ttf|eot|mp3|mp4)",
+        // Require a dot before the extension so HTML routes such as /image/png-to-jpg are not immutable.
+        source: "/:path*.:ext(svg|jpg|jpeg|png|webp|avif|ico|gif|woff|woff2|ttf|eot|mp3|mp4)",
         headers: [
           { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
         ],
       },
       {
-        source: "/:all*(wasm|mjs)",
+        source: "/:path*.:ext(wasm|mjs)",
         headers: [
           { key: "Cache-Control", value: "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400" },
         ],
@@ -172,8 +172,6 @@ const nextConfig: NextConfig = {
       // 3. Image Consolidation (1 hop)
       { source: '/image/compress-to-100kb', destination: '/image/compress', permanent: true },
       { source: '/image/visa-photo-maker', destination: '/image/passport-maker', permanent: true },
-      { source: '/image/jpg-to-png', destination: '/image/png-to-jpg', permanent: true },
-      { source: '/image/jpg-to-webp', destination: '/image/webp-to-jpg', permanent: true },
       { source: '/image/svg-converter', destination: '/image/png-to-jpg', permanent: true },
       { source: '/image/convert', destination: '/image/png-to-jpg', permanent: true },
       { source: '/image/heic-to-jpg', destination: '/image/convert-heic', permanent: true },
@@ -193,9 +191,7 @@ const nextConfig: NextConfig = {
       { source: '/tools/compress-image-to-50kb', destination: '/image/compress-to-50kb', permanent: true },
       { source: '/tools/compress-image-to-100kb', destination: '/image/compress', permanent: true },
       { source: '/tools/exam-age-calculator', destination: '/utility/age-calculator', permanent: true },
-      { source: '/tools/cgpa-to-percentage', destination: '/pdf/combine-marksheets', permanent: true },
       { source: '/calculators/age-calculator', destination: '/utility/age-calculator', permanent: true },
-      { source: '/calculators/cgpa-to-percentage', destination: '/pdf/combine-marksheets', permanent: true },
 
       // 5. Legacy Preset Aliases pointing to surviving routes (1 hop)
       { source: '/presets/ssc-pdf-200kb', destination: '/pdf/compress-to-200kb', permanent: true },
