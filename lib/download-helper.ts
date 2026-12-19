@@ -57,8 +57,9 @@ export function triggerBrowserDownload(
       blobUrl = URL.createObjectURL(blob);
       shouldRevoke = true;
     } else if (typeof payload === 'string') {
-      blobUrl = payload;
-      shouldRevoke = false;
+      // Only local object URLs are treated as links; raw text is file content.
+      blobUrl = payload.startsWith('blob:') ? payload : URL.createObjectURL(new Blob([payload], { type: fallbackMimeType }));
+      shouldRevoke = !payload.startsWith('blob:');
     } else {
       return;
     }
@@ -89,9 +90,8 @@ export function triggerBrowserDownload(
     }, 60000);
   } catch (error) {
     console.error('Download trigger failed:', error);
-    if (typeof payload === 'string' && !payload.startsWith('data:')) {
-      window.location.href = payload;
-    }
+    if (shouldRevoke && blobUrl) URL.revokeObjectURL(blobUrl);
+    throw error;
   }
 }
 

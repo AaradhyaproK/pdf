@@ -926,18 +926,22 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     title: 'JPG to PDF Converter Online Free',
     metaTitle: 'JPG to PDF Free Online — No Upload',
     description:
-      'Convert JPG to PDF free online in your browser. Merge JPG, PNG, WebP, and camera scans into an A4 PDF with custom margins and no upload.',
+      'Turn JPG, PNG, WebP or iPhone photos into one PDF. Add photos, create a PDF and download it free. Files stay on your device.',
     keywords: ['jpg to pdf free online', 'jpg to pdf online', 'convert jpg to pdf', 'images to pdf', 'photos to pdf'],
     category: 'image',
     howToSteps: [
-      { title: 'Add JPG or PNG photos', text: 'Drop multiple JPG, PNG, WebP, or HEIC images and arrange page order.' },
-      { title: 'Set page fit & scan filter', text: 'Choose A4/Letter/Fit sizing, Balanced or Compact (<1MB/<500KB) quality, and B&W Scan contrast if photographing paper.' },
-      { title: 'Download PDF locally', text: 'Compile your multi-page PDF directly inside browser memory with zero watermark.' },
+      { title: 'Add photos or PDFs', text: 'Choose photos or PDF files. You can change the page order before creating the PDF.' },
+      { title: 'Create the PDF', text: 'Use the default settings or open PDF settings if you need a different size, margin, or quality.' },
+      { title: 'Download the PDF', text: 'Save the file. On iPhone, choose Save to Files if the Share menu opens.' },
     ],
     faqs: [
       {
         question: "How do I combine multiple JPG images into a single PDF?",
-        answer: "Select the photos together, check their order and set the page size and margins. Create one PDF, then open the download to confirm every photo appears in the right position.",
+        answer: "Choose the photos together, arrange the pages if needed, then tap Create PDF and Download PDF. The default settings work without choosing a paper size or margins.",
+      },
+      {
+        question: "Where does the PDF go on my iPhone?",
+        answer: "Tap Download PDF. If the Share menu opens, tap Save to Files and choose a folder. If an in-app browser prevents downloads, open the tool in Safari and convert the photos there.",
       },
       {
         question: "Can I mix iPhone HEIC photos with JPG and PNG scans?",

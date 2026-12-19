@@ -1,10 +1,11 @@
 'use client';
 
+import Link from 'next/link';
 import { FilePicker } from '@/components/FilePicker';
 import { useState, useRef, useEffect } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import { toast } from 'sonner';
-import { triggerBrowserDownload } from '@/lib/download-helper';
+import { DownloadActions } from '@/components/DownloadActions';
 import {
   RefreshCw,
   Camera,
@@ -14,7 +15,6 @@ import {
   Sparkles,
   FileText,
   Plus,
-  SlidersHorizontal,
   Download,
   Image as ImageIcon,
   Contrast,
@@ -22,9 +22,7 @@ import {
   RotateCw,
   Check,
   Sun,
-  Maximize2,
   Crop,
-  RotateCcw,
 } from 'lucide-react';
 import { renderPDFPagesToImages } from '@/lib/pdf-engine';
 import { DocCropperModal, Point } from '@/components/DocCropperModal';
@@ -38,7 +36,6 @@ interface QualityConfig {
   maxDimension: number;
   jpegQuality: number;
   label: string;
-  badge: string;
 }
 
 const QUALITY_PRESETS: Record<QualityPreset, QualityConfig> = {
@@ -46,25 +43,21 @@ const QUALITY_PRESETS: Record<QualityPreset, QualityConfig> = {
     maxDimension: 1920,
     jpegQuality: 0.8,
     label: 'Balanced',
-    badge: '~1-3 MB',
   },
   compact: {
     maxDimension: 1280,
     jpegQuality: 0.65,
     label: 'Compact',
-    badge: '<1 MB',
   },
   high: {
     maxDimension: 2800,
     jpegQuality: 0.92,
     label: 'HD Print',
-    badge: '~4-7 MB',
   },
   ultra: {
     maxDimension: 1024,
     jpegQuality: 0.5,
     label: 'Ultra Small',
-    badge: '<500 KB',
   },
 };
 
@@ -75,50 +68,6 @@ const SCAN_FILTERS: { id: FilterType; label: string; icon: any }[] = [
   { id: 'magic_color', label: 'Color Boost', icon: Sparkles },
 ];
 
-const PAGE_SIZE_OPTIONS: {
-  id: PageSizeType;
-  name: string;
-  dimensions: string;
-  desc: string;
-  ratio: string;
-}[] = [
-  {
-    id: 'a4',
-    name: 'A4 Standard',
-    dimensions: '210 × 297 mm',
-    desc: 'Universal document & office print standard',
-    ratio: '210/297',
-  },
-  {
-    id: 'letter',
-    name: 'US Letter',
-    dimensions: '8.5 × 11 in',
-    desc: 'Standard North American document format',
-    ratio: '612/792',
-  },
-  {
-    id: 'legal',
-    name: 'US Legal',
-    dimensions: '8.5 × 14 in',
-    desc: 'Legal contracts & extended paperwork',
-    ratio: '612/1008',
-  },
-  {
-    id: 'executive',
-    name: 'Executive',
-    dimensions: '7.25 × 10.5 in',
-    desc: 'Compact corporate stationery size',
-    ratio: '522/756',
-  },
-  {
-    id: 'fit',
-    name: 'Fit to Photo',
-    dimensions: 'Original Aspect',
-    desc: 'Auto-adjust page geometry to match photo pixels',
-    ratio: '1/1',
-  },
-];
-
 interface MediaItem {
   id: string;
   file: File;
@@ -126,6 +75,7 @@ interface MediaItem {
   previewUrl: string;
   originalUrl: string;
   cropPoints?: Point[];
+  placeholder?: boolean;
   pageIndex?: number;
   pageNumber?: number;
   totalPages?: number;
@@ -182,12 +132,15 @@ export default function PicsToPDFPage() {
   // Modals state
   const [isPreviewOpen, setIsPreviewOpen] = useState<boolean>(false);
   const [previewIndex, setPreviewIndex] = useState<number>(0);
-  const [isPageSizeModalOpen, setIsPageSizeModalOpen] = useState<boolean>(false);
+  const [result, setResult] = useState<{ items: MediaItem[]; settings: string; blob: Blob } | null>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
+  const settings = [pageSize, orientation, margin, qualityPreset].join(':');
+  const ready = result?.items === items && result.settings === settings ? result.blob : null;
   const [cropItem, setCropItem] = useState<MediaItem | null>(null);
 
   // Lock body background scroll when preview popup is open on mobile
   useEffect(() => {
-    if (isPreviewOpen || cropItem !== null || isPageSizeModalOpen) {
+    if (isPreviewOpen || cropItem !== null) {
       document.body.style.overflow = 'hidden';
       document.body.style.touchAction = 'none';
     } else {
@@ -198,7 +151,7 @@ export default function PicsToPDFPage() {
       document.body.style.overflow = '';
       document.body.style.touchAction = '';
     };
-  }, [isPreviewOpen, cropItem, isPageSizeModalOpen]);
+  }, [isPreviewOpen, cropItem]);
 
   const handleSaveCrop = (croppedUrl: string, savedPoints: Point[]) => {
     if (!cropItem) return;
@@ -246,8 +199,8 @@ export default function PicsToPDFPage() {
           continue;
         }
       }
-      const isImage = f.type.startsWith('image/');
-      const isPdf = f.type === 'application/pdf';
+      const isImage = f.type.startsWith('image/') || /\.(jpe?g|png|webp)$/i.test(f.name);
+      const isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
 
       if (!isImage && !isPdf) continue;
 
@@ -287,7 +240,7 @@ export default function PicsToPDFPage() {
         } catch {
           try {
             const { PDFDocument } = await import('pdf-lib');
-            const pdfDoc = await PDFDocument.load(await f.arrayBuffer(), { ignoreEncryption: true });
+            const pdfDoc = await PDFDocument.load(await f.arrayBuffer());
             const totalP = pdfDoc.getPageCount();
             for (let pIdx = 0; pIdx < totalP; pIdx++) {
               const placeholderUrl = createPdfPlaceholder(pIdx + 1, totalP, f.name);
@@ -297,6 +250,7 @@ export default function PicsToPDFPage() {
                 type: 'pdf_page',
                 previewUrl: placeholderUrl,
                 originalUrl: placeholderUrl,
+                placeholder: true,
                 pageIndex: pIdx,
                 pageNumber: pIdx + 1,
                 totalPages: totalP,
@@ -307,7 +261,7 @@ export default function PicsToPDFPage() {
               });
             }
           } catch {
-            // Ignore
+            toast.error('Could not open ' + f.name + '. Try an unlocked, valid PDF.');
           }
         }
       }
@@ -392,19 +346,18 @@ export default function PicsToPDFPage() {
   };
 
   const handleRemove = (id: string) => {
-    setItems(items.filter((item) => item.id !== id));
+    const item = items.find(page => page.id === id);
+    if (item) for (const url of new Set([item.previewUrl, item.originalUrl])) {
+      if (url.startsWith('blob:')) URL.revokeObjectURL(url);
+    }
+    setItems(items.filter((page) => page.id !== id));
+    setResult(null);
   };
 
   const handleResetAll = () => {
-    items.forEach((it) => {
-      if (it.previewUrl && it.previewUrl.startsWith('blob:')) {
-        try {
-          URL.revokeObjectURL(it.previewUrl);
-        } catch {
-          // Ignore
-        }
-      }
-    });
+    for (const url of new Set(items.flatMap(item => [item.previewUrl, item.originalUrl]))) {
+      if (url.startsWith('blob:')) URL.revokeObjectURL(url);
+    }
 
     setItems([]);
     setLoadingFiles(false);
@@ -412,7 +365,7 @@ export default function PicsToPDFPage() {
     setPreviewIndex(0);
     setIsPreviewOpen(false);
     setCropItem(null);
-    setIsPageSizeModalOpen(false);
+    setResult(null);
     setOrientation('portrait');
 
     if (fileInputRef.current) fileInputRef.current.value = '';
@@ -437,13 +390,14 @@ export default function PicsToPDFPage() {
         let srcH = img.naturalHeight || img.height;
 
         const isRotated90 = Math.abs(rotation % 180) === 90;
+        if (!srcW || !srcH) { reject(new Error('Empty image')); return; }
         let targetW = isRotated90 ? srcH : srcW;
         let targetH = isRotated90 ? srcW : srcH;
 
         if (Math.max(targetW, targetH) > config.maxDimension) {
           const scale = config.maxDimension / Math.max(targetW, targetH);
-          targetW = Math.round(targetW * scale);
-          targetH = Math.round(targetH * scale);
+          targetW = Math.max(1, Math.round(targetW * scale));
+          targetH = Math.max(1, Math.round(targetH * scale));
         }
 
         const canvas = document.createElement('canvas');
@@ -519,17 +473,30 @@ export default function PicsToPDFPage() {
 
   const handleGeneratePDF = async () => {
     if (!items.length) return;
+    setIsPreviewOpen(false);
     setIsGenerating(true);
-    toast.info('Generating PDF document...');
+    setResult(null);
 
     try {
       const { PDFDocument, PageSizes } = await import('pdf-lib');
       const outPdfDoc = await PDFDocument.create();
+      const originalPdfs = new Map<File, Awaited<ReturnType<typeof PDFDocument.load>>>();
 
       for (let i = 0; i < items.length; i++) {
         const item = items[i];
 
-        if (item.type === 'image' || (item.type === 'pdf_page' && item.previewUrl)) {
+        // Never export a placeholder in place of a real page. Preserve untouched
+        // PDF pages as vectors (including searchable text) when mixing files.
+        if (item.type === 'pdf_page' && item.pageIndex !== undefined &&
+            (item.placeholder || (!item.cropPoints && !item.rotation && item.filter === 'original'))) {
+          let original = originalPdfs.get(item.file);
+          if (!original) {
+            original = await PDFDocument.load(await item.file.arrayBuffer());
+            originalPdfs.set(item.file, original);
+          }
+          const [page] = await outPdfDoc.copyPages(original, [item.pageIndex]);
+          outPdfDoc.addPage(page);
+        } else if (item.previewUrl) {
           const srcUrl = item.previewUrl;
           const { bytes, width: imgWidth, height: imgHeight } = await processImageToJpegBytes(
             srcUrl,
@@ -595,20 +562,13 @@ export default function PicsToPDFPage() {
             width: drawW,
             height: drawH,
           });
-        } else if (item.type === 'pdf_page' && item.pageIndex !== undefined) {
-          const arrayBuffer = await item.file.arrayBuffer();
-          const srcPdfDoc = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
-          const [copiedPage] = await outPdfDoc.copyPages(srcPdfDoc, [item.pageIndex]);
-          outPdfDoc.addPage(copiedPage);
         }
       }
 
       const pdfBytes = await outPdfDoc.save();
-      const downloadName = `document-${Date.now()}.pdf`;
-      triggerBrowserDownload(pdfBytes, downloadName, 'application/pdf');
+      setResult({ items, settings, blob: new Blob([new Uint8Array(pdfBytes)], { type: 'application/pdf' }) });
+      requestAnimationFrame(() => resultRef.current?.querySelector('button')?.focus({ preventScroll: true }));
 
-      const sizeMB = (pdfBytes.byteLength / (1024 * 1024)).toFixed(2);
-      toast.success(`PDF downloaded (${sizeMB} MB)!`);
     } catch {
       toast.error('Failed to generate PDF. Please try again.');
     } finally {
@@ -638,14 +598,11 @@ export default function PicsToPDFPage() {
     setIsPreviewOpen(true);
   };
 
-  const activePageSizeLabel =
-    PAGE_SIZE_OPTIONS.find((p) => p.id === pageSize)?.name || 'A4 Standard';
-
   return (
     <ToolLayout
       slug="/image/pics-to-pdf"
       title="JPG to PDF converter"
-      subtitle="Arrange photos and scans, adjust the paper size and margins, then save one PDF."
+      subtitle="Add photos or existing PDFs and combine them into one file. Nothing is uploaded."
     >
       {/* Hidden File & Camera Inputs */}
       <input
@@ -676,25 +633,51 @@ export default function PicsToPDFPage() {
         disabled={loadingFiles || isGenerating}
       />
 
-      <div className="max-w-4xl mx-auto space-y-4 pb-20 sm:pb-6">
+      <div className="max-w-4xl mx-auto space-y-4">
         {!items.length ? (
-          <FilePicker kind="pictures" onFiles={handleFileChange} multiple disabled={loadingFiles || isGenerating}>
+          <FilePicker kind="pictures" buttonLabel="Add photos or PDFs" onFiles={handleFileChange} multiple disabled={loadingFiles || isGenerating}>
             <button type="button" className="fz-btn-secondary mb-5" disabled={loadingFiles || isGenerating} onClick={() => cameraInputRef.current?.click()}>
               <Camera size={17} /> Use camera
             </button>
           </FilePicker>
         ) : (
           <div className="space-y-4">
-            {/* Frameless App-Style Controls Bar */}
-            <div className="space-y-3 bg-white p-3.5 sm:p-5 rounded-[14px] border border-[#e6e3dd] shadow-xs">
+            <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+              <div ref={resultRef} className="space-y-2" aria-live="polite">
+                {ready ? (
+                  <>
+                    <p className="font-semibold text-emerald-800">PDF ready · {formatFileSize(ready.size)}</p>
+                    <DownloadActions source={ready} fileName="photos.pdf" />
+                  </>
+                ) : (
+                  <>
+                    <p className="text-sm font-semibold">{items.length} {items.length === 1 ? 'page' : 'pages'} added</p>
+                    <button type="button" onClick={handleGeneratePDF} disabled={isGenerating || loadingFiles}
+                      className="fz-btn-primary w-full min-h-12">
+                      {isGenerating ? <RefreshCw className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />}
+                      {isGenerating ? 'Creating PDF…' : 'Create PDF'}
+                    </button>
+                  </>
+                )}
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" className="fz-btn-secondary" disabled={loadingFiles || isGenerating}
+                  onClick={() => fileInputRef.current?.click()}><Plus size={16} /> Add files</button>
+                <button type="button" className="fz-btn-secondary" disabled={loadingFiles || isGenerating}
+                  onClick={() => cameraInputRef.current?.click()}><Camera size={16} /> Camera</button>
+              </div>
+              <details className="rounded-xl border border-slate-200 p-3">
+                <summary className="cursor-pointer text-sm font-semibold">PDF settings <span className="font-normal text-slate-600">(optional)</span></summary>
+                <fieldset disabled={isGenerating} className="mt-3 space-y-3">
               {/* Direct Access Settings Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-[#faf9f7] border border-[#e6e3dd] rounded-[12px] p-3">
-                {/* 1. Paper Size Select */}
+                {/* Paper size Select */}
                 <div className="space-y-1">
-                  <label className="text-[10px] font-black uppercase tracking-wider text-[#5c5955] block">
-                    1. Paper Size
+                  <label htmlFor="pdf-pageSize" className="text-xs font-semibold text-[#5c5955] block">
+                    Paper size
                   </label>
                   <select
+                    id="pdf-pageSize"
                     value={pageSize}
                     onChange={(e) => setPageSize(e.target.value as PageSizeType)}
                     className="w-full bg-white border border-[#e6e3dd] rounded-xl px-2.5 py-1.5 text-xs font-black text-[#242322] focus:outline-none focus:ring-2 focus:ring-slate-900 cursor-pointer shadow-2xs"
@@ -707,12 +690,13 @@ export default function PicsToPDFPage() {
                   </select>
                 </div>
 
-                {/* 2. Orientation Select */}
+                {/* Orientation Select */}
                 <div className="space-y-1">
-                  <label className="text-[10px] font-black uppercase tracking-wider text-[#5c5955] block">
-                    2. Orientation
+                  <label htmlFor="pdf-orientation" className="text-xs font-semibold text-[#5c5955] block">
+                    Orientation
                   </label>
                   <select
+                    id="pdf-orientation"
                     value={orientation}
                     disabled={pageSize === 'fit'}
                     onChange={(e) => setOrientation(e.target.value as OrientationType)}
@@ -726,129 +710,50 @@ export default function PicsToPDFPage() {
 
                 {/* 3. Margin Select */}
                 <div className="space-y-1">
-                  <label className="text-[10px] font-black uppercase tracking-wider text-[#5c5955] block">
-                    3. Page Margin
+                  <label htmlFor="pdf-margin" className="text-xs font-semibold text-[#5c5955] block">
+                    Page margins
                   </label>
                   <select
+                    id="pdf-margin"
                     value={margin}
                     onChange={(e) => setMargin(Number(e.target.value))}
                     className="w-full bg-white border border-[#e6e3dd] rounded-xl px-2.5 py-1.5 text-xs font-black text-[#242322] focus:outline-none focus:ring-2 focus:ring-slate-900 cursor-pointer shadow-2xs"
                   >
-                    <option value={0}>0px (No Margin)</option>
-                    <option value={10}>10px (Small)</option>
-                    <option value={20}>20px (Standard)</option>
-                    <option value={40}>40px (Wide)</option>
+                    <option value={0}>None</option>
+                    <option value={10}>Small</option>
+                    <option value={20}>Standard</option>
+                    <option value={40}>Wide</option>
                   </select>
                 </div>
               </div>
 
-              {/* 2. Quality Segmented Tabs */}
-              <div className="space-y-1">
-                <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-black uppercase text-[#5c5955] tracking-wider">
-                  <span>Quality / Size Preset:</span>
-                  <span className="text-[9px] font-bold text-[#474542] bg-[#f5f4f1] px-1.5 py-0.5 rounded-md">
-                    {QUALITY_PRESETS[qualityPreset].badge}
-                  </span>
-                </div>
-
-                <div className="bg-[#f5f4f1] p-1 rounded-[12px] flex items-center gap-1 overflow-x-auto scrollbar-none">
-                  {(Object.keys(QUALITY_PRESETS) as QualityPreset[]).map((key) => {
-                    const preset = QUALITY_PRESETS[key];
-                    const isSelected = qualityPreset === key;
-                    return (
-                      <button
-                        key={key}
-                        onClick={() => setQualityPreset(key)}
-                        className={`py-1.5 px-2 sm:px-3 rounded-xl text-center transition-all cursor-pointer shrink-0 flex-1 min-w-[75px] ${
-                          isSelected
-                            ? 'bg-[#1e1d1c] text-white shadow-xs font-black'
-                            : 'text-[#474542] hover:text-[#242322] font-bold hover:bg-[#e6e3dd]'
-                        }`}
-                      >
-                        <div className="text-[10px] sm:text-xs truncate">{preset.label}</div>
-                        <div className={`text-[8px] sm:text-[9px] font-semibold leading-none ${isSelected ? 'text-amber-300' : 'text-[#5c5955]'}`}>
-                          {preset.badge}
-                        </div>
-                      </button>
-                    );
-                  })}
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label className="grid gap-1 text-sm font-semibold">Image quality
+                  <select className="min-h-10 rounded-lg border border-slate-300 bg-white px-2 font-normal"
+                    value={qualityPreset} onChange={e => setQualityPreset(e.target.value as QualityPreset)}>
+                    {(Object.keys(QUALITY_PRESETS) as QualityPreset[]).map(key => (
+                      <option key={key} value={key}>{QUALITY_PRESETS[key].label}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className="grid gap-1 text-sm font-semibold">Scan filter
+                  <select className="min-h-10 rounded-lg border border-slate-300 bg-white px-2 font-normal"
+                    value={globalFilter} onChange={e => handleGlobalFilterChange(e.target.value as FilterType)}>
+                    {SCAN_FILTERS.map(filter => <option key={filter.id} value={filter.id}>{filter.label}</option>)}
+                  </select>
+                </label>
+              </div>
+              <p className="text-xs text-slate-600">Page settings apply to photos and edited previews. Unchanged PDF pages keep their original size.</p>
+                </fieldset>
+              </details>
+              <fieldset disabled={isGenerating || loadingFiles} className="min-w-0 space-y-3">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <h2 className="font-semibold text-sm">Pages</h2>
+                <div className="flex gap-3 text-sm">
+                  <button type="button" onClick={() => openPreview(0)} className="underline">Preview pages</button>
+                  <button type="button" onClick={handleResetAll} className="text-rose-700 underline">Start over</button>
                 </div>
               </div>
-
-              {/* 3. Document Scan Filter Segmented Tabs */}
-              <div className="space-y-1">
-                <span className="text-[10px] sm:text-[11px] font-black uppercase text-[#5c5955] tracking-wider block">
-                  Document Scan Filter:
-                </span>
-
-                <div className="bg-[#f5f4f1] p-1 rounded-[12px] flex items-center gap-1 overflow-x-auto scrollbar-none">
-                  {SCAN_FILTERS.map((sf) => {
-                    const isSelected = globalFilter === sf.id;
-                    const IconComponent = sf.icon;
-                    return (
-                      <button
-                        key={sf.id}
-                        onClick={() => handleGlobalFilterChange(sf.id)}
-                        className={`py-1.5 px-2.5 sm:px-3 rounded-xl text-center transition-all cursor-pointer flex items-center justify-center gap-1.5 shrink-0 flex-1 min-w-[85px] ${
-                          isSelected
-                            ? 'bg-[#1e1d1c] text-white shadow-xs font-black'
-                            : 'text-[#474542] hover:text-[#242322] font-bold hover:bg-[#e6e3dd]'
-                        }`}
-                      >
-                        <IconComponent className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-amber-300' : 'text-[#5c5955]'}`} />
-                        <span className="text-[10px] sm:text-xs truncate">{sf.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Toolbar Header Row */}
-              <div className="flex items-center justify-between pt-1 border-t border-[#e6e3dd] flex-wrap gap-2">
-                <span className="text-xs font-black text-[#242322]">
-                  {items.length} Page(s) Selected
-                </span>
-
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <button
-                    type="button"
-                    onClick={handleResetAll}
-                    className="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200/80 text-rose-700 text-[11px] sm:text-xs font-extrabold flex items-center gap-1 cursor-pointer transition-all shadow-2xs"
-                    title="Clear all pages and reset workspace"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" />
-                    <span>Reset</span>
-                  </button>
-
-                  <button
-                    onClick={() => openPreview(0)}
-                    className="px-2.5 py-1.5 rounded-[7px] bg-[#f5f4f1] border border-[#e6e3dd] hover:bg-[#e6e3dd] text-[#242322] text-[11px] sm:text-xs font-medium flex items-center gap-1 cursor-pointer transition-colors"
-                    title="Open Document Scroll Preview"
-                  >
-                    <Maximize2 className="w-3.5 h-3.5 text-[#b8322c]" />
-                    <span>Full Preview</span>
-                  </button>
-
-                  <button
-                    onClick={() => fileInputRef.current?.click()}
-                    disabled={loadingFiles || isGenerating}
-                    className="px-2.5 py-1.5 rounded-xl bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] text-[11px] sm:text-xs font-extrabold flex items-center gap-1 cursor-pointer transition-all"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                    <span className="hidden sm:inline">Add Pages</span>
-                  </button>
-
-                  <button
-                    onClick={() => cameraInputRef.current?.click()}
-                    disabled={loadingFiles || isGenerating}
-                    className="px-2.5 py-1.5 rounded-xl bg-[#f5f4f1] hover:bg-[#e6e3dd] text-[#242322] text-[11px] sm:text-xs font-extrabold flex items-center gap-1 cursor-pointer transition-all"
-                  >
-                    <Camera className="w-3.5 h-3.5" />
-                    <span className="hidden sm:inline">Camera</span>
-                  </button>
-                </div>
-              </div>
-
               {/* Frameless Cards Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 pt-1">
                 {items.map((item, index) => {
@@ -965,7 +870,7 @@ export default function PicsToPDFPage() {
                               <MoveDown className="w-3 h-3" />
                             </button>
                             <button
-                              onClick={() => setCropItem(item)}
+                              disabled={item.placeholder} onClick={() => setCropItem(item)}
                               className="p-1 rounded-[5px] hover:bg-[#f5f4f1] text-[#b8322c] transition-colors cursor-pointer"
                               title="Crop & Adjust Edges"
                             >
@@ -987,247 +892,16 @@ export default function PicsToPDFPage() {
                 })}
               </div>
 
-              {/* Main Desktop Action Bar */}
-              <div className="hidden sm:flex flex-row items-center gap-2.5 pt-3">
-                <button
-                  onClick={() => setIsPageSizeModalOpen(true)}
-                  className="px-4 py-3.5 rounded-[12px] bg-white hover:bg-[#faf9f7] border border-[#e6e3dd] text-[#242322] font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-2xs active:scale-95"
-                >
-                  <SlidersHorizontal className="w-4 h-4 text-[#474542]" />
-                  <span>Page Size Options</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleResetAll}
-                  className="px-4 py-3.5 rounded-[12px] bg-[#f5f4f1] hover:bg-rose-50 hover:text-rose-700 border border-[#e6e3dd] text-[#474542] font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 shadow-2xs shrink-0"
-                  title="Clear all pages and reset workspace"
-                >
-                  <RotateCcw className="w-4 h-4 text-[#5c5955] hover:text-rose-600" />
-                  <span>Reset</span>
-                </button>
-
-                <button
-                  onClick={() => openPreview(0)}
-                  className="px-5 py-3.5 rounded-[8px] bg-[#f5f4f1] hover:bg-[#e6e3dd] border border-[#e6e3dd] text-[#242322] font-medium text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <Maximize2 className="w-4 h-4 text-[#b8322c]" />
-                  <span>Document Preview</span>
-                </button>
-
-                <button
-                  onClick={handleGeneratePDF}
-                  disabled={isGenerating || loadingFiles}
-                  className="flex-1 py-3.5 fz-btn-primary text-xs sm:text-sm disabled:opacity-50"
-                >
-                  {isGenerating && <RefreshCw className="w-4 h-4 animate-spin text-white" />}
-                  <span>Create PDF ({items.length === 1 ? '1 Page' : `${items.length} Pages`})</span>
-                </button>
-              </div>
+              </fieldset>
             </div>
           </div>
         )}
+        {!items.length && <p className="text-center text-sm text-slate-600">
+          Converting something else?{' '}
+          <Link className="underline" href="/pdf/word-to-pdf">Word to PDF</Link>{' · '}
+          <Link className="underline" href="/tools/html-to-pdf">HTML to PDF</Link>
+        </p>}
       </div>
-
-      {/* MOBILE LIQUID GLASS DYNAMIC ISLAND TOOL ACTION CAPSULE */}
-      {items.length > 0 && (
-        <div className="sm:hidden fz-floating-tools fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-sm apple-dynamic-island luma-glass-texture rounded-full p-1.5 shadow-2xl flex items-center justify-between gap-2 border border-white/80 animate-in slide-in-from-bottom-3 duration-200">
-          <button
-            type="button"
-            onClick={handleResetAll}
-            className="p-2 rounded-full luma-glass-pill text-rose-600 hover:text-rose-700 shrink-0 active:scale-95 transition-all cursor-pointer"
-            title="Reset All Pages"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-          </button>
-
-          <button
-            onClick={() => openPreview(0)}
-            className="px-3.5 py-2 rounded-full luma-glass-pill text-[#242322] font-medium text-xs flex items-center gap-1.5 shrink-0 active:scale-95 transition-all cursor-pointer"
-          >
-            <Maximize2 className="w-3.5 h-3.5 text-[#b8322c]" />
-            <span>Preview</span>
-          </button>
-
-          <button
-            onClick={() => fileInputRef.current?.click()}
-            disabled={loadingFiles || isGenerating}
-            className="p-2 rounded-full luma-glass-pill text-[#242322] shrink-0 active:scale-95 transition-all cursor-pointer"
-            title="Add Pages"
-          >
-            <Plus className="w-4 h-4" />
-          </button>
-
-          <button
-            onClick={handleGeneratePDF}
-            disabled={isGenerating || loadingFiles}
-            className="fz-action flex-1 py-2.5 px-4 rounded-full bg-[#1e1d1c] text-white font-black text-xs shadow-md flex items-center justify-center gap-1.5 disabled:opacity-50 active:scale-95 transition-all cursor-pointer"
-          >
-            {isGenerating && <RefreshCw className="w-3.5 h-3.5 animate-spin text-white" />}
-            <span>Create PDF ({items.length === 1 ? '1 Page' : `${items.length} Pages`})</span>
-          </button>
-        </div>
-      )}
-
-      {/* DEDICATED PAGE SIZE POPUP MODAL */}
-      {isPageSizeModalOpen && (
-        <div className="fixed inset-0 z-50 bg-[#1e1d1c]/60 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-200">
-          <div
-            className="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-[14px] border border-[#e6e3dd] shadow-2xl overflow-hidden animate-in slide-in-from-bottom-6 sm:zoom-in-95 duration-200 flex flex-col max-h-[90vh]"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Mobile Grab Handle */}
-            <div className="sm:hidden w-12 h-1.5 bg-[#d6d2ca] rounded-full mx-auto my-2 shrink-0" />
-
-            {/* Modal Header */}
-            <div className="px-5 py-4 border-b border-[#e6e3dd] flex items-center justify-between shrink-0 bg-[#faf9f7]">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-[#1e1d1c] text-white flex items-center justify-center shadow-xs">
-                  <SlidersHorizontal className="w-4 h-4 text-[#fcd34d]" />
-                </div>
-                <div>
-                  <h3 className="text-base font-black text-[#242322]">Page Size & Settings</h3>
-                  <p className="text-xs text-[#d6d3ce] font-medium">Configure document output geometry</p>
-                </div>
-              </div>
-
-              <button
-                onClick={() => setIsPageSizeModalOpen(false)}
-                className="p-2 rounded-full hover:bg-[#e6e3dd] text-[#d6d3ce] hover:text-[#242322] transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Modal Body Scrollable */}
-            <div className="p-5 space-y-5 overflow-y-auto custom-scrollbar">
-              {/* 1. Page Size Selection Cards */}
-              <div className="space-y-2">
-                <label className="text-xs font-black uppercase tracking-wider text-[#d6d3ce] block">
-                  1. Paper Size
-                </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {PAGE_SIZE_OPTIONS.map((opt) => {
-                    const isSelected = pageSize === opt.id;
-                    return (
-                      <button
-                        key={opt.id}
-                        onClick={() => setPageSize(opt.id)}
-                        className={`p-3 rounded-[12px] text-left border transition-all cursor-pointer flex items-start justify-between gap-2 ${
-                          isSelected
-                            ? 'bg-[#1e1d1c] text-white border-slate-900 shadow-md'
-                            : 'bg-white text-[#242322] border-[#e6e3dd] hover:border-slate-400 hover:bg-[#faf9f7]'
-                        }`}
-                      >
-                        <div className="space-y-0.5 min-w-0">
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-xs font-black">{opt.name}</span>
-                            {isSelected && <Check className="w-3.5 h-3.5 text-[#fcd34d] shrink-0" />}
-                          </div>
-                          <span className={`text-[10px] font-bold block ${isSelected ? 'text-[#fcd34d]' : 'text-[#d6d3ce]'}`}>
-                            {opt.dimensions}
-                          </span>
-                          <span className={`text-[10px] line-clamp-2 ${isSelected ? 'text-[#d6d3ce]' : 'text-[#d6d3ce]'}`}>
-                            {opt.desc}
-                          </span>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* 2. Orientation Options */}
-              <div className="space-y-2">
-                <label className="text-xs font-black uppercase tracking-wider text-[#d6d3ce] block">
-                  2. Orientation
-                </label>
-                <div className="grid grid-cols-3 gap-2">
-                  {[
-                    { id: 'portrait', label: 'Portrait', desc: 'Vertical' },
-                    { id: 'auto', label: 'Auto Ratio', desc: 'Match Photo' },
-                    { id: 'landscape', label: 'Landscape', desc: 'Horizontal' },
-                  ].map((o) => {
-                    const isSelected = orientation === o.id;
-                    const disabled = pageSize === 'fit';
-                    return (
-                      <button
-                        key={o.id}
-                        disabled={disabled}
-                        onClick={() => setOrientation(o.id as OrientationType)}
-                        className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
-                          disabled
-                            ? 'opacity-40 border-[#e6e3dd] bg-[#faf9f7] cursor-not-allowed'
-                            : isSelected
-                            ? 'bg-[#1e1d1c] text-white border-slate-900 font-black shadow-xs'
-                            : 'bg-white text-[#242322] border-[#e6e3dd] hover:bg-[#faf9f7] font-bold'
-                        }`}
-                      >
-                        <div className="text-xs truncate">{o.label}</div>
-                        <div className={`text-[9px] ${isSelected ? 'text-[#fcd34d]' : 'text-[#d6d3ce]'}`}>
-                          {o.desc}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-                {pageSize === 'fit' && (
-                  <p className="text-[10px] font-semibold text-[#d6d3ce] italic">
-                    * Orientation auto-matches photo dimensions when "Fit to Photo" is selected.
-                  </p>
-                )}
-              </div>
-
-              {/* 3. Margins */}
-              <div className="space-y-2">
-                <label className="text-xs font-black uppercase tracking-wider text-[#d6d3ce] block">
-                  3. Page Padding / Margin
-                </label>
-                <div className="grid grid-cols-4 gap-1.5 bg-[#f5f4f1] p-1 rounded-[12px]">
-                  {[
-                    { value: 0, label: '0px', badge: 'No Margin' },
-                    { value: 10, label: '10px', badge: 'Small' },
-                    { value: 20, label: '20px', badge: 'Standard' },
-                    { value: 40, label: '40px', badge: 'Wide' },
-                  ].map((m) => {
-                    const isSelected = margin === m.value;
-                    return (
-                      <button
-                        key={m.value}
-                        onClick={() => setMargin(m.value)}
-                        className={`py-2 px-1 rounded-xl text-center transition-all cursor-pointer ${
-                          isSelected
-                            ? 'bg-[#1e1d1c] text-white font-black shadow-xs'
-                            : 'text-[#242322] hover:text-[#242322] font-bold hover:bg-[#e6e3dd]'
-                        }`}
-                      >
-                        <div className="text-xs">{m.label}</div>
-                        <div className={`text-[8px] ${isSelected ? 'text-[#fcd34d]' : 'text-[#d6d3ce]'}`}>
-                          {m.badge}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            {/* Modal Footer */}
-            <div className="p-4 bg-[#faf9f7] border-t border-[#e6e3dd] flex items-center justify-end gap-2 shrink-0">
-              <button
-                onClick={() => {
-                  setIsPageSizeModalOpen(false);
-                  toast.success(`Page size set to ${activePageSizeLabel}!`);
-                }}
-                className="w-full sm:w-auto px-6 py-3 rounded-[12px] bg-[#1e1d1c] hover:bg-[#141413] text-white font-black text-xs sm:text-sm shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Check className="w-4 h-4 text-[#fcd34d]" />
-                <span>Apply Page Settings</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
           {/* SEAMLESS DOC SCANNER PREVIEW POPUP */}
       {isPreviewOpen && items.length > 0 && (
@@ -1323,7 +997,7 @@ export default function PicsToPDFPage() {
                         )}
 
                         <button
-                          onClick={() => setCropItem(item)}
+                          disabled={item.placeholder} onClick={() => setCropItem(item)}
                           className="p-1.5 rounded-[6px] hover:bg-[#f5f4f1] text-[#b8322c] transition-colors cursor-pointer"
                           title="Crop & Adjust Edges"
                         >
@@ -1331,7 +1005,7 @@ export default function PicsToPDFPage() {
                         </button>
 
                         <button
-                          onClick={() => handleRotate(item.id)}
+                          disabled={item.placeholder} onClick={() => handleRotate(item.id)}
                           className="p-1.5 rounded-[6px] hover:bg-[#f5f4f1] text-[#242322] transition-colors cursor-pointer"
                           title="Rotate 90°"
                         >

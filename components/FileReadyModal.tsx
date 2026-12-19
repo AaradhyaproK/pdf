@@ -1,14 +1,14 @@
 'use client';
 
 import { useEffect, useId, useRef } from 'react';
-import { CheckCircle2, RotateCcw, Share2, X } from 'lucide-react';
+import { CheckCircle2, RotateCcw, X } from 'lucide-react';
 import { DownloadActions } from './DownloadActions';
 import { formatBytes } from '@/lib/file-selection';
 
 interface FileReadyModalProps {
   isOpen: boolean;
   onClose: () => void;
-  downloadUrl: string | null;
+  downloadUrl: string | Blob | null;
   fileName: string;
   fileSizeKb?: number | null;
   previewUrl?: string | null;
@@ -51,16 +51,13 @@ export function FileReadyModal({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={previewUrl} alt="Output preview" />
         </div>}
-        <p className="text-sm font-medium">File name {fileSizeKb != null && fileSizeKb > 0 && ' · ' + formatBytes(fileSizeKb * 1024)}</p>
-        <DownloadActions fileName={fileName} source={downloadUrl} showName />
+        <p className="text-sm font-medium">{fileSizeKb != null && fileSizeKb > 0 ? formatBytes(fileSizeKb * 1024) : fileName}</p>
+        <DownloadActions fileName={fileName} source={downloadUrl} />
         <div className="fz-result-actions">
           {onReset && <button type="button" onClick={() => { onClose(); onReset(); }}>
             <RotateCcw size={16} />Start over
           </button>}
-          <button type="button" onClick={() => window.open('https://api.whatsapp.com/send?text=' +
-            encodeURIComponent(window.location.origin + window.location.pathname), '_blank', 'noopener,noreferrer')}>
-            <Share2 size={16} />Share tool on WhatsApp
-          </button>
+
         </div>
       </div>
     </dialog>

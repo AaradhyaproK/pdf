@@ -4,7 +4,7 @@ import { useCallback, useState, useRef, useEffect, useSyncExternalStore } from '
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { usePathname, useRouter } from 'next/navigation';
-import { ArrowLeft, ChevronDown, Download, Menu, Search, ShieldCheck, X } from 'lucide-react';
+import { ArrowLeft, ChevronDown, Menu, Search, ShieldCheck, X } from 'lucide-react';
 import { Brand } from './Brand';
 
 const menus = [
@@ -51,7 +51,6 @@ function Navigation({ pathname }: { pathname: string }) {
   const isMobile = useSyncExternalStore(watchViewport, () => window.matchMedia(mobileQuery).matches, () => false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [compressReadyInfo, setCompressReadyInfo] = useState<{ url: string; name: string } | null>(null);
   const [activeDropdown, setActiveDropdown] = useState<MenuId | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -86,23 +85,6 @@ function Navigation({ pathname }: { pathname: string }) {
 
   useEffect(() => () => {
     if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
-  }, []);
-
-  useEffect(() => {
-    const handleReady = (event: Event) => {
-      const e = event as CustomEvent<{ downloadUrl?: string; filename?: string }>;
-      if (e.detail?.downloadUrl) {
-        setCompressReadyInfo({ url: e.detail.downloadUrl, name: e.detail.filename || 'document.pdf' });
-      }
-    };
-    const handleReset = () => setCompressReadyInfo(null);
-
-    window.addEventListener('compress-pdf-ready', handleReady);
-    window.addEventListener('compress-pdf-reset', handleReset);
-    return () => {
-      window.removeEventListener('compress-pdf-ready', handleReady);
-      window.removeEventListener('compress-pdf-reset', handleReset);
-    };
   }, []);
 
   useEffect(() => {
@@ -234,12 +216,6 @@ function Navigation({ pathname }: { pathname: string }) {
             {searchQuery && <button type="button" onClick={() => { setSearchQuery(''); desktopSearchInputRef.current?.focus(); }} aria-label="Clear search"><X size={16} /></button>}
             {searchOpen && !isMobile && <NavbarSearchPanel mode="desktop" {...searchProps} />}
           </div>
-        )}
-        {pathname === '/pdf/compress' && compressReadyInfo && (
-          <a href={compressReadyInfo.url} download={'compressed-' + compressReadyInfo.name}
-            className="fz-mobile-action" aria-label="Download compressed PDF">
-            <Download size={20} />
-          </a>
         )}
         <button type="button" className="fz-mobile-action" aria-label="Search tools"
           onClick={() => { setIsMobileMenuOpen(false); if (!focusDirectory()) setSearchOpen(true); }}>

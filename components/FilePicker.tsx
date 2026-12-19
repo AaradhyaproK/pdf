@@ -10,10 +10,11 @@ type Props = {
   multiple?: boolean;
   disabled?: boolean;
   compact?: boolean;
+  buttonLabel?: string;
   children?: ReactNode;
 };
 
-export function FilePicker({ kind, onFiles, multiple = false, disabled, compact, children }: Props) {
+export function FilePicker({ kind, onFiles, multiple = false, disabled, compact, buttonLabel, children }: Props) {
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
   const [error, setError] = useState('');
@@ -78,7 +79,7 @@ export function FilePicker({ kind, onFiles, multiple = false, disabled, compact,
         <span className={compact ? 'fz-btn-secondary' : 'fz-btn-primary'}>
           <ActionIcon size={compact ? 17 : 21} className={busy ? 'animate-spin' : ''} aria-hidden="true" />
           {busy ? 'Working…' : compact ? multiple ? 'Add more' : 'Replace file' :
-            'Add ' + label + (multiple ? 's' : '')}
+            (buttonLabel || 'Add ' + label + (multiple ? 's' : ''))}
         </span>
         {!compact && <>
           <span className="fz-drophint">{over ? 'Drop to add' : 'or drag and drop ' + (multiple ? 'files' : 'a file') + ' here'}</span>

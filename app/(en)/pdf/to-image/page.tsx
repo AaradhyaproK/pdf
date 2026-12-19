@@ -1,5 +1,7 @@
 'use client';
 
+import { DownloadActions } from '@/components/DownloadActions';
+
 import { useEffect, useRef, useState } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import { FileUploader, FileItem } from '@/components/FileUploader';
@@ -7,7 +9,7 @@ import { renderPDFPagesToImages } from '@/lib/pdf-engine';
 import { PDFPageGridList } from '@/components/PDFPageGridList';
 import JSZip from 'jszip';
 import { toast } from 'sonner';
-import { Download, FileImage } from 'lucide-react';
+import { FileImage } from 'lucide-react';
 
 export default function PDFToImagePage() {
   const [files, setFiles] = useState<FileItem[]>([]);
@@ -159,21 +161,12 @@ export default function PDFToImagePage() {
                 <h4 className="font-bold">Rendered {renderedImages.length} Pages!</h4>
                 <p className="text-xs text-[#15803d]">Download single page images or complete ZIP archive.</p>
               </div>
-              <a
-                href={zipUrl}
-                download="pdf-page-images.zip"
-                className="fz-action px-6 py-3 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-bold text-sm shadow-md flex items-center gap-2"
-              >
-                <Download className="w-4 h-4" />
-                <span>Download ZIP Archive</span>
-              </a>
+              <DownloadActions source={zipUrl} fileName="pdf-page-images.zip" allowRename={false} />
             </div>
             <div className="flex flex-wrap gap-2" aria-label="Download individual pages" role="group">
               {renderedImages.map(image => (
-                <a key={image.pageNumber} href={image.dataUrl} download={'page-' + image.pageNumber + '.' + extension}
-                  className="fz-btn-secondary">
-                  <Download size={15} aria-hidden="true" /> Page {image.pageNumber}.{extension}
-                </a>
+                <DownloadActions key={image.pageNumber} source={image.dataUrl}
+                  fileName={'page-' + image.pageNumber + '.' + extension} allowRename={false} compact label={`Download page ${image.pageNumber}`} />
               ))}
             </div>
           </div>

@@ -8,7 +8,7 @@ import { FileUploader, FileItem } from '@/components/FileUploader';
 import { compressPDF, renderPDFPagesToImages } from '@/lib/pdf-engine';
 import { PDFPageGridList } from '@/components/PDFPageGridList';
 import { toast } from 'sonner';
-import { Download, Sliders, CheckCircle2, Sparkles, Target, Info, X } from 'lucide-react';
+import { Sliders, CheckCircle2, Sparkles, Target, Info, X } from 'lucide-react';
 import { FileReadyModal } from '@/components/FileReadyModal';
 
 export default function CompressPDFPage() {
@@ -477,14 +477,8 @@ export default function CompressPDFPage() {
             </button>
 
             {downloadUrl ? (
-              <a
-                href={downloadUrl}
-                download={`compressed-${(files[0]?.file.name || 'document').replace(/\.[^.]+$/, '') + '.pdf'}`}
-                className="fz-action flex-1 py-2.5 px-4 rounded-full bg-[#242322] hover:bg-[#141413] text-white font-black text-xs shadow-md flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer"
-              >
-                <Download className="w-3.5 h-3.5 text-white" />
-                <span>Download PDF</span>
-              </a>
+              <DownloadActions source={downloadUrl} fileName={`compressed-${(files[0]?.file.name || 'document').replace(/\.[^.]+$/, '')}.pdf`}
+                allowRename={false} compact />
             ) : (
               <button
                 onClick={handleCompress}

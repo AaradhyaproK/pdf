@@ -1,5 +1,6 @@
 'use client';
 
+import { FileReadyModal } from '@/components/FileReadyModal';
 import { FilePicker } from '@/components/FilePicker';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -113,6 +114,7 @@ export function PdfPaperStudio({ initialMode, slug }: { initialMode: PaperMode; 
   const [mode, setMode] = useState(initialMode);
   const [source, setSource] = useState<DocumentInfo | null>(null);
   const [status, setStatus] = useState('');
+  const [ready, setReady] = useState<{ blob: Blob; name: string } | null>(null);
   const [error, setError] = useState('');
   const [byOrientation, setByOrientation] = useState(false);
   const [options, setOptions] = useState<ResizeOptions>({
@@ -151,14 +153,15 @@ export function PdfPaperStudio({ initialMode, slug }: { initialMode: PaperMode; 
     try {
       if (mode === 'resize') {
         const bytes = await resizePaper(source.doc, source.pages, options);
-        triggerBrowserDownload(bytes, 'resized-' + options.size + '.pdf', 'application/pdf');
-        record('resize_pdf');
+        setReady({ blob: new Blob([new Uint8Array(bytes)], { type: 'application/pdf' }), name: 'resized-' + options.size + '.pdf' });
+
       } else if (group) {
-        triggerBrowserDownload(await extractGroup(source.doc, group), group.filename, 'application/pdf');
-        record('paper_group');
+        const bytes = await extractGroup(source.doc, group);
+        setReady({ blob: new Blob([new Uint8Array(bytes)], { type: 'application/pdf' }), name: group.filename });
+
       } else {
-        triggerBrowserDownload(await zipGroups(source.doc, groups), 'pdf-by-paper-size.zip', 'application/zip');
-        record('paper_zip');
+        setReady({ blob: new Blob([new Uint8Array(await zipGroups(source.doc, groups))], { type: 'application/zip' }), name: 'pdf-by-paper-size.zip' });
+
       }
     } catch {
       setError('Could not create the download. Try a smaller PDF or a copy exported from your PDF viewer.');
@@ -219,13 +222,13 @@ export function PdfPaperStudio({ initialMode, slug }: { initialMode: PaperMode; 
             <div className="flex flex-wrap gap-2">
               {mode === 'resize' ? (
                 <button className="fz-btn-primary" onClick={() => download()}>
-                  <Download size={16} /> Download {options.size} PDF
+                  <Download size={16} /> Create {options.size} PDF
                 </button>
               ) : (
                 <>
                   {mode === 'split' && (
                     <button className="fz-btn-primary" onClick={() => download()}>
-                      <Download size={16} /> Download all as ZIP
+                      <Download size={16} /> Create ZIP
                     </button>
                   )}
                   <button className={mode === 'check' ? 'fz-btn-primary' : 'fz-btn-secondary'} onClick={() => {
@@ -246,8 +249,8 @@ export function PdfPaperStudio({ initialMode, slug }: { initialMode: PaperMode; 
                         <p className="mt-1 text-xs text-[#566780] select-all break-words">Original pages {pageRanges(group.pages)}</p>
                       </div>
                       {mode === 'split' && (
-                        <button aria-label={'Download ' + group.name + ' PDF'} className="fz-action fz-btn-secondary" onClick={() => download(group)}>
-                          <Download size={16} /> PDF
+                        <button aria-label={'Create ' + group.name + ' PDF'} className="fz-action fz-btn-secondary" onClick={() => download(group)}>
+                          <Download size={16} /> Create PDF
                         </button>
                       )}
                     </div>
@@ -263,6 +266,7 @@ export function PdfPaperStudio({ initialMode, slug }: { initialMode: PaperMode; 
           </>
         )}
       </fieldset>
+      <FileReadyModal isOpen={ready !== null} onClose={() => setReady(null)} downloadUrl={ready?.blob || null} fileName={ready?.name || 'document.pdf'} />
       {status && <p role="status">{status}</p>}
       {error && <p className="text-red-800" role="alert">{error}</p>}
       <Link href="/blog/print-mixed-page-sizes-pdf" prefetch={false}

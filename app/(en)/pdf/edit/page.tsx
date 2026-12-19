@@ -4,7 +4,7 @@ import { FilePicker } from '@/components/FilePicker';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
 import { toast } from 'sonner';
-import { triggerBrowserDownload } from '@/lib/download-helper';
+import { FileReadyModal } from '@/components/FileReadyModal';
 import {
   Type,
   Eraser,
@@ -143,6 +143,7 @@ export default function PDFEditPage() {
   const isPanningRef = useRef<boolean>(false);
   const panStartRef = useRef<{ x: number; y: number; scrollLeft: number; scrollTop: number } | null>(null);
   const touchPanStartRef = useRef<{ x: number; y: number; scrollLeft: number; scrollTop: number } | null>(null);
+  const [readyPdf, setReadyPdf] = useState<{ blob: Blob; name: string } | null>(null);
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [isSpacePressed, setIsSpacePressed] = useState<boolean>(false);
 
@@ -1175,9 +1176,7 @@ export default function PDFEditPage() {
       }
 
       const pdfBytes = await pdfDocLib.save();
-      triggerBrowserDownload(pdfBytes, `edited-${file.name}`, 'application/pdf');
-
-      toast.success('Edited PDF exported successfully!');
+      setReadyPdf({ blob: new Blob([new Uint8Array(pdfBytes)], { type: 'application/pdf' }), name: `edited-${file.name}` });
     } catch (err: any) {
       toast.error(err?.message || 'Failed to export PDF.');
     } finally {
@@ -2320,6 +2319,8 @@ export default function PDFEditPage() {
           </div>
         </>
       )}
+      <FileReadyModal isOpen={readyPdf !== null} onClose={() => setReadyPdf(null)}
+        downloadUrl={readyPdf?.blob || null} fileName={readyPdf?.name || 'edited.pdf'} title="Edited PDF ready" />
     </ToolLayout>
   );
 }

@@ -8,7 +8,7 @@ import { ToolLayout } from '@/components/ToolLayout';
 import { FileUploader, FileItem } from '@/components/FileUploader';
 import { compressImageToTargetKB, compressImageByQuality } from '@/lib/image-engine';
 import { toast } from 'sonner';
-import { Download, Sliders, HardDrive, RefreshCw, CheckCircle2, Sparkles, ArrowDownRight } from 'lucide-react';
+import { Sliders, HardDrive, RefreshCw, CheckCircle2, Sparkles, ArrowDownRight } from 'lucide-react';
 
 const TARGET_KB_OPTIONS = [20, 50, 100, 200, 500];
 
@@ -273,14 +273,7 @@ export default function CompressImagePage() {
 
           {/* Action Button: Compress / Download */}
           {resultFile && downloadUrl ? (
-            <a
-              href={downloadUrl}
-              download={imageFilename(resultFile.name, resultFile.type)}
-              className="fz-action px-3.5 py-2 rounded-[12px] bg-[#242322] hover:bg-[#141413] text-white font-extrabold text-xs flex items-center gap-1.5 shrink-0 shadow-md cursor-pointer whitespace-nowrap"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Download</span>
-            </a>
+            <DownloadActions source={resultFile} fileName={imageFilename(resultFile.name, resultFile.type)} allowRename={false} compact label="Download" />
           ) : (
             <button
               onClick={handleCompress}

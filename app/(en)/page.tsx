@@ -24,7 +24,7 @@ const HOMEPAGE_FAQS = [
   },
   {
     question: "Where can I find the file I just downloaded?",
-    answer: "Open the browser’s downloads list or check the Downloads folder in your file manager. If a preview opened instead, use its save or share option to keep a copy before closing the tab.",
+    answer: "Check your browser’s downloads list or your Downloads folder. On iPhone, if the Share menu opens, choose Save to Files and pick a folder. If a preview opens instead, don’t close it until you’ve saved a copy.",
   },
   {
     question: "What is the difference between resizing a PDF and compressing it?",

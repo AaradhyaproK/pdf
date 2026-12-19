@@ -3,6 +3,7 @@
 import { FilePicker } from '@/components/FilePicker';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import confetti from 'canvas-confetti';
+import { FileReadyModal } from '@/components/FileReadyModal';
 import {
   UploadCloud,
   Download,
@@ -400,8 +401,7 @@ export function HtmlToPdfStudio() {
   // Loading & Export state
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
-  const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
-  const [lastDownloadedSize, setLastDownloadedSize] = useState<string>('');
+  const [readyPdf, setReadyPdf] = useState<{ blob: Blob; name: string } | null>(null);
 
   const iframePreviewRef = useRef<HTMLIFrameElement>(null);
   const modalIframePreviewRef = useRef<HTMLIFrameElement>(null);
@@ -686,146 +686,67 @@ export function HtmlToPdfStudio() {
     }
   };
 
-  // METHOD 2: Direct 1-Click PDF Download (Direct file download via client-side canvas/pdf-lib)
+  // Create a real PDF. Printing is a separate, explicit action.
   const handleDownloadPdf = async () => {
+    if (isExporting) return;
     setIsExporting(true);
-    const toastId = toast.loading('Generating high-resolution PDF...');
-
+    setReadyPdf(null);
+    const toastId = toast.loading('Creating PDF…');
+    const iframe = document.createElement('iframe');
+    iframe.setAttribute('sandbox', 'allow-same-origin');
+    iframe.setAttribute('aria-hidden', 'true');
+    const width = Math.floor(pageW * 96 / 72);
+    const height = Math.floor(pageH * 96 / 72);
+    Object.assign(iframe.style, {
+      position: 'fixed', left: '-10000px', top: '0',
+      width: width + 'px', height: height + 'px', border: '0', pointerEvents: 'none',
+    });
+    let canvas: HTMLCanvasElement | undefined;
     try {
-      const previewIframe = iframePreviewRef.current;
-      if (!previewIframe || !previewIframe.contentDocument) {
-        throw new Error('Preview container not ready');
-      }
-
-      const iframeBody = previewIframe.contentDocument.body;
-      const scrollHeight = Math.max(iframeBody.scrollHeight, 600);
-
-      const cleanHtmlBody = previewIframe.contentDocument.documentElement.outerHTML;
-
-      const ptToPx = 96 / 72;
-      const targetPageWidthPx = pageW * ptToPx;
-      const targetPageHeightPx = pageH * ptToPx;
-
-      const svgContent = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="${targetPageWidthPx}" height="${scrollHeight}">
-          <foreignObject width="100%" height="100%">
-            <div xmlns="http://www.w3.org/1999/xhtml">
-              ${cleanHtmlBody}
-            </div>
-          </foreignObject>
-        </svg>
-      `;
-
-      const svgBlob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
-      const svgUrl = URL.createObjectURL(svgBlob);
-
-      const img = new Image();
-      
-      const renderPromise = new Promise<Uint8Array>((resolve, reject) => {
-        img.onload = async () => {
-          try {
-            const scaleFactor = 2;
-            const fullCanvas = document.createElement('canvas');
-            fullCanvas.width = targetPageWidthPx * scaleFactor;
-            fullCanvas.height = scrollHeight * scaleFactor;
-
-            const ctx = fullCanvas.getContext('2d');
-            if (!ctx) {
-              reject(new Error('Canvas context unavailable'));
-              return;
-            }
-
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, fullCanvas.width, fullCanvas.height);
-            ctx.scale(scaleFactor, scaleFactor);
-            ctx.drawImage(img, 0, 0);
-
-            URL.revokeObjectURL(svgUrl);
-
-            const { PDFDocument } = await import('pdf-lib');
-            const pdfDoc = await PDFDocument.create();
-            const totalPages = Math.max(1, Math.ceil(scrollHeight / targetPageHeightPx));
-
-            for (let i = 0; i < totalPages; i++) {
-              const pageCanvas = document.createElement('canvas');
-              pageCanvas.width = targetPageWidthPx * scaleFactor;
-              pageCanvas.height = targetPageHeightPx * scaleFactor;
-
-              const pageCtx = pageCanvas.getContext('2d');
-              if (pageCtx) {
-                pageCtx.fillStyle = '#ffffff';
-                pageCtx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
-
-                const sourceY = i * targetPageHeightPx * scaleFactor;
-                const sourceH = Math.min(
-                  targetPageHeightPx * scaleFactor,
-                  fullCanvas.height - sourceY
-                );
-
-                if (sourceH > 0) {
-                  pageCtx.drawImage(
-                    fullCanvas,
-                    0,
-                    sourceY,
-                    pageCanvas.width,
-                    sourceH,
-                    0,
-                    0,
-                    pageCanvas.width,
-                    sourceH
-                  );
-                }
-
-                const pageDataUrl = pageCanvas.toDataURL('image/jpeg', 0.95);
-                const pageJpgBytes = await fetch(pageDataUrl).then((res) => res.arrayBuffer());
-                const embeddedImage = await pdfDoc.embedJpg(pageJpgBytes);
-
-                const newPage = pdfDoc.addPage([pageW, pageH]);
-                newPage.drawImage(embeddedImage, {
-                  x: 0,
-                  y: 0,
-                  width: pageW,
-                  height: pageH,
-                });
-              }
-            }
-
-            const pdfBytes = await pdfDoc.save();
-            resolve(pdfBytes);
-          } catch (e) {
-            reject(e);
-          }
-        };
-
-        img.onerror = () => {
-          reject(new Error('Canvas rasterization fallback'));
-        };
+      document.body.append(iframe);
+      const doc = iframe.contentDocument;
+      if (!doc) throw new Error('Preview unavailable');
+      doc.open();
+      doc.write(buildCompleteHtml(htmlCode));
+      doc.close();
+      const renderHeight = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight, 1);
+      if (Math.ceil(renderHeight / height) > 40)
+        throw new Error('This document is too long. Split it into shorter sections and try again.');
+      const { default: renderHtml } = await import('html2canvas');
+      const scale = Math.min(1.5, Math.sqrt(12000000 / (width * renderHeight)), 16000 / renderHeight);
+      canvas = await renderHtml(doc.body, {
+        width, height: renderHeight, windowWidth: width, windowHeight: height,
+        scale, backgroundColor: '#ffffff', useCORS: true, allowTaint: false,
+        imageTimeout: 5000, logging: false,
       });
-
-      img.src = svgUrl;
-
-      try {
-        const pdfBytes = await renderPromise;
-        const outFileName = `${fileName.trim() || 'document'}.pdf`;
-        triggerBrowserDownload(pdfBytes, outFileName, 'application/pdf');
-
-        const sizeKb = (pdfBytes.byteLength / 1024).toFixed(1);
-        setLastDownloadedSize(`${sizeKb} KB`);
-        setIsExporting(false);
-        toast.dismiss(toastId);
-        toast.success(`Downloaded "${outFileName}" (${sizeKb} KB)!`);
-        confetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } });
-        setShowSuccessModal(true);
-      } catch {
-        toast.dismiss(toastId);
-        toast.info('Switching to Vector Print engine for maximum text sharpness...');
-        handleVectorPrint();
+      if (!canvas.width || !canvas.height) throw new Error('The browser could not render this document.');
+      const { PDFDocument } = await import('pdf-lib');
+      const pdf = await PDFDocument.create();
+      const pageCanvas = document.createElement('canvas');
+      pageCanvas.width = canvas.width;
+      pageCanvas.height = Math.max(1, Math.round(height * scale));
+      const context = pageCanvas.getContext('2d');
+      if (!context) throw new Error('Could not create the PDF pages.');
+      for (let top = 0; top < canvas.height; top += pageCanvas.height) {
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+        const remaining = Math.min(pageCanvas.height, canvas.height - top);
+        context.drawImage(canvas, 0, top, canvas.width, remaining, 0, 0, canvas.width, remaining);
+        const image = await pdf.embedJpg(pageCanvas.toDataURL('image/jpeg', 0.9));
+        pdf.addPage([pageW, pageH]).drawImage(image, { x: 0, y: 0, width: pageW, height: pageH });
       }
-    } catch (err) {
-      console.error(err);
-      toast.dismiss(toastId);
-      handleVectorPrint();
+      pageCanvas.width = 0;
+      const bytes = await pdf.save();
+      setReadyPdf({ name: (fileName.trim() || 'document') + '.pdf', blob: new Blob([new Uint8Array(bytes)], { type: 'application/pdf' }) });
+      setIsMobilePreviewModalOpen(false);
+    } catch (error) {
+      console.error(error);
+      toast.error(error instanceof Error && error.message.startsWith('This document')
+        ? error.message : 'Could not create a PDF. Try simpler HTML, or use Print separately.');
     } finally {
+      if (canvas) canvas.width = 0;
+      iframe.remove();
+      toast.dismiss(toastId);
       setIsExporting(false);
     }
   };
@@ -954,7 +875,7 @@ export function HtmlToPdfStudio() {
               ) : (
                 <>
                   <Download className="w-4 h-4" />
-                  <span>Download PDF</span>
+                  <span>Create PDF</span>
                 </>
               )}
             </button>
@@ -1263,7 +1184,7 @@ export function HtmlToPdfStudio() {
                     How URL to PDF works:
                   </div>
                   <p className="text-[#474542] leading-relaxed text-[11px]">
-                    Once fetched, you can edit the HTML text directly, adjust margins, and click <strong>Download PDF</strong> or <strong>Vector Print</strong> to save it as a cleanly formatted A4 document.
+                    Once fetched, you can edit the HTML text directly, adjust margins, and click <strong>Create PDF</strong> and then <strong>Download PDF</strong> to save it as a cleanly formatted A4 document.
                   </p>
                 </div>
               </div>
@@ -1386,7 +1307,7 @@ export function HtmlToPdfStudio() {
                   ) : (
                     <Download className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                   )}
-                  <span>Download PDF</span>
+                  <span>Create PDF</span>
                 </button>
               </div>
             </div>
@@ -1420,7 +1341,7 @@ export function HtmlToPdfStudio() {
                 className="fz-action px-3.5 py-1.5 rounded-[8px] bg-[#c93b35] hover:bg-[#b8322c] text-white text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Download</span>
+                <span>Create PDF</span>
               </button>
               <button
                 onClick={() => setIsMobilePreviewModalOpen(false)}
@@ -1453,63 +1374,9 @@ export function HtmlToPdfStudio() {
         </div>
       )}
 
-      {/* Success Celebration Modal */}
-      {showSuccessModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1e1d1c]/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white rounded-[14px] max-w-md w-full p-6 sm:p-8 shadow-2xl border border-[#e6e3dd] text-center relative">
-            <button
-              onClick={() => setShowSuccessModal(false)}
-              className="absolute right-4 top-4 p-2 text-[#d6d3ce] hover:text-[#242322] rounded-full hover:bg-[#f5f4f1] transition"
-            >
-              <X className="w-5 h-5" />
-            </button>
+      <FileReadyModal isOpen={readyPdf !== null} onClose={() => setReadyPdf(null)}
+        downloadUrl={readyPdf?.blob || null} fileName={readyPdf?.name || 'document.pdf'} title="PDF ready" />
 
-            <div className="w-16 h-16 rounded-[12px] bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
-              <CheckCircle2 className="w-9 h-9" />
-            </div>
-
-            <h3 className="text-xl font-bold text-[#242322] mb-2">
-              PDF Generated Successfully!
-            </h3>
-            <p className="text-sm text-[#242322] mb-6">
-              Your document <strong className="text-[#242322]">{fileName}.pdf</strong> ({lastDownloadedSize}) has been downloaded directly to your device.
-            </p>
-
-            <div className="bg-[#faf9f7] border border-[#e6e3dd] rounded-[12px] p-4 text-left text-xs text-[#242322] mb-6 space-y-2">
-              <div className="flex justify-between">
-                <span className="text-[#d6d3ce]">Page Format:</span>
-                <span className="font-semibold text-[#242322]">{PAGE_DIMENSIONS[pageSize].name}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-[#d6d3ce]">Orientation:</span>
-                <span className="font-semibold text-[#242322] capitalize">{orientation}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-[#d6d3ce]">Client-Side Security:</span>
-                <span className="font-semibold text-emerald-600">Zero Server Upload</span>
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-3">
-              <button
-                onClick={() => {
-                  setShowSuccessModal(false);
-                  handleVectorPrint();
-                }}
-                className="flex-1 py-2.5 px-4 rounded-xl border border-[#d6d2ca] text-[#242322] hover:bg-[#faf9f7] text-xs font-semibold transition"
-              >
-                Print / Vector Copy
-              </button>
-              <button
-                onClick={() => setShowSuccessModal(false)}
-                className="flex-1 py-2.5 px-4 rounded-[8px] bg-[#242322] hover:bg-[#141413] text-white text-xs font-medium transition cursor-pointer"
-              >
-                Done
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
