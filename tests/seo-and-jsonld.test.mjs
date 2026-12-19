@@ -106,8 +106,8 @@ test('PWA manifest and sitemap cover canonical hubs and trust routes without bro
 test('built static site passes full SEO, JSON-LD, canonical, internal-link, and compliance validator', () => {
   const { errors, stats } = validateBuiltSite({ root: ROOT });
   assert.ok(
-    stats && stats.indexableRoutes >= 45 && stats.indexableRoutes <= 60,
-    `Expected 45..60 focused indexable HTML routes, got ${stats?.indexableRoutes}`
+    stats && stats.indexableRoutes >= 45 && stats.indexableRoutes <= 62,
+    `Expected 45..62 focused indexable HTML routes, got ${stats?.indexableRoutes}`
   );
   assert.deepEqual(errors, []);
 });

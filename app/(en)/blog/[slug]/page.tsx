@@ -8,6 +8,7 @@ import '../prose.css';
 import { getAllPosts, getPostBySlug } from '@/lib/blog';
 import { metadataTitle, normalizeTitle } from '@/lib/seo-title';
 import { ADSENSE_SLOT_IDS, ADSENSE_SLOT_RESERVED_HEIGHT } from '@/lib/ads-config';
+import { PrepChecklist } from '@/components/blog/PrepChecklist';
 import { AuthorBio } from '@/components/blog/AuthorBio';
 import { LazyAdSlot } from '@/components/LazyAdSlot';
 import { RelatedToolsSection } from '@/components/RelatedToolsSection';
@@ -55,6 +56,7 @@ function extractHeadings(content: string): TocHeading[] {
 }
 
 const mdxCustomComponents = {
+  PrepChecklist,
   h2: ({ children, ...props }: React.ComponentPropsWithoutRef<'h2'>) => {
     const raw = typeof children === 'string' ? children : String(children || '');
     const id = raw
