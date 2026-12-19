@@ -4,13 +4,13 @@ const PRUNED_BLOG_REDIRECTS: Array<{ source: string; destination: string }> = [
   { source: 'age-calculator-india', destination: '/utility/age-calculator' },
   { source: 'compress-pdf-without-losing-quality', destination: '/pdf/compress' },
   { source: 'how-to-combine-10th-and-12th-marksheets-into-one-pdf-under-500kb', destination: '/pdf/combine-marksheets' },
-  { source: 'how-to-compress-image-to-100kb', destination: '/image/compress' },
+  { source: 'how-to-compress-image-to-100kb', destination: '/image/compress?target=100kb' },
   { source: 'how-to-compress-image-to-20kb', destination: '/image/compress-to-20kb' },
   { source: 'how-to-compress-image-to-50kb', destination: '/image/compress-to-50kb' },
   { source: 'how-to-compress-pdf-to-100kb-without-losing-quality', destination: '/pdf/compress-to-100kb' },
-  { source: 'how-to-compress-pdf-to-1mb-without-losing-quality', destination: '/pdf/compress' },
+  { source: 'how-to-compress-pdf-to-1mb-without-losing-quality', destination: '/pdf/compress?target=1mb' },
   { source: 'how-to-compress-pdf-to-200kb-online', destination: '/pdf/compress-to-200kb' },
-  { source: 'how-to-compress-pdf-to-50kb-online', destination: '/pdf/compress' },
+  { source: 'how-to-compress-pdf-to-50kb-online', destination: '/pdf/compress?target=50kb' },
   { source: 'how-to-convert-heic-to-jpg-free', destination: '/image/convert-heic' },
   { source: 'how-to-convert-jpg-to-pdf-online', destination: '/image/pics-to-pdf' },
   { source: 'how-to-convert-pdf-to-excel-spreadsheet-free', destination: '/pdf/pdf-to-excel' },
@@ -24,7 +24,7 @@ const PRUNED_BLOG_REDIRECTS: Array<{ source: string; destination: string }> = [
   { source: 'how-to-split-pdf-pages-online-free-privately', destination: '/pdf/split' },
   { source: 'hra-rent-receipt-format-income-tax-exemption-guide', destination: '/utility/invoice-generator' },
   { source: 'jpeg-vs-png-for-online-forms', destination: '/image/png-to-jpg' },
-  { source: 'photo-size-and-file-size-explained', destination: '/image/resize' },
+  { source: 'photo-size-and-file-size-explained', destination: '/blog/how-to-resize-photo-for-online-application' },
 ];
 
 const nextConfig: NextConfig = {
@@ -161,16 +161,16 @@ const nextConfig: NextConfig = {
       { source: '/editorial-policy', destination: '/about', permanent: true },
 
       // 2. PDF Consolidation (1 hop)
-      { source: '/pdf/compress-to-50kb', destination: '/pdf/compress', permanent: true },
-      { source: '/pdf/compress-to-300kb', destination: '/pdf/compress', permanent: true },
-      { source: '/pdf/compress-to-500kb', destination: '/pdf/compress', permanent: true },
-      { source: '/pdf/compress-to-1mb', destination: '/pdf/compress', permanent: true },
+      { source: '/pdf/compress-to-50kb', destination: '/pdf/compress?target=50kb', permanent: true },
+      { source: '/pdf/compress-to-300kb', destination: '/pdf/compress?target=300kb', permanent: true },
+      { source: '/pdf/compress-to-500kb', destination: '/pdf/compress?target=500kb', permanent: true },
+      { source: '/pdf/compress-to-1mb', destination: '/pdf/compress?target=1mb', permanent: true },
       { source: '/pdf/redact', destination: '/pdf/edit', permanent: true },
       { source: '/pdf/watermark', destination: '/pdf/edit', permanent: true },
       { source: '/pdf/page-numbers', destination: '/pdf/edit', permanent: true },
 
       // 3. Image Consolidation (1 hop)
-      { source: '/image/compress-to-100kb', destination: '/image/compress', permanent: true },
+      { source: '/image/compress-to-100kb', destination: '/image/compress?target=100kb', permanent: true },
       { source: '/image/visa-photo-maker', destination: '/image/passport-maker', permanent: true },
       { source: '/image/svg-converter', destination: '/image/png-to-jpg', permanent: true },
       { source: '/image/convert', destination: '/image/png-to-jpg', permanent: true },
@@ -185,20 +185,19 @@ const nextConfig: NextConfig = {
       { source: '/tools/signature-resizer-10-to-20kb', destination: '/tools/online-signature-maker', permanent: true },
       { source: '/tools/clean-black-white-signature', destination: '/tools/online-signature-maker', permanent: true },
       { source: '/tools/gate-signature-resizer', destination: '/tools/online-signature-maker', permanent: true },
-      { source: '/tools/photo-signature-joiner', destination: '/image/passport-maker', permanent: true },
       { source: '/tools/compress-image-to-20kb', destination: '/image/compress-to-20kb', permanent: true },
       { source: '/tools/pdf-to-excel', destination: '/pdf/pdf-to-excel', permanent: true },
       { source: '/tools/compress-image-to-50kb', destination: '/image/compress-to-50kb', permanent: true },
-      { source: '/tools/compress-image-to-100kb', destination: '/image/compress', permanent: true },
+      { source: '/tools/compress-image-to-100kb', destination: '/image/compress?target=100kb', permanent: true },
       { source: '/tools/exam-age-calculator', destination: '/utility/age-calculator', permanent: true },
       { source: '/calculators/age-calculator', destination: '/utility/age-calculator', permanent: true },
 
       // 5. Legacy Preset Aliases pointing to surviving routes (1 hop)
       { source: '/presets/ssc-pdf-200kb', destination: '/pdf/compress-to-200kb', permanent: true },
-      { source: '/presets/upsc-pdf-300kb', destination: '/pdf/compress', permanent: true },
+      { source: '/presets/upsc-pdf-300kb', destination: '/pdf/compress?target=300kb', permanent: true },
       { source: '/presets/clean-black-white-signature', destination: '/tools/online-signature-maker', permanent: true },
       { source: '/presets/gate-signature-resizer', destination: '/tools/online-signature-maker', permanent: true },
-      { source: '/presets/photo-signature-joiner', destination: '/image/passport-maker', permanent: true },
+      { source: '/presets/photo-signature-joiner', destination: '/tools/photo-signature-joiner', permanent: true },
 
       // 6. Legacy Regional Consolidated Stub pointing to surviving EN tool (1 hop)
       { source: '/mr/signature-resizer-10-to-20kb', destination: '/tools/online-signature-maker', permanent: true },
@@ -219,6 +218,7 @@ const nextConfig: NextConfig = {
       { source: '/contact-us', destination: '/contact', permanent: true },
       { source: '/about-us', destination: '/about', permanent: true },
       { source: '/guides', destination: '/blog', permanent: true },
+      { source: '/guides/how-to-resize-photo-for-online-application', destination: '/blog/how-to-resize-photo-for-online-application', permanent: true },
 
       // 8. Pruned Duplicate Blogs -> Exact Tool Winners (both /blog/* and /guides/*)
       ...PRUNED_BLOG_REDIRECTS.flatMap(({ source, destination }) => [

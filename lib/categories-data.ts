@@ -132,6 +132,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
           'Convert photos to clean multi-page PDFs, convert modern Apple/Web formats to universal JPG, and hit exact KB limits.',
         tools: [
           { name: 'JPG to PDF Converter', slug: '/image/pics-to-pdf', description: 'Convert JPG to PDF free online—merge JPG, PNG, WebP, and HEIC scans into a sorted A4 PDF.', isPopular: true, badge: 'Popular', iconName: 'Camera' },
+          { name: 'Photo and Signature Joiner', slug: '/tools/photo-signature-joiner', description: 'Save a photo and signature together as one JPG for a single upload field.', iconName: 'FileImage' },
           { name: 'Photo Size Checker', slug: '/image/photo-size-checker', description: 'Check pixels, exact KB and format against a form’s rules.', badge: 'Upload check', iconName: 'FileCheck' },
           { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', description: 'Shrink portraits cleanly between 20KB and 50KB in baseline JPEG.', isPopular: true, badge: '50KB', iconName: 'Minimize2' },
           { name: 'Compress Image to 20KB', slug: '/image/compress-to-20kb', description: 'Target strict 10–20KB JPEG weights for signatures and small thumbnails.', badge: '20KB', iconName: 'Minimize2' },

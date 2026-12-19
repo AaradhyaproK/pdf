@@ -1,5 +1,6 @@
 'use client';
 
+import { legacyCompressionTarget } from '@/lib/compression-target';
 import { useReleaseUrl } from '@/lib/use-release-url';
 import { DownloadActions } from '@/components/DownloadActions';
 import { useState, useEffect } from 'react';
@@ -27,38 +28,16 @@ export default function CompressPDFPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
-    const applyHashTarget = () => {
-      if (typeof window === 'undefined') return;
-      const h = window.location.hash.toLowerCase();
-      if (h === '#50kb') {
-        setMode('target');
-        setTargetVal(50);
-        setTargetUnit('KB');
-      } else if (h === '#100kb') {
-        setMode('target');
-        setTargetVal(100);
-        setTargetUnit('KB');
-      } else if (h === '#200kb') {
-        setMode('target');
-        setTargetVal(200);
-        setTargetUnit('KB');
-      } else if (h === '#300kb') {
-        setMode('target');
-        setTargetVal(300);
-        setTargetUnit('KB');
-      } else if (h === '#500kb') {
-        setMode('target');
-        setTargetVal(500);
-        setTargetUnit('KB');
-      } else if (h === '#1mb') {
-        setMode('target');
-        setTargetVal(1);
-        setTargetUnit('MB');
-      }
+    const applyUrlTarget = () => {
+      const target = legacyCompressionTarget(window.location.search, window.location.hash, ['50kb', '100kb', '200kb', '300kb', '500kb', '1mb']);
+      if (!target) return;
+      setMode('target');
+      setTargetVal(target.value);
+      setTargetUnit(target.unit);
     };
 
-    applyHashTarget();
-    window.addEventListener('hashchange', applyHashTarget);
+    applyUrlTarget();
+    window.addEventListener('hashchange', applyUrlTarget);
 
     const handleOpenCustom = () => {
       setMode('target');
@@ -66,7 +45,7 @@ export default function CompressPDFPage() {
     };
     window.addEventListener('open-compress-custom-size', handleOpenCustom);
     return () => {
-      window.removeEventListener('hashchange', applyHashTarget);
+      window.removeEventListener('hashchange', applyUrlTarget);
       window.removeEventListener('open-compress-custom-size', handleOpenCustom);
     };
   }, []);

@@ -245,6 +245,16 @@ export const TOOLS_NAV_LIST: NavToolItem[] = [
 
   // Image Tools (11)
   {
+    id: 'photo-signature-joiner',
+    name: 'Photo and Signature Joiner',
+    slug: '/tools/photo-signature-joiner',
+    desc: 'Put a photo above a signature in one JPG.',
+    category: 'image',
+    tags: ['image'],
+    iconBgClass: 'bg-teal-50 text-teal-600',
+    keywords: ['photo signature joiner', 'combine photo and signature in one jpg', 'merge photo signature'],
+  },
+  {
     id: 'photo-size-checker',
     name: 'Photo Size Checker',
     slug: '/image/photo-size-checker',

@@ -413,6 +413,40 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ],
   },
 
+  '/tools/photo-signature-joiner': {
+    slug: '/tools/photo-signature-joiner',
+    title: 'Photo and Signature Joiner',
+    metaTitle: 'Combine a Photo and Signature into One JPG',
+    description: 'Join a photo and signature in one JPG for forms with a single upload field. Put the photo on top, set an optional size limit and download privately.',
+    keywords: ['photo and signature joiner', 'combine photo and signature in one jpg', 'merge photo and signature online'],
+    category: 'image',
+    howToSteps: [
+      { title: 'Choose the photo and signature', text: 'Add the photo to the first box and a separate signature scan to the second box.' },
+      { title: 'Set a limit if the form has one', text: 'Choose a file-size ceiling only if needed. The tool keeps both images visible without stretching them.' },
+      { title: 'Create and save one JPG', text: 'Create a file with the photo above the signature. Save it, open it to check readability, and confirm the actual file size.' },
+    ],
+    faqs: [
+      {
+        question: 'Can I merge a photo and signature for one upload field?',
+        answer: 'Yes. Add the two files separately and create one JPG. The photo appears on top and the signature underneath. Keep separate files if your application provides two upload fields.',
+      },
+      {
+        question: 'How can I tell whether the combined JPG fits a 50 KB limit?',
+        answer: 'Select 50 KB maximum before creating the file and review the size shown after export. The tool uses 50,000 bytes for that target and labels a best-effort result that goes over it.',
+        related: { href: '/image/photo-size-checker', label: 'Verify the final JPG in bytes and pixels' },
+      },
+      {
+        question: 'Will the joiner crop out part of my signature?',
+        answer: 'It fits the entire image in its section. For an image with a lot of blank space, trim the background before combining, but leave all the ink within the crop.',
+        related: { href: '/image/crop', label: 'Crop unwanted background' },
+      },
+      {
+        question: 'Do my photo and signature leave the browser?',
+        answer: 'The images are decoded and combined on your device. FileZenith does not upload the images as part of creating the JPG.',
+      },
+    ],
+  },
+
   '/image/photo-size-checker': {
     slug: '/image/photo-size-checker',
     title: 'Photo Size Checker: KB, Pixels & Format',
@@ -446,7 +480,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
       {
         question: 'What should I change first if a photo fails both checks?',
         answer: 'Crop to the right shape and set the required width and height first. Only then adjust the export quality if the file misses the KB range. Recheck the file you intend to upload.',
-        related: { href: '/image/resize', label: 'Set the required pixel dimensions' },
+        related: { href: '/blog/how-to-resize-photo-for-online-application', label: 'Troubleshoot rejected form images' },
       },
     ],
   },

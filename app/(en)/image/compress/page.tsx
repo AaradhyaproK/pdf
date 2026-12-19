@@ -1,5 +1,6 @@
 'use client';
 
+import { legacyCompressionTarget } from '@/lib/compression-target';
 import { useReleaseUrl } from '@/lib/use-release-url';
 import { DownloadActions } from '@/components/DownloadActions';
 import { imageFilename } from '@/lib/file-selection';
@@ -23,30 +24,16 @@ export default function CompressImagePage() {
   useReleaseUrl(downloadUrl);
 
   useEffect(() => {
-    const applyHashTarget = () => {
-      if (typeof window === 'undefined') return;
-      const h = window.location.hash.toLowerCase();
-      if (h === '#20kb') {
-        setMode('target');
-        setTargetKB(20);
-      } else if (h === '#50kb') {
-        setMode('target');
-        setTargetKB(50);
-      } else if (h === '#100kb') {
-        setMode('target');
-        setTargetKB(100);
-      } else if (h === '#200kb') {
-        setMode('target');
-        setTargetKB(200);
-      } else if (h === '#500kb') {
-        setMode('target');
-        setTargetKB(500);
-      }
+    const applyUrlTarget = () => {
+      const target = legacyCompressionTarget(window.location.search, window.location.hash, ['20kb', '50kb', '100kb', '200kb', '500kb']);
+      if (!target) return;
+      setMode('target');
+      setTargetKB(target.value);
     };
 
-    applyHashTarget();
-    window.addEventListener('hashchange', applyHashTarget);
-    return () => window.removeEventListener('hashchange', applyHashTarget);
+    applyUrlTarget();
+    window.addEventListener('hashchange', applyUrlTarget);
+    return () => window.removeEventListener('hashchange', applyUrlTarget);
   }, []);
 
   function clearResult() {
