@@ -123,6 +123,16 @@ export const TOOLS_NAV_LIST: NavToolItem[] = [
     keywords: ['change page size', 'scale PDF', 'make pdf pages same size', 'resize pdf to a4', 'fit to A5', 'Tabloid'],
   },
   {
+    id: 'blank-scan',
+    name: 'Remove Blank PDF Pages',
+    slug: '/pdf/remove-blank-pages',
+    desc: 'Find empty scan pages or split at blank sheets.',
+    category: 'pdf',
+    tags: ['organize'],
+    iconBgClass: 'bg-blue-50 text-blue-600',
+    keywords: ['remove blank pages from pdf', 'duplex scan', 'split pdf by blank pages'],
+  },
+  {
     id: 'organize-pdf',
     name: 'Organize PDF',
     slug: '/pdf/organize',
@@ -234,6 +244,16 @@ export const TOOLS_NAV_LIST: NavToolItem[] = [
   },
 
   // Image Tools (11)
+  {
+    id: 'photo-size-checker',
+    name: 'Photo Size Checker',
+    slug: '/image/photo-size-checker',
+    desc: 'Check the exact KB, pixels, and format before upload.',
+    category: 'image',
+    tags: ['image'],
+    iconBgClass: 'bg-indigo-50 text-indigo-600',
+    keywords: ['check photo size in kb', 'image dimensions checker', 'photo signature upload', 'check jpg size'],
+  },
   {
     id: 'pics-to-pdf',
     name: 'JPG to PDF',

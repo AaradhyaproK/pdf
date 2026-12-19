@@ -376,6 +376,81 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ],
   },
 
+  '/pdf/remove-blank-pages': {
+    slug: '/pdf/remove-blank-pages',
+    title: 'Remove Blank Pages from a PDF',
+    metaTitle: 'Remove Blank Pages from Scanned PDF (No Upload)',
+    description: 'Find likely blank pages in a scanned PDF. Review and remove empty backs, or split a batch scan at blank separator sheets. Free and private in your browser.',
+    keywords: ['remove blank pages from pdf', 'delete blank pages from scanned pdf', 'split pdf by blank pages', 'blank separator sheets'],
+    category: 'pdf',
+    howToSteps: [
+      { title: 'Add a scanned PDF', text: 'Choose one PDF from your device. The tool checks each page locally and shows a preview.' },
+      { title: 'Review and mark pages', text: 'Inspect likely blanks and use the checkboxes to mark only the empty backs or separator sheets you want omitted.' },
+      { title: 'Save your result', text: 'Create a single cleaned PDF, or split at the marked sheets and download the resulting PDFs as a ZIP.' },
+    ],
+    faqs: [
+      {
+        question: 'Can I remove empty back pages from a double-sided scan?',
+        answer: 'Yes. Add the scan, review the suggested blank pages, and mark only the backs you want removed. Create a cleaned PDF to keep the remaining pages together and in order.',
+      },
+      {
+        question: 'How do I split one scanned PDF by blank separator sheets?',
+        answer: 'Select Split at blank sheets and mark the divider pages. Each run of pages between marked dividers becomes a separate PDF. Leading, trailing, or adjacent dividers do not create empty files.',
+      },
+      {
+        question: 'What if my scanner adds shadows or shows faint writing?',
+        answer: 'The detector is conservative: some blank sheets with shadows will not be suggested. Faint writing can also be missed. Inspect the previews and change the selection before creating the output.',
+      },
+      {
+        question: 'Are the kept PDF pages converted to pictures?',
+        answer: 'No. Previews are rendered for review, but the export copies the selected original pages. Visible detail and existing selectable text are preserved; bookmarks, forms, and signatures may not be.',
+      },
+      {
+        question: 'Can I delete a nonblank cover without splitting the file?',
+        answer: 'Yes. In Remove blank pages mode, mark the cover manually. For moving or rotating pages afterward, use the page organizer.',
+        related: { href: '/pdf/organize', label: 'Organize and rotate PDF pages' },
+      },
+    ],
+  },
+
+  '/image/photo-size-checker': {
+    slug: '/image/photo-size-checker',
+    title: 'Photo Size Checker: KB, Pixels & Format',
+    metaTitle: 'Check Photo Size in KB and Pixels Online',
+    description: 'Check the exact KB, width, height and real format of a photo or signature. Compare with custom application form limits privately, before you upload.',
+    keywords: ['check photo size in kb', 'check image size and dimensions', 'photo and signature size checker', 'check jpg pixels and file size'],
+    category: 'image',
+    howToSteps: [
+      { title: 'Choose the file you will upload', text: 'Add the saved photo or signature rather than a screenshot of its preview.' },
+      { title: 'Read the actual measurements', text: 'See the exact byte count, size in decimal KB, width and height in pixels, and true file format.' },
+      { title: 'Compare with the form', text: 'Enter the required pixel count, KB range or JPEG restriction to see which technical checks match.' },
+    ],
+    faqs: [
+      {
+        question: 'How do I check whether my photo is between 20 and 50 KB?',
+        answer: 'Choose your photo and select Enter my form’s requirements. Enter 20 as the minimum and 50 as the maximum. The tool compares the original file’s exact bytes, using 1 KB = 1,000 bytes, not its rounded display size.',
+      },
+      {
+        question: 'Is a PNG renamed to .jpg accepted as a JPEG?',
+        answer: 'Renaming the extension does not change the image format. The checker reads the image’s contents. If the form requires JPEG, export an actual JPEG and check the new file.',
+        related: { href: '/image/png-to-jpg', label: 'Convert PNG to JPG' },
+      },
+      {
+        question: 'Why does my form ask for both pixels and KB?',
+        answer: 'Pixels describe the width and height of the image. KB describes the saved file’s size. A 140 × 60 signature can still fall outside a 10–20 KB range, so check both on the final file.',
+      },
+      {
+        question: 'Does this check the current requirements for every IBPS exam?',
+        answer: 'No. The reference examples come from the dated 2025 IBPS CSA XV notice. Use your specific recruitment notice for the current rules, and enter its exact limits if they differ. Matching technical checks does not guarantee acceptance.',
+      },
+      {
+        question: 'What should I change first if a photo fails both checks?',
+        answer: 'Crop to the right shape and set the required width and height first. Only then adjust the export quality if the file misses the KB range. Recheck the file you intend to upload.',
+        related: { href: '/image/resize', label: 'Set the required pixel dimensions' },
+      },
+    ],
+  },
+
   '/pdf/organize': {
     slug: '/pdf/organize',
     title: 'Reorder, Rotate & Delete PDF Pages',
@@ -393,6 +468,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
       {
         question: "How do I reorder individual pages in a PDF?",
         answer: "Use the move controls on the page thumbnails until they appear in reading order. Export the reorganized PDF and check the first and last pages.",
+        related: { href: "/pdf/remove-blank-pages", label: "Find blank pages in a scan first" },
       },
       {
         question: "Can I rotate only the sideways pages in a scanned PDF?",

@@ -52,6 +52,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
           { name: 'Merge PDFs', slug: '/pdf/merge', description: 'Join multiple PDFs in custom sequence directly inside browser memory.', isPopular: true, iconName: 'Combine' },
           { name: 'Merge Transcripts to A4 PDF', slug: '/pdf/combine-marksheets', description: 'Combine academic transcripts and camera scans into uniform A4 sheets under 500KB.', badge: 'A4 Align', iconName: 'Grid' },
           { name: 'Split PDF', slug: '/pdf/split', description: 'Extract exact page ranges or export every page into individual PDFs.', iconName: 'Split' },
+          { name: 'Remove Blank PDF Pages', slug: '/pdf/remove-blank-pages', description: 'Review likely blank scan pages or split a batch at separator sheets.', badge: 'Scan cleanup', iconName: 'FileCheck' },
           { name: 'Organize & Rotate PDF', slug: '/pdf/organize', description: 'Reorder pages visually, rotate sideways scans 90°, and drop blank sheets.', iconName: 'Grid' },
           { name: 'Edit, Sign & Whiteout PDF', slug: '/pdf/edit', description: 'Add typed fields, signatures, drawings, and visual whiteout boxes.', isPopular: true, badge: 'Editor', iconName: 'Edit3' },
         ],
@@ -131,6 +132,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
           'Convert photos to clean multi-page PDFs, convert modern Apple/Web formats to universal JPG, and hit exact KB limits.',
         tools: [
           { name: 'JPG to PDF Converter', slug: '/image/pics-to-pdf', description: 'Convert JPG to PDF free online—merge JPG, PNG, WebP, and HEIC scans into a sorted A4 PDF.', isPopular: true, badge: 'Popular', iconName: 'Camera' },
+          { name: 'Photo Size Checker', slug: '/image/photo-size-checker', description: 'Check pixels, exact KB and format against a form’s rules.', badge: 'Upload check', iconName: 'FileCheck' },
           { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', description: 'Shrink portraits cleanly between 20KB and 50KB in baseline JPEG.', isPopular: true, badge: '50KB', iconName: 'Minimize2' },
           { name: 'Compress Image to 20KB', slug: '/image/compress-to-20kb', description: 'Target strict 10–20KB JPEG weights for signatures and small thumbnails.', badge: '20KB', iconName: 'Minimize2' },
           { name: 'Compress Image (Custom KB)', slug: '/image/compress', description: 'Compress JPG, PNG, or WebP with live KB feedback and GPS removal.', iconName: 'Sliders' },

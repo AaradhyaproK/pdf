@@ -170,7 +170,7 @@ export default function PrivacyPolicyPage() {
             <strong className="text-[#242322]">Device &amp; Usage Information (Google Analytics):</strong> We use Google
             Analytics 4 to understand aggregate site usage. This may include your browser type,
             operating system, device category, referring URL, pages visited, approximate
-            general geographic location (country and city level), and site interaction events. With analytics consent, some converters and the marksheet merger report the tool name and outcome. These events do not include file names, sizes or contents. IP
+            general geographic location (country and city level), and site interaction events. With analytics consent, some converters, checkers, and PDF tools report the tool name and outcome. These events do not include file names, sizes or contents. IP
             addresses are anonymised. You can opt out at any time via the &ldquo;Cookie
             Settings&rdquo; link in our footer or the{' '}
             <a

@@ -1,6 +1,6 @@
 import { getConsentSnapshot, hasGlobalPrivacyControl } from '@/lib/consent';
 
-type Tool = 'jpg_to_png' | 'jpg_to_webp' | 'combine_marksheets';
+type Tool = 'jpg_to_png' | 'jpg_to_webp' | 'combine_marksheets' | 'blank_scan_export' | 'photo_size_check';
 type Result = 'success' | 'partial' | 'failed' | 'over_limit';
 
 /** Report only an allowlisted tool and outcome to the existing GA4 tag. */
