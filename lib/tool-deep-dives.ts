@@ -639,6 +639,45 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> = {
       },
     ],
   },
+
+  '/social/youtube-thumbnail-downloader': {
+    badge: 'YouTube Cover Preview',
+    heading: 'Fetching MaxRes 1280×720 & Standard YouTube Thumbnail Covers',
+    subheading:
+      'Understanding available static JPG resolutions on public YouTube videos and Shorts.',
+    sections: [
+      {
+        title: 'Standard Cover Variants',
+        paragraphs: [
+          'YouTube stores static thumbnail frames by video ID across multiple standard resolutions so creators and designers can inspect cover crops without capturing video frames.',
+        ],
+        table: {
+          headers: ['Variant', 'Pixel Size', 'Availability'],
+          rows: [
+            ['maxresdefault.jpg', '1280 × 720', 'HD / Full HD uploads cleanly supporting widescreen covers'],
+            ['sddefault.jpg', '640 × 480', 'Available on most standard modern videos'],
+            ['hqdefault.jpg', '480 × 360', 'Present on nearly all public uploads'],
+            ['mqdefault.jpg', '320 × 180', 'Lightweight 16:9 widescreen preview'],
+          ],
+        },
+      },
+    ],
+  },
+
+  '/utility/password-generator': {
+    badge: 'Web Crypto Entropy',
+    heading: 'Generating High-Entropy Passwords & Passphrases Locally',
+    subheading:
+      'How rejection sampling over browser Web Crypto eliminates modulo bias.',
+    sections: [
+      {
+        title: 'Unbiased Random Character Selection',
+        paragraphs: [
+          'Using window.crypto.getRandomValues paired with rejection sampling ensures every character or dictionary word in the pool has identical selection probability without server round-trips.',
+        ],
+      },
+    ],
+  },
 };
 
 Object.assign(TOOL_DEEP_DIVES, HUB_AND_PRESET_DEEP_DIVES);

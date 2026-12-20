@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: 'https://www.filezenith.com/api/og?title=Privacy%20Policy%20%26%20Data%20Handling&category=Trust%20%26%20Privacy&badge=FileZenith',
+        url: 'https://www.filezenith.com/filezenith-og.png',
         width: 1200,
         height: 630,
         alt: 'FileZenith Privacy Policy',
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     description:
       'How FileZenith handles browser-local file tools, URL/CDN helper exceptions, analytics, and ad consent.',
     images: [
-      'https://www.filezenith.com/api/og?title=Privacy%20Policy%20%26%20Data%20Handling&category=Trust%20%26%20Privacy&badge=FileZenith',
+      'https://www.filezenith.com/filezenith-og.png',
     ],
   },
 };

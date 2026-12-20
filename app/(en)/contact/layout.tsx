@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 
-const OG =
-  'https://www.filezenith.com/api/og?title=Contact%20FileZenith%20Support&category=Support&badge=FileZenith';
+const OG = 'https://www.filezenith.com/filezenith-og.png';
 
 export const metadata: Metadata = {
   title: 'Contact Support & Developer Team',

@@ -34,7 +34,14 @@ test('download names preserve the output type and duplicate ZIP entries survive'
 test('every built tool includes the shared workspace and accessible shortcuts', async () => {
   const { readFile } = await import('node:fs/promises');
   const { TOOLS_NAV_LIST } = loadTsModule('lib/tools-nav-list.ts');
-  const editors = new Set(['/tools/online-signature-maker', '/tools/html-to-pdf', '/utility/age-calculator', '/utility/invoice-generator']);
+  const editors = new Set([
+    '/tools/online-signature-maker',
+    '/tools/html-to-pdf',
+    '/utility/age-calculator',
+    '/utility/invoice-generator',
+    '/social/youtube-thumbnail-downloader',
+    '/utility/password-generator',
+  ]);
   await Promise.all(TOOLS_NAV_LIST.map(async ({ slug }) => {
     const html = (await readFile('.next/server/app' + slug + '.html', 'utf8')).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
     assert.ok(html.includes('data-tool="' + slug + '"'), slug);

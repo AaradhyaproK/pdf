@@ -168,6 +168,7 @@ const nextConfig: NextConfig = {
       { source: '/pdf/redact', destination: '/pdf/edit', permanent: true },
       { source: '/pdf/watermark', destination: '/pdf/edit', permanent: true },
       { source: '/pdf/page-numbers', destination: '/pdf/edit', permanent: true },
+      { source: '/pdf/pdf-to-jpg', destination: '/pdf/to-image', permanent: true },
 
       // 3. Image Consolidation (1 hop)
       { source: '/image/compress-to-100kb', destination: '/image/compress?target=100kb', permanent: true },

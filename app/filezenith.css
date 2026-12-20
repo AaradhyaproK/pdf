@@ -108,7 +108,10 @@
 .fz-folder {
   position: absolute;
   inset: 4% 0 4% 54%;
-  background: url('/file-toolkit.svg') center / contain no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
 }
 .fz-search {
   display: flex;

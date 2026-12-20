@@ -153,6 +153,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
           { name: 'Background Remover', slug: '/image/remove-background', description: 'Cut out subjects locally via ONNX segmentation for transparent PNG or solid white/blue JPG.', isPopular: true, badge: 'Local Cutout', iconName: 'Scissors' },
           { name: 'Resize Image Pixels', slug: '/image/resize', description: 'Set exact width/height pixel counts or locked aspect ratio scaling.', iconName: 'Sliders' },
           { name: 'Crop & Rotate Image', slug: '/image/crop', description: 'Crop 1:1, 3.5:4.5, 4:3, or 16:9 ratios and bake upright orientation cleanly.', iconName: 'Crop' },
+          { name: 'YouTube Thumbnail Downloader', slug: '/social/youtube-thumbnail-downloader', description: 'Preview and save Full HD MaxRes, SD, and HQ YouTube cover JPG thumbnails.', iconName: 'Camera' },
         ],
       },
     ],
@@ -220,6 +221,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
           { name: 'EXIF & PDF Metadata Remover', slug: '/utility/metadata-remover', description: 'Inspect and wipe camera GPS coordinates and PDF author/creator strings locally.', isPopular: true, badge: 'EXIF Scrub', iconName: 'FileCheck' },
           { name: 'Invoice & Rent Receipt PDF', slug: '/utility/invoice-generator', description: 'Generate clean A4 tax invoices, proforma quotes, and rent receipts locally.', iconName: 'Printer' },
           { name: 'Exact Age & Date Calculator', slug: '/utility/age-calculator', description: 'Calculate exact years, months, days, and upcoming birthday or target date spans.', iconName: 'Calendar' },
+          { name: 'Strong Password Generator', slug: '/utility/password-generator', description: 'Create random passwords and memorable word passphrases locally via Web Crypto.', iconName: 'Lock' },
         ],
       },
     ],
@@ -271,7 +273,7 @@ export function getCategoryMetadata(slug: string): Metadata {
   const url = `${siteUrl}/${cfg.slug}`;
   const cleanStem = stripBrandSuffix(cfg.metaTitle || cfg.title);
   const fullTitle = normalizeTitle(cleanStem, true);
-  const ogImageUrl = `${siteUrl}/api/og?title=${encodeURIComponent(cleanStem)}&category=${encodeURIComponent('Hub Directory')}&desc=${encodeURIComponent(cfg.metaDescription)}&badge=${encodeURIComponent('Browser Tools')}`;
+  const ogImageUrl = `${siteUrl}/filezenith-og.png`;
 
   return {
     title: metadataTitle(cleanStem),

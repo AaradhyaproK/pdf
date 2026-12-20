@@ -6,7 +6,6 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { ToolLayout } from '@/components/ToolLayout';
 import { FileUploader, FileItem } from '@/components/FileUploader';
-import { convertNumbersToExcel } from '@/lib/apple-engine';
 import { CheckCircle2, Sparkles, RefreshCw, Layers, FileSpreadsheet } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -53,6 +52,7 @@ export default function NumbersToExcelPage() {
     setProgressMessage('Inspecting Apple Numbers container package...');
 
     try {
+      const { convertNumbersToExcel } = await import('@/lib/apple-engine');
       const result = await convertNumbersToExcel(file, (percent, message) => {
         setProgressPercent(percent);
         setProgressMessage(message);

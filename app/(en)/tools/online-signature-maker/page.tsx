@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: 'https://www.filezenith.com/api/og?title=Online%20Signature%20Maker&category=Signature%20Tools&desc=Draw%20or%20type%20authentic%20handwritten%20signatures.%20Export%20transparent%20PNG%2C%20SVG%2C%20or%20compact%2010-20KB%20JPEG.&badge=100%25%20Free%20%26%20Private',
+        url: 'https://www.filezenith.com/filezenith-og.png',
         width: 1200,
         height: 630,
         alt: 'Online Signature Maker and Digital Drawer Free',
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     title: 'Online Signature Maker — Free Transparent PNG',
     description:
       'Draw smooth signatures or type cursive signatures online. 100% free, transparent PNG, SVG & compact white-paper JPEG formats.',
-    images: ['https://www.filezenith.com/api/og?title=Online%20Signature%20Maker&category=Signature%20Tools&desc=Draw%20or%20type%20authentic%20handwritten%20signatures.%20Export%20transparent%20PNG%2C%20SVG%2C%20or%20compact%2010-20KB%20JPEG.&badge=100%25%20Free%20%26%20Private'],
+    images: ['https://www.filezenith.com/filezenith-og.png'],
   },
 };
 

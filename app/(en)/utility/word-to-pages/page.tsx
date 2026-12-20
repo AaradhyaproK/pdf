@@ -5,7 +5,6 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { ToolLayout } from '@/components/ToolLayout';
 import { FileUploader, FileItem } from '@/components/FileUploader';
-import { convertWordToPagesCompat } from '@/lib/apple-engine';
 import { CheckCircle2, RefreshCw, ShieldCheck, Zap, Lock, BookOpen, Info } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -52,6 +51,7 @@ export default function WordToPagesPage() {
     setProgressMessage('Parsing Microsoft Word (.docx) structure...');
 
     try {
+      const { convertWordToPagesCompat } = await import('@/lib/apple-engine');
       const result = await convertWordToPagesCompat(file, outputMode, (percent, message) => {
         setProgressPercent(percent);
         setProgressMessage(message);

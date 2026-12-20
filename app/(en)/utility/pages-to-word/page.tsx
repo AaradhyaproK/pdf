@@ -6,7 +6,6 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { ToolLayout } from '@/components/ToolLayout';
 import { FileUploader, FileItem } from '@/components/FileUploader';
-import { convertPagesToDocx } from '@/lib/apple-engine';
 import { FileText, CheckCircle2, Sparkles, RefreshCw, Layers } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -53,6 +52,7 @@ export default function PagesToWordPage() {
     setProgressMessage('Unpacking Apple Pages container package...');
 
     try {
+      const { convertPagesToDocx } = await import('@/lib/apple-engine');
       const result = await convertPagesToDocx(file, (percent, message) => {
         setProgressPercent(percent);
         setProgressMessage(message);

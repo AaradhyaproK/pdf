@@ -54,6 +54,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
       { href: '/image/webp-to-jpg', label: 'WebP to JPG Converter' },
       { href: '/image/png-to-jpg', label: 'PNG to JPG Converter' },
       { href: '/image/remove-background', label: 'Background Remover' },
+      { href: '/social/youtube-thumbnail-downloader', label: 'YouTube Thumbnail Downloader' },
     ],
   },
   {
@@ -70,6 +71,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
       { href: '/utility/metadata-remover', label: 'EXIF & PDF Metadata Remover' },
       { href: '/utility/invoice-generator', label: 'Invoice & Rent Receipt PDF' },
       { href: '/utility/age-calculator', label: 'Age & Date Calculator' },
+      { href: '/utility/password-generator', label: 'Password Generator' },
       { href: '/pdf/word-to-pdf', label: 'Word to PDF Converter' },
       { href: '/pdf/pdf-to-azw3', label: 'PDF to Kindle AZW3' },
     ],

@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: 'https://www.filezenith.com/api/og?title=HTML%20%26%20URL%20to%20PDF%20Converter&category=Developer%20%26%20Office%20Tools&desc=Convert%20HTML%20code%2C%20local%20files%20%26%20URLs%20into%20crisp%20PDFs%20in%20your%20browser.&badge=No%20Watermark',
+        url: 'https://www.filezenith.com/filezenith-og.png',
         width: 1200,
         height: 630,
         alt: 'HTML and URL to PDF Converter Online Free',
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     title: 'HTML & URL to PDF Converter — Free, No Watermark',
     description:
       'Convert HTML code and local .html files into PDFs locally in your browser, or fetch public URLs when needed. Free with no watermarks.',
-    images: ['https://www.filezenith.com/api/og?title=HTML%20%26%20URL%20to%20PDF%20Converter&category=Developer%20%26%20Office%20Tools&desc=Convert%20HTML%20code%2C%20local%20files%20%26%20URLs%20into%20crisp%20PDFs.&badge=Free%20No%20Watermark'],
+    images: ['https://www.filezenith.com/filezenith-og.png'],
   },
 };
 

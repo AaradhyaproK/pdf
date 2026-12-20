@@ -9,7 +9,7 @@ import { ChevronRight, FolderTree } from 'lucide-react';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.filezenith.com';
 const CANONICAL = `${SITE_URL}/sitemap`;
-const OG_IMAGE = `${SITE_URL}/api/og?title=${encodeURIComponent('HTML Sitemap & Tool Directory')}&category=${encodeURIComponent('Directory')}&desc=${encodeURIComponent('Browse every PDF, Image, Apple Office, Utility, Trust Page, and Guide on FileZenith.')}&badge=${encodeURIComponent('Directory')}`;
+const OG_IMAGE = `${SITE_URL}/filezenith-og.png`;
 
 export const metadata: Metadata = {
   title: 'HTML Sitemap & All Browser Tool Directory',

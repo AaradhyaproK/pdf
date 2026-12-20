@@ -169,7 +169,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const pageTitle = post.metaTitle || post.title;
   const authorName = post.editorial ? 'FileZenith' : 'Aaradhya Pathak';
   const socialImage = post.image?.endsWith('.svg')
-    ? siteUrl + '/api/og?title=' + encodeURIComponent(pageTitle) + '&category=PDF%20Printing&badge=Guide&desc=' + encodeURIComponent(post.description)
+    ? `${siteUrl}/filezenith-og.png`
     : imageUrl;
 
   return {

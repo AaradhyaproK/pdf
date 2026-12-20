@@ -39,6 +39,11 @@ const SERVER_ASSISTED_TOOLS: Record<
       'Form submissions send your entered name, email, subject, and message to FileZenith’s /api/contact endpoint for support delivery.',
     hosts: ['filezenith.com (/api/contact)'],
   },
+  '/social/youtube-thumbnail-downloader': {
+    summary:
+      'URL parsing runs locally in your browser; optional title lookup calls youtube.com/oembed and saving JPG covers fetches public images via /api/download-image.',
+    hosts: ['filezenith.com (/api/download-image)', 'img.youtube.com'],
+  },
 };
 
 export function normalizeToolSlug(slug: string): string {

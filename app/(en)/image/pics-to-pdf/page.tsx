@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { FilePicker } from '@/components/FilePicker';
 import { useState, useRef, useEffect } from 'react';
 import { ToolLayout } from '@/components/ToolLayout';
@@ -24,8 +25,12 @@ import {
   Sun,
   Crop,
 } from 'lucide-react';
-import { renderPDFPagesToImages } from '@/lib/pdf-engine';
-import { DocCropperModal, Point } from '@/components/DocCropperModal';
+import type { Point } from '@/components/DocCropperModal';
+
+const DocCropperModal = dynamic(
+  () => import('@/components/DocCropperModal').then((mod) => mod.DocCropperModal),
+  { ssr: false }
+);
 
 export type FilterType = 'original' | 'bw_scan' | 'grayscale' | 'magic_color';
 export type QualityPreset = 'balanced' | 'high' | 'compact' | 'ultra';
@@ -219,6 +224,7 @@ export default function PicsToPDFPage() {
         });
       } else if (isPdf) {
         try {
+          const { renderPDFPagesToImages } = await import('@/lib/pdf-engine');
           const pageImages = await renderPDFPagesToImages(f, 1.2);
           for (let pIdx = 0; pIdx < pageImages.length; pIdx++) {
             const pageUrl = pageImages[pIdx].dataUrl;

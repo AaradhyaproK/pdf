@@ -8,7 +8,7 @@ import { DeferredThirdPartyScripts } from '@/components/DeferredThirdPartyScript
 import { ADSENSE_PUBLISHER_ID } from '@/lib/ads-config';
 import { CONSENT_DEFAULT_SNIPPET } from '@/lib/consent';
 
-const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
+const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter', preload: false });
 
 export const viewport: Viewport = {
   themeColor: '#ffffff',

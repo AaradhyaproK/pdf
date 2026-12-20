@@ -7,7 +7,7 @@ import { BlogFilterableList } from '@/components/blog/BlogFilterableList';
 import { BookOpen, ShieldCheck, ArrowRight, Wrench, CheckCircle2, Lock } from 'lucide-react';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.filezenith.com';
-const blogOgImage = `${siteUrl}/api/og?title=${encodeURIComponent('PDF, JPG & Office Format Guides')}&category=${encodeURIComponent('Documentation')}&desc=${encodeURIComponent('Practical browser guides for JPG to PDF, Word to Apple Pages, and print sheets')}&badge=${encodeURIComponent('Practical Guides')}`;
+const blogOgImage = `${siteUrl}/filezenith-og.png`;
 
 export const metadata: Metadata = {
   title: 'PDF Printing, JPG to PDF & Apple Pages Guides',

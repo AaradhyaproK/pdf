@@ -13,7 +13,7 @@ import {
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.filezenith.com';
 const CANONICAL = `${SITE_URL}/data-processing`;
-const OG_IMAGE = `${SITE_URL}/api/og?title=${encodeURIComponent('Data Processing Architecture & Privacy Transparency')}&category=${encodeURIComponent('Trust & Security')}&desc=${encodeURIComponent('Accurate per-tool breakdown of browser-local processing, on-demand CDN assets, network helpers, memory limits, and analytics telemetry.')}&badge=${encodeURIComponent('Transparency')}`;
+const OG_IMAGE = `${SITE_URL}/filezenith-og.png`;
 
 export const metadata: Metadata = {
   title: 'Data Processing & Tool Architecture Details',

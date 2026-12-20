@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: 'https://www.filezenith.com/api/og?title=Terms%20of%20Service&category=Legal&badge=FileZenith',
+        url: 'https://www.filezenith.com/filezenith-og.png',
         width: 1200,
         height: 630,
         alt: 'FileZenith Terms of Service',
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Terms of Service & Usage Rules | FileZenith',
     description: 'Usage conditions and legal disclosures for FileZenith.',
-    images: ['https://www.filezenith.com/api/og?title=Terms%20of%20Service&category=Legal&badge=FileZenith'],
+    images: ['https://www.filezenith.com/filezenith-og.png'],
   },
 };
 
