@@ -1,65 +1,24 @@
-name: Test the Cloudflare Worker and confirm release status
+name: Verify live tool downloads and search coverage
 on:
   push:
     branches: [check/filezenith-indexability]
 permissions:
   contents: read
 jobs:
-  cloudflare:
+  public:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
-    env:
-      NEXT_TELEMETRY_DISABLED: 1
-      WRANGLER_SEND_METRICS: 'false'
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: a18c6520642f3c3199f267276b7b197a1b4e74ab
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci --no-audit --no-fund
-      - run: npm run build:cloudflare
-      - name: Test the Worker with Wrangler, including sitemap and legacy routes
+      - name: Verify production file exports in Chromium
         run: |
-          ./node_modules/.bin/wrangler dev --local --local-upstream www.filezenith.com --port 8771 --ip 127.0.0.1 --show-interactive-dev-session=false >/tmp/wrangler.log 2>&1 &
-          pid=$!
-          trap 'kill "$pid" || true' EXIT
-          curl -sf --retry 10 --retry-connrefused --retry-delay 2 http://127.0.0.1:8771/ -o /dev/null || { tail -40 /tmp/wrangler.log; exit 1; }
-          node --input-type=module <<'JS'
-          import assert from 'node:assert/strict';
-          import {loadTsModule} from './tests/load-ts-module.mjs';
-          const root = 'http://127.0.0.1:8771';
-          const { default: config } = loadTsModule('next.config.ts');
-          const target = '/tools/exam-photo-resizer';
-          for (const route of (await config.redirects()).filter(r=>r.destination===target)) {
-            const res = await fetch(root+route.source,{redirect:'manual'});
-            console.log(route.source, res.status, res.headers.get('location'));
-            assert.equal(res.status,308);
-            assert.equal(new URL(res.headers.get('location'), root).pathname,target);
-          }
-          const map = await fetch(root+'/sitemap.xml', {redirect:'manual'});
-          assert.equal(map.status,200,map.headers.get('location')||'sitemap');
-          const xml = await map.text();
-          const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
-          assert.equal(paths.length,65);
-          assert.ok(paths.includes(target));
-          for (const path of paths) {
-            const r = await fetch(root+path,{redirect:'manual'});
-            const doc = await r.text();
-            assert.equal(r.status,200, path + ' ' + r.headers.get('location'));
-            assert.ok(!/noindex/i.test(r.headers.get('x-robots-tag')||''),path);
-            assert.ok(doc.includes('rel="canonical"'),path);
-            if(path===target) assert.ok(doc.includes('Choose a photo or signature'));
-          }
-          console.log('Worker validated all',paths.length,'routes');
-          JS
-      - name: Check whether the public release is available
-        run: |
-          if curl -fsS --max-time 20 https://www.filezenith.com/tools/exam-photo-resizer -o /tmp/check-photo.html && grep -q 'Choose a photo or signature' /tmp/check-photo.html; then
-            node scripts/check-live-indexing.mjs
-          else
-            echo "::warning::The custom domain is still on the prior release."
-          fi
+          mkdir -p /tmp/fz-e2e
+          npm install --prefix /tmp/fz-e2e --no-audit --no-fund --ignore-scripts playwright-core@1.56.1
+          NODE_PATH=/tmp/fz-e2e/node_modules node scripts/test-public-tools.cjs
+      - run: node scripts/check-live-indexing.mjs
+        if: always()
