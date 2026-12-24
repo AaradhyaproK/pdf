@@ -1,15 +1,39 @@
-name: FileZenith production build and regression tests
+name: Verify live FileZenith search pages
 on:
   push:
     branches: [check/filezenith-indexability]
 permissions:
   contents: read
 jobs:
-  build:
+  cloudflare:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
       NEXT_TELEMETRY_DISABLED: 1
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: a18c6520642f3c3199f267276b7b197a1b4e74ab
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run deploy:dry
+      - name: Check availability of repository publishing integration
+        env:
+          PUBLISH_CONFIGURED: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: |
+          if [ "$PUBLISH_CONFIGURED" = "true" ]; then
+            echo "Worker deployment integration configured"
+          else
+            echo "No Worker deployment integration in Actions"
+          fi
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
         with:
@@ -17,36 +41,13 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci --no-audit --no-fund
-      - run: npm run build
-      - run: npm run typecheck
-        if: always()
-      - run: npm test
-        if: always()
-      - run: npm run validate:seo
-        if: always()
-      - run: git diff --stat -- lib/blog-data.generated.json
-        if: always()
-      - name: Test old photo URLs against the built Next server
+      - name: Wait for the public domain to serve the new tool
         run: |
-          ./node_modules/.bin/next start -p 3221 &
-          pid=$!
-          trap 'kill "$pid"' EXIT
-          curl -sf --retry 10 --retry-connrefused --retry-delay 1 http://localhost:3221/ -o /dev/null
-          node --input-type=module <<'JS'
-          import assert from 'node:assert/strict';
-          import {loadTsModule} from './tests/load-ts-module.mjs';
-          const root = 'http://localhost:3221';
-          const { default: config } = loadTsModule('next.config.ts');
-          const target = '/tools/exam-photo-resizer';
-          for (const route of (await config.redirects()).filter(r=>r.destination===target)) {
-            const res = await fetch(root+route.source,{redirect:'manual'});
-            console.log(route.source, res.status, res.headers.get('location'));
-            assert.equal(res.status,308);
-            assert.equal(new URL(res.headers.get('location'), root).pathname,target);
-          }
-          const res = await fetch(root+target);
-          assert.equal(res.status,200);
-          assert.ok((await res.text()).includes('Choose a photo or signature'));
-          JS
+          for attempt in {1..8}; do
+            if curl -fsS --max-time 12 https://www.filezenith.com/tools/exam-photo-resizer -o /tmp/check-photo.html && grep -q 'Choose a photo or signature' /tmp/check-photo.html; then
+              echo 'Application resizer is live'
+              break
+            fi
+            sleep 15
+          done
+      - run: node scripts/check-live-indexing.mjs
