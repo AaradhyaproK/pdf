@@ -413,6 +413,39 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ],
   },
 
+  '/tools/exam-photo-resizer': {
+    slug: '/tools/exam-photo-resizer',
+    title: 'Exam Photo and Signature Resizer',
+    metaTitle: 'Exam Photo and Signature Resizer in Pixels and KB',
+    description: 'Resize a photo or signature for an application form. Enter exact pixels and a maximum KB limit, preview the crop and save a JPG on your device.',
+    category: 'image',
+    keywords: ['exam photo resizer', 'resize signature in pixels and KB', 'application photo JPG'],
+    howToSteps: [
+      { title: 'Read the form', text: 'Check whether the portal accepts an existing JPG. Copy the width, height and maximum file size for the field you are filling.' },
+      { title: 'Check the edges', text: 'Fit keeps the whole image and adds white margins. Crop fills the frame. Move the crop until the parts you need are visible.' },
+      { title: 'Save and verify', text: 'Choose Create JPG. Check the displayed byte count against both limits, then download and inspect the saved image before submitting.' },
+    ],
+    faqs: [
+      {
+        question: 'How do I keep the edges of my signature from being cut off?',
+        answer: 'Choose Fit with white margins. For example, a 600 × 200 scan placed on a 140 × 60 canvas keeps the whole signature and leaves space above and below. Crop to fill can cut off the first or last stroke.',
+      },
+      {
+        question: 'My form asks for a signature between 10 and 20 KB. What if the file is smaller?',
+        answer: 'Set 20 as the maximum and check that the result is at least 10,000 bytes. If it falls below that, start with a clearer scan. The tool does not pad the file to reach a minimum.',
+        related: { href: '/image/photo-size-checker', label: 'Check the saved JPG against a size range' },
+      },
+      {
+        question: 'Can I upload a prepared photo instead of using the camera?',
+        answer: 'Only use a saved image when the form permits it. Some recruitment portals require a live capture even when an uploaded signature is allowed.',
+      },
+      {
+        question: 'Should my photo and signature be in the same JPG?',
+        answer: 'For two upload fields, save two separate files. Use a combined image only if the instructions ask for both in a single file.',
+        related: { href: '/tools/photo-signature-joiner', label: 'Join a photo and signature' },
+      },
+    ],
+  },
   '/tools/photo-signature-joiner': {
     slug: '/tools/photo-signature-joiner',
     title: 'Photo and Signature Joiner',
@@ -979,7 +1012,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
       {
         question: "How do I make a 200 × 230 pixel photo under 50 KB?",
         answer: "Crop to a 20:23 ratio, resize to 200 pixels wide by 230 pixels high, then compress if needed. Verify both dimensions after saving. Use these numbers only if they match your form.",
-        related: { href: "/image/resize", label: "Set exact pixels" },
+        related: { href: "/tools/exam-photo-resizer", label: "Set pixels and maximum KB together" },
       },
       {
         question: "Why is my 50 KB photo sharper on my phone than in the upload preview?",
@@ -1379,16 +1412,16 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
 
   '/utility/word-to-pages': {
     slug: '/utility/word-to-pages',
-    title: 'Word to Pages Converter (DOCX to Apple Pages)',
-    metaTitle: 'Open Word in Apple Pages – DOCX to RTF',
+    title: 'Word to Pages',
+    metaTitle: 'Word to Pages – Open DOCX or Recover Text as RTF',
     description:
-      'Convert Microsoft Word (.docx) files to Apple Pages-compatible Rich Text (.rtf) or stripped clean DOCX in your browser without iCloud or uploads.',
+      'Open a Word file in Apple Pages and save it as .pages. If the original DOCX has layout issues, make a simpler RTF or DOCX copy in your browser.',
     keywords: ['word to pages', 'docx to pages', 'convert word to apple pages', 'open docx in pages'],
     category: 'utility',
     howToSteps: [
-      { title: 'Select .docx document', text: 'Upload a Microsoft Word (.docx) file inside browser memory.' },
-      { title: 'Pick Pages RTF or Clean DOCX', text: 'Rich Text (.rtf) is recommended for clean native Apple Pages editing on macOS and iPadOS.' },
-      { title: 'Download & open in Pages', text: 'Double-click or choose File -> Open in Apple Pages, then save natively as .pages if needed.' },
+      { title: 'Select .docx document', text: 'Try the original DOCX in Pages first. Select it here if you need a simpler copy.' },
+      { title: 'Choose RTF or DOCX', text: 'Choose RTF for basic headings and emphasis or DOCX for plain paragraphs. Neither option preserves complex layouts.' },
+      { title: 'Download & open in Pages', text: 'In Pages on Mac, use File → Open and select the copy. Check the text and choose File → Save for a .pages document.' },
     ],
     faqs: [
       {
@@ -1401,7 +1434,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
       },
       {
         question: "Should I choose RTF or DOCX for Apple Pages?",
-        answer: "Try RTF for text, headings and basic emphasis. Start with DOCX if you plan to send the file back to a Word user. Check tables and images after importing either version.",
+        answer: "Try RTF for text, headings and basic emphasis. Start with DOCX if you plan to send the file back to a Word user. Keep the original for tables and images. Both options focus on text.",
       },
       {
         question: "What can I do if a custom font changes in Pages?",
@@ -1421,7 +1454,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     title: 'Convert Apple Pages (.pages) to Word',
     metaTitle: 'Convert Apple Pages to Word (.docx) on Windows',
     description:
-      'Convert Mac and iPhone .pages files into Microsoft Word (.docx) documents directly inside Windows Chrome or Edge without iCloud.',
+      'Recover text from a Pages document with an embedded PDF preview or legacy XML. Save a Word DOCX locally or use Pages to export complex files.',
     keywords: ['pages to word converter', 'open .pages file on windows', 'convert apple pages to docx'],
     category: 'utility',
     howToSteps: [
@@ -1432,7 +1465,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     faqs: [
       {
         question: "How can I open a .pages file on Windows without iCloud?",
-        answer: "Select the original .pages attachment, convert it and download the DOCX. Open the result in a compatible word processor. The conversion requires no Apple account.",
+        answer: "Try the original attachment here. If it contains only modern IWA data without an embedded PDF, ask the sender to export a Word copy from Pages.",
       },
       {
         question: "Why does renaming a .pages file to .docx fail?",
@@ -1606,26 +1639,26 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
 
   '/social/youtube-thumbnail-downloader': {
     slug: '/social/youtube-thumbnail-downloader',
-    title: 'YouTube Thumbnail Downloader (Full HD 1080p)',
-    metaTitle: 'YouTube Thumbnail Downloader — Full HD 1080p',
+    title: 'YouTube Thumbnail Downloader',
+    metaTitle: 'YouTube Thumbnail Downloader – HD JPGs and Shorts',
     description:
-      'Preview and download public Full HD 1280×720, SD, and HQ YouTube video and Shorts thumbnails in JPG format directly in your browser.',
+      'Download YouTube thumbnails as JPG images from public videos and Shorts. Compare actual pixel sizes and save the largest available cover.',
     keywords: [
       'youtube thumbnail downloader',
-      'youtube photo download full hd 1080p',
+      'youtube cover photo download',
       'download youtube cover jpg',
       'youtube shorts thumbnail downloader',
     ],
     category: 'image',
     howToSteps: [
       { title: 'Paste YouTube link', text: 'Copy a YouTube watch link, Shorts link, or 11-character video ID and paste it into the field.' },
-      { title: 'Preview available sizes', text: 'Inspect MaxRes 1280×720, SD 640×480, HQ 480×360, and MQ 320×180 cover images.' },
+      { title: 'Preview available sizes', text: 'Read the pixel count under each preview. Check the full image for borders and compare the available crops.' },
       { title: 'Download JPG file', text: 'Save the highest resolution JPG thumbnail published for that video to your device.' },
     ],
     faqs: [
       {
-        question: "Why does MaxRes 1280×720 fail to load on some YouTube videos?",
-        answer: "Older uploads or low-resolution videos often do not have a 1280×720 maxresdefault image generated by YouTube. When that happens, choose SD 640×480 or HQ 480×360 instead.",
+        question: "Can I download a Full HD 1080p thumbnail from a YouTube video?",
+        answer: "The video and thumbnail have separate resolutions. A 1080p video may offer a 1280 × 720 cover or a smaller image. Choose the largest available preview. Enlarging a JPG cannot recover missing detail.",
       },
       {
         question: "Does the YouTube Thumbnail Downloader work for Shorts links?",

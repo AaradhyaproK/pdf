@@ -143,10 +143,11 @@ export default function DataProcessingPage() {
                 </td>
                 <td className="p-3 sm:p-4 align-top">
                   <Link href="/tools/html-to-pdf" className="text-[#242322] font-semibold underline underline-offset-4">/tools/html-to-pdf</Link> (&quot;Fetch URL&quot; mode),{' '}
+                  <Link href="/social/youtube-thumbnail-downloader" className="underline">YouTube thumbnails</Link>,{' '}
                   <Link href="/contact" className="text-[#242322] font-semibold underline underline-offset-4">/contact</Link>
                 </td>
                 <td className="p-3 sm:p-4 align-top">
-                  Browser security (CORS) prevents directly reading remote websites. Entering a live URL in HTML-to-PDF sends only that URL to <code>POST /api/fetch-url</code> (raw HTML code/file input stays local). Contact messages submit to <code>POST /api/contact</code>.
+                  Browser security (CORS) prevents directly reading remote websites. Entering a live URL in HTML-to-PDF sends only that URL to <code>POST /api/fetch-url</code> (raw HTML code/file input stays local). Thumbnail previews request the video ID from YouTube. FileZenith retrieves the selected public JPG through <code>/api/download-image</code> when you save it. Contact messages submit to <code>POST /api/contact</code>.
                 </td>
               </tr>
             </tbody>

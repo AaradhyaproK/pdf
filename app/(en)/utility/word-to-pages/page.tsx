@@ -80,11 +80,18 @@ export default function WordToPagesPage() {
   return (
     <ToolLayout
       slug="/utility/word-to-pages"
-      title="Word to Apple Pages"
-      subtitle="Make a Word document easier to open in Apple Pages. Save as RTF or a simplified DOCX."
+      title="Word to Pages"
+      subtitle="Apple Pages can open Word files directly. If your DOCX looks wrong, recover the text here as RTF or a simplified DOCX."
     >
       <div className="space-y-6">
-        {/* Uploader Section */}
+        <div className="rounded-xl border border-slate-200 p-4 text-sm leading-relaxed">
+          <h2 className="font-semibold">Need an actual .pages file?</h2>
+          <p>On a Mac, open Pages, choose <strong>File → Open</strong> and select the original Word document.
+            Check the layout, then choose <strong>File → Save</strong>.{' '}
+            <a className="underline" href="https://support.apple.com/guide/pages/tancdeedb11c/mac" target="_blank" rel="noopener noreferrer">Apple’s instructions</a>
+          </p>
+          <p className="mt-2">Use the tool below for a text copy. Pictures, table layout and comments may be lost. Keep the original.</p>
+        </div>
         <div className="space-y-4">
           <FileUploader
             kind="word"
@@ -102,6 +109,7 @@ export default function WordToPagesPage() {
               <div className="grid sm:grid-cols-2 gap-3">
                 <button
                   type="button"
+                  disabled={isProcessing}
                   onClick={() => {
                     setOutputMode('rtf');
                     setDownloadBlob(null);
@@ -117,12 +125,13 @@ export default function WordToPagesPage() {
                     <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#f5f4f1] text-[#b8322c] border border-[#e6e3dd]">Recommended</span>
                   </div>
                   <p className="text-xs text-[#474542] mt-1">
-                    Opens cleanly in Apple Pages on macOS, iPad, and iPhone with headings, lists, and bold/italic text intact.
+                    Keep headings, bullets and basic emphasis. Numbered lists become bullets.
                   </p>
                 </button>
 
                 <button
                   type="button"
+                  disabled={isProcessing}
                   onClick={() => {
                     setOutputMode('docx');
                     setDownloadBlob(null);
@@ -134,11 +143,11 @@ export default function WordToPagesPage() {
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-semibold text-[#242322]">Normalized Clean DOCX (.docx)</span>
+                    <span className="text-sm font-semibold text-[#242322]">Simple Word copy (.docx)</span>
                     <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#f5f4f1] text-[#474542] border border-[#e6e3dd]">Alternate</span>
                   </div>
                   <p className="text-xs text-[#474542] mt-1">
-                    Strips Word macros and XML bloat into plain paragraphs so Apple Pages / iCloud opens without warnings.
+                    Rebuild the text as plain paragraphs in a fresh Word document.
                   </p>
                 </button>
               </div>
@@ -157,7 +166,7 @@ export default function WordToPagesPage() {
                 <span>
                   {isProcessing
                     ? progressMessage || 'Converting Word document...'
-                    : `Convert DOCX to Apple Pages (.${outputMode})`}
+                    : `Create ${outputMode.toUpperCase()} copy`}
                 </span>
               </button>
 
@@ -209,17 +218,11 @@ export default function WordToPagesPage() {
           )}
         </div>
 
-        {/* Honest Format Transparency Note */}
-        <div className="p-4 sm:p-5 rounded-[14px] bg-[#f5f4f1] border border-[#e6e3dd] flex items-start gap-3">
-          <Info className="w-5 h-5 text-[#242322] shrink-0 mt-0.5" />
-          <div className="space-y-1 text-xs sm:text-sm text-[#474542] leading-relaxed">
-            <p className="font-semibold text-[#242322]">How to open and save as native .pages on Mac, iPad, or iCloud</p>
-            <p>
-              Apple uses a proprietary binary `.iwa` format inside `.pages` bundles that browsers cannot reliably compile offline. Exporting cleanly as <strong>Rich Text (.rtf)</strong> preserves headings, lists, bold/italic formatting, and Unicode characters so double-clicking or choosing <strong>File → Open</strong> in Apple Pages opens the document for native editing immediately. Once open on Mac or iPad, choose <strong>File → Save</strong> if you need a native `.pages` file.
-            </p>
-          </div>
-        </div>
-
+        {downloadBlob && (
+          <p className="flex items-start gap-2 text-sm">
+            <Info size={16} className="shrink-0" /> Open the downloaded copy in Pages. Compare headings, lists and the last paragraph with the original before saving.
+          </p>
+        )}
         {/* Compact Capability Strip */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="p-3.5 rounded-[12px] bg-white border border-[#e6e3dd] flex items-center gap-2.5">
@@ -228,11 +231,11 @@ export default function WordToPagesPage() {
           </div>
           <div className="p-3.5 rounded-[12px] bg-white border border-[#e6e3dd] flex items-center gap-2.5">
             <Zap className="w-4 h-4 text-[#b8322c] shrink-0" />
-            <span className="text-xs text-[#474542]">No Apple ID or iCloud required</span>
+            <span className="text-xs text-[#474542]">No sign-in for text recovery</span>
           </div>
           <div className="p-3.5 rounded-[12px] bg-white border border-[#e6e3dd] flex items-center gap-2.5">
             <Lock className="w-4 h-4 text-[#242322] shrink-0" />
-            <span className="text-xs text-[#474542]">No watermarks or file caps</span>
+            <span className="text-xs text-[#474542]">Original stays unchanged</span>
           </div>
         </div>
       </div>

@@ -9,6 +9,14 @@ function getCategoryIcon(category: NavToolItem['category']) {
 }
 
 const nextSteps: Record<string, string[]> = {
+  '/social/youtube-thumbnail-downloader': ['/image/resize', '/image/crop', '/image/jpg-to-webp'],
+  '/image/crop': ['/image/resize', '/image/compress', '/social/youtube-thumbnail-downloader'],
+  '/image/resize': ['/tools/exam-photo-resizer', '/image/compress', '/social/youtube-thumbnail-downloader'],
+  '/tools/exam-photo-resizer': ['/image/photo-size-checker', '/tools/photo-signature-joiner', '/image/crop'],
+  '/tools/photo-signature-joiner': ['/tools/exam-photo-resizer', '/image/photo-size-checker', '/tools/online-signature-maker'],
+  '/image/photo-size-checker': ['/tools/exam-photo-resizer', '/image/resize', '/image/compress'],
+  '/image/compress-to-20kb': ['/tools/exam-photo-resizer', '/image/photo-size-checker', '/tools/online-signature-maker'],
+  '/image/compress-to-50kb': ['/tools/exam-photo-resizer', '/image/photo-size-checker', '/image/passport-maker'],
   '/pdf/merge': ['/pdf/page-size-checker', '/pdf/resize-pages', '/pdf/organize'],
   '/pdf/split': ['/pdf/split-by-paper-size', '/pdf/organize', '/pdf/merge'],
   '/pdf/organize': ['/pdf/split-by-paper-size', '/pdf/resize-pages', '/pdf/merge'],
@@ -18,7 +26,7 @@ const nextSteps: Record<string, string[]> = {
   '/pdf/split-by-paper-size': ['/pdf/page-size-checker', '/pdf/resize-pages', '/pdf/split'],
   '/pdf/resize-pages': ['/pdf/page-size-checker', '/pdf/split-by-paper-size', '/pdf/compress'],
   '/pdf/compress': ['/pdf/compress-to-100kb', '/pdf/compress-to-200kb', '/pdf/resize-pages'],
-  '/pdf/word-to-pdf': ['/pdf/resize-pages', '/pdf/merge', '/pdf/protect'],
+  '/pdf/word-to-pdf': ['/utility/word-to-pages', '/pdf/merge', '/pdf/protect'],
   '/utility/word-to-pages': ['/utility/pages-to-word', '/utility/numbers-to-excel', '/pdf/word-to-pdf'],
   '/utility/pages-to-word': ['/pdf/word-to-pdf', '/utility/word-to-pages', '/utility/numbers-to-excel'],
 };

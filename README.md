@@ -5,48 +5,22 @@
 [![Next.js](https://img.shields.io/badge/Next.js-16.3-black?style=flat&logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat&logo=typescript)](https://www.typescriptlang.org/)
 [![WebAssembly](https://img.shields.io/badge/Engine-WebAssembly%20%2B%20Canvas%20GPU-purple?style=flat)](https://www.filezenith.com)
-[![Privacy](https://img.shields.io/badge/Privacy-100%25%20In--Browser%20(Zero%20Uploads)-emerald?style=flat)](https://www.filezenith.com/security)
+[![File processing](https://img.shields.io/badge/File%20processing-Details-emerald?style=flat)](https://www.filezenith.com/data-processing)
 [![License](https://img.shields.io/badge/License-Proprietary%20(All%20Rights%20Reserved)-red.svg)](LICENSE)
 
-**[FileZenith](https://www.filezenith.com)** is an all-in-one private online file studio engineered with Next.js 16, TypeScript, WebAssembly, and Canvas GPU acceleration. Unlike traditional file conversion sites that upload your sensitive documents to remote servers, **FileZenith executes 100% of its file processing locally inside your browser's RAM.**
+[FileZenith](https://www.filezenith.com) is a Next.js application for preparing PDF, image and Office files. The [tool directory](https://www.filezenith.com/sitemap) lists the current tools and how they process data.
 
----
+## What you can do
 
-## 🚀 Key Feature Suites & Tools
+| Task | Tools |
+| --- | --- |
+| Prepare PDFs | [Merge PDFs](https://www.filezenith.com/pdf/merge), [split pages](https://www.filezenith.com/pdf/split), [edit PDFs](https://www.filezenith.com/pdf/edit), [compress to 100 KB](https://www.filezenith.com/pdf/compress-to-100kb) or [set a custom size](https://www.filezenith.com/pdf/compress) |
+| Convert images | [JPG to PDF](https://www.filezenith.com/image/pics-to-pdf), [HEIC to JPG](https://www.filezenith.com/image/convert-heic), [WebP to JPG](https://www.filezenith.com/image/webp-to-jpg), [resize images](https://www.filezenith.com/image/resize) |
+| Prepare an application | [Check photo size](https://www.filezenith.com/image/photo-size-checker), [resize a photo or signature](https://www.filezenith.com/tools/exam-photo-resizer), [join a photo and signature](https://www.filezenith.com/tools/photo-signature-joiner) |
+| Work with Apple documents | [Word to Pages](https://www.filezenith.com/utility/word-to-pages), [Pages to Word](https://www.filezenith.com/utility/pages-to-word), [Numbers to Excel](https://www.filezenith.com/utility/numbers-to-excel) |
+| Check cover images | [Preview a public YouTube thumbnail and its dimensions](https://www.filezenith.com/social/youtube-thumbnail-downloader) |
 
-### 1. 📄 Comprehensive PDF Studio
-* **[Compress PDF to 100KB & 1MB](https://www.filezenith.com/pdf/compress-to-100kb):** Target file size optimizer with multi-stage resampling algorithms.
-* **[Edit PDF Online](https://www.filezenith.com/pdf/edit):** Interactive text addition, whiteout redaction, markup drawing, and digital signatures.
-* **[Merge & Split PDF](https://www.filezenith.com/pdf/merge):** Combine multiple documents or extract custom page ranges without data loss.
-* **[Word to PDF & PDF to Word](https://www.filezenith.com/pdf/word-to-pdf):** In-browser bidirectional document conversion.
-* **[PDF OCR Text Extractor](https://www.filezenith.com/pdf/ocr):** WebAssembly Tesseract-powered optical character recognition.
-* **[Protect & Unlock PDF](https://www.filezenith.com/pdf/protect):** Standard 128-bit/256-bit encryption and password removal.
-
-### 2. 🖼️ Image Engineering & Converters
-* **[WebP to JPG & JPG to WebP](https://www.filezenith.com/image/webp-to-jpg):** Batch conversion with customizable compression quality and alpha-channel white fills.
-* **[Color Palette Extractor](https://www.filezenith.com/image/color-palette-extractor):** K-Means clustering color analysis directly from uploaded images.
-* **[Pics to PDF & SVG Converters](https://www.filezenith.com/image/pics-to-pdf):** Multi-resolution vector and raster rendering.
-
-### 3. 🏛️ Government Exam & Recruitment Form Resizers
-* **[Railway RRB Photo Resizer](https://www.filezenith.com/tools/railway-rrb-photo-resizer):** 20–50KB (320x240px / 35x45mm) and signature 10–20KB.
-* **[IBPS & SBI PO Resizers](https://www.filezenith.com/tools/ibps-photo-resizer):** 200x230px 20–50KB photo, left thumb impression, and handwritten declaration.
-* **[JEE Main & CUET Resizer](https://www.filezenith.com/tools/jee-photo-resizer):** 10–200KB 80% face coverage with automated Date of Photograph (DOP) stamp.
-* **[Aadhaar Print Studio](https://www.filezenith.com/tools/aadhaar-card-print):** Exact 85.6mm x 54mm standard PVC card print generator.
-
-### 4. 🛠️ Developer & Everyday Utilities
-* **[Hash Generator](https://www.filezenith.com/utility/hash-generator):** Live MD5, SHA-1, SHA-256, and SHA-512 checksum calculator for strings and binary files.
-* **[URL Encoder / Decoder](https://www.filezenith.com/utility/url-encoder-decoder):** RFC 3986 compliant query parameter inspector.
-* **[Electricity Bill Calculator](https://www.filezenith.com/utility/electricity-bill-calculator):** Multi-state tariff slab calculator with solar net-metering deductions.
-
----
-
-## 🛡️ Privacy & Zero-Knowledge Architecture
-
-1. **Zero Remote Uploads:** Files selected in the UI are processed using `ArrayBuffer`, `CanvasRenderingContext2D`, and WebAssembly binaries. Your files **never leave your device**.
-2. **Sub-second Edge Speed:** Deployed on global edge nodes with Core Web Vitals (CLS = 0) and sub-100ms TTFB.
-3. **No Account Required:** Completely open and free with zero paywalls.
-
----
+Ordinary document and photo operations run in the browser. Some tools fetch model files or retrieve a public URL. See [data processing](https://www.filezenith.com/data-processing) for details. The application resizer accepts the limits from the current form. Check the original instructions before submitting a file.
 
 ## 💻 Local Development
 

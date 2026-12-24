@@ -25,6 +25,7 @@ export async function GET(request: Request) {
 
   if (
     parsed.protocol !== 'https:' ||
+    parsed.username || parsed.password || parsed.port || parsed.search || parsed.hash ||
     !ALLOWED_HOSTS.has(parsed.hostname.toLowerCase()) ||
     !ALLOWED_THUMB_PATH.test(parsed.pathname)
   ) {
@@ -33,10 +34,12 @@ export async function GET(request: Request) {
 
   try {
     const res = await fetch(parsed.toString(), {
-      headers: { Accept: 'image/jpeg,image/*' },
+      headers: { Accept: 'image/jpeg' },
+      redirect: 'error',
+      signal: AbortSignal.timeout(12000),
     });
 
-    if (!res.ok) {
+    if (!res.ok || res.headers.get('content-type')?.split(';')[0] !== 'image/jpeg') {
       return NextResponse.json(
         { error: `Thumbnail resolution not available (${res.status})` },
         { status: res.status === 404 ? 404 : 502 }
@@ -47,7 +50,8 @@ export async function GET(request: Request) {
     return new NextResponse(res.body, {
       status: 200,
       headers: {
-        'Content-Type': res.headers.get('content-type') || 'image/jpeg',
+        'Content-Type': 'image/jpeg',
+        'X-Robots-Tag': 'noindex',
         'Content-Disposition': `attachment; filename="${safeFilename}"`,
         'Cache-Control': 'public, max-age=86400, s-maxage=86400',
       },

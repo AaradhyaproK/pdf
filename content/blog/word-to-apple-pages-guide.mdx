@@ -1,41 +1,33 @@
 ---
 title: "How to Convert Word (.docx) to Apple Pages and .pages Back to Word"
 metaTitle: "Word to Apple Pages & .pages to DOCX Guide"
-description: "How to open Microsoft Word (.docx) drafts inside Apple Pages cleanly via RTF/cleaned DOCX—and unpack Mac .pages files on Windows PCs without iCloud."
+description: "Open a Word file in Pages on Mac, save a native Pages copy and recover text on Windows. Learn when to ask for a Word export instead."
 date: "2026-11-04"
-updated: "2026-12-17"
+updated: "2026-12-24"
 tags: ["Word to Pages", "DOCX to Pages", "Pages to Word", "Apple iWork"]
 tool: "/utility/word-to-pages"
 image: "/blog/pdf-to-word.webp"
 ---
 
-Sharing documents between Windows **Microsoft Word (`.docx`)** users and macOS / iPadOS **Apple Pages (`.pages`)** users often stalls on one of two problems: Windows machines cannot open `.pages` attachments natively without iCloud, while Mac users opening bloated `.docx` files hit font substitution warnings or Office macro errors.
+For a Word document on a Mac, try opening the original in Pages first. For a Pages attachment on Windows, the most reliable editable copy is a DOCX exported by the sender.
 
----
+## Save a Word document as a Pages file
 
-## Moving Word (.docx) Documents Into Apple Pages
+1. Keep a copy of the original DOCX. In Pages on Mac choose **File → Open**, or drag the Word file onto the Pages icon. Double-clicking can launch Word if you have it installed.
+2. Review any font warnings. Compare the last paragraph, tables and page breaks with the original. A change in font can move one line onto a new page.
+3. Choose **File → Save** and keep the new Pages document alongside the Word version. Open it again before sending it.
 
-Many online converters promise direct `.docx -> .pages` exports by zipping a flat PDF inside a `.pages` extension without native binary `Index/Document.iwa` protobuf files—which fails when modern Apple Pages attempts to open and edit the text.
+[Apple’s guide to opening documents in Pages](https://support.apple.com/guide/pages/tancdeedb11c/mac) lists the formats Pages can import.
 
-For clean, editable text inside Apple Pages on macOS, iPad, and iPhone, use **Rich Text Format (`.rtf`)** or a stripped **Clean `.docx`**:
+## Recover text when the original layout breaks
 
-1. Open [Word to Pages Converter](/utility/word-to-pages). Your Word document parses locally in browser RAM using Mammoth OOXML extraction without remote uploads.
-2. Select **Rich Text (.rtf)** (recommended) to preserve headings, paragraph breaks, bold/italic text, bullet lists, and international Unicode characters without Word macro baggage.
-3. Download the `.rtf` file and double-click (or choose **File -> Open** in Apple Pages on Mac/iPad). Once open for editing, choose **File -> Save** inside Pages to create a native `.pages` bundle cleanly.
+For a letter or essay, [Word to Pages](/utility/word-to-pages) can rebuild the text locally. Choose RTF for headings, bullets and emphasis. Choose simplified DOCX for plain paragraphs. Both options leave out pictures and table layout. For a designed brochure or résumé, ask for a PDF reference copy before rebuilding the layout.
 
----
+## Open a Pages attachment on Windows
 
-## Opening Mac .pages Files on Windows Without iCloud
+Save the attachment itself. A link to an iCloud document is different from a downloaded file. [Pages to Word](/utility/pages-to-word) can recover a Word copy when the file includes an embedded PDF preview, a legacy XML document or the original DOCX.
 
-If someone emails you an Apple `.pages` document and you are on a Windows PC, Chromebook, or Linux machine:
-
-1. Open [Pages to Word Converter](/utility/pages-to-word).
-2. Drop the `.pages` container directly inside browser memory (works offline-style without creating an Apple ID or logging into `icloud.com`).
-3. The local unpacker extracts QuickLook preview PDF streams or XML document data and reconstructs a standard **`.docx`** ready for Microsoft Word, Google Docs, or LibreOffice Writer.
-
-Similarly, `.numbers` spreadsheets from macOS or iPad convert locally into multi-sheet `.xlsx` files via [Numbers to Excel](/utility/numbers-to-excel).
-
----
+If the archive only contains modern IWA data and preview images, the tool cannot recover the complete text. Ask the sender to use **File → Export To → Word** on their Mac. For a document you only need to read, ask for a PDF instead.
 
 ## Frequently Asked Questions
 

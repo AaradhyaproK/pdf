@@ -80,6 +80,7 @@ const TOOL_ICON_BY_ID: Record<string, LucideIcon> = {
   'png-to-jpg': FileImage,
   'resize-image': Sliders,
   'crop-image': CropIcon,
+  'exam-photo-resizer': UserCheck,
   'word-to-pages': BookOpen,
   'pages-to-word': FileText,
   'numbers-to-excel': Table,
@@ -99,6 +100,7 @@ export interface ToolItem extends NavToolItem {
 const firstTools = [
   'merge-pdf', 'split-pdf', 'compress-pdf', 'pics-to-pdf',
   'pdf-to-word', 'edit-pdf', 'compress-image', 'resize-image',
+  'word-to-pages', 'pages-to-word', 'youtube-thumbnail-downloader', 'exam-photo-resizer',
   'word-to-pdf', 'pdf-to-image', 'pdf-to-excel', 'remove-background',
   'pdf-page-size-checker', 'split-by-paper-size', 'resize-pdf-pages', 'organize-pdf',
 ];

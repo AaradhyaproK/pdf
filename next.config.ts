@@ -182,6 +182,25 @@ const nextConfig: NextConfig = {
       { source: '/image/passport-photo-maker', destination: '/image/passport-maker', permanent: true },
       { source: '/image/resize-signature', destination: '/tools/online-signature-maker', permanent: true },
 
+      // These forms used to have separate resize screens. Keep only the shared
+      // workflow and let applicants supply the current pixel and file limits.
+      { source: '/tools/ssc-photo-resizer', destination: '/tools/exam-photo-resizer', permanent: true },
+      { source: '/tools/upsc-photo-resizer', destination: '/tools/exam-photo-resizer', permanent: true },
+      { source: '/tools/ibps-sbi-photo-resizer', destination: '/tools/exam-photo-resizer', permanent: true },
+      { source: '/tools/rrb-railway-photo-resizer', destination: '/tools/exam-photo-resizer', permanent: true },
+      { source: '/tools/neet-photo-resizer', destination: '/tools/exam-photo-resizer', permanent: true },
+      { source: '/tools/jee-cuet-photo-resizer', destination: '/tools/exam-photo-resizer', permanent: true },
+      { source: '/tools/railway-rrb-photo-resizer', destination: '/tools/exam-photo-resizer', permanent: true },
+      { source: '/tools/ibps-photo-resizer', destination: '/tools/exam-photo-resizer', permanent: true },
+      { source: '/tools/sbi-po-photo-resizer', destination: '/tools/exam-photo-resizer', permanent: true },
+      { source: '/tools/ssc-cgl-photo-signature-resizer', destination: '/tools/exam-photo-resizer', permanent: true },
+      { source: '/tools/upsc-otr-photo-resizer', destination: '/tools/exam-photo-resizer', permanent: true },
+      { source: '/tools/jee-photo-resizer', destination: '/tools/exam-photo-resizer', permanent: true },
+      { source: '/tools/cuet-photo-resizer', destination: '/tools/exam-photo-resizer', permanent: true },
+      { source: '/tools/ctet-photo-signature-resizer', destination: '/tools/exam-photo-resizer', permanent: true },
+      { source: '/tools/bpsc-photo-resizer', destination: '/tools/exam-photo-resizer', permanent: true },
+      { source: '/tools/mpsc-photo-resizer', destination: '/tools/exam-photo-resizer', permanent: true },
+
       // 4. Consolidated Tool Aliases (1 hop)
       { source: '/tools/signature-resizer-10-to-20kb', destination: '/tools/online-signature-maker', permanent: true },
       { source: '/tools/clean-black-white-signature', destination: '/tools/online-signature-maker', permanent: true },
