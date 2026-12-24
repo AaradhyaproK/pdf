@@ -1,18 +1,30 @@
-name: Verify live FileZenith search pages
+name: FileZenith production build and regression tests
 on:
   push:
     branches: [check/filezenith-indexability]
 permissions:
   contents: read
 jobs:
-  inspect:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - run: node scripts/check-live-indexing.mjs
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npm run typecheck
+        if: always()
+      - run: npm test
+        if: always()
+      - run: npm run validate:seo
+        if: always()
+      - run: git diff --stat -- lib/blog-data.generated.json
+        if: always()

@@ -22,9 +22,9 @@ export function ToolWorkspace({ slug, title, subtitle, children, noCardWrapper }
   const bookmarks = useSyncExternalStore(subscribeToBookmarks, readBookmarks, () => '');
   const saved = new Set(bookmarks.split(',').filter(Boolean));
   const starred = tool && saved.has(tool.id);
-  const hub = slug.startsWith('/image/') || slug === '/social/youtube-thumbnail-downloader' ? 'image' : slug.startsWith('/pdf/') || slug === '/tools/html-to-pdf' ? 'pdf' : 'utility';
+  const hub = tool?.category === 'image' || slug.startsWith('/image/') ? 'image' : slug.startsWith('/pdf/') || slug === '/tools/html-to-pdf' ? 'pdf' : 'utility';
   const profile = getToolProcessingProfile(slug);
-  const portal = slug.includes('/compress-to-') || slug === '/image/passport-maker' || slug === '/pdf/combine-marksheets';
+  const portal = slug.includes('/compress-to-') || slug === '/tools/exam-photo-resizer' || slug === '/image/passport-maker' || slug === '/pdf/combine-marksheets';
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(window.location.origin + slug);

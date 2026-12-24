@@ -66,7 +66,7 @@ export default function HtmlSitemapPage() {
 
   const tools = Object.values(SEO_REGISTRY).filter((t) => !NOINDEX_SLUGS.has(t.slug));
   const pdfTools = tools.filter((t) => t.category === 'pdf');
-  const imageTools = tools.filter((t) => t.category === 'image' && !t.slug.startsWith('/tools/'));
+  const imageTools = tools.filter((t) => t.category === 'image');
   const utilityTools = tools.filter((t) => t.category === 'utility');
   const dedicatedTools = [
     { href: '/tools/online-signature-maker', label: 'Online Signature Maker (Draw & PNG/JPG Export)' },
@@ -100,7 +100,7 @@ export default function HtmlSitemapPage() {
                 className="text-[#242322] hover:underline font-medium flex items-center justify-between gap-2 py-1"
               >
                 <span className="truncate">{item.label}</span>
-                {item.href.startsWith('/pdf') || item.href.startsWith('/image') || item.href.startsWith('/tools') || item.href.startsWith('/utility') ? (
+                {item.href.startsWith('/pdf') || item.href.startsWith('/image') || item.href.startsWith('/tools') || item.href.startsWith('/utility') || item.href.startsWith('/social/') ? (
                   <span className="text-[10px] font-mono font-semibold text-[#474542] bg-[#f5f4f1] border border-[#e6e3dd] px-1.5 py-0.5 rounded-[6px] shrink-0">
                     {profile.mode === 'local' ? 'Local' : profile.mode === 'local-with-cdn-assets' ? 'Local+CDN' : 'Network'}
                   </span>

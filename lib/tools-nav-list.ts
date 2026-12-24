@@ -245,6 +245,16 @@ export const TOOLS_NAV_LIST: NavToolItem[] = [
 
   // Image Tools (11)
   {
+    id: 'exam-photo-resizer',
+    name: 'Exam Photo and Signature Resizer',
+    slug: '/tools/exam-photo-resizer',
+    desc: 'Set exact pixels and a KB limit in one step.',
+    category: 'image',
+    tags: ['image', 'compress'],
+    iconBgClass: 'bg-blue-50 text-blue-600',
+    keywords: ['exam photo resizer', 'signature resize', 'application form jpg', 'passport pixels and kb'],
+  },
+  {
     id: 'photo-signature-joiner',
     name: 'Photo and Signature Joiner',
     slug: '/tools/photo-signature-joiner',
@@ -413,7 +423,7 @@ export const TOOLS_NAV_LIST: NavToolItem[] = [
     id: 'word-to-pages',
     name: 'Word to Pages',
     slug: '/utility/word-to-pages',
-    desc: 'Prepare a DOCX or RTF for Apple Pages.',
+    desc: 'Open a DOCX in Pages or recover its text.',
     category: 'utility',
     tags: ['utility', 'convert-from'],
     iconBgClass: 'bg-blue-50 text-blue-600',
@@ -501,12 +511,12 @@ export const TOOLS_NAV_LIST: NavToolItem[] = [
     id: 'youtube-thumbnail-downloader',
     name: 'YouTube Thumbnail Downloader',
     slug: '/social/youtube-thumbnail-downloader',
-    desc: 'Preview and save Full HD 1080p / 720p video covers.',
+    desc: 'Check available sizes and save the original JPG.',
     category: 'image',
     tags: ['image'],
     iconBgClass: 'bg-rose-50 text-rose-600',
-    badge: '1080p Cover',
-    keywords: ['youtube thumbnail downloader', 'youtube photo download full hd 1080p', 'download youtube cover jpg'],
+    badge: 'JPG',
+    keywords: ['youtube thumbnail downloader', 'youtube photo download', 'shorts thumbnail', 'download youtube cover jpg'],
   },
   {
     id: 'password-generator',

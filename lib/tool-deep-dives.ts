@@ -546,23 +546,21 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> = {
   },
 
   '/utility/word-to-pages': {
-    badge: 'Word (.docx) -> Apple Pages',
-    heading: 'Opening Windows Microsoft Word Drafts Cleanly Inside Apple Pages',
-    subheading:
-      'Why Rich Text (.rtf) and stripped DOCX avoid broken container errors when moving docs onto macOS, iPad, or iCloud.',
-    sections: [
-      {
-        title: 'Why Plain RTF (.rtf) Is More Reliable Than Fake .pages Zips',
-        paragraphs: [
-          'Modern `.pages` documents store proprietary binary protocol-buffer streams (`Index/Document.iwa`) inside compressed archives. Third-party web converters that simply zip a PDF preview without binary `.iwa` indexes fail when opened in newer versions of Apple Pages.',
-          'Exporting your `.docx` text cleanly to **Rich Text Format (.rtf)** retains headings, paragraph spacing, bold/italic styling, lists, and international Unicode text so Apple Pages on macOS, iPadOS, and iOS opens the document cleanly for editing and native saving as `.pages`.',
-        ],
-        bullets: [
-          'Use Rich Text (.rtf) for formatted essays, briefs, letters, and contracts heading to Mac or iPad Pages.',
-          'Use Normalized Clean DOCX (.docx) when stripping Word macros and complex ActiveX fields before opening in Pages or iCloud.',
+    badge: 'Word and Pages',
+    heading: 'Which document should you open?',
+    subheading: 'Keep the original Word file until you have compared the two copies.',
+    sections: [{
+      title: 'Choose a format based on what you need to keep',
+      paragraphs: ['For a résumé with columns or an invoice with tables, try opening the original DOCX in Pages first. For an essay with a broken template, recovering the text can save retyping.'],
+      table: {
+        headers: ['File', 'Best for', 'What to check'],
+        rows: [
+          ['Original DOCX', 'Pictures, tables and complex layouts', 'Font substitutions and page breaks'],
+          ['RTF copy', 'Headings, bullets and emphasis', 'Numbered lists become bullets'],
+          ['Simplified DOCX', 'Plain editable paragraphs', 'Styles and pictures are removed'],
         ],
       },
-    ],
+    }],
   },
 
   '/utility/pages-to-word': {
@@ -574,7 +572,7 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> = {
       {
         title: 'Archive Structure Notes',
         paragraphs: [
-          'Modern Apple `.pages` files contain embedded PDF previews or XML packages inside a ZIP archive. Unpacking inside browser memory converts readable content into editable `.docx` without needing macOS or iCloud sign-in.',
+          'Some Pages documents contain only IWA data and small preview pictures. A thumbnail cannot supply the editable text of a multi-page document. If the converter finds no readable source, ask for a Word export or a PDF for viewing.',
         ],
       },
     ],
@@ -642,22 +640,22 @@ export const TOOL_DEEP_DIVES: Record<string, ToolDeepDive> = {
 
   '/social/youtube-thumbnail-downloader': {
     badge: 'YouTube Cover Preview',
-    heading: 'Fetching MaxRes 1280×720 & Standard YouTube Thumbnail Covers',
+    heading: 'How to choose a YouTube thumbnail size',
     subheading:
-      'Understanding available static JPG resolutions on public YouTube videos and Shorts.',
+      'The thumbnail resolution depends on the images available for that video.',
     sections: [
       {
-        title: 'Standard Cover Variants',
+        title: 'Common thumbnail dimensions',
         paragraphs: [
-          'YouTube stores static thumbnail frames by video ID across multiple standard resolutions so creators and designers can inspect cover crops without capturing video frames.',
+          'For a wide banner, compare the 16:9 previews first. A 4:3 preview can include black bars above and below the image. Check the edges before cropping.',
         ],
         table: {
-          headers: ['Variant', 'Pixel Size', 'Availability'],
+          headers: ['Variant', 'Typical pixels', 'Aspect ratio'],
           rows: [
-            ['maxresdefault.jpg', '1280 × 720', 'HD / Full HD uploads cleanly supporting widescreen covers'],
-            ['sddefault.jpg', '640 × 480', 'Available on most standard modern videos'],
-            ['hqdefault.jpg', '480 × 360', 'Present on nearly all public uploads'],
-            ['mqdefault.jpg', '320 × 180', 'Lightweight 16:9 widescreen preview'],
+            ['maxresdefault.jpg', '1280 × 720', '16:9'],
+            ['sddefault.jpg', '640 × 480', '4:3'],
+            ['hqdefault.jpg', '480 × 360', '4:3'],
+            ['mqdefault.jpg', '320 × 180', '16:9'],
           ],
         },
       },

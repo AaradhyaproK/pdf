@@ -23,13 +23,17 @@ export function ToolLayout(props: ToolLayoutProps) {
   const { slug } = props;
   const showAds = !NOINDEX_SLUGS.has(slug);
   const profile = getToolProcessingProfile(slug);
-  const guide = slug.startsWith('/utility/')
-    ? { title: 'Open a Word document in Apple Pages', path: 'word-to-apple-pages-guide' }
+  const guide = ['/utility/word-to-pages', '/utility/pages-to-word', '/pdf/word-to-pdf', '/pdf/pdf-to-word'].includes(slug)
+    ? { title: 'Move between Word and Apple Pages', path: 'word-to-apple-pages-guide' }
+    : slug === '/image/pics-to-pdf'
+    ? { title: 'Turn a set of photos into one PDF', path: 'jpg-to-pdf-guide' }
     : slug.startsWith('/pdf/')
     ? { title: 'Print a PDF with mixed page sizes', path: 'print-mixed-page-sizes-pdf' }
     : slug === '/image/passport-maker'
     ? { title: 'Prepare a passport photo for printing', path: 'passport-size-photo-maker-guide' }
-    : { title: 'Turn a set of photos into one PDF', path: 'jpg-to-pdf-guide' };
+    : slug.startsWith('/image/') || slug.includes('signature') || slug === '/tools/exam-photo-resizer'
+    ? { title: 'Resize a photo for an online application', path: 'how-to-resize-photo-for-online-application' }
+    : null;
 
   useEffect(() => {
     trackVisitorHeartbeat(slug);
@@ -48,7 +52,7 @@ export function ToolLayout(props: ToolLayoutProps) {
           <aside className="space-y-5 lg:sticky lg:top-20">
             <div className="fz-studio-reading">
               <h2><BookOpen size={17} />Helpful links</h2>
-              <Link href={'/blog/' + guide.path} prefetch={false}>{guide.title} <ArrowUpRight size={16} /></Link>
+              {guide && <Link href={'/blog/' + guide.path} prefetch={false}>{guide.title} <ArrowUpRight size={16} /></Link>}
               <Link href="/blog" prefetch={false}>All guides <ArrowUpRight size={16} /></Link>
               <p>{profile.shortNotice}</p>
               <Link href="/data-processing" prefetch={false}>How we process files <ArrowUpRight size={16} /></Link>

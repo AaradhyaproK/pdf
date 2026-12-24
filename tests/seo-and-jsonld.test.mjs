@@ -215,3 +215,14 @@ test('FAQ JSON-LD escapes closing tags while preserving the displayed answer', (
   assert.ok(!json.includes('</script>'));
   assert.equal(JSON.parse(json).mainEntity[0].acceptedAnswer.text, answer);
 });
+
+test('HTML directory covers all active tools and the application resizer is discoverable', () => {
+  const { TOOLS_NAV_LIST } = loadTsModule('lib/tools-nav-list.ts');
+  const sitemap = extractSitemapPaths(ROOT);
+  const directory = fs.readFileSync('.next/server/app/sitemap.html', 'utf8')
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+  for (const { slug } of TOOLS_NAV_LIST) {
+    assert.ok(directory.includes('href="' + slug + '"'), 'HTML sitemap missing ' + slug);
+    assert.ok(sitemap.has(slug), 'XML sitemap missing ' + slug);
+  }
+});

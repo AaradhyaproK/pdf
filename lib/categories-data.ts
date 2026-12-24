@@ -132,6 +132,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
           'Convert photos to clean multi-page PDFs, convert modern Apple/Web formats to universal JPG, and hit exact KB limits.',
         tools: [
           { name: 'JPG to PDF Converter', slug: '/image/pics-to-pdf', description: 'Convert JPG to PDF free online—merge JPG, PNG, WebP, and HEIC scans into a sorted A4 PDF.', isPopular: true, badge: 'Popular', iconName: 'Camera' },
+          { name: 'Exam Photo and Signature Resizer', slug: '/tools/exam-photo-resizer', description: 'Fit a JPG to a form’s pixel dimensions and maximum KB in one step.', iconName: 'Camera' },
           { name: 'Photo and Signature Joiner', slug: '/tools/photo-signature-joiner', description: 'Save a photo and signature together as one JPG for a single upload field.', iconName: 'FileImage' },
           { name: 'Photo Size Checker', slug: '/image/photo-size-checker', description: 'Check pixels, exact KB and format against a form’s rules.', badge: 'Upload check', iconName: 'FileCheck' },
           { name: 'Compress Image to 50KB', slug: '/image/compress-to-50kb', description: 'Shrink portraits cleanly between 20KB and 50KB in baseline JPEG.', isPopular: true, badge: '50KB', iconName: 'Minimize2' },
@@ -153,7 +154,7 @@ export const CATEGORY_REGISTRY: Record<string, CategoryConfig> = {
           { name: 'Background Remover', slug: '/image/remove-background', description: 'Cut out subjects locally via ONNX segmentation for transparent PNG or solid white/blue JPG.', isPopular: true, badge: 'Local Cutout', iconName: 'Scissors' },
           { name: 'Resize Image Pixels', slug: '/image/resize', description: 'Set exact width/height pixel counts or locked aspect ratio scaling.', iconName: 'Sliders' },
           { name: 'Crop & Rotate Image', slug: '/image/crop', description: 'Crop 1:1, 3.5:4.5, 4:3, or 16:9 ratios and bake upright orientation cleanly.', iconName: 'Crop' },
-          { name: 'YouTube Thumbnail Downloader', slug: '/social/youtube-thumbnail-downloader', description: 'Preview and save Full HD MaxRes, SD, and HQ YouTube cover JPG thumbnails.', iconName: 'Camera' },
+          { name: 'YouTube Thumbnail Downloader', slug: '/social/youtube-thumbnail-downloader', description: 'Compare thumbnail dimensions and download available JPGs from videos and Shorts.', iconName: 'Camera' },
         ],
       },
     ],

@@ -83,7 +83,7 @@ export default function PagesToWordPage() {
     <ToolLayout
       slug="/utility/pages-to-word"
       title="Pages to Word converter"
-      subtitle="Convert an Apple Pages document into a Word file you can edit on Windows or Mac."
+      subtitle="Recover a Word copy from a Pages file that contains an embedded PDF preview or legacy XML. For a modern IWA-only file, export to Word in Pages."
     >
       <div className="space-y-8">
         {/* Uploader Section */}
@@ -212,7 +212,7 @@ export default function PagesToWordPage() {
               </div>
               <h3 className="text-sm font-black text-[#242322]">Standard Word Reconstruction</h3>
               <p className="text-xs text-[#474542] leading-relaxed font-medium">
-                FileZenith scans the Apple package for high-fidelity QuickLook preview streams or internal XML text tokens, compiling them into a genuine, editable Microsoft Word <code>.docx</code> file complete with paragraphs, headings, and formatting.
+                FileZenith looks for an embedded PDF preview, an older XML document or an original Word copy. If none is available, use File → Export To → Word in Pages on a Mac. Check the result against the original before sharing it.
               </p>
             </div>
           </div>
