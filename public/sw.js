@@ -1,5 +1,12 @@
 // FileZenith PWA Cache Engine (Static App Shell + Hashed Next Assets)
-const CACHE_NAME = 'filezenith-v3';
+const CACHE_NAME = 'filezenith-v4';
+const NEXT_NAV_HEADERS = [
+  'rsc',
+  'next-router-state-tree',
+  'next-router-prefetch',
+  'next-router-segment-prefetch',
+  'next-url',
+];
 const PRECACHE_ASSETS = [
   '/',
   '/manifest.json',
@@ -42,6 +49,16 @@ self.addEventListener('fetch', (event) => {
     url.pathname.startsWith('/admin/') ||
     url.pathname.includes('hot-reloader') ||
     url.pathname.includes('webpack-hmr')
+  ) {
+    return;
+  }
+
+  // Next Flight responses can point to release-specific JS chunks. Let Next
+  // fetch them rather than returning stale data from a previous deployment.
+  if (
+    url.searchParams.has('_rsc') ||
+    NEXT_NAV_HEADERS.some((header) => request.headers.has(header)) ||
+    request.headers.get('accept')?.includes('text/x-component')
   ) {
     return;
   }

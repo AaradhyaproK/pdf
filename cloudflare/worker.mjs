@@ -17,7 +17,8 @@ const NEXT_NAV_HEADERS = [
 function isCacheablePublicRequest(request, url) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return false;
   if (url.hostname !== 'www.filezenith.com') return false;
-  if (url.pathname.startsWith('/_next/')) return false;
+  if (url.pathname.startsWith('/_next/') || url.pathname === '/sw.js') return false;
+  if (url.searchParams.has('_rsc')) return false;
   if (url.pathname.startsWith('/api/') && url.pathname !== '/api/og') return false;
 
   for (const h of NEXT_NAV_HEADERS) {
