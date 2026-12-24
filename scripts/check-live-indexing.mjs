@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 
 const base = 'https://www.filezenith.com';
-const primary = ['/utility/word-to-pages', '/social/youtube-thumbnail-downloader', '/image/resize', '/tools/photo-signature-joiner'];
+const primary = ['/tools/exam-photo-resizer', '/utility/word-to-pages', '/social/youtube-thumbnail-downloader', '/image/resize', '/tools/photo-signature-joiner'];
 const failures = [];
 const get = async (url) => {
   const res = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(20000) });
@@ -18,7 +18,7 @@ async function check(label, fn) {
 await check('apex', async () => {
   const r = await get('https://filezenith.com/utility/word-to-pages');
   assert.ok([301, 308].includes(r.status));
-  assert.equal(r.headers.get('location'), base + primary[0]);
+  assert.equal(r.headers.get('location'), base + '/utility/word-to-pages');
 });
 await check('robots', async () => {
   const r = await get(base + '/robots.txt');
@@ -45,7 +45,7 @@ await check('sitemap', async () => {
   }
   for (const path of primary) assert.ok(urls.includes(base + path), 'missing ' + path);
 });
-const readAttr = (tag, name) => tag.match(new RegExp('\\s' + name + '=["\u0027]([^"\u0027]+)', 'i'))?.[1];
+const readAttr = (tag, name) => tag.match(new RegExp('\\s' + name + '=["\\x27]([^"\\x27]+)', 'i'))?.[1];
 const queue = [...pages];
 const titles = new Set();
 async function visit() {
@@ -68,6 +68,8 @@ async function visit() {
       titles.add(title);
       assert.equal((doc.match(/<h1\b/gi) ?? []).length, 1, 'Need one H1');
       if (primary.includes(path)) console.log('Title', title);
+      if (path === '/social/youtube-thumbnail-downloader') assert.doesNotMatch(title, /1080p/i);
+      if (path === '/utility/word-to-pages') assert.match(title, /Word to Pages/i);
       if (path === '/' || path === '/sitemap') {
         for (const p of primary) assert.ok(doc.includes('href="' + p + '"'), 'Missing link to ' + p);
       }
@@ -76,5 +78,31 @@ async function visit() {
   }
 }
 await Promise.all([visit(), visit()]);
+const legacy = [
+  '/tools/ssc-photo-resizer',
+  '/tools/upsc-photo-resizer',
+  '/tools/ibps-sbi-photo-resizer',
+  '/tools/rrb-railway-photo-resizer',
+  '/tools/neet-photo-resizer',
+  '/tools/jee-cuet-photo-resizer',
+  '/tools/railway-rrb-photo-resizer',
+  '/tools/ibps-photo-resizer',
+  '/tools/sbi-po-photo-resizer',
+  '/tools/ssc-cgl-photo-signature-resizer',
+  '/tools/upsc-otr-photo-resizer',
+  '/tools/jee-photo-resizer',
+  '/tools/cuet-photo-resizer',
+  '/tools/ctet-photo-signature-resizer',
+  '/tools/bpsc-photo-resizer',
+  '/tools/mpsc-photo-resizer',
+];
+for (const path of legacy) {
+  await check(path, async () => {
+    const r = await get(base + path);
+    assert.ok([301, 308].includes(r.status), 'Expected permanent redirect');
+    assert.equal(new URL(r.headers.get('location'), base).href, base + '/tools/exam-photo-resizer');
+  });
+  await new Promise(resolve => setTimeout(resolve, 300));
+}
 console.log('Checked', pages.size, 'pages');
 assert.deepEqual(failures, []);

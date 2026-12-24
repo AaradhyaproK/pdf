@@ -28,3 +28,25 @@ jobs:
         if: always()
       - run: git diff --stat -- lib/blog-data.generated.json
         if: always()
+      - name: Test old photo URLs against the built Next server
+        run: |
+          ./node_modules/.bin/next start -p 3221 &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          curl -sf --retry 10 --retry-connrefused --retry-delay 1 http://localhost:3221/ -o /dev/null
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {loadTsModule} from './tests/load-ts-module.mjs';
+          const root = 'http://localhost:3221';
+          const { default: config } = loadTsModule('next.config.ts');
+          const target = '/tools/exam-photo-resizer';
+          for (const route of (await config.redirects()).filter(r=>r.destination===target)) {
+            const res = await fetch(root+route.source,{redirect:'manual'});
+            console.log(route.source, res.status, res.headers.get('location'));
+            assert.equal(res.status,308);
+            assert.equal(new URL(res.headers.get('location'), root).pathname,target);
+          }
+          const res = await fetch(root+target);
+          assert.equal(res.status,200);
+          assert.ok((await res.text()).includes('Choose a photo or signature'));
+          JS

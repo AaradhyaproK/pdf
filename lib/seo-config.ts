@@ -427,8 +427,8 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
     ],
     faqs: [
       {
-        question: 'How do I make a 200 × 230 pixel photo under 50 KB?',
-        answer: 'For this example enter 200 as width, 230 as height and 50 as the maximum KB. Choose Crop to fill for a portrait without borders. The tool reduces JPEG quality while keeping the selected dimensions.',
+        question: 'How do I keep the edges of my signature from being cut off?',
+        answer: 'Choose Fit with white margins. For example, a 600 × 200 scan placed on a 140 × 60 canvas keeps the whole signature and leaves space above and below. Crop to fill can cut off the first or last stroke.',
       },
       {
         question: 'My form asks for a signature between 10 and 20 KB. What if the file is smaller?',
@@ -1012,7 +1012,7 @@ export const SEO_REGISTRY: Record<string, ToolSEO> = {
       {
         question: "How do I make a 200 × 230 pixel photo under 50 KB?",
         answer: "Crop to a 20:23 ratio, resize to 200 pixels wide by 230 pixels high, then compress if needed. Verify both dimensions after saving. Use these numbers only if they match your form.",
-        related: { href: "/image/resize", label: "Set exact pixels" },
+        related: { href: "/tools/exam-photo-resizer", label: "Set pixels and maximum KB together" },
       },
       {
         question: "Why is my 50 KB photo sharper on my phone than in the upload preview?",
