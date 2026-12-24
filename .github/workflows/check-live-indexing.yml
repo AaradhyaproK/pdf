@@ -24,7 +24,7 @@ jobs:
       - run: npm run build:cloudflare
       - name: Test the Worker with Wrangler, including sitemap and legacy routes
         run: |
-          ./node_modules/.bin/wrangler dev --local --port 8771 --ip 127.0.0.1 --show-interactive-dev-session=false >/tmp/wrangler.log 2>&1 &
+          ./node_modules/.bin/wrangler dev --local --local-upstream www.filezenith.com --port 8771 --ip 127.0.0.1 --show-interactive-dev-session=false >/tmp/wrangler.log 2>&1 &
           pid=$!
           trap 'kill "$pid" || true' EXIT
           curl -sf --retry 10 --retry-connrefused --retry-delay 2 http://127.0.0.1:8771/ -o /dev/null || { tail -40 /tmp/wrangler.log; exit 1; }
@@ -40,14 +40,16 @@ jobs:
             assert.equal(res.status,308);
             assert.equal(new URL(res.headers.get('location'), root).pathname,target);
           }
-          const xml = await (await fetch(root+'/sitemap.xml')).text();
+          const map = await fetch(root+'/sitemap.xml', {redirect:'manual'});
+          assert.equal(map.status,200,map.headers.get('location')||'sitemap');
+          const xml = await map.text();
           const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
           assert.equal(paths.length,65);
           assert.ok(paths.includes(target));
           for (const path of paths) {
             const r = await fetch(root+path,{redirect:'manual'});
             const doc = await r.text();
-            assert.equal(r.status,200, path);
+            assert.equal(r.status,200, path + ' ' + r.headers.get('location'));
             assert.ok(!/noindex/i.test(r.headers.get('x-robots-tag')||''),path);
             assert.ok(doc.includes('rel="canonical"'),path);
             if(path===target) assert.ok(doc.includes('Choose a photo or signature'));
